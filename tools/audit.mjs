@@ -90,6 +90,7 @@ const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 
 const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 const ratio = (x, y) => { const a = lum(x), b = lum(y); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
 const hex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+// Nothing is frozen for the picture: freezing runs an animation to its end, and the ground behind the words with it (Linear's banner).
 const HIDE_TEXT = `*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important;
   text-shadow: none !important; text-decoration-color: transparent !important; caret-color: transparent !important; }
   *::placeholder { color: transparent !important; }`;
@@ -122,16 +123,45 @@ function contrastItems(runs, img) {
     const needs = r.px >= 24 || (r.px >= 18.66 && r.weight >= 700) ? 3 : 4.5;
     if (p10 < needs) {
       const mid = bgs.map((c) => [lum(c), c]).sort((a, b) => a[0] - b[0])[Math.floor(bgs.length / 2)][1];
-      items.push({ selector: r.selector, text: r.text, rect: r.rect, ratio: +p10.toFixed(2), median: +med.toFixed(2), needs,
-        fg: hex([fr, fg, fb]), bg: hex(mid), score: needs - p10,
-        detail: `${p10.toFixed(2)}:1 on the pixels behind it (needs ${needs}:1), ${hex([fr, fg, fb])} over about ${hex(mid)}` });
+      const ink = hex([fr, fg, fb].map((v, i) => v * alpha + mid[i] * (1 - alpha)));     // what is on screen, once it is faded
+      items.push({ at: r.at, rects: r.rects, selector: r.selector, text: r.text, rect: r.rect, ratio: +p10.toFixed(2), median: +med.toFixed(2), needs,
+        fg: ink, bg: hex(mid), opacity: +r.opacity.toFixed(2), score: needs - p10,
+        detail: `${p10.toFixed(2)}:1 on the pixels behind it (needs ${needs}:1), ${ink} over about ${hex(mid)}${r.opacity < 0.95 ? `, faded to ${Math.round(r.opacity * 100)}%` : ''}` });
     }
   }
   return { items, unmeasured };
 }
+// What the eye gets: the same words with their ink and without it, pixel by pixel. A stylesheet's colour is not always the one
+// painted (a sheen, a blend, a colour still moving), so words it calls unreadable are only so when the ink agrees.
+function inkContrast(rects, shown, bare, after) {      // after: a second bare picture, so what moved behind the words is not taken for ink
+  const all = [];
+  let n = 0;
+  for (const [l, t, r, b] of rects) {
+    for (let y = Math.ceil(t); y < Math.floor(b) && y < bare.height && y < shown.height; y++) {
+      for (let x = Math.ceil(l); x < Math.floor(r) && x < bare.width && x < shown.width; x++) {
+        n += 1;
+        if (ratio(bare.at(x, y), after.at(x, y)) < 1.1) all.push(ratio(shown.at(x, y), bare.at(x, y)));
+      }
+    }
+  }
+  if (all.length < n / 2) return 0;                                  // mostly moving: the ink can't be told from the ground
+  all.sort((a, b) => b - a);
+  return all.length ? all[Math.floor(all.length * 0.02)] : 0;        // the middle of a stroke; its edges are always softer
+}
 
 // ---------------------------------------------------------------- the walk
 
+// Everything the page asked for has come, or ms ran out. A stream or a socket never ends, so neither is waited for (networkidle would).
+const WAITS = new Set(['document', 'stylesheet', 'script', 'image', 'font', 'xhr', 'fetch']);
+function pending(page) {
+  const open = new Set();
+  page.on('request', (q) => { if (WAITS.has(q.resourceType())) open.add(q); });
+  for (const e of ['requestfinished', 'requestfailed']) page.on(e, (q) => open.delete(q));
+  return async (ms) => {
+    const until = Date.now() + ms;
+    for (let calm = 0; Date.now() < until && calm < 5;) { calm = open.size ? 0 : calm + 1; await page.waitForTimeout(100); }
+  };
+}
 const settle = (page, ms) => page.evaluate((ms) => new Promise((done) => {
   // two frames, or the timer: a hidden or throttled page never runs requestAnimationFrame, so never wait on it alone
   let over = false;
@@ -148,25 +178,24 @@ try {
 } catch (e) {
   cannot(`Chromium would not start: ${e.message.split('\n')[0]}. Run: npx playwright install chromium`);
 }
-const results = [];
 let looked = 0;
 const errors = [];
-for (const name of asked) {
+async function look(name, first) {
   const vp = VIEWPORTS[name];
-  if (results.length > 0 && left() <= 0) {
-    results.push({ viewport: name, width: vp.width, height: vp.height, stops: 0, checks: {}, stoppedAtDeadline: true,
-      error: `not looked at: the ${deadlineMs / 1000}s deadline ran out` });
-    continue;
+  if (!first && left() <= 0) {
+    return { viewport: name, width: vp.width, height: vp.height, stops: 0, checks: {}, stoppedAtDeadline: true,
+      error: `not looked at: the ${deadlineMs / 1000}s deadline ran out` };
   }
-  const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch,
+  // bypassCSP: a page that allows no inline style would refuse the one that hides the glyphs, and could never be looked at
+  const ctx = await browser.newContext({ bypassCSP: true, viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch,
     deviceScaleFactor: vp.isMobile ? 2 : 1, colorScheme: 'light', ...(storage ? { storageState: storage } : {}) });
-  const page = await ctx.newPage();
+  const page = await ctx.newPage(), quiet = pending(page);
   const entry = { viewport: name, width: vp.width, height: vp.height, stops: 0, stopsCapped: false, checks: {} };
   try {
     const res = await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 45000 });
     entry.status = res && res.status();
     entry.finalUrl = page.url();
-    await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+    await quiet(10000);
     await page.evaluate(() => Promise.race([document.fonts ? document.fonts.ready : null,
       new Promise((r) => setTimeout(r, 5000))])).catch(() => {});
     await page.waitForTimeout(800);
@@ -204,11 +233,12 @@ for (const name of asked) {
       ys = Array.from({ length: maxStops }, (_, i) => Math.round((last * i) / (maxStops - 1)));
     }
     const found = Object.fromEntries(CHECKS.map((c) => [c, new Map()]));
+    const clear = new Set(), covered = new Map();
     let unmeasured = 0;
     entry.stopsWanted = entry.stopsWanted || ys.length;
     let walked = 0;
     for (const [i, y] of ys.entries()) {
-      if ((i > 0 || results.length > 0) && left() <= 0) { entry.stoppedAtDeadline = true; break; }
+      if ((i > 0 || !first) && left() <= 0) { entry.stoppedAtDeadline = true; break; }
       const offsetY = await page.evaluate((y) => {
         const el = document.querySelector('[data-ddr-scroller]');
         if (el) { el.scrollTo({ top: y, behavior: 'instant' }); return el.scrollTop; }
@@ -217,6 +247,8 @@ for (const name of asked) {
       }, y);
       await settle(page, 300);
       await page.waitForTimeout(i ? 250 : 0);
+      const still = await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation-play-state: paused !important; }' });
+      await page.evaluate(() => { window.__ddrHeld = document.getAnimations().filter((a) => a.playState === 'running' && !(a instanceof CSSAnimation)); window.__ddrHeld.forEach((a) => a.pause()); }).catch(() => {});
       const m = await within(page.evaluate(`(${PROBE})(${JSON.stringify({ touch: vp.hasTouch, fold: i === 0, offsetY })})`), 30000, null);
       if (!m) { entry.stoppedAtDeadline = true; entry.why = 'the page did not answer the probe in 30s'; break; }
       walked += 1;
@@ -229,14 +261,33 @@ for (const name of asked) {
         }
       }
       // contrast on the pixels: the same screen with every glyph transparent
-      const handle = await page.addStyleTag({ content: HIDE_TEXT });
-      const png = await page.screenshot({ scale: 'css', animations: 'disabled', timeout: 10000 }).catch(() => null);
-      await handle.evaluate((n) => n.remove()).catch(() => {});
-      const c = png ? contrastItems(m.runs, decodePng(png)) : { items: [], unmeasured: m.runs.length };
+      const bareOf = async () => {
+        const handle = await page.addStyleTag({ content: HIDE_TEXT });
+        const png = await page.screenshot({ scale: 'css', animations: 'allow', timeout: 10000 }).catch(() => null);
+        await handle.evaluate((n) => n.remove()).catch(() => {});
+        return png && decodePng(png);
+      };
+      const bare = await bareOf();
+      const c = bare ? contrastItems(m.runs, bare) : { items: [], unmeasured: m.runs.length };
+      if (c.items.some((it) => it.median < 3)) {
+        const png = await page.screenshot({ scale: 'css', animations: 'allow', timeout: 10000 }).catch(() => null);
+        const shown = png && decodePng(png), after = shown && await bareOf();
+        if (after) c.items = c.items.map((it) => (it.median < 3 ? { ...it, seen: +inkContrast(it.rects, shown, bare, after).toFixed(2) } : it)).filter((it) => !(it.seen >= it.needs));
+      }
+      // Read against wherever it used to be: a label on the move is said, never called unreadable.
+      if (c.items.length) {
+        const off = await page.evaluate((ks) => ks.map((k) => { const [e, was] = (window.__ddrAt || [])[k] || []; if (!e) return false; const r = e.getBoundingClientRect(); return Math.abs(r.left - was.left) > 2 || Math.abs(r.top - was.top) > 2; }), c.items.map((it) => it.at)).catch(() => []);
+        c.items = c.items.map(({ at, ...it }, i) => (off[i] ? { ...it, moving: true } : it));
+      }
+      await page.evaluate(() => (window.__ddrHeld || []).forEach((a) => a.play())).catch(() => {});
+      await still.evaluate((n) => n.remove()).catch(() => {});
+      for (const x of m.runs) clear.add(`${x.selector}|${x.text}`);
+      for (const x of m.under) covered.set(`${x.selector}|${x.text}`, { ...x, stop });
       unmeasured += c.unmeasured;
       for (const it of c.items) {
         const key = `${it.selector}|${it.text}|`;
-        if (!found.contrast.has(key)) found.contrast.set(key, { ...it, stop });
+        const { rects, ...said } = it;
+        if (!found.contrast.has(key) || (found.contrast.get(key).moving && !it.moving)) found.contrast.set(key, { ...said, stop });
       }
     }
     if (entry.sideways) {
@@ -247,6 +298,7 @@ for (const name of asked) {
         widest, score: entry.sideways, stop: 0, detail: `the page scrolls sideways by ${entry.sideways}px (${widest.join(', ')})` });
     }
     entry.stops = walked;
+    entry.under = [...covered].filter(([k]) => !clear.has(k)).map(([, x]) => x).slice(0, 20);      // never seen clear of a floating thing
     entry.contrastUnmeasured = unmeasured;
     for (const check of CHECKS) {
       const all = [...found[check].values()].sort((a, b) => (b.score || 0) - (a.score || 0));
@@ -257,9 +309,15 @@ for (const name of asked) {
     entry.error = e.message.split('\n')[0];
     errors.push(`${name}: ${entry.error}`);
   }
-  results.push(entry);
   await ctx.close();
+  return entry;
 }
+// Three at once: the sizes don't wait for each other, and each walk is mostly waiting for the page to settle.
+const results = new Array(asked.length);
+let next = 0;
+await Promise.all(Array.from({ length: Math.min(3, asked.length) }, async () => {
+  while (next < asked.length) { const i = next++; results[i] = await look(asked[i], i === 0); }
+}));
 await browser.close();
 const total = results.reduce((n, v) => n + Object.values(v.checks).reduce((m, c) => m + c.count, 0), 0);
 const exit = looked ? 0 : 2;

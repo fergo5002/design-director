@@ -186,6 +186,168 @@ class AuditReview(unittest.TestCase):
         self.assertEqual(desk["scroller"], "window", desk)
         self.assertGreaterEqual(desk["stops"], 8, desk)
 
+    def test_words_passing_under_a_floating_thing_are_not_unreadable(self):
+        """A mascot drawn on a canvas that lets clicks through: 51 of 53 "unreadable" lines in real use were its own body
+        standing over the words (2026-12-23)."""
+        p, rep = report("floating.html")
+        for vp in VPS.split(","):
+            self.assertEqual(items(rep, vp, "contrast"), [], vp)
+
+    def test_a_fixed_patch_behind_the_words_still_counts(self):
+        p, rep = report("floating-ground.html")
+        self.assertTrue(any("dark patch" in i["text"] for i in items(rep, "mac-1512x820", "contrast")))
+
+    def test_a_faded_line_says_it_was_faded_and_its_colour_is_the_one_on_screen(self):
+        p, rep = report("faded.html")
+        by = {i["text"][:4]: i for i in items(rep, "mac-1512x820", "contrast")}
+        self.assertLess(by["Stop"]["opacity"], 0.5)
+        self.assertNotIn("#0d1e35", by["Stop"]["detail"])
+        self.assertEqual(by["Pale"]["opacity"], 1)
+
+    def test_a_page_with_a_strict_content_policy_can_be_looked_at(self):
+        class Strict(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'self'")
+                self.end_headers()
+                self.wfile.write(b"<!doctype html><title>t</title><h1>Hello</h1>")
+
+            def log_message(self, *a):
+                pass
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Strict)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            r = audit("--url", f"http://127.0.0.1:{srv.server_port}/", "--viewports", "mac-1512x820", "--json", timeout=60)
+            v = json.loads(r.stdout)["viewports"][0]
+            self.assertNotIn("error", v)
+            self.assertIn("contrast", v["checks"])
+        finally:
+            srv.shutdown()
+
+    def test_words_painted_another_way_are_read_off_the_ink(self):
+        """The stylesheet says near black on black and a blend paints them white: Linear's own banner was called unreadable."""
+        p, rep = report("blend.html")
+        for vp in VPS.split(","):
+            self.assertEqual([i["text"] for i in items(rep, vp, "contrast")], ["Really too dark to read"], vp)
+
+    # from the full review of 23 December: what a looser check must still catch
+    def test_a_film_of_grain_or_an_empty_box_on_top_hides_nothing_from_the_check(self):
+        p, rep = report("overlay.html")
+        for vp in VPS.split(","):
+            self.assertTrue(any("Pale words" in i["text"] for i in items(rep, vp, "contrast")), vp)
+
+    def test_a_cut_table_a_finished_entrance_and_a_short_card_are_still_faults(self):
+        p, rep = report("not-crops-2.html")
+        hits = [i for i in items(rep, "mac-1512x820", "clip.text") + items(rep, "mac-1512x820", "clip.box") if not i.get("cropped")]
+        for want in ("td", "p.done", "div.short"):
+            self.assertTrue(any(want in i["selector"] for i in hits), (want, hits))
+        self.assertEqual(len(items(rep, "mac-1512x820", "overlap")), 1)            # "Order" sits on "Order 1234", and is no sheen
+
+    def test_a_rail_that_runs_off_the_window_is_a_crop(self):
+        p, rep = report("rail-off-window.html")
+        for vp in VPS.split(","):
+            hits = items(rep, vp, "offscreen") + items(rep, vp, "clip.text")
+            self.assertEqual([i["text"] for i in hits if not i.get("cropped")], [], vp)
+
+    def test_something_moving_behind_the_words_is_not_their_ink(self):
+        p, rep = report("moving-ground.html")
+        self.assertTrue(any("Pale words" in i["text"] for i in items(rep, "mac-1512x820", "contrast")))
+
+    def test_a_name_shortened_with_dots_inside_a_box_is_a_choice(self):
+        p, rep = report("dots-inside.html")
+        hits = items(rep, "mac-1512x820", "clip.text")
+        self.assertTrue(hits)
+        self.assertEqual({i["selector"] for i in hits if "bad" not in i["selector"]}, set(), hits)      # the outer box cuts the dots off that one
+
+    def test_dots_may_shorten_a_name_but_not_a_figure_or_down_to_a_letter(self):
+        """A tablet list showed every amount as "$..." and every supplier as "H...", and it passed (23 December)."""
+        p, rep = report("dots-too-far.html")
+        hits = {i["selector"].split("#")[-1] for i in items(rep, "mac-1512x820", "clip.text") if not i.get("cropped")}
+        self.assertEqual(hits, {"fig", "one"})
+
+    def test_words_under_a_notice_in_a_shadow_root_are_covered(self):
+        p, rep = report("sealed-notice.html")
+        self.assertEqual([i["text"] for i in items(rep, "mac-1512x820", "contrast")], ["Pale words well clear of it"])
+
+    # from the last check of 23 December: ways a real fault could be excused
+    def test_pale_words_that_move_or_have_just_settled_are_still_unreadable(self):
+        p, rep = report("pale-movers.html")
+        got = " ".join(i["text"] for i in items(rep, "mac-1512x820", "contrast") if not i.get("moving"))
+        self.assertIn("settling", got)
+        self.assertIn("sliding", got)
+
+    def test_a_shut_menu_or_a_blended_film_covers_nothing(self):
+        p, rep = report("false-covers.html")
+        self.assertEqual({i["text"] for i in items(rep, "mac-1512x820", "contrast")}, {"Pale under a shut menu", "Pale under a film"})
+
+    def test_a_ruled_page_is_not_a_floating_thing(self):
+        p, rep = report("ruled.html")
+        self.assertEqual([i["text"] for i in items(rep, "mac-1512x820", "contrast")], ["Pale on a ruled page"])
+
+    def test_a_rail_inside_a_layout_table_is_still_a_rail(self):
+        p, rep = report("rail-in-cell.html")
+        self.assertEqual([i["text"] for i in items(rep, "mac-1512x820", "clip.text") if not i.get("cropped")], [])
+
+    def test_a_long_preview_is_a_choice_and_a_cut_sum_in_any_currency_is_not(self):
+        p, rep = report("dots-more.html")
+        self.assertEqual({i["selector"].split("#")[-1] for i in items(rep, "mac-1512x820", "clip.text")}, {"eur", "usd"})
+
+    def test_a_dimmer_covers_nothing_and_a_notice_two_roots_deep_covers(self):
+        p, rep = report("sealed-dimmer.html")
+        self.assertEqual([i["text"] for i in items(rep, "mac-1512x820", "contrast")], ["Pale words under a dimmer"])
+
+    def test_a_bar_in_layers_is_one_floating_thing(self):
+        p, rep = report("layered-bar.html")
+        self.assertEqual(items(rep, "mac-1512x820", "contrast"), [])
+        self.assertTrue(vp_of(rep, "mac-1512x820")["under"])
+
+    def test_a_label_on_the_move_is_never_called_unreadable(self):
+        p, rep = report("moving-label.html")
+        for vp in VPS.split(","):
+            self.assertEqual([i for i in items(rep, vp, "contrast") if not i.get("moving")], [], vp)
+
+    def test_a_solid_tip_and_a_pill_in_a_bare_wrapper_stop_nothing(self):
+        p, rep = report("floats-2.html")
+        self.assertEqual(items(rep, "mac-1512x820", "overlap"), [])
+        self.assertEqual([i for i in items(rep, "mac-1512x820", "contrast") if i["median"] < 3], [])      # part of a line under a tip is a note
+        self.assertTrue(any("under a pill" in u["text"] for u in vp_of(rep, "mac-1512x820")["under"]))
+
+    def test_a_cut_cell_is_never_a_crop_however_the_table_is_built(self):
+        p, rep = report("cut-cells.html")
+        hits = [i for i in items(rep, "mac-1512x820", "clip.text") if "214" in i["text"]]
+        self.assertEqual(len(hits), 2, hits)
+        self.assertFalse(any(i.get("cropped") for i in hits), hits)
+
+    def test_words_only_ever_seen_under_a_floating_thing_are_named(self):
+        p, rep = report("floating.html")
+        self.assertTrue(any("1 Dec 2026" in u["text"] for u in vp_of(rep, "mac-1512x820")["under"]))
+        p, rep = report("sticky-header.html")
+        self.assertEqual(vp_of(rep, "mac-1512x820")["under"], [])
+
+    def test_the_same_words_laid_over_themselves_are_an_effect(self):
+        p, rep = report("double.html")
+        for vp in VPS.split(","):
+            self.assertEqual([i["text"] for i in items(rep, vp, "overlap")], ["One thing"], vp)
+
+    def test_a_whole_thing_cropped_on_purpose_says_so(self):
+        """Seven of eight sites everybody admires came back broken for a moving strip, a rail of cards or a cropped picture
+        of the product (2026-12-23)."""
+        p, rep = report("crops.html")
+        for vp in VPS.split(","):
+            hits = items(rep, vp, "clip.text") + items(rep, vp, "clip.box")
+            self.assertTrue(hits, vp)
+            self.assertEqual([i["text"] for i in hits if not i.get("cropped")], [], vp)
+
+    def test_words_that_do_not_fit_are_never_called_a_crop(self):
+        p, rep = report("not-crops.html")
+        for vp in VPS.split(","):
+            hits = [i for i in items(rep, vp, "clip.text") + items(rep, vp, "clip.box") if not i.get("cropped")]
+            self.assertTrue(any("div.pill" in i["selector"] for i in hits), (vp, hits))
+            self.assertTrue(any("A card that" in i["text"] for i in hits), (vp, hits))
+        desk = [i for i in items(rep, "mac-1512x820", "clip.text") if not i.get("cropped")]
+        self.assertTrue(any("div.two" in i["selector"] for i in desk), desk)      # two columns that never folded are not a rail
+
     def test_line_length_counts_characters_on_each_row(self):
         # three full rows of exactly 80 characters: inside 45 to 85
         p, rep = report("line-80.html")

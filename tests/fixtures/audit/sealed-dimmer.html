@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>t</title><style>body{font:16px/1.5 Arial;color:#3c422e;background:#fff;margin:24px;height:700px}x-dim,x-out{position:fixed;left:0;top:0;z-index:9}x-out{pointer-events:none}p{margin:0;position:absolute;left:30px}</style>
+<h1>Dimmed</h1><p style="top:420px;color:#c9ced2">Pale words under a dimmer</p><p style="top:206px">Shop now</p><x-dim></x-dim><x-out></x-out>
+<script>document.querySelector('x-dim').attachShadow({mode:'open'}).innerHTML='<div style="position:fixed;inset:0;background:#000;opacity:.05"></div>';
+const o=document.querySelector('x-out').attachShadow({mode:'open'});o.innerHTML='<x-in></x-in>';o.querySelector('x-in').attachShadow({mode:'open'}).innerHTML='<button style="pointer-events:auto;position:fixed;left:10px;top:190px;width:330px;height:60px;background:#000;color:#fff;border:0">Accept</button>'</script></html>

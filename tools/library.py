@@ -17,6 +17,7 @@ No picture of anybody's work is in the repo: `pictures` takes them on your machi
 from __future__ import annotations
 
 import argparse
+import difflib
 import collections
 import contextlib
 import datetime as dt
@@ -50,6 +51,49 @@ def tax() -> dict:
 
 def kinds(t: dict) -> dict:
     return {k: fam for fam, ks in t["kinds"].items() for k in ks}
+
+
+KIND_WORDS = {
+    "landing": "website site homepage home-page landing-page hero web page", "product-page": "feature feature-page", "docs-site": "docs documentation", "article": "blog post essay",
+    "shop": "store ecommerce pdp product-detail cart basket checkout", "launch": "event announcement", "onboarding": "signup sign-up welcome", "application": "form long-form intake wizard",
+    "sign-in": "login log-in auth password", "money": "payment payments billing invoice-list draw", "assistant": "chat chatbot ai agent copilot", "mobile": "phone ios android mobile-app",
+    "empty-error": "empty error 404 loading-page", "ops-home": "admin internal-tool internal tool console control-room", "table": "list index", "record": "detail detail-page profile case account",
+    "queue": "inbox review triage", "pipeline": "kanban board crm", "analytics": "charts metrics report-page stats", "explorer": "graph map lineage network", "command": "search command-palette",
+    "timeline": "activity log audit-log history feed", "rules": "workflow workflows config permissions", "explainer": "html-explainer walkthrough", "system-map": "diagram architecture flow flowchart",
+    "one-pager": "onepager one-page", "partner-brief": "brief", "comparison": "compare versus", "proposal": "scope", "guide": "how-to tutorial runbook", "statement": "invoice contract agreement",
+    "pitch": "pitch-deck investor-deck", "deck": "slides slide presentation talk keynote", "identity": "brand branding", "logo": "wordmark icon mark", "mascot": "character", "type": "font typeface",
+    "field": "input text-field textarea", "select": "dropdown combobox picker", "data-table": "grid datagrid", "dialog": "modal popup sheet drawer", "nav": "navigation sidebar header menu-bar",
+    "stat": "kpi metric tile", "status": "badge pill chip tag", "list-row": "row", "micro": "animation microinteraction hover", "transition": "page-transition", "email": "newsletter mail", "social": "og-image share-image ad",
+}
+READER_WORDS = {
+    "operator": "staff admin internal analyst underwriter ops agent employee support", "brand-founder": "founder merchant borrower seller small-business smb owner", "consumer": "customer user users shopper visitor buyer-online",
+    "business-buyer": "buyer cfo b2b enterprise procurement", "investor": "investors vc fund angel", "partner": "provider vendor lender funder lawyer supplier", "team": "cofounder colleagues company",
+    "yours": "me self myself", "learner": "me self myself student", "developer": "dev engineer developers", "public": "press candidate everyone anyone", "player": "gamer players",
+}
+
+
+VAGUE = {"page", "web", "site", "screen", "view", "tool", "hero", "icon", "mark", "row", "form"}       # says nothing beside a better word
+
+
+def meant(word: str, known, words: dict) -> str | None:
+    """The word we use for what was asked: ours, one that means it, the part of it we know, or a near spelling."""
+    w = re.sub(r"[^a-z0-9]+", "-", word.lower()).strip("-")
+    alias = {x: k for k, v in words.items() for x in v.split() if k in known}
+    ours = lambda x: x if x in known else alias.get(x)                                                             # noqa: E731
+    short = re.sub(r"-(?:page|screen|view)s?$", "", w)
+    bits = [b for b in reversed(short.split("-")) if len(b) > 2]
+    for x in (w, short, w.rstrip("s"), *(b for b in bits if b in known), *(b for b in bits if b not in VAGUE), *bits):
+        if ours(x):
+            return ours(x)
+    near = difflib.get_close_matches(w, [*known, *alias], 1, .78)
+    return ours(near[0]) if near else None
+
+
+def kind_meant(word: str, who: str | None, t: dict) -> str | None:
+    w = re.sub(r"[^a-z0-9]+", "-", word.lower()).strip("-")
+    if w not in kinds(t) and not any(w in v.split() for v in KIND_WORDS.values()) and re.search(r"dashboard|overview|home-?screen|product-?ui|^app$|-app$", w):      # one word, two different things
+        return "home" if who in ("brand-founder", "consumer", "business-buyer", "public") else "ops-home"
+    return meant(word, kinds(t), KIND_WORDS)
 
 
 def shot(rid: str, name: str) -> Path | None:
@@ -288,13 +332,15 @@ def deal(entries: list, kind: str, audience: str | None, n: int, seed: int) -> l
     good = [e for e in entries if (e.get("yours") or {}).get("verdict") != "rejected"]
 
     def weight(e):
-        w = (score(e) / 60) ** 3 * {"loved": 2, "liked": 1.4}.get((e.get("yours") or {}).get("verdict"), 1)
-        return w * (.2 + .4 * fit(e, audience)) * (.15 if e["id"] in held else 1) * (1 if picture(e) else .05)      # nobody can steal from what they can't see
+        w = (score(e) / 60) ** 3 * {"loved": 1.5, "liked": 1.2}.get((e.get("yours") or {}).get("verdict"), 1)
+        return w * fit(e, audience) / 3 * (.15 if e["id"] in held else 1) * (1 if picture(e) else .05)      # nobody can steal from what they can't see
 
     def draw(pool, k, got):
         pool = [e for e in pool if e not in got]
+        suits = [e for e in pool if fit(e, audience) >= 3]             # a quarter of some hands was for somebody else, and 35 of 48 dealt went unused (2026-12-23)
+        pool = suits if len(suits) >= k else sorted(pool, key=lambda e: -fit(e, audience))[:max(k * 3, 6)]
         while pool and k > 0:
-            e = rnd.choices(pool, [weight(x) for x in pool])[0]
+            e = rnd.choices(pool, [weight(x) + 1e-6 for x in pool])[0]
             pool.remove(e)
             if e.get("made_by") and sum(x.get("made_by") == e["made_by"] for x in got) >= 2:
                 continue
@@ -306,11 +352,13 @@ def deal(entries: list, kind: str, audience: str | None, n: int, seed: int) -> l
     exact = [e for e in good if kind in e["kinds"]]
     near = [e for e in good if e not in exact and any(fam[k] == fam.get(kind, kind) for k in e["kinds"])]
     inside = max(1, round(n * .75))
-    short = draw(exact, inside, got)
-    if short:
-        draw(near, short, got)
+    few = min(inside, max(2, (sum(fit(e, audience) >= 3 for e in exact) + 1) // 2))      # half a thin shelf at most, or every hand is the same hand
+    draw(near, inside - few + draw(exact, few, got), got)
+    draw(exact, inside - len(got), got)
     away = [e for e in good if e not in exact and e not in near]
     draw(away, n - len(got), got)
+    draw(near, n - len(got), got)
+    draw(exact, n - len(got), got)
     return got
 
 
@@ -396,6 +444,19 @@ def show_list(got: list) -> int:
     if not got:
         print("Nothing in the library for that. Go and find three, capture them, add them, then design.")
     return 0 if got else 1
+
+
+def show_hand(got: list) -> None:
+    """Enough to choose from: the pictures do the talking, and `show` has the rest for the ones worth taking."""
+    for e in got:
+        f = e.get("yours") or {}
+        why = re.split(r"(?<=[.!?])\s", e["why"])[0]
+        print(f"\n{e['id']}  {e['name']}" + (f"  [You {f['verdict']}]" if f else "") + f"\n  {why}")
+        print("  take: " + " | ".join(m["move"] for m in e.get("steal", [])[:3]))
+        p = e.get("place") or {}
+        if p.get("not_for"):
+            print(f"  not for: {p['not_for']}")
+        print(f"  {picture(e) or 'no picture here: capture.mjs ' + e['id'] + ' ' + e['url']}")
 
 
 def cmd_show(a) -> int:
@@ -646,10 +707,15 @@ def main(argv=None) -> int:
     sub.add_parser("kinds")
     sub.add_parser("stats")
     a = ap.parse_args(argv)
-    if getattr(a, "kind", None) and a.kind not in kinds(tax()) and a.kind not in tax()["kinds"]:
-        ap.error(f"unknown kind '{a.kind}': see ddr library kinds")
-    if getattr(a, "audience", None) and a.audience not in tax()["audiences"]:
-        ap.error(f"unknown audience '{a.audience}': see ddr library kinds")
+    t = tax()
+    for name, took in (("audience", lambda w: meant(w, t["audiences"], READER_WORDS)), ("kind", lambda w: w if w in t["kinds"] else kind_meant(w, a.audience, t))):
+        said = getattr(a, name, None)
+        if said:
+            setattr(a, name, took(said))
+            if not getattr(a, name):
+                ap.error(f"no idea what '{said}' is: ddr library kinds lists what there is")
+            if getattr(a, name) != said:
+                print(f"(took '{said}' as {getattr(a, name)})", file=sys.stderr)
     return globals()[f"cmd_{a.cmd}"](a)
 
 

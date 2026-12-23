@@ -35,7 +35,7 @@ A provider wants scope, volumes, dates and who decides: one picture and a page. 
 ## operator
 **Asks:** what needs me now? **Sees first:** the work itself. **Words before the proof:** none.
 Lives here all day. Things stay where they were, every figure shows where it came from, undo exists, search forgives spelling, the keyboard works. Labels and values, no sentences, definitions on hover. One-line rows of 32 to 44px, whatever the product already uses, tabular figures, right-aligned.
-- Dense is not grey. Give each row one small picture that replaces words: a bar, a logo, a spark, a clock.
+- Dense is not grey, and calm is not empty. Colour goes on the few rows that need a person, and the clean ones stay quiet. A bar or a spark earns its place only by answering a question faster than the word or the figure would.
 - Name pages in their words, not the company's. Settle how they get to a thing before styling anything.
 - When this goes wrong people call it wordy, grey, busy or dated. Take things out before you restyle.
 
