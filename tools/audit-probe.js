@@ -118,6 +118,9 @@
       // a film of grain or a glow laid over everything covers nothing; a solid tooltip does
       if (passes.has(e) && !(rgba(cs(e).backgroundColor)[3] > 0.9 && parseFloat(cs(e).opacity) > 0.9)) continue;
       if (opaque(e)) return e;
+      // a cookie notice in a shadow root: only its empty host shows out here
+      const inside = e.shadowRoot && e.shadowRoot.elementsFromPoint(x, y).find((q) => q !== e && e.shadowRoot.contains(q) && opaque(q));
+      if (inside) return inside;
     }
     return null;
   };

@@ -266,6 +266,10 @@ class AuditReview(unittest.TestCase):
         hits = {i["selector"].split("#")[-1] for i in items(rep, "mac-1512x820", "clip.text") if not i.get("cropped")}
         self.assertEqual(hits, {"fig", "one"})
 
+    def test_words_under_a_notice_in_a_shadow_root_are_covered(self):
+        p, rep = report("sealed-notice.html")
+        self.assertEqual([i["text"] for i in items(rep, "mac-1512x820", "contrast")], ["Pale words well clear of it"])
+
     def test_a_label_on_the_move_is_never_called_unreadable(self):
         p, rep = report("moving-label.html")
         for vp in VPS.split(","):
