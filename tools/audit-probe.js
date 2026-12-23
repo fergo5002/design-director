@@ -116,17 +116,25 @@
     for (let n = e; n && n !== doc; n = n.parentElement) { const s = cs(n); o *= parseFloat(s.opacity); if (s.mixBlendMode !== 'normal' || (s.maskImage || s.webkitMaskImage || 'none') !== 'none') return false; }
     return o > 0.9;
   };
+  // A cookie notice in a shadow root, or in one inside another: only its empty host shows out here.
+  const within = (host, x, y) => {
+    for (const q of host.shadowRoot ? host.shadowRoot.elementsFromPoint(x, y) : []) {
+      if (q === host || !host.shadowRoot.contains(q)) continue;
+      const hit = solid(q) ? q : within(q, x, y);
+      if (hit) return hit;
+    }
+    return null;
+  };
   const coveredBy = (el, x, y) => {
     if (x < 0 || y < 0 || x >= vw || y >= vh) return null;
     for (const e of document.elementsFromPoint(x, y)) {
       if (e === el || el.contains(e)) return null;    // el is the first thing there: it shows
       if (e.contains(el)) continue;                    // an ancestor's background sits behind it
+      const inside = within(e, x, y);
+      if (inside) return inside;
       // a film of grain or a glow laid over everything covers nothing; a solid tooltip does
       if (passes.has(e) && !solid(e)) continue;
       if (opaque(e)) return e;
-      // a cookie notice in a shadow root: only its empty host shows out here
-      const inside = e.shadowRoot && e.shadowRoot.elementsFromPoint(x, y).find((q) => q !== e && e.shadowRoot.contains(q) && opaque(q));
-      if (inside) return inside;
     }
     return null;
   };
@@ -136,8 +144,8 @@
   const painted = (s) => rgba(s.backgroundColor)[3] > 0.05 || s.backgroundImage !== 'none' || parseFloat(s.borderTopWidth) > 0 || s.boxShadow !== 'none';
   const floats = [...document.querySelectorAll('body *')].filter((e) => cs(e).position === 'fixed' && shown(e)).flatMap((e) => {
     const box = (p) => ({ e, r: p.getBoundingClientRect() }), all = [...e.querySelectorAll('*')], media = (x) => /^(img|canvas|svg|video)$/i.test(x.tagName);
-    const bits = all.filter((x) => !media(x) && !x.closest('svg') && painted(cs(x))).map(box);
-    return [...(painted(cs(e)) || media(e) ? [box(e)] : []), ...all.filter(media).map(box), ...(bits.reduce((n, { r }) => n + r.width * r.height, 0) < vw * vh * 0.25 ? bits : [])];
+    const own = e.getBoundingClientRect(), bits = all.filter((x) => !media(x) && !x.closest('svg') && painted(cs(x))).map(box);
+    return [...(painted(cs(e)) || media(e) ? [box(e)] : []), ...all.filter(media).map(box), ...(own.width * own.height < vw * vh * 0.25 || bits.reduce((n, { r }) => n + r.width * r.height, 0) < vw * vh * 0.25 ? bits : [])];      // a page-wide grid of tints is a ground, not a thing
   }).filter(({ r }) => r.width > 2 && r.height > 2 && r.width * r.height < vw * vh * 0.25);
   const underFloat = (el, r) => floats.some(({ e, r: f }) => {
     if (e.contains(el)) return false;
@@ -256,15 +264,15 @@
       const ws = words(node);
       // Dots may shorten a name. They may not shorten a figure, which is then a wrong figure, or leave a letter or two of a word.
       const dotted = cl.find((x) => x.ellipsis && !x.tiny && blockOf(el) === x.el && !/flex|grid/.test(cs(x.el).display) && cs(x.el).direction !== 'rtl');
-      const said = snip(node.nodeValue || '', 200), one = rects.reduce((m, r) => (m && m.width >= r.width ? m : r), null);
-      if (dotted && said.length > 3 && one.right > dotted.box.right + 1 && one.left < dotted.box.right && rects.every((r) => Math.abs(r.top - one.top) < 3)) {
+      const said = snip(node.nodeValue || '', 5000), one = rects.reduce((m, r) => (m && m.width >= r.width ? m : r), null);
+      if (dotted && said.length > 3 && (rects.length > 1 || one.right > dotted.box.right + 1) && one.left < dotted.box.right && rects.every((r) => Math.abs(r.top - one.top) < 3)) {
         // Chrome gives the full line and what is left of it before the dots; elsewhere, what fits in the box
         const kept = rects.length > 1 ? Math.min(...rects.map((r) => r.right)) : dotted.box.right - parseFloat(s.fontSize);
         const left = Math.max(0, Math.round((kept - one.left) / one.width * said.length));
-        const figure = left > 0 && /^[\s$€£¥(+-]*\d[\d,.\s]*(%|[kmb]|bn)?\)?$/i.test(said);
-        const opens = snip(dotted.el.textContent, 400).startsWith(said);      // the first words of the line; a later part may shorten away
+        const figure = left > 0 && /^[\s$€£¥(+-]*\d[\d,.\s]*(%|[kmb]|bn)?\s*([$€£¥]|[a-z]{3})?\)?$/i.test(said);
+        const opens = snip(dotted.el.textContent, 5000).startsWith(said);      // the first words of the line; a later part may shorten away
         if (figure || (opens && left < 4 && said.length > left + 2)) {
-          const px = Math.round(one.right - dotted.box.right);
+          const px = Math.max(1, Math.round(one.right - dotted.box.right));
           out['clip.text'].push({ selector: sel(el), text: said.slice(0, 60), rect: page(one), clipper: sel(dotted.el), cut: { top: 0, bottom: 0, left: 0, right: px }, score: px + 100,
             detail: `${figure ? 'a figure' : 'words'} cut down to about ${left} character${left === 1 ? '' : 's'} and dots` });
         }

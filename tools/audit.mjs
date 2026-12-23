@@ -247,8 +247,8 @@ async function look(name, first) {
       }, y);
       await settle(page, 300);
       await page.waitForTimeout(i ? 250 : 0);
-      const still = await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
-      await page.evaluate(() => { window.__ddrHeld = document.getAnimations().filter((a) => a.playState === 'running'); window.__ddrHeld.forEach((a) => a.pause()); }).catch(() => {});
+      const still = await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation-play-state: paused !important; }' });
+      await page.evaluate(() => { window.__ddrHeld = document.getAnimations().filter((a) => a.playState === 'running' && !(a instanceof CSSAnimation)); window.__ddrHeld.forEach((a) => a.pause()); }).catch(() => {});
       const m = await within(page.evaluate(`(${PROBE})(${JSON.stringify({ touch: vp.hasTouch, fold: i === 0, offsetY })})`), 30000, null);
       if (!m) { entry.stoppedAtDeadline = true; entry.why = 'the page did not answer the probe in 30s'; break; }
       walked += 1;

@@ -289,6 +289,19 @@ class AuditReview(unittest.TestCase):
         p, rep = report("rail-in-cell.html")
         self.assertEqual([i["text"] for i in items(rep, "mac-1512x820", "clip.text") if not i.get("cropped")], [])
 
+    def test_a_long_preview_is_a_choice_and_a_cut_sum_in_any_currency_is_not(self):
+        p, rep = report("dots-more.html")
+        self.assertEqual({i["selector"].split("#")[-1] for i in items(rep, "mac-1512x820", "clip.text")}, {"eur", "usd"})
+
+    def test_a_dimmer_covers_nothing_and_a_notice_two_roots_deep_covers(self):
+        p, rep = report("sealed-dimmer.html")
+        self.assertEqual([i["text"] for i in items(rep, "mac-1512x820", "contrast")], ["Pale words under a dimmer"])
+
+    def test_a_bar_in_layers_is_one_floating_thing(self):
+        p, rep = report("layered-bar.html")
+        self.assertEqual(items(rep, "mac-1512x820", "contrast"), [])
+        self.assertTrue(vp_of(rep, "mac-1512x820")["under"])
+
     def test_a_label_on_the_move_is_never_called_unreadable(self):
         p, rep = report("moving-label.html")
         for vp in VPS.split(","):
