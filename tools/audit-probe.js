@@ -198,14 +198,13 @@
       // (a) ink cut by a clipping ancestor, word by word
       const ws = words(node);
       for (const c of cutBy) {
-        if ((c.ellipsis && c.x && !c.y) || (c.clamp && c.y && !c.x)) continue;   // a visible ellipsis is a choice
         const hit = { words: [], cut: { top: 0, bottom: 0, left: 0, right: 0 }, rect: null };
         for (const { word, r } of ws) {
           const g = ink(r, word, s);
           const meets = g.right > c.box.left && g.left < c.box.right && g.bottom > c.box.top && g.top < c.box.bottom;
           if (!meets) continue;   // wholly outside: hidden on purpose (a slide, a collapsed panel), not cut
-          const cut = { top: c.y ? c.box.top - g.top : 0, bottom: c.y ? g.bottom - c.box.bottom : 0,
-            left: c.x ? c.box.left - g.left : 0, right: c.x ? g.right - c.box.right : 0 };
+          const cut = { top: c.y ? c.box.top - g.top : 0, bottom: c.y && !c.clamp ? g.bottom - c.box.bottom : 0,
+            left: c.x ? c.box.left - g.left : 0, right: c.x && !c.ellipsis ? g.right - c.box.right : 0 };   // a visible ellipsis is a choice, on its own side only
           if (Math.max(cut.top, cut.bottom, cut.left, cut.right) <= 1) continue;
           hit.words.push(word);
           for (const k of Object.keys(cut)) hit.cut[k] = Math.max(hit.cut[k], Math.round(cut[k]));

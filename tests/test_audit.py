@@ -75,6 +75,14 @@ class Audit(unittest.TestCase):
         self.assertEqual(items(self.good, "mac-1512x820", "clip.text"), [])
         self.assertEqual(items(self.good, "phone-390x844", "clip.text"), [])
 
+    def test_a_visible_ellipsis_is_a_choice_and_a_cut_is_not(self):
+        # overflow: hidden clips both ways, so the ellipsis must excuse the side it covers and nothing else
+        hits = items(report("ellipsis.html")[1], "mac-1512x820", "clip.text")
+        self.assertEqual({i["selector"].split("#")[-1] for i in hits}, {"low", "hard"}, hits)
+        low = next(i for i in hits if "low" in i["selector"])
+        self.assertEqual(low["cut"]["right"], 0)
+        self.assertGreater(low["cut"]["bottom"], 1)
+
     def test_card_too_short_for_its_words(self):
         hits = items(self.bad, "mac-1512x820", "clip.box")
         self.assertTrue(any("div.card" in i["selector"] for i in hits), hits)
