@@ -247,6 +247,8 @@ async function look(name, first) {
       }, y);
       await settle(page, 300);
       await page.waitForTimeout(i ? 250 : 0);
+      const still = await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
+      await page.evaluate(() => { window.__ddrHeld = document.getAnimations().filter((a) => a.playState === 'running'); window.__ddrHeld.forEach((a) => a.pause()); }).catch(() => {});
       const m = await within(page.evaluate(`(${PROBE})(${JSON.stringify({ touch: vp.hasTouch, fold: i === 0, offsetY })})`), 30000, null);
       if (!m) { entry.stoppedAtDeadline = true; entry.why = 'the page did not answer the probe in 30s'; break; }
       walked += 1;
@@ -259,7 +261,6 @@ async function look(name, first) {
         }
       }
       // contrast on the pixels: the same screen with every glyph transparent
-      const still = await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
       const bareOf = async () => {
         const handle = await page.addStyleTag({ content: HIDE_TEXT });
         const png = await page.screenshot({ scale: 'css', animations: 'allow', timeout: 10000 }).catch(() => null);
@@ -278,6 +279,7 @@ async function look(name, first) {
         const off = await page.evaluate((ks) => ks.map((k) => { const [e, was] = (window.__ddrAt || [])[k] || []; if (!e) return false; const r = e.getBoundingClientRect(); return Math.abs(r.left - was.left) > 2 || Math.abs(r.top - was.top) > 2; }), c.items.map((it) => it.at)).catch(() => []);
         c.items = c.items.map(({ at, ...it }, i) => (off[i] ? { ...it, moving: true } : it));
       }
+      await page.evaluate(() => (window.__ddrHeld || []).forEach((a) => a.play())).catch(() => {});
       await still.evaluate((n) => n.remove()).catch(() => {});
       for (const x of m.runs) clear.add(`${x.selector}|${x.text}`);
       for (const x of m.under) covered.set(`${x.selector}|${x.text}`, { ...x, stop });
@@ -285,7 +287,7 @@ async function look(name, first) {
       for (const it of c.items) {
         const key = `${it.selector}|${it.text}|`;
         const { rects, ...said } = it;
-        if (!found.contrast.has(key)) found.contrast.set(key, { ...said, stop });
+        if (!found.contrast.has(key) || (found.contrast.get(key).moving && !it.moving)) found.contrast.set(key, { ...said, stop });
       }
     }
     if (entry.sideways) {

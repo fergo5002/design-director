@@ -110,13 +110,19 @@
   // Is el hidden at (x, y) under something opaque that is not part of it, such as a sticky header or a fixed tab bar
   // that the page scrolls beneath? Covered is not overlapping, and a button under a bar is not crowding it.
   const opaque = (e) => { const s = cs(e); return rgba(s.backgroundColor)[3] > 0.9 || /url\(|gradient/.test(s.backgroundImage); };
+  const solid = (e) => {
+    if (rgba(cs(e).backgroundColor)[3] <= 0.9) return false;
+    let o = 1;
+    for (let n = e; n && n !== doc; n = n.parentElement) { const s = cs(n); o *= parseFloat(s.opacity); if (s.mixBlendMode !== 'normal' || (s.maskImage || s.webkitMaskImage || 'none') !== 'none') return false; }
+    return o > 0.9;
+  };
   const coveredBy = (el, x, y) => {
     if (x < 0 || y < 0 || x >= vw || y >= vh) return null;
     for (const e of document.elementsFromPoint(x, y)) {
       if (e === el || el.contains(e)) return null;    // el is the first thing there: it shows
       if (e.contains(el)) continue;                    // an ancestor's background sits behind it
       // a film of grain or a glow laid over everything covers nothing; a solid tooltip does
-      if (passes.has(e) && !(rgba(cs(e).backgroundColor)[3] > 0.9 && parseFloat(cs(e).opacity) > 0.9)) continue;
+      if (passes.has(e) && !solid(e)) continue;
       if (opaque(e)) return e;
       // a cookie notice in a shadow root: only its empty host shows out here
       const inside = e.shadowRoot && e.shadowRoot.elementsFromPoint(x, y).find((q) => q !== e && e.shadowRoot.contains(q) && opaque(q));
@@ -128,9 +134,11 @@
   // Something small that floats over the page (a mascot, a chat button), whatever it is drawn with: a line passing under
   // it moves clear with the scroll, so its pixels are not that line's ground. A patch behind the words is their ground.
   const painted = (s) => rgba(s.backgroundColor)[3] > 0.05 || s.backgroundImage !== 'none' || parseFloat(s.borderTopWidth) > 0 || s.boxShadow !== 'none';
-  const floats = [...document.querySelectorAll('body *')].filter((e) => cs(e).position === 'fixed' && shown(e)).flatMap((e) =>
-    [e, ...e.querySelectorAll('*')].filter((x) => /^(img|canvas|svg|video)$/i.test(x.tagName) || (!x.closest('svg') && painted(cs(x)))).map((p) => ({ e, r: p.getBoundingClientRect() })))
-    .filter(({ r }) => r.width > 2 && r.height > 2 && r.width * r.height < vw * vh * 0.25);
+  const floats = [...document.querySelectorAll('body *')].filter((e) => cs(e).position === 'fixed' && shown(e)).flatMap((e) => {
+    const box = (p) => ({ e, r: p.getBoundingClientRect() }), all = [...e.querySelectorAll('*')], media = (x) => /^(img|canvas|svg|video)$/i.test(x.tagName);
+    const bits = all.filter((x) => !media(x) && !x.closest('svg') && painted(cs(x))).map(box);
+    return [...(painted(cs(e)) || media(e) ? [box(e)] : []), ...all.filter(media).map(box), ...(bits.reduce((n, { r }) => n + r.width * r.height, 0) < vw * vh * 0.25 ? bits : [])];
+  }).filter(({ r }) => r.width > 2 && r.height > 2 && r.width * r.height < vw * vh * 0.25);
   const underFloat = (el, r) => floats.some(({ e, r: f }) => {
     if (e.contains(el)) return false;
     const l = Math.max(r.left, f.left, 0), t = Math.max(r.top, f.top, 0), rr = Math.min(r.right, f.right, vw), b = Math.min(r.bottom, f.bottom, vh);
@@ -219,7 +227,8 @@
       const q = n.getBoundingClientRect(), s = cs(n);
       const crosses = sides.some((k) => (k === 'left' ? q.left < box.left - 1 : k === 'right' ? q.right > box.right + 1 : k === 'top' ? q.top < box.top - 1 : q.bottom > box.bottom + 1));
       if (!crosses) continue;
-      if (across && n.closest('td, th, tr, [role="row"]')) return false;      // a figure cut off in a table is a wrong figure
+      const row = n.closest('td, th, tr, [role="row"]');
+      if (across && row && clip.el.contains(row)) return false;      // a figure cut off in a table is a wrong figure
       if (across ? moved(s) || s.position === 'absolute' || railOf(n) : n !== own && painted(s)) return true;
     }
     return false;
@@ -266,7 +275,7 @@
         const k = c.ellipsis && blockOf(el) === c.el ? cs(c.el) : null;
         const dots = k && !/flex|grid/.test(k.display) ? (k.direction === 'rtl' ? 'left' : 'right') : '';
         // Shortened with dots by its own box already: a wider box outside cuts nothing more, unless it cuts the dots off.
-        const own = cl.find((x) => x !== c && x.ellipsis && blockOf(el) === x.el && !/flex|grid/.test(cs(x.el).display));
+        const own = cl.find((x) => x !== c && x.ellipsis && (x.x || x.scrollX) && blockOf(el) === x.el && !/flex|grid/.test(cs(x.el).display));
         const rtl = own && cs(own.el).direction === 'rtl', kept = own && (rtl ? own.box.left >= c.box.left - 1 : own.box.right <= c.box.right + 1) ? (rtl ? 'left' : 'right') : '';
         const hit = { words: [], cut: { top: 0, bottom: 0, left: 0, right: 0 }, rect: null };
         for (const { word, r } of ws) {

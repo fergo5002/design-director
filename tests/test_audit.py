@@ -270,6 +270,25 @@ class AuditReview(unittest.TestCase):
         p, rep = report("sealed-notice.html")
         self.assertEqual([i["text"] for i in items(rep, "mac-1512x820", "contrast")], ["Pale words well clear of it"])
 
+    # from the last check of 23 December: ways a real fault could be excused
+    def test_pale_words_that_move_or_have_just_settled_are_still_unreadable(self):
+        p, rep = report("pale-movers.html")
+        got = " ".join(i["text"] for i in items(rep, "mac-1512x820", "contrast") if not i.get("moving"))
+        self.assertIn("settling", got)
+        self.assertIn("sliding", got)
+
+    def test_a_shut_menu_or_a_blended_film_covers_nothing(self):
+        p, rep = report("false-covers.html")
+        self.assertEqual({i["text"] for i in items(rep, "mac-1512x820", "contrast")}, {"Pale under a shut menu", "Pale under a film"})
+
+    def test_a_ruled_page_is_not_a_floating_thing(self):
+        p, rep = report("ruled.html")
+        self.assertEqual([i["text"] for i in items(rep, "mac-1512x820", "contrast")], ["Pale on a ruled page"])
+
+    def test_a_rail_inside_a_layout_table_is_still_a_rail(self):
+        p, rep = report("rail-in-cell.html")
+        self.assertEqual([i["text"] for i in items(rep, "mac-1512x820", "clip.text") if not i.get("cropped")], [])
+
     def test_a_label_on_the_move_is_never_called_unreadable(self):
         p, rep = report("moving-label.html")
         for vp in VPS.split(","):
