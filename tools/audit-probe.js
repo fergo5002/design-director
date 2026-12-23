@@ -242,6 +242,21 @@
       if (!cutBy.length && !offEdge) continue;
       // (a) ink cut by a clipping ancestor, word by word
       const ws = words(node);
+      // Dots may shorten a name. They may not shorten a figure, which is then a wrong figure, or leave a letter or two of a word.
+      const dotted = cl.find((x) => x.ellipsis && !x.tiny && blockOf(el) === x.el && !/flex|grid/.test(cs(x.el).display) && cs(x.el).direction !== 'rtl');
+      const said = snip(node.nodeValue || '', 200), one = rects.reduce((m, r) => (m && m.width >= r.width ? m : r), null);
+      if (dotted && said.length > 3 && one.right > dotted.box.right + 1 && one.left < dotted.box.right && rects.every((r) => Math.abs(r.top - one.top) < 3)) {
+        // Chrome gives the full line and what is left of it before the dots; elsewhere, what fits in the box
+        const kept = rects.length > 1 ? Math.min(...rects.map((r) => r.right)) : dotted.box.right - parseFloat(s.fontSize);
+        const left = Math.max(0, Math.round((kept - one.left) / one.width * said.length));
+        const figure = left > 0 && /^[\s$€£¥(+-]*\d[\d,.\s]*(%|[kmb]|bn)?\)?$/i.test(said);
+        const opens = snip(dotted.el.textContent, 400).startsWith(said);      // the first words of the line; a later part may shorten away
+        if (figure || (opens && left < 4 && said.length > left + 2)) {
+          const px = Math.round(one.right - dotted.box.right);
+          out['clip.text'].push({ selector: sel(el), text: said.slice(0, 60), rect: page(one), clipper: sel(dotted.el), cut: { top: 0, bottom: 0, left: 0, right: px }, score: px + 100,
+            detail: `${figure ? 'a figure' : 'words'} cut down to about ${left} character${left === 1 ? '' : 's'} and dots` });
+        }
+      }
       for (const c of cutBy) {
         // A visible ellipsis is a choice, on the side it covers. The browser draws one only on a block's own lines, never on
         // a flex or grid box or for a block inside it, and a line clamp's covers nothing below its last line.

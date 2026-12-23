@@ -260,6 +260,12 @@ class AuditReview(unittest.TestCase):
         self.assertTrue(hits)
         self.assertEqual({i["selector"] for i in hits if "bad" not in i["selector"]}, set(), hits)      # the outer box cuts the dots off that one
 
+    def test_dots_may_shorten_a_name_but_not_a_figure_or_down_to_a_letter(self):
+        """A tablet list showed every amount as "$..." and every supplier as "H...", and it passed (23 December)."""
+        p, rep = report("dots-too-far.html")
+        hits = {i["selector"].split("#")[-1] for i in items(rep, "mac-1512x820", "clip.text") if not i.get("cropped")}
+        self.assertEqual(hits, {"fig", "one"})
+
     def test_a_label_on_the_move_is_never_called_unreadable(self):
         p, rep = report("moving-label.html")
         for vp in VPS.split(","):
