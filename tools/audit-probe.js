@@ -17,6 +17,10 @@
   const out = { 'clip.text': [], 'clip.box': [], offscreen: [], overlap: [], 'tap.small': [], 'tap.close': [],
     'line.length': [], 'text.small': [] };
   const runs = [];   // text runs for the pixel contrast pass in audit.mjs
+  // what lets clicks through is still painted: without this, elementsFromPoint cannot see it
+  const seeAll = document.createElement('style');
+  seeAll.textContent = '*{pointer-events:auto!important}';
+  doc.appendChild(seeAll);
 
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'TITLE', 'OPTION', 'HEAD']);
   const css = new Map();
@@ -114,6 +118,19 @@
     return null;
   };
   const covered = (el, x, y) => !!coveredBy(el, x, y);
+  // Something small that floats over the page (a mascot, a chat button), whatever it is drawn with: a line passing under
+  // it moves clear with the scroll, so its pixels are not that line's ground. A patch behind the words is their ground.
+  const floats = [...document.querySelectorAll('body *')].filter((e) => cs(e).position === 'fixed' && shown(e)).flatMap((e) =>
+    [e, ...e.querySelectorAll('img, canvas, svg, video')].map((p) => ({ e, r: p.getBoundingClientRect() })))
+    .filter(({ r }) => r.width > 2 && r.height > 2 && r.width * r.height < vw * vh * 0.25);
+  const underFloat = (el, r) => floats.some(({ e, r: f }) => {
+    if (e.contains(el)) return false;
+    const l = Math.max(r.left, f.left, 0), t = Math.max(r.top, f.top, 0), rr = Math.min(r.right, f.right, vw), b = Math.min(r.bottom, f.bottom, vh);
+    if (rr - l < 1 || b - t < 1) return false;
+    const stack = document.elementsFromPoint((l + rr) / 2, (t + b) / 2);
+    const mine = stack.findIndex((n) => n === el || el.contains(n)), its = stack.findIndex((n) => n === e || e.contains(n));
+    return its >= 0 && (mine < 0 || its < mine);
+  });
   // The part of a line rect that shows: trimmed above and below by whatever opaque thing covers it (a sticky header,
   // a fixed tab bar); null when it is wholly covered. Pixels under a header are the header's, not the text's ground.
   const showing = (el, r) => {
@@ -178,6 +195,22 @@
 
   const lines = [];   // for overlap: { el, block, r }
   const blockOf = (el) => { for (let n = el; n; n = n.parentElement) { const d = cs(n).display; if (!/^inline/.test(d) && d !== 'contents') return n; } return document.body; };
+  // Is what the edge cuts a whole thing passing under it (a card in a rail, a moving strip, a cropped picture of a product), or
+  // words that did not fit? Only the second is a fault nobody can have meant. The first is said, and a person looks.
+  const painted = (s) => rgba(s.backgroundColor)[3] > 0.05 || s.backgroundImage !== 'none' || parseFloat(s.borderTopWidth) > 0 || s.boxShadow !== 'none';
+  const beside = (n) => { const t = n.getBoundingClientRect(); return [...(n.parentElement || n).children].filter((x) => { const q = x.getBoundingClientRect(); return q.width > 0 && Math.abs(q.top - t.top) < 4; }).length; };
+  const croppedBy = (el, clip, sides) => {
+    if (el.closest('[aria-hidden="true"], [inert], [role="img"]')) return true;
+    const box = clip.box, across = sides.some((k) => k === 'left' || k === 'right');
+    const own = blockOf(el);
+    for (let n = el; n && n !== clip.el; n = n.parentElement) {
+      const q = n.getBoundingClientRect(), s = cs(n);
+      const crosses = sides.some((k) => (k === 'left' ? q.left < box.left - 1 : k === 'right' ? q.right > box.right + 1 : k === 'top' ? q.top < box.top - 1 : q.bottom > box.bottom + 1));
+      if (!crosses) continue;
+      if (across ? s.transform !== 'none' || s.position === 'absolute' || beside(n) >= 3 : n !== own && painted(s)) return true;
+    }
+    return false;
+  };
   for (const [el, nodes] of texts) {
     if (!nodes || !nodes.length) continue;
     const s = cs(el);
@@ -218,6 +251,7 @@
           const worst = Math.max(...Object.values(hit.cut));
           const side = Object.entries(hit.cut).sort((a, b) => b[1] - a[1])[0][0];
           out['clip.text'].push({ selector: sel(el), text: snip(hit.words.join(' ')), rect: page(hit.rect), clipper: sel(c.el),
+            ...(croppedBy(el, c, Object.keys(hit.cut).filter((k) => hit.cut[k] > 0)) ? { cropped: true } : {}),
             cut: hit.cut, score: worst, detail: `${side === 'bottom' ? 'descenders' : side === 'top' ? 'ascenders' : side + ' edge'} cut by ${worst}px by ${sel(c.el)}` });
         }
       }
@@ -271,7 +305,7 @@
     const fill = s.webkitTextFillColor;
     let opacity = 1;
     for (let n = el; n && n !== doc; n = n.parentElement) opacity *= parseFloat(cs(n).opacity);
-    const shows = visibleLines.filter(inView).slice(0, 6).map((r) => showing(el, r)).filter(Boolean);
+    const shows = visibleLines.filter((r) => inView(r) && !underFloat(el, r)).slice(0, 6).map((r) => showing(el, r)).filter(Boolean);
     if (shows.length) {   // wholly under a header or a bar: hidden, so there is no contrast to read
       runs.push({ selector: sel(el), text: snip(el.innerText || nodes.map((n) => n.nodeValue).join(' '), 60), fg: rgba(fill || s.color),
         clipText: s.backgroundClip === 'text' || s.webkitBackgroundClip === 'text', opacity, px: fontPx, weight: parseInt(s.fontWeight, 10) || 400,
@@ -288,16 +322,17 @@
     if (!inView(r) || !shown(el)) continue;
     const box = { top: r.top + el.clientTop, bottom: r.top + el.clientTop + el.clientHeight };
     const hidden = [];
+    let plainly = false;
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     while (tw.nextNode() && hidden.length < 3) {
       const t = tw.currentNode;
       if (!t.nodeValue.trim() || !t.parentElement || !shown(t.parentElement)) continue;
       if (!clippers(t.parentElement, true).some((c) => c.el === el)) continue;   // positioned out of this box's reach
-      for (const lr of lineRects(t)) if (lr.top >= box.bottom - 1 || lr.bottom <= box.top + 1) hidden.push(lr);
+      for (const lr of lineRects(t)) if (lr.top >= box.bottom - 1 || lr.bottom <= box.top + 1) { hidden.push(lr); if (!croppedBy(t.parentElement, { el, box }, [lr.top >= box.bottom - 1 ? 'bottom' : 'top'])) plainly = true; }
     }
     if (hidden.length) {
       const px = Math.round(el.scrollHeight - el.clientHeight);
-      out['clip.box'].push({ selector: sel(el), text: snip(el.innerText, 60), rect: page(r), px, score: px,
+      out['clip.box'].push({ selector: sel(el), text: snip(el.innerText, 60), rect: page(r), px, score: px, ...(plainly ? {} : { cropped: true }),
         detail: `${px}px of its content is hidden by overflow ${s.overflowY}: whole lines of text do not show` });
     }
   }
@@ -324,6 +359,9 @@
     for (let j = i + 1; j < lines.length; j++) {
       const A = lines[i], B = lines[j];
       if (A.el === B.el || A.block === B.block || A.el.contains(B.el) || B.el.contains(A.el)) continue;
+      if (A.el.closest('[aria-hidden="true"]') || B.el.closest('[aria-hidden="true"]')) continue;                 // a picture made of words
+      const ta = snip(A.el.innerText, 200), tb = snip(B.el.innerText, 200);
+      if (ta && tb && (ta.includes(tb) || tb.includes(ta))) continue;                                             // the same words twice, for a sheen or a shadow
       const a = core(A.r), b = core(B.r);
       const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
       if (w <= 2 || h <= 2) continue;
@@ -427,5 +465,6 @@
   }
 
   for (const k of Object.keys(out)) for (const it of out[k]) delete it._el;
+  seeAll.remove();
   return { vw, vh, scrollY: Math.round(sy), scrollHeight: doc.scrollHeight, sideways, fold, checks: out, runs };
 }

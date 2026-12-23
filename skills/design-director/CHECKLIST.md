@@ -1,8 +1,7 @@
-# The gate
+# Things that have gone wrong before
 
-Run before claiming done. Ordered by what costs most when it is wrong, not by what
-is easiest to check. Every line is here because something got past a previous
-version of this skill.
+Not a gate, and not to be run on every page. Read it before something big or public goes out, take the lines that
+apply and leave the rest. Only the broken things `ddr direct look` lists should stop a ship.
 
 ## 1. Is it true
 
@@ -20,10 +19,10 @@ EVIDENCE.md.
 
 ## 2. Is it AI-free
 
-Negative test, the ban list: no Inter / Space Grotesk / Poppins / Montserrat /
-Playfair / Roboto / Open Sans / Lato / Plus Jakarta / DM Sans as display. No
-purple-to-blue gradient. No `#F4F1EA` with terracotta. No emoji as icons. Nothing
-centred by default. No `rounded-lg` on everything. No accent bar on a rounded card.
+What every model reaches for first, so each needs a reason: Inter / Space Grotesk / Poppins / Montserrat /
+Playfair / Roboto / Open Sans / Lato / Plus Jakarta / DM Sans as display, a
+purple-to-blue gradient, `#F4F1EA` with terracotta, emoji as icons, everything
+centred, `rounded-lg` on everything, an accent bar on a rounded card.
 
 Positive test, which matters more:
 

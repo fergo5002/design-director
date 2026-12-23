@@ -186,6 +186,74 @@ class AuditReview(unittest.TestCase):
         self.assertEqual(desk["scroller"], "window", desk)
         self.assertGreaterEqual(desk["stops"], 8, desk)
 
+    def test_words_passing_under_a_floating_thing_are_not_unreadable(self):
+        """A mascot drawn on a canvas that lets clicks through: 51 of 53 "unreadable" lines in real use were its own body
+        standing over the words (2026-12-23)."""
+        p, rep = report("floating.html")
+        for vp in VPS.split(","):
+            self.assertEqual(items(rep, vp, "contrast"), [], vp)
+
+    def test_a_fixed_patch_behind_the_words_still_counts(self):
+        p, rep = report("floating-ground.html")
+        self.assertTrue(any("dark patch" in i["text"] for i in items(rep, "mac-1512x820", "contrast")))
+
+    def test_a_faded_line_says_it_was_faded_and_its_colour_is_the_one_on_screen(self):
+        p, rep = report("faded.html")
+        by = {i["text"][:4]: i for i in items(rep, "mac-1512x820", "contrast")}
+        self.assertLess(by["Stop"]["opacity"], 0.5)
+        self.assertNotIn("#0d1e35", by["Stop"]["detail"])
+        self.assertEqual(by["Pale"]["opacity"], 1)
+
+    def test_a_page_with_a_strict_content_policy_can_be_looked_at(self):
+        class Strict(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'self'")
+                self.end_headers()
+                self.wfile.write(b"<!doctype html><title>t</title><h1>Hello</h1>")
+
+            def log_message(self, *a):
+                pass
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Strict)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            r = audit("--url", f"http://127.0.0.1:{srv.server_port}/", "--viewports", "mac-1512x820", "--json", timeout=60)
+            v = json.loads(r.stdout)["viewports"][0]
+            self.assertNotIn("error", v)
+            self.assertIn("contrast", v["checks"])
+        finally:
+            srv.shutdown()
+
+    def test_words_painted_another_way_are_read_off_the_ink(self):
+        """The stylesheet says near black on black and a blend paints them white: Linear's own banner was called unreadable."""
+        p, rep = report("blend.html")
+        for vp in VPS.split(","):
+            self.assertEqual([i["text"] for i in items(rep, vp, "contrast")], ["Really too dark to read"], vp)
+
+    def test_the_same_words_laid_over_themselves_are_an_effect(self):
+        p, rep = report("double.html")
+        for vp in VPS.split(","):
+            self.assertEqual([i["text"] for i in items(rep, vp, "overlap")], ["One thing"], vp)
+
+    def test_a_whole_thing_cropped_on_purpose_says_so(self):
+        """Seven of eight sites everybody admires came back broken for a moving strip, a rail of cards or a cropped picture
+        of the product (2026-12-23)."""
+        p, rep = report("crops.html")
+        for vp in VPS.split(","):
+            hits = items(rep, vp, "clip.text") + items(rep, vp, "clip.box")
+            self.assertTrue(hits, vp)
+            self.assertEqual([i["text"] for i in hits if not i.get("cropped")], [], vp)
+
+    def test_words_that_do_not_fit_are_never_called_a_crop(self):
+        p, rep = report("not-crops.html")
+        for vp in VPS.split(","):
+            hits = [i for i in items(rep, vp, "clip.text") + items(rep, vp, "clip.box") if not i.get("cropped")]
+            self.assertTrue(any("div.pill" in i["selector"] for i in hits), (vp, hits))
+            self.assertTrue(any("A card that" in i["text"] for i in hits), (vp, hits))
+        desk = [i for i in items(rep, "mac-1512x820", "clip.text") if not i.get("cropped")]
+        self.assertTrue(any("div.two" in i["selector"] for i in desk), desk)      # two columns that never folded are not a rail
+
     def test_line_length_counts_characters_on_each_row(self):
         # three full rows of exactly 80 characters: inside 45 to 85
         p, rep = report("line-80.html")
