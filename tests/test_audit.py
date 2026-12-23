@@ -77,9 +77,12 @@ class Audit(unittest.TestCase):
 
     def test_a_visible_ellipsis_is_a_choice_and_a_cut_is_not(self):
         # overflow: hidden clips both ways, so the ellipsis must excuse the side it covers and nothing else
-        hits = items(report("ellipsis.html")[1], "mac-1512x820", "clip.text")
-        self.assertEqual({i["selector"].split("#")[-1] for i in hits}, {"low", "hard"}, hits)
-        low = next(i for i in hits if "low" in i["selector"])
+        hits = items(report("ellipsis.html", "--max-items", "50")[1], "mac-1512x820", "clip.text")
+        found = " ".join(i["selector"] + " " + i["clipper"] for i in hits)
+        for cut in ("#low", "#hard", "#hardspan", "#flex", "#outer", "#tight", "#dead"):      # no dots there, or the dots don't cover it
+            self.assertIn(cut, found)
+        self.assertTrue(all("#" in i["selector"] + i["clipper"] for i in hits), hits)          # the ones without an id are choices
+        low = next(i for i in hits if "#low" in i["selector"])
         self.assertEqual(low["cut"]["right"], 0)
         self.assertGreater(low["cut"]["bottom"], 1)
 
