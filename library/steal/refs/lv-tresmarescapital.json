@@ -1,0 +1,91 @@
+{
+ "id": "lv-tresmarescapital",
+ "name": "Tresmares: three words walking up a mountain, then a plant shown with its roots",
+ "url": "https://www.tresmarescapital.com/",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "investor",
+  "partner"
+ ],
+ "gives": [
+  "type",
+  "imagery",
+  "motion",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A lender to growing companies sets \"Drive to grow\" as three steps going down and right across a grained pencil mountain, all in grey. Scroll on and a dried plant stands above a line with its roots drawn below it, crossed by one red bar. The metaphor is the company name, and only one thing is ever red.",
+ "steal": [
+  {
+   "move": "Step the headline",
+   "how": "Neue Montreal 176px/123px weight 500, tracking -7px, #2b2b2b; each of the three words starts about 70px further right than the last, so the line-breaks do the climbing",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Grey world, one red",
+   "how": "Whites, #f7f7f7, #d5d5d5 and #2b2b2b for everything; red #e41613 only on figures and one bar, about 1% of the text",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Figures in a drawn frame, with the pairs out of step",
+   "how": "Two columns of cells about 300 x 380px with 1px grey rules, right column dropped 40px; red Fragment Serif figure about 80px at the top, 18px label at the foot, the space between left empty",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Above the line and below the line in one picture",
+   "how": "Screen split into mid grey over light grey; photograph of a dried stem above, fine root drawing below, terms such as ticket and EBITDA in 14px at the right edge"
+  }
+ ],
+ "better": "Make the plant a real product and the roots what holds it up (orders, suppliers, stock on hand), with each root labelled by a real figure when you point at it. Use your accent colour where they use red.",
+ "avoid": "13 screens. Terms at 14px along the edge are easy to miss. Sizes scale with the window, so check type on a small laptop.",
+ "basis": "Awwwards Site of the Day, credited to Dgrees, concept from Pico Tres Mares (read in search results). Seen and measured 2026-12-23.",
+ "made_by": "Dgrees",
+ "added": "2026-12-23",
+ "place": {
+  "score": 58,
+  "score_why": "The stepped headline and the plant with its roots are handsome, but it is grey from end to end and speaks only to fund managers.",
+  "use_when": "A formal page for funders needs weight and there are only four figures to give.",
+  "not_for": "A consumer brand founder: a pencil mountain, a dried plant and the words amortizable tranches have nothing to do with their shelf.",
+  "recreate": [
+   {
+    "asset": "Four figures in a drawn frame with the columns out of step",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Two columns of 300 by 380px cells with 1px grey rules, right column pushed down 40px. Figure about 80px at the top in the accent, 18px label at the foot, nothing between. Put a date beside each figure, which they leave out.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A headline that steps to the right",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Three words, one a line, 176px on 123px, tracking -7px, each starting 70px further right than the last. Works with three short words only.",
+    "needs": "Neue Montreal is licensed; your own sans at a medium weight does the same job.",
+    "value": 3
+   },
+   {
+    "asset": "A product above the line and what holds it up below",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Split the screen mid grey over light grey. Photograph of a pack above, thin branching lines below ending in labelled real figures: orders, stock, days until paid. Lines draw downward over 1.2s with stroke-dashoffset.",
+    "needs": "A real pack photograph. As a plant it is a metaphor to decode, so use the product itself.",
+    "value": 3
+   }
+  ],
+  "for": [
+   {
+    "who": "investor",
+    "fit": 4,
+    "because": "Finds founding year, ticket size and money committed as four red figures in a plain frame."
+   },
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "Reads a lender that looks settled and exact, with ticket and EBITDA ranges for each kind of deal."
+   }
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "id": "mit-media-lab",
+ "name": "MIT Media Lab, 23 groups on one seven by seven grid",
+ "url": "https://www.pentagram.com/work/mit-media-lab/story",
+ "made_by": "Michael Bierut and Aron Fay, Pentagram, on the grid of Richard The's anniversary logo",
+ "kinds": [
+  "identity",
+  "logo",
+  "type"
+ ],
+ "audiences": [
+  "team",
+  "public",
+  "partner"
+ ],
+ "gives": [
+  "structure",
+  "idea",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Every research group has its own monogram and you can still tell they work in the same building, because each one is cut from the same 49 squares at the same thickness.",
+ "steal": [
+  {
+   "move": "One module sets the mark, the stroke and the gap",
+   "how": "Mark is 7 x 7 modules. Measured on the 2000px master: module 85px, all strokes 1 module, bars 4 modules (342px), counters 2 modules (172px), and the space to the wordmark is 1 module (86px)"
+  },
+  {
+   "move": "Give the parts their own marks, not a colour or a suffix",
+   "how": "23 groups, each its initials drawn as 1-module paths on the same 7 x 7 field, set at one size in a 3-column directory with the name in 2 short lines beside it"
+  },
+  {
+   "move": "Break the mark to hold words",
+   "how": "The two L-shaped halves slide apart along the diagonal and the text sits between them, 4 lines, so a programme name is held by the logo"
+  },
+  {
+   "move": "Same rule at wall size",
+   "how": "Event posters hung edge to edge in 2 rows, each black on white or its reverse: DEPLOY is built from 1-module strokes and any letter may stretch sideways until the word fills the line. Small text sits inside a counter"
+  }
+ ],
+ "better": "For a product family: write the grid as data. A 7 x 7 array per name, rendered to SVG, so a new product, agent or team workspace gets a mark in the same hand in a minute, checked at 16px before it is approved.",
+ "avoid": "Square monograms with cut corners are now a common tech look. The value is 23 related marks, so do not take the shape for a single logo. Some glyphs are hard to read without the name beside them.",
+ "basis": "measured: module and gaps from the published master. seen: directory, wall and stationery photographs. read: Pentagram states the seven-by-seven grid inherited from the anniversary logo, and 23 groups.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 56,
+  "score_why": "The best system here for naming many related things from one grid. It is black, square and techy, so it stays behind the scenes.",
+  "for": [
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "Tells effective computing from civic media by its mark, in a list of 23."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "Sees different groups and knows they share a building."
+   },
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "A mark for each part of a system gives a diagram something better than coloured boxes."
+   }
+  ],
+  "use_when": "A product has grown ten agents or sections and each needs a mark that belongs to the others.",
+  "not_for": "A consumer brand's founder. Hard pixel monograms on black feel like a hardware lab and several can't be read without the label.",
+  "recreate": [
+   {
+    "asset": "A set of monograms cut from one 7 by 7 grid",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Store each mark as a 7 by 7 array. Strokes 1 module, counters at least 1 module, the gap to the name 1 module. Render to SVG and check all of them at 16px in one sheet. Use your own stepped corner so it isn't their look.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Words stretched sideways until they fill the line",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Letters built from 1-module strokes with the horizontal bars set by a variable. Solve each line so the total equals the poster's width. Tile 8 in black and its reverse.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

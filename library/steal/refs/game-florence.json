@@ -1,0 +1,96 @@
+{
+ "id": "game-florence",
+ "name": "Florence, each screen is one thing to do",
+ "url": "https://interfaceingame.com/games/florence/",
+ "made_by": "Mountains (Ken Wong)",
+ "kinds": [
+  "game-onboarding",
+  "consumer-app",
+  "mobile"
+ ],
+ "audiences": [
+  "player",
+  "consumer",
+  "public"
+ ],
+ "gives": [
+  "interaction",
+  "idea",
+  "imagery",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A picture on top and one thing to touch below, with no instruction. Talking on a first date is fitting a speech bubble together from eight pieces; as the two get closer there are fewer pieces, so your thumb notices that talking has got easy.",
+ "steal": [
+  {
+   "move": "Shape teaches the gesture",
+   "how": "A dashed outline 390px wide on a 508px screen, 8 loose pieces of the same peach #febf9e below it, tabs and curves cut so each fits one way. Nobody is told to drag: a dashed hole and a loose piece are enough"
+  },
+  {
+   "move": "Effort carries the meaning",
+   "how": "The bubble starts at 8 pieces and later ones need fewer, down to hardly any. The number of actions is the story, so no line has to say they are getting on"
+  },
+  {
+   "move": "The control is the instrument",
+   "how": "To notice him, you slide 2 drawn rulers (425x85, a 5px red needle) until the photograph sharpens. The answer appears in the picture above, never as a value"
+  },
+  {
+   "move": "One colour per chapter of feeling",
+   "how": "The title is solid yellow #fff500 with navy hair and 3 words bottom right, Start larger than the other 2. Work is grey with one blue #6cd3fe; the date is cream with yellow and coral"
+  }
+ ],
+ "better": "The first minute of a consumer app: put the picture at the top half and one shaped control under the thumb, with no text. Linking a calendar could be a piece with the service's mark sliding into a gap in the user's own shape, and each later link takes fewer steps and is seen to.",
+ "avoid": "Works for a 30-minute story played once. A task repeated every week must not be made into a little ceremony.",
+ "basis": "Seen and measured. Ken Wong says he thinks of the mini-games as metaphors, that the speech pieces feel like putting words together and that the puzzles become easier and easier as the couple grow close (80 Level, read). Wong was lead designer of Monument Valley. The later, simpler bubbles were read about, not seen.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 65,
+  "score_why": "The puzzle bubble that needs fewer pieces as talking gets easier is a beautiful idea with real warmth; it leans on hand drawing and a one-time story, so little of it can be reused straight.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Fits eight peach pieces into a speech bubble and feels a first date's awkwardness in the thumb."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Knows what to do from a dashed hole and a loose piece, with the picture on top and the control underneath."
+   },
+   {
+    "who": "public",
+    "fit": 2,
+    "because": "A founder's story told as five small things to do would be remembered longer than an about page."
+   }
+  ],
+  "use_when": "The first minute of a phone app has to explain a gesture and carry a feeling, and you'd like to use no words at all.",
+  "not_for": "A brand founder connecting accounts every month. A puzzle they must finish again to see their money would be an insult.",
+  "recreate": [
+   {
+    "asset": "A dashed hole with loose pieces that fit it",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Dashed outline 390px wide on a 508px screen with pieces in one peach below. Snap when within 24px over 120 ms with a soft click. Start with 8 pieces and drop to 4, then 1, so ease is felt.",
+    "needs": null,
+    "value": 2
+   },
+   {
+    "asset": "A focus dial that sharpens a photograph",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "A drawn ruler 425 x 85 that slides under a fixed 5px red needle, tied to a blur from 14px to 0 on the picture above. Good for revealing a product or a person.",
+    "needs": "A real photograph worth waiting for.",
+    "value": 3
+   },
+   {
+    "asset": "A title screen of one flat colour, one profile and three words",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "Solid #fff500 or a brand hue, the figure cropped by the left and bottom edges, words stacked bottom right with the main one a third larger.",
+    "needs": "A hand-drawn figure or a cut-out photograph; code alone won't draw her.",
+    "value": 2
+   }
+  ]
+ }
+}

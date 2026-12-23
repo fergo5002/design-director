@@ -1,0 +1,105 @@
+{
+ "id": "wordle-reveal",
+ "name": "Wordle, the row turning over",
+ "url": "https://www.nytimes.com/games/wordle/index.html",
+ "made_by": "Josh Wardle, now The New York Times",
+ "kinds": [
+  "reward",
+  "micro",
+  "game-onboarding",
+  "consumer-app"
+ ],
+ "audiences": [
+  "player",
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "motion",
+  "interaction",
+  "copy",
+  "idea"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "You press Enter and the answer comes one letter at a time. All five results were known at once; the page keeps the last one from you for a second and a quarter, and that second is the game.",
+ "steal": [
+  {
+   "move": "Hand over a known answer in order",
+   "how": "Tiles 52px square, 5px gaps, 2px outline. Each turns on X: 0 to -90 degrees in 250 ms ease-in, the colour is swapped while it is edge on, then -90 to 0 in 250 ms ease-in. Tile n starts at n x 300 ms, so the row takes 1.7 s. There is a faster setting of 100 ms a tile in the code"
+  },
+  {
+   "move": "Different touch, different answer",
+   "how": "Typing a letter: scale 0.8 to 1.1 to 1 in 100 ms and the outline darkens. A word that doesn't exist: the row shakes 600 ms, no more than 4px either way (1, 2, 4, 4 then back). Nothing is lost and no box opens"
+  },
+  {
+   "move": "The win travels along the row",
+   "how": "Each tile hops -30px, +5, -15, +2, 0 over 1000 ms, starting 100 ms after its neighbour. The praise is one word and it depends on the number of tries: Genius, Magnificent, Impressive, Splendid, Great, Phew"
+  },
+  {
+   "move": "Teach with 3 worked examples",
+   "how": "The rules are 2 bullets and 3 rows of real tiles, each with exactly 1 tile coloured and 1 sentence under it. Shown once, over the board, closed with one X"
+  }
+ ],
+ "better": "Use the 300 ms stagger wherever several verdicts arrive together: five checks on an application turn over in order, worst news never last. Colour is changed at the edge-on moment, so it reads as the tile's other side. Give each verdict a mark or a word as well as a colour; Wordle relies on colour alone.",
+ "avoid": "Do not stagger what someone is waiting on to get work done. The advert that takes 300px above the board on desktop is the owner's, not the game's.",
+ "basis": "Measured from the live site's CSS and script, and caught mid-flip in a screen capture. Read: Wardle told TechCrunch he wanted it to hit 'that sense of accomplishment', and the Times that one a day leaves people wanting more.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 80,
+  "score_why": "A second and a quarter of held-back answer made a habit for millions, and the timings are read from the live code; it transfers well but only to moments with several verdicts at once.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Already pressed Enter, and still leans in as each tile turns at 300 ms intervals."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Gets a different small answer for typing, for a wrong word and for a win, all without a box opening."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Sees their checks come back one after another as tiles turning, which feels like being answered, not processed."
+   }
+  ],
+  "use_when": "Three to six results come back at the same time and dropping them all at once wastes the moment: checks passed, quiz answers, a week's days.",
+  "not_for": "Staff clearing a review queue. They want all five verdicts the instant they exist, and 1.7 s a row would be hated by Tuesday.",
+  "recreate": [
+   {
+    "asset": "A row of tiles that turn over one by one",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Rotate on X from 0 to -90 degrees in 250 ms, swap the colour while edge on, then back to 0 in 250 ms. Delay each by 300 ms, or 100 ms for repeat visitors. Put a tick or a word on the back as well as the colour.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "The no-such-thing shake",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "600 ms, sideways 1, 2, 4, 4px and back, never more. Leave what they typed in place and put one short line above the row.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A key that pops when typed",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Scale 0.8 to 1.1 to 1 in 100 ms and darken the 2px outline of the box. Good for sign-in code boxes, where each digit should feel taken.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A win that hops along the row",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Each tile jumps -30px, then +5, -15, +2, 0 over 1000 ms, starting 100 ms after its neighbour. Halve the height for anything that isn't a game.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

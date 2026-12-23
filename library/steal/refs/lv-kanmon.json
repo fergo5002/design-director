@@ -1,0 +1,107 @@
+{
+ "id": "lv-kanmon",
+ "name": "Kanmon: a rising ramp made of soft square cells",
+ "url": "https://kanmon.com",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "partner",
+  "business-buyer",
+  "brand-founder"
+ ],
+ "gives": [
+  "imagery",
+  "structure",
+  "colour",
+  "data"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A lender's page with one drawing: a slope built from blurred square cells that climbs from the bottom left to the top right, behind a plain promise. It says growth and it says data, and it changes colour between visits.",
+ "steal": [
+  {
+   "move": "A chart that is also the hero picture",
+   "how": "Canvas of 27px square cells, each a flat tint, forming a wedge from about 5% to 88% of the width; five or so steps from near-black in the core out to white, no axis, no line. Seen in green and in steel blue on different loads",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Page frame drawn with hairlines",
+   "how": "1px pale rules at both sides about 75px in, and under the notice, the nav, the hero and the logo row; they cross and run past each other at the corners",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Small square corners everywhere",
+   "how": "Buttons 44px high, radius 2px, padding 12px 20px, 16px weight 500: #407a3c solid going to #224b1e, and outlined going to solid #467281, both .2s ease-in-out"
+  },
+  {
+   "move": "Product choice as four numbered tabs",
+   "how": "Equal columns with hairlines, 12px mono number above a 20px name; the live one has a 2px blue underline and dark text, the rest grey"
+  },
+  {
+   "move": "Open a section with what the customer says",
+   "how": "\"The job starts Monday. The last client still hasn't paid.\" at 40px beside the product card"
+  }
+ ],
+ "better": "Drive the ramp with real weekly data, such as sales or bookings, so it is a true chart, and let the pointer read a week's figure out of a cell. Use your accent colour instead of money green.",
+ "avoid": "Four typefaces is two too many. The advice in small mono capitals (10 to 12px) is hard to read. Three-step cards are stock.",
+ "basis": "Cell size measured from the pixels (27px) and control states from the anatomy file, 2026-12-23. A blue version was seen in November.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 72,
+  "score_why": "The stepped ramp can be redrawn exactly from real data, but the page offers no price, no product and four typefaces.",
+  "use_when": "A cool white page about money needs one picture and there is no photograph to hand.",
+  "not_for": "Someone choosing between providers: a green arrow and Talk to our team give them nothing to compare.",
+  "recreate": [
+   {
+    "asset": "A chart made of soft square cells, climbing the page",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Canvas grid of 27px squares, value from distance to a curve, quantised to five tints from near black through your accent colour to white, no lines. Feed the curve from weekly sales and it is a true chart. Point at a cell to read that week. Fade in column by column over 900ms.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Hairline page frame whose lines cross at the corners",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "1px pale rules 75px in from each side and under the menu, hero and logo row, each running 40px past the crossing.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Numbered tabs with one underlined",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Equal columns split by hairlines, 12px number above a 20px name, 2px underline that slides to the chosen tab in 200ms. Raise the number to 13px.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Section opened by a customer's own worry",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "One 40px line in a customer's voice with two short facts that clash, a date and a missing delivery, then the product card beside it. Use a real customer's words, with their permission.",
+    "needs": null,
+    "value": 4
+   }
+  ],
+  "for": [
+   {
+    "who": "partner",
+    "fit": 4,
+    "because": "Is spoken to directly as a software company: build the lender's capital into your product, one integration, here are the docs."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "Can see four kinds of financing in numbered tabs, though nothing says what any of them costs."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 2,
+    "because": "Recognises themselves in the line about the last client who still hasn't paid, and in little else."
+   }
+  ]
+ }
+}

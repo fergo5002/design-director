@@ -1,0 +1,91 @@
+{
+ "id": "lv-thirstcraft",
+ "name": "Thirst: a label so close you can feel the print",
+ "url": "https://thirstcraft.com",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "brand-founder",
+  "public"
+ ],
+ "gives": [
+  "imagery",
+  "structure",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A drinks design studio opens with film of its own packaging shot so near that the lettering is cropped off the screen. You see ink, foil and embossing before you see a brand. Then one line, one paragraph, and the bottles.",
+ "steal": [
+  {
+   "move": "Show the work at ten times life size",
+   "how": "Film fills the full width and the top 78% of the screen, cropped until only parts of 3 or 4 letters fit; one pack per clip, its own colour takes the page (red and yellow one visit, deep teal another)",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Words wait under the picture, on white",
+   "how": "Two columns below the film: headline Circular 53px/69px tracking -2.1px on the left, 20px/28px paragraph starting at 51% of the width",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Case tiles where the product is the whole tile",
+   "how": "Two across, 32px gap, about 698px wide and slightly taller than wide, square corners, no frame or label on the picture; under it name and claim at 20px in black, the services in #c6c6c6",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Logo and menu recolour over each picture",
+   "how": "Script logo and the word Menu float without a bar and switch colour as sections pass, .5s cubic-bezier(.25,1,.5,1)",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "For anyone serving product brands: macro film of customers' packs (the crinkle of a pouch, condensation on a can), each clip captioned with the brand and what was done for it. It is the quickest way to look like you know grocery.",
+ "avoid": "Pale grey #c6c6c6 text on white fails contrast. The studio may use other people's packaging because it designed it; otherwise you need each brand's permission.",
+ "basis": "The clearest case of real packaging as the picture in a film hero. Seen and measured 2026-12-23. The studio reports wins at the 2026 Pentawards on this page (its own claim).",
+ "made_by": "Thirst",
+ "added": "2026-12-23",
+ "place": {
+  "score": 73,
+  "score_why": "Lettering cropped off a drinks pack, close enough to feel the print, has far more life than a typical business site.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Red, yellow and ink at that size is the part of their own product they obsess over, so they feel understood at once."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "The cropped lettering makes a stranger lean in before the line about rituals explains the studio."
+   }
+  ],
+  "use_when": "You have access to customers' packs and need an opening that says consumer goods without a headline doing it.",
+  "not_for": "An investor. The first 78% of the screen is a cropped word, and what the company does waits in a paragraph underneath.",
+  "recreate": [
+   {
+    "asset": "A macro pass over a printed label, cropped until the words stop being words",
+    "made_with": "film",
+    "effort": "hours",
+    "how": "If you hold the artwork, map it on a carton or can in Blender with bump for ink and foil, 100mm lens, slow 6s slide, full width by 78% of the height. One pack per clip",
+    "needs": "High resolution label artwork and the brand's permission",
+    "value": 5
+   },
+   {
+    "asset": "A pack standing in front of its own name on a wall of its own colour",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Ground in the label's main colour, the name set large behind the pack so the cap covers a letter or two, one hard side light throwing the shadow left. Square tile, no frame",
+    "needs": "A customer's bottle or carton artwork",
+    "value": 4
+   },
+   {
+    "asset": "A logo and menu that recolour over each picture",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "No bar. Each section sets two colour variables, and the script swaps them as it crosses the top, .5s ease. Pick each pair by hand so it always reads",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

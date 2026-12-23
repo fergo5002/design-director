@@ -1,0 +1,70 @@
+{
+ "id": "deck-figma-config-26",
+ "name": "Config 2026 keynote stage and speaker portraits",
+ "url": "https://www.figma.com/blog/the-visual-identity-behind-config-2026/",
+ "made_by": "Figma Brand Studio (Chelsea White, creative lead) with Relay",
+ "kinds": [
+  "deck",
+  "pitch",
+  "identity"
+ ],
+ "audiences": [
+  "public",
+  "team"
+ ],
+ "gives": [
+  "colour",
+  "imagery",
+  "structure",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The speaker walks on in front of his own portrait, several times his height, printed in coarse black dots on a flat yellow wall. Hundreds of mismatched headshots become one set, and you can read who is on from the last row.",
+ "steal": [
+  {
+   "move": "One treatment makes any headshot belong",
+   "how": "Every portrait is reduced to black grain on white by one dithering tool the team built, cropped at the collar and set on a single flat colour, here yellow near #FDF06D as photographed. The portrait stands roughly 2.5 times the speaker's height."
+  },
+  {
+   "move": "Break the stage wall into overlapping panels",
+   "how": "5 or more flat panels of different heights step out from a wide centre panel. The centre carries name, role and face on one saturated colour; the sides carry only cropped pattern in 2 colours each."
+  },
+  {
+   "move": "Three textures, one shape family",
+   "how": "Scribbled line, blurred gradient and oval particles, all applied to the same blocky glyphs, so posters, stage and 14 foot foam sculptures match without repeating."
+  }
+ ],
+ "better": "Run every founder's phone photo through one print treatment on their own pack colour, so a customer slide looks commissioned. Build the tool once, as they did.",
+ "avoid": "The pattern panels say nothing by themselves; without a face or product they are decoration. Skip the neon set for a sober board or investor deck.",
+ "basis": "Seen: stage and portrait photographs on Figma's own write-up. Read: the team names the dithering tool and why it was built. The write-up is the maker's own, so independent praise is not checked.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 44,
+  "score_why": "One grainy print treatment makes any headshot belong, and that is worth having; the rest is stage panels and foam shapes for a design crowd, little use on a product page.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Knows who is on stage from the last row, by face and flat yellow."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "Gets one recipe that makes everybody's mismatched photos look like a set."
+   }
+  ],
+  "use_when": "You have ten uneven phone photos of people and need them to look commissioned.",
+  "not_for": "A cautious investor deck: neon walls and blobby patterns say conference, and give no reason for trust.",
+  "recreate": [
+   {
+    "asset": "Grain portrait on one flat colour",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Cut out the head, crop at the collar, lift contrast hard. Error-diffusion dither to black on white at about 400 dots across, scale up with no smoothing, set in a white rectangle on one flat colour near #FDF06D. Batch it.",
+    "needs": "A photograph of each person with their yes",
+    "value": 4
+   }
+  ]
+ }
+}

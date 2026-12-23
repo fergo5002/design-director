@@ -1,0 +1,101 @@
+{
+ "id": "balatro-scoring",
+ "name": "Balatro, the hand being counted",
+ "url": "https://store.steampowered.com/app/2379780/Balatro/",
+ "made_by": "LocalThunk, published by Playstack",
+ "kinds": [
+  "reward",
+  "game-feel",
+  "hud",
+  "micro"
+ ],
+ "audiences": [
+  "player",
+  "brand-founder",
+  "investor"
+ ],
+ "gives": [
+  "motion",
+  "data",
+  "idea",
+  "colour"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "You play five cards and the sum is done in front of you, one cause at a time: this card kicks, its +10 appears above it, the blue number jumps. When the two numbers together beat the target, their boxes catch fire. You learn the arithmetic by watching it and you sit through it because the end isn't known yet.",
+ "steal": [
+  {
+   "move": "Count one cause at a time, and point at the cause",
+   "how": "Each step touches 3 places in the same frame: the card that caused it tilts and swells, a label (+10, +3 Mult, X1.5 Mult) types on above it left to right with a small tinted diamond behind it, and only the affected total changes. Steps land about 0.45 s apart early in a hand (27 frames at 60 fps), about 0.25 s apart in the late clip. The label then fades and drifts apart over about 6 frames"
+  },
+  {
+   "move": "The number is hit, not swapped",
+   "how": "New value lands digit by digit from the left over 2 frames, reaches about 1.5x and tilts about 12 degrees clockwise for 2 frames, snaps under size to about 0.7x and tilts back the other way for 2 frames, then settles at 1x: 11 frames, about 180 ms in all. White digits with a hard dark drop shadow, no blur, so the overshoot stays readable"
+  },
+  {
+   "move": "The meter burns when the target is beaten",
+   "how": "Two solid boxes, #0c9bf7 blue for chips and #ec3c3f red for the multiplier, with a red X between. In the trailer 489 x 4,405 (2.15m) against a 2.2m target shows no flame, 489 x 6,607 (3.23m) lights both within 2 frames. Flames climb from 0 to the height of the box in about 0.3 s and keep the box's own hue at the root, going to white (blue side) or yellow (red side) at the tips"
+  }
+ ],
+ "better": "Use it for any total people should understand and not only receive: an invoice built from hours, materials and travel, three lines landing 250 ms apart, each lighting the row it came from, then the total. No flames for money: the total line filling solid is the equivalent. Second time round, skip to the end on a tap.",
+ "avoid": "The CRT warp, the swirling ground and pixel type. They belong to this game. Never make someone wait through the count to reach a button.",
+ "basis": "Measured frame by frame from the maker's own 60 fps Steam trailer; the flame rule is my inference from the two totals shown against the target on screen. Read: LocalThunk's timeline says the chips x mult idea and Luck Be a Landlord's score attack set the direction; the trailer itself leads on IGN's 'endlessly satisfying'. The rising pitch was not measured, the trailer was taken without sound.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 88,
+  "score_why": "The step-by-step count is worth taking, but the flames and pixels belong to the game.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Watches each card kick and add its own +10, so they learn the sum by enjoying it and hold their breath for the flames."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "With the fire removed, the counting order answers how did you reach this total: each line lights up and adds its part."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "A deck slide can add three causes one by one to reach the single figure, which holds the eye better than a finished bar chart."
+   }
+  ],
+  "use_when": "A total is about to appear and people need to believe it, not only read it: a limit, a score, a year's saving, the last line of a pitch.",
+  "not_for": "Staff who see the same total forty times a day in an admin tool. A count of 0.45 s a step becomes a queue they stand in.",
+  "recreate": [
+   {
+    "asset": "A figure that gets hit: it lands big and tilted, snaps small, then settles",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Scale 1 to 1.5 with 12 degrees of tilt for 2 frames, down to 0.7 with a tilt the other way for 2, then 1: about 180 ms in all. Keep the overshoot to 1.08 and drop the tilt on money.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Causes counted into a total, one row lighting at a time",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Each step touches three things in one frame: the source row lifts 4 px, a +$ label types on above it, the total changes. Steps 250 ms apart, a tap jumps to the end, and it plays once per person.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A box that bursts into flame in its own colour when a target is beaten",
+    "made_with": "webgl",
+    "effort": "hours",
+    "how": "Scrolling noise cut to a hard edge and drawn at a sixth of the size, so the blocks show. Root in the box's hue (#0c9bf7 or #ec3c3f), tips to white or yellow, height from 0 to one box in 0.3 s. Fire only past the target.",
+    "needs": null,
+    "value": 2
+   },
+   {
+    "asset": "Counting sounds that climb a note with every cause",
+    "made_with": "sound",
+    "effort": "hours",
+    "how": "Make one short pluck in WebAudio and raise it 1 semitone per step, resetting with each new hand. This is an added idea: the trailer was captured silent, so nothing here is copied from the game.",
+    "needs": "A sound worth hearing often, tuned by ear.",
+    "value": 2
+   }
+  ]
+ }
+}

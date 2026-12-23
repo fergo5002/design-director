@@ -14,7 +14,7 @@ choosing a typeface.
 
 | Skill | Read | When |
 |---|---|---|
-| design-director | `skills/design-director/SKILL.md` | Any design work. The lead: names the job, routes to the guides, sets the gate. |
+| design-director | `skills/design-director/SKILL.md` | Any design work. The lead: who is looking, what to steal, build, look again. |
 | design-research | `skills/design-research/SKILL.md` | When domain confidence is below the stakes, a brief is new territory, or the work looks generic. |
 | design-review | `skills/design-review/SKILL.md` | Before calling anything done. |
 | design-taste | `skills/design-taste/SKILL.md` | Whenever someone praises or rejects a design, something ships, or a process goes wrong. |
@@ -26,7 +26,9 @@ that do not should read the SKILL.md files above directly when the trigger appli
 
 Run `ddr <command>` (or `python tools/ddr.py <command>` from this repo):
 
-- `ddr domain match "<brief>"`: read first. Which design domains the brief falls in and how much you actually know about each (0 to 100). Below the stakes target, research before designing.
+- `ddr direct start --kind <kind> --for <reader> --ask "<their words>"`: start here. The reader, a playbook and six pieces of great work to steal from. Then `steal`, `look`, `judge`, `said`.
+- `ddr library best|find|show|pictures|open|parts`: the ranked library and the working pieces. Take pictures before designing: no picture opened, no design.
+- `ddr domain match "<brief>"`: Which design domains the brief falls in and how much you actually know about each (0 to 100). Below the stakes target, research before designing.
 - `ddr domain brief <slug>`: the dossier, exemplars, counter-examples and ledger for a domain.
 - `ddr domain new|ref add|ref retire|relate|merge|audit|status|plan`: build and curate the expertise.
 - `ddr taste brief`: what was rejected, what landed, what is saturated.
@@ -50,6 +52,7 @@ Run `ddr <command>` (or `python tools/ddr.py <command>` from this repo):
   diagnosing any rendering, freeze or timeout problem in a browser.
 - Never scrape a site whose terms forbid it, never copy paywalled screens into a
   public repo, never pirate a typeface.
+- `library/steal`, `skills/design-director/{SKILL.md,AUDIENCES.md,playbooks,craft,kit}` and `tools/{director,library}.py`, `tools/capture.mjs`, `tools/gallery.html` are written by an exporter from the maintainer's own copy. Suggest changes there by issue or pull request and they are carried back.
 - When changing this repo: run `python -m unittest discover -s tests`,
   `python tools/ddr.py sources validate`, `python tools/check_routes.py` and
   `python tools/ddr.py sources render` before committing. Starter domains live in `domains/`;

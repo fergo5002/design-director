@@ -1,0 +1,87 @@
+{
+ "id": "lv-razorpay-sprint-26",
+ "name": "Razorpay Sprint 26: a release page that opens inside a plaid sleeve",
+ "url": "https://razorpay.com/sprint/26",
+ "kinds": [
+  "launch",
+  "landing"
+ ],
+ "audiences": [
+  "developer",
+  "public"
+ ],
+ "gives": [
+  "imagery",
+  "colour",
+  "idea"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "A list of 100 product updates opens on a giant shirt cuff drawn in white grid lines on pure cobalt, with the release name sewn on as a garment label. It takes a second to see it is a sleeve, and that second is why you stay.",
+ "steal": [
+  {
+   "move": "One field of cobalt, one object, drawn in its own opposite",
+   "how": "Ground #003aff to the edges, the object in pale grey-white lines over the same blue, one grey plane for the floor; no other colour but a black tag",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Put the title on the object, not beside it",
+   "how": "SPRINT/26 on a sewn patch about 280 x 130px with a dashed stitch line 10px in, tilted about 20 degrees with the cuff; there is no separate headline",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One instruction, low and centred",
+   "how": "Black pill 40px high at about 85% opacity, 10px capitals tracked wide: SCROLL TO SEE 100+ UPDATES",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Start from your own brand colour. Do it with a carton or a care label from a real product and let the patch carry the figure, such as the version or the month. Keep a plain-text headline for anyone who cannot see the picture.",
+ "avoid": "The first capture timed out: a scene this heavy needs a still picture first. Nothing on the screen says what Razorpay is.",
+ "basis": "Only the first screen was seen, on two dates a month apart, unchanged; colours sampled from the picture. Graded B because the scroll was not seen.",
+ "made_by": "Razorpay",
+ "added": "2026-12-23",
+ "place": {
+  "score": 64,
+  "score_why": "The cobalt is striking and a title sewn onto the object is a fine idea, but a sleeve you must decode and one captured screen limit what can be taken.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 3,
+    "because": "Knows it is a release and gets one instruction, 100+ updates below, with a strange object to stare at."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Stops at a giant plaid cuff on flat cobalt, since nothing else in payments looks like it."
+   }
+  ],
+  "use_when": "You're announcing a batch of updates and the usual list with a gradient header would be ignored.",
+  "not_for": "Someone meeting the company for the first time: the screen never says what it does, and it takes a second to see a sleeve.",
+  "recreate": [
+   {
+    "asset": "Release title sewn onto a fabric label",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Patch 280 by 130px with a dashed stitch line 10px in, title in a light condensed sans, turned 20 degrees and slightly bowed to follow the object. Shade one edge so it sits on cloth.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Object drawn as pale grid lines on one flat blue",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Blender cloth or carton with a grid texture in #003aff and pale grey, emission only so there is no shading, camera low and close. Render a still first, film second.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Single low instruction pill",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "40px black pill at 85% opacity, 10px wide-tracked capitals, centred near the foot; fades after the first scroll. Raise the text to 12px.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

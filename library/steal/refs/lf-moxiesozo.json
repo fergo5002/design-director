@@ -1,0 +1,95 @@
+{
+ "id": "lf-moxiesozo",
+ "name": "Moxie Sozo: a bottle held between two giant words",
+ "url": "https://moxiesozo.com",
+ "made_by": "Moxie Sozo",
+ "kinds": [
+  "portfolio",
+  "landing"
+ ],
+ "audiences": [
+  "brand-founder",
+  "public"
+ ],
+ "gives": [
+  "type",
+  "colour",
+  "structure",
+  "imagery"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Fat blue letters sit in front of a bottle of whiskey, top left and bottom right, so the product looks held between them. Then the page asks which aisle you are in: food, beverage or supplements, each shown as a pack on its own colour.",
+ "steal": [
+  {
+   "move": "One ink for everything the company says, full colour only for the products",
+   "how": "All type, rules and buttons in #0040b2 on warm grey #edecea; one #ff4500 for the single button you should press. Captions about the client drop to #6d6a64",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Letters in front, pack behind, on a diagonal",
+   "how": "Two 217px-high words, one starting 12px from the left at the top, one ending 24px from the right at the bottom. Photo 472 x 592px, 24px radius, in the middle two of six columns; MOXIE covers about 250px of it and SOZO about 125px",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Sorting by aisle, not by service",
+   "how": "3 tiles, 472px wide, 24px apart, 24px radius; the category word sits above each at 36px. Each holds one cut-out pack, tilted and turning as you scroll, on a flat ground: sky #90e5fa, near-black green #0c1b06, plum #6c232c"
+  },
+  {
+   "move": "The grid left showing",
+   "how": "Hairlines at every one of six columns, about 248px apart, barely darker than the page, running the whole height behind everything"
+  },
+  {
+   "move": "Client list as a ledger",
+   "how": "Names in 18px capitals, 1px #0040b2 rule under each, about 56px a row, under a small orange heading"
+  }
+ ],
+ "better": "The three-aisle row is the five-second answer to 'is this for me' and you can go one further: each aisle opens on a real job from that category (a menu for a restaurant, a booking page for a salon) with its price and its weeks to deliver.",
+ "avoid": "The gradient blob that follows the cursor gets in front of words. The award ticker runs for ever along the top. Long empty gaps between sections. The accessibility badge sits on the headline column.",
+ "basis": "Seen on desktop (7 frames) and phone, measured 2026-12-23. Ad Age Small Agency award 2025, stated on the studio's own site. It works only for consumer goods companies, so the page's whole job is that audience.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 76,
+  "score_why": "Two giant words over a real bottle beat most of the software pages scored level with it.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Food, Beverage or Supplements is the question they'd ask, answered by a pack on its own colour before any service is listed."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "Two giant blue words holding a whiskey bottle tell them this is a packaging studio with some nerve."
+   }
+  ],
+  "use_when": "The page has to answer whether this is for a company like theirs, and you're about to write a paragraph of industries.",
+  "not_for": "An investor or a partner reading for facts. The award ticker runs for ever, and letters 217px high push every number off the screen.",
+  "recreate": [
+   {
+    "asset": "Three aisle tiles, each a tilted pack on its own flat colour",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "472px tiles, 24px gaps and radius, the category word above at 36px. One cut-out pack per tile, cropped by the edge, tilting up to 8 degrees with scroll",
+    "needs": "One good cut-out pack per aisle, from a customer",
+    "value": 5
+   },
+   {
+    "asset": "Two huge words in front of and behind a product photograph on a diagonal",
+    "made_with": "type",
+    "effort": "hours",
+    "how": "Words about 217px high, one from the top left, one to the bottom right, the first covering about 250px of a 472 by 592px photo and the second about 125px. Put one word above the picture and mask the pack over the other for real depth",
+    "needs": "A heavy display face with a licence, and a strong product photograph",
+    "value": 3
+   },
+   {
+    "asset": "A ruled ledger of client names in one ink",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "18px capitals, a 1px rule in the ink colour under each, 56px rows. Add what each one bought in a right-hand column",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

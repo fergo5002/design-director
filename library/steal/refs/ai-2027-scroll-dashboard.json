@@ -1,0 +1,114 @@
+{
+ "id": "ai-2027-scroll-dashboard",
+ "name": "AI 2027: a small dashboard beside the text that moves to the date you are reading",
+ "url": "https://ai-2027.com/",
+ "made_by": "AI Futures Project with Lightcone Infrastructure",
+ "kinds": [
+  "report",
+  "memo",
+  "explainer"
+ ],
+ "audiences": [
+  "learner",
+  "operator",
+  "public"
+ ],
+ "gives": [
+  "idea",
+  "data",
+  "structure",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "You read a long argument in a plain column while a panel on the right quietly keeps the score. When the text reaches May 2026 the date tab, the lines, the tiles and the counts have all moved to May 2026, so you always know where you are in time and what has changed since the last page.",
+ "steal": [
+  {
+   "move": "The figure is pinned and the text drives it",
+   "how": "Two columns at 1512: text 700px wide from x=165, panel about 430px wide from x=1032, position sticky, top 20px. Each section sets the panel state; numbers and widths move over 0.5s (the page animates its own width variable, --w 0.5s ease)",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "A black date tab is the clock",
+   "how": "\"May 2026\" in mono about 13px bold, white on black, radius 3.5px, top left of the panel. It is the first thing that changes, so the eye learns what drives the rest"
+  },
+  {
+   "move": "One panel, six tiny kinds of chart, two inks",
+   "how": "Black #111 and green #2a623d only: a 3-line trend, 6 capability tiles that fill from the left, a ring, a row of squares counting copies, 6 label-over-value figures in mono about 10 to 11px, and squares sorted into Exists, Emerging, Fiction"
+  },
+  {
+   "move": "Progress as a line with stops",
+   "how": "Down the left edge a 1px line with a small ring per section; passed ones fill and the line thickens behind them. No words until you point at it"
+  },
+  {
+   "move": "Depth folded where the doubt arises",
+   "how": "Bordered box, radius about 5px, one line with a triangle: \"Training process: why we keep saying hopefully\". It sits between the two paragraphs it belongs to, not in an appendix"
+  },
+  {
+   "move": "A scale jump drawn to scale",
+   "how": "One dot, then a 3 x 3 block, then a square of about 1,000 cells, side by side with the figure under each",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "A project review or a quarterly report with this spine: the panel holds budget, hours and weekly orders, and each paragraph moves it to the week under discussion. Bigger panel type (13px floor), 3 measures and not 6, and on a phone the panel becomes a 64px strip pinned to the top.",
+ "avoid": "The cream ground #fffff8 and the bookish serif (et-book) date the page; try a cool white and a sans. Panel text at 10px is too small to read without leaning in. The panel is clipped at its right edge (\"Timelin\").",
+ "basis": "Seen across 6 scroll positions, with the panel changing from May 2025 to May 2026, and measured. The makers credit Lightcone Infrastructure on the about page (read); readers on LessWrong single out the sliding dashboard (read in search results, not opened).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 57,
+  "score_why": "A pinned panel that keeps the score as you read is a strong idea for any long report, held back by the cream page, bookish serif and 10px panel text.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "The reader always knows the date being discussed because the black tab says May 2026 before anything else moves."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "An analyst could read the report and watch budget and spend for that same week beside it."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "A curious reader gets a sense of things speeding up from the panel even while skimming the prose."
+   }
+  ],
+  "use_when": "A long written argument moves through time and the reader keeps losing track of where the numbers stood.",
+  "not_for": "A phone reader or anyone with a minute, since it runs to nearly 8,000 words and the panel is not on the phone's first screen.",
+  "recreate": [
+   {
+    "asset": "Pinned panel driven by the paragraph in view",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Two columns, panel sticky at 20px from the top. An observer picks the section nearest a third of the way down, sets the panel's state, and numbers and widths ease over 500ms. Text at 13px or more, three measures at most.",
+    "needs": "Dated figures for each section of the report.",
+    "value": 4
+   },
+   {
+    "asset": "Black date tab that acts as the clock",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Bold 13px mono, white on black, 3.5px corners, top left of the panel, changed first and 100ms before the rest.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Scale jump drawn true: a dot, a small block, then a wall of about a thousand cells",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "1 cell size throughout, laid side by side with the figure below each. Good for one shop, then a chain, then the whole market.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Icon tiles that fill from the left as a level rises",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "40 x 24px tile, fill width bound to the value with a 500ms ease, icon on top and its label clear of the tile, because theirs lets the fill run over the word Coding.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

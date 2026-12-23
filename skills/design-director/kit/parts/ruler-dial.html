@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much to draw</title>
+<style>
+@font-face { font-family: Outfit; src: url(Outfit.woff2) format("woff2"); font-weight: 100 900; }
+:root { --navy: #0d1e35; --blue: #2f4fd6; --gold: #ffb627; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100dvh; display: grid; align-content: center; overflow-x: hidden; background: #fff; color: var(--navy); font: 500 20px/1.35 Outfit, system-ui, sans-serif; }
+
+.figure { display: block; width: 100%; height: min(21.5vw, 253px); padding: 0; border: 0; outline: 0; background: none; color: inherit; text-align: center; font: 700 min(calc(156vw / max(8, var(--length, 8))), 230px)/1.1 Outfit, system-ui, sans-serif; letter-spacing: .015em; font-variant-numeric: tabular-nums; caret-color: var(--blue); cursor: text; }
+.figure:hover, .figure:focus { color: var(--blue); }
+.figure::selection { background: var(--gold); color: var(--navy); }
+
+.tape { display: block; width: 100%; height: clamp(210px, 31vh, 270px); margin: 8px 0 20px; outline: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.tape:active { cursor: grabbing; }
+
+.cost { padding: 0 24px; text-align: center; font-size: clamp(19px, 2vw, 26px); font-variant-numeric: tabular-nums; text-wrap: balance; min-height: 2.7em; }
+.cost b { font-weight: 700; }
+.sound { position: fixed; right: 16px; top: 16px; width: 48px; height: 48px; border: 0; border-radius: 24px; display: grid; place-items: center; background: none; color: var(--navy); cursor: pointer; }
+.sound:hover { background: #fff1c9; }
+.sound:focus-visible { outline: 3px solid var(--blue); }
+.sound[aria-pressed=false] .on, .sound[aria-pressed=true] .off { display: none; }
+</style>
+
+<input class="figure" id="figure" aria-label="Amount to draw" inputmode="decimal" autocomplete="off" spellcheck="false">
+<canvas class="tape" id="tape" role="slider" tabindex="0" aria-label="Amount to draw" aria-valuemin="0"></canvas>
+<p class="cost" id="cost"></p>
+<button class="sound" id="sound" aria-pressed="true" aria-label="Clicks"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path class="on" d="M18 9.5a5 5 0 0 1 0 7M20.8 6.5a9 9 0 0 1 0 13"/><path class="off" d="M18.500 10.500l5 5M23.500 10.500l-5 5"/></svg></button>
+
+<script>
+const dial = {
+  start: 40000, limit: 211500, limitName: 'Your limit',
+  mark: 1000, bigStep: 10000,                  // one mark, and what Page Up moves
+  apr: 0.12, payments: 12, everyDays: 7,
+  gap: innerWidth < 700 ? 9 : 14,              // pixels between marks
+  glide: 0.95, stiffness: 1000, damping: 100,  // how the tape slows, and how hard it settles on a mark
+};
+
+const tape = document.getElementById('tape'), pen = tape.getContext('2d');
+const figure = document.getElementById('figure'), cost = document.getElementById('cost'), sound = document.getElementById('sound');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const dollars = n => '$' + Math.round(n).toLocaleString('en-US');
+const cents = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const clamp = n => Math.min(dial.limit, Math.max(0, n));
+const perPixel = dial.mark / dial.gap;
+
+let at = dial.start, amount = dial.start;      // where the tape is (any fraction), and the sum it means
+let speed = 0, target = null, holding = null, frame = 0, last = 0, wheelRest = 0;
+
+// The last stop is the limit itself, even when it falls between two marks.
+const nearest = n => dial.limit - n < Math.min(dial.mark, dial.limit % dial.mark || dial.mark) / 2 ? dial.limit : clamp(Math.round(n / dial.mark) * dial.mark);
+
+const fit = () => figure.style.setProperty('--length', figure.value.length);      // a longer sum is set smaller, so it never spills
+function setAmount(n) {
+  if (Math.floor(n / dial.mark) !== Math.floor(amount / dial.mark)) click();
+  amount = n;
+  if (document.activeElement !== figure) figure.value = dollars(n);
+  fit(); tape.setAttribute('aria-valuenow', n); tape.setAttribute('aria-valuetext', dollars(n));
+  const week = dial.apr * dial.everyDays / 365;
+  // Principal is split evenly, so interest falls each week and adds up to this.
+  cost.innerHTML = n ? `First payment <b>${cents(n / dial.payments + n * week)}</b>, interest <b>${cents(n * week * (dial.payments + 1) / 2)}</b> over ${dial.payments} weeks at ${+(dial.apr * 100).toFixed(2)}% APR` : 'Nothing drawn, nothing to pay';
+}
+
+// ---- movement
+function wake() { if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); } }
+function step(now) {
+  const dt = Math.min(.032, (now - last) / 1000) || .016; last = now; frame = 0;
+  if (!holding) {
+    if (target === null) {                     // gliding
+      at += speed * dt; speed *= dial.glide ** (dt * 60);
+      if (at < 0 || at > dial.limit || Math.abs(speed) < 60 * perPixel) target = nearest(at);
+    } else for (let i = 0; i < 4; i++) {       // settling on a mark
+      speed += ((target - at) * dial.stiffness - speed * dial.damping) * dt / 4; at += speed * dt / 4;
+    }
+    if (target !== null && Math.abs(target - at) < perPixel * .05 && Math.abs(speed) < perPixel * 2) { at = target; speed = 0; }
+    setAmount(target !== null && Math.abs(target - at) < dial.mark ? target : nearest(at));      // a typed $38,250 stays $38,250 while the tape settles
+  }
+  paint();
+  if (!holding && at !== target) frame = requestAnimationFrame(step);
+}
+function goTo(n) {
+  target = clamp(n);
+  if (still.matches) { at = target; speed = 0; setAmount(at); paint(); } else wake();
+}
+// Past either end the tape still gives, less and less: 100 pixels of pull moves it 20.
+function stretch(n) {
+  const over = n < 0 ? n : n > dial.limit ? n - dial.limit : 0;
+  return over ? clamp(n) + Math.sign(over) * 2 * Math.sqrt(Math.abs(over) / perPixel) * perPixel : n;
+}
+
+tape.addEventListener('pointerdown', e => {
+  if (e.button) return;
+  tape.setPointerCapture(e.pointerId); figure.blur(); getSound();
+  holding = { x: e.clientX, from: at, raw: at, moved: 0, trail: [[e.timeStamp, e.clientX]] }; speed = 0; target = null;
+});
+tape.addEventListener('pointermove', e => {
+  if (!holding) return;
+  const dx = e.clientX - holding.x;
+  holding.moved = Math.max(holding.moved, Math.abs(dx));
+  holding.trail.push([e.timeStamp, e.clientX]);
+  holding.trail = holding.trail.filter(p => e.timeStamp - p[0] < 80);
+  at = stretch(holding.from - dx * perPixel); setAmount(nearest(at)); wake();
+});
+function letGo(e) {
+  if (!holding) return;
+  const { trail, moved } = holding, [t0, x0] = trail[0]; holding = null;
+  if (moved < 4 && e.type === 'pointerup') return goTo(nearest(at + (e.clientX - innerWidth / 2) * perPixel));   // a tap brings that mark to the needle
+  const dt = (e.timeStamp - t0) / 1000;
+  speed = still.matches || dt < .008 ? 0 : -(e.clientX - x0) / dt * perPixel;
+  still.matches ? goTo(nearest(at)) : wake();
+}
+tape.addEventListener('pointerup', letGo); tape.addEventListener('pointercancel', letGo);
+tape.addEventListener('wheel', e => {
+  e.preventDefault();
+  target = null; speed = 0; holding = { trail: [[0, 0]], moved: 9 };
+  at = clamp(at + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : -e.deltaY) * perPixel); setAmount(nearest(at)); wake();
+  clearTimeout(wheelRest); wheelRest = setTimeout(() => { holding = null; goTo(nearest(at)); }, 110);
+}, { passive: false });
+tape.addEventListener('keydown', e => {
+  const now = target ?? amount, up = s => Math.floor(now / s) * s + s, down = s => Math.ceil(now / s) * s - s;
+  const to = { ArrowRight: up(dial.mark), ArrowUp: up(dial.mark), ArrowLeft: down(dial.mark), ArrowDown: down(dial.mark), PageUp: now + dial.bigStep, PageDown: now - dial.bigStep, Home: 0, End: dial.limit }[e.key];
+  if (to === undefined) return;
+  e.preventDefault(); getSound(); goTo(to);
+});
+tape.addEventListener('focus', () => paint()); tape.addEventListener('blur', () => paint());
+
+// ---- typing the figure
+const read = text => { const n = parseFloat(text.replace(/[^\d.]/g, '')); return Number.isFinite(n) ? Math.round(n) : null; };
+figure.addEventListener('focus', () => { figure.select(); addEventListener('pointerup', () => { if (document.activeElement === figure) figure.select(); }, { once: true }); });
+figure.addEventListener('input', () => { fit(); const n = read(figure.value); if (n !== null) goTo(n); });
+figure.addEventListener('blur', () => { figure.value = dollars(target ?? amount); fit(); });
+figure.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'Escape') { figure.blur(); tape.focus({ preventScroll: true }); } });
+
+// ---- the click: 12 thousandths of a second of noise, at most 40 a second
+let audio, noise, lastClick = 0;
+function getSound() {
+  if (audio) return void audio.resume();
+  audio = new AudioContext(); noise = audio.createBuffer(1, audio.sampleRate * .012, audio.sampleRate);
+  const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+}
+function click() {
+  const now = performance.now();
+  if (!audio || sound.ariaPressed !== 'true' || now - lastClick < 25) return;
+  lastClick = now;
+  const source = audio.createBufferSource(), band = audio.createBiquadFilter(), level = audio.createGain();
+  source.buffer = noise; band.type = 'bandpass'; band.frequency.value = 1800 + 1400 * at / dial.limit; level.gain.value = .35;   // a little higher as the sum grows
+  source.connect(band).connect(level).connect(audio.destination); source.start();
+  navigator.vibrate?.(4);
+}
+sound.onclick = () => { sound.ariaPressed = String(sound.ariaPressed !== 'true'); };
+
+// ---- drawing
+function paint() {
+  const w = tape.clientWidth, h = tape.clientHeight, dpr = devicePixelRatio || 1;
+  if (tape.width !== Math.round(w * dpr)) { tape.width = Math.round(w * dpr); tape.height = Math.round(h * dpr); }
+  pen.setTransform(dpr, 0, 0, dpr, 0, 0); pen.clearRect(0, 0, w, h);
+  const middle = w / 2, x = n => middle + (n - at) / perPixel, top = 34, tall = h - 72, foot = top + tall, big = tall / 138;    // everything on the tape is drawn to its height
+  const start = x(0) - 26, end = x(dial.limit) + 10;
+
+  // the tape: full gold for what you draw, pale for what's left
+  pen.save(); pen.beginPath(); pen.roundRect(start, top, end - start, tall, [12, 0, 0, 12]); pen.clip();
+  pen.fillStyle = '#ffeab0'; pen.fillRect(0, top, w, tall);
+  pen.fillStyle = '#ffb627'; pen.fillRect(0, top, middle, tall);
+  pen.restore();
+  pen.fillStyle = '#0d1e35'; pen.beginPath(); pen.roundRect(end - 2, top - 6, 9, tall + 22, 3); pen.fill();     // the hook on the end is the limit
+
+  pen.textAlign = 'center'; pen.textBaseline = 'alphabetic';
+  const first = Math.max(0, Math.ceil((at - middle * perPixel) / dial.mark) - 3), final = Math.min(Math.floor(dial.limit / dial.mark), Math.floor((at + middle * perPixel) / dial.mark) + 3);
+  for (let i = first; i <= final; i++) {
+    const px = x(i * dial.mark), near = Math.max(0, 1 - Math.abs(px - middle) / 24);
+    const long = (i % 10 === 0 ? 44 : i % 5 === 0 ? 30 : 17) * big * (1 + near * .5);
+    pen.fillStyle = near ? `color-mix(in srgb, #2f4fd6 ${Math.round(near * 100)}%, #0d1e35)` : '#0d1e35';
+    pen.fillRect(px - (i % 5 ? .75 : 1.25), top, i % 5 ? 1.5 : 2.5, long);
+    if (i % 10 === 0 && end - px > 40) { pen.font = `600 ${Math.round(21 * big)}px Outfit, system-ui`; pen.fillStyle = '#0d1e35'; pen.fillText(i ? short(i * dial.mark) : '$0', px, foot - 26 * big); }
+  }
+  pen.fillStyle = '#0d1e35'; pen.textAlign = 'left'; pen.font = '700 22px Outfit, system-ui'; pen.fillText(dial.limitName, end + 24, top + 62);
+  pen.font = '500 22px Outfit, system-ui'; pen.fillText(dollars(dial.limit), end + 24, top + 90);
+
+  // the needle never moves
+  const focused = tape.matches(':focus-visible');
+  pen.fillStyle = '#2f4fd6';
+  pen.beginPath(); pen.roundRect(middle - 2, 10, 4, top - 10 + 66 * big, 2); pen.fill();
+  pen.beginPath(); pen.arc(middle, 14, focused ? 13 : 9, 0, 7); pen.fill();
+  if (focused) { pen.fillStyle = '#fff'; pen.beginPath(); pen.arc(middle, 14, 6, 0, 7); pen.fill(); }
+}
+const short = n => n >= 1e6 ? '$' + +(n / 1e6).toFixed(2) + 'm' : '$' + n / 1000 + 'k';
+
+setTimeout(getSound, 400);                     // made early and silent: opening sound on the first touch drops frames
+tape.setAttribute('aria-valuemax', dial.limit);
+setAmount(at); paint();
+document.fonts.load('600 22px Outfit').then(paint);
+new ResizeObserver(paint).observe(tape);
+</script>
+</html>

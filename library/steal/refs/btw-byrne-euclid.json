@@ -1,0 +1,105 @@
+{
+ "id": "btw-byrne-euclid",
+ "name": "Byrne's Euclid, where the coloured shape replaces the word",
+ "url": "https://archive.org/details/firstsixbooksofe00byrn",
+ "made_by": "Oliver Byrne, printed by Charles Whittingham at the Chiswick Press, published by William Pickering, 1847",
+ "kinds": [
+  "explainer",
+  "report",
+  "guide",
+  "article"
+ ],
+ "audiences": [
+  "learner",
+  "brand-founder",
+  "team"
+ ],
+ "gives": [
+  "idea",
+  "colour",
+  "type",
+  "data"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "There is no line AB to hunt for. The sentence holds a small red line, and the red line is in the drawing beside it. You read a proof the way you follow a finger.",
+ "steal": [
+  {
+   "move": "Put the thing itself in the sentence",
+   "how": "Where the text would name a part, a small copy is set inline: same colour, same angle, same line style, about 145px wide and 10px thick next to text with a 20px x-height on the 1448px page. Solid and dashed lines are different parts"
+  },
+  {
+   "move": "Three colours and black, flat, for identity only",
+   "how": "Red #e0582d, blue #073456, yellow #d69d1b, black #010301 on paper. No tints, no outlines on filled shapes, and no colour ever means good or bad"
+  },
+  {
+   "move": "Big figure first, then small steps down the page",
+   "how": "The full figure is 38% of the page wide, top left, beside the claim. Below, each step is one centred line: shape, equals sign, shape, with 60 to 80px between lines"
+  },
+  {
+   "move": "End on the answer in the same parts",
+   "how": "The last page is 5 lines of shapes, each about 100px tall on a 1900px page, and ends with black square plus red square equals yellow strip plus blue block"
+  }
+ ],
+ "better": "Explain a fee or a price like this: a stacked figure of a customer's month, then sentences where 'your off-peak bookings' is the actual green block at text height. On screen, touching the block in the sentence lights the same block in the figure and the reverse, 120ms, which paper could not do. It can replace most labels in an explainer.",
+ "avoid": "Not the ornamental capital or the old paper. Give each inline shape a text alternative, and vary shape or dash as well as colour. It fails past about five parts.",
+ "basis": "Seen page by page (45 pages) and measured on the archive scan; colours are sampled from aged paper. Tufte gives it pages 84 to 87 of Envisioning Information, and Ruari McLean called it one of the oddest and most beautiful books of the century (both read in library notes, not from the books).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 82,
+  "score_why": "Putting the coloured shape itself in the sentence is the best single idea on the shelf for replacing labels, and the pages are still striking; the aged paper and the need for few parts hold it under the interactive pieces.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "A sentence with a green block in it reads faster than a sentence that names a green block."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "A founder who dislikes finance words can see that two shapes together equal a third, with no term to learn."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "The five-line ending of shapes and equals signs is a neat way to show colleagues how a figure is made up."
+   }
+  ],
+  "use_when": "You need to explain where a number comes from and every attempt fills up with labels, legends and arrows.",
+  "not_for": "Anything with more than about five parts, or a reader using a screen reader without alternatives, because the shapes carry all the meaning.",
+  "recreate": [
+   {
+    "asset": "Inline shapes in running text: a small bar, block or line set where the noun would go, matching the figure beside it",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Inline SVG at 1.1em tall with a baseline nudge of about -0.15em, flat fill, no outline, same colour and proportions as in the figure. Give each a text alternative and a different dash or shape as well as colour.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Picture equation: block plus block equals block, each about 100px tall, ending on the answer",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Centre each line, 60 to 80px between lines, plain type only for =, and and less. Draw the blocks to one scale so the areas really add up.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Touch a shape in the sentence and its twin in the figure lights up, and the reverse",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Shared data attribute on both, hover or focus drops the others to 35% in 120ms, and a tap holds it on phones.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Three flat inks and black used only to say which is which",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Red #e0582d, deep blue #073456, yellow #d69d1b and near black #010301. On white, shift to your own blue, red and yellow, with no tints and no outlines.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "id": "btw-playfair-balance",
+ "name": "Playfair's trade chart, the gap is the subject",
+ "url": "https://commons.wikimedia.org/wiki/File:Playfair_TimeSeries-2.png",
+ "made_by": "William Playfair, engraved by Neele, 1786",
+ "kinds": [
+  "chart",
+  "report",
+  "money",
+  "analytics"
+ ],
+ "audiences": [
+  "brand-founder",
+  "investor",
+  "learner"
+ ],
+ "gives": [
+  "data",
+  "idea",
+  "type",
+  "colour"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Two lines, but what you look at is the space between them. It is pink while money is going out and turns sand when more is coming in, and the words Balance Against and Balance in Favour are lying in the space itself.",
+ "steal": [
+  {
+   "move": "Shade the difference and let it change colour when it flips",
+   "how": "Pale pink #f7dad7 where imports lead, sand #e7d9b6 where exports lead, changing exactly at the crossing in 1755. Fills are pale, the two lines are strong: 7px of crimson and 7px of yellow on the 1800px plate"
+  },
+  {
+   "move": "Write the conclusion inside the area",
+   "how": "BALANCE in FAVOUR of ENGLAND in shaded italic capitals about 34px tall, five times the axis figures' weight on the page. BALANCE AGAINST bends to follow the shape it sits in"
+  },
+  {
+   "move": "Name the line on the line",
+   "how": "Exports, Imports, Line of Exports in 24px roman set along the curve, twice each, once at either end. No key anywhere"
+  },
+  {
+   "move": "Scale on the side where now is",
+   "how": "Figures run up the right edge, next to 1780. One round number, 100,000, gets a triple rule across the full width; every other gridline is a hairline"
+  }
+ ],
+ "better": "This is a small business's cash picture: money in and money out, shaded where it runs short, with the words 'about $18,000 short, 3 to 21 March' sitting in the gap. A fix, such as a deposit taken early, then visibly fills that gap. Make it live: drag the amount and watch the pink close.",
+ "avoid": "Do not shade both sides strongly, the fills are background. Skip curved lettering on a phone, straight text in the widest part does the same work.",
+ "basis": "Seen and measured on the plate. The colours come from the Wikimedia restoration and not an original print. A European Commission guide on accessible charts uses this same plate and describes the switch in 1755 (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 90,
+  "score_why": "A 240 year old chart that shows a cash gap perfectly, though the old lettering needs redrawing before reuse.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Money out above money in makes a pink shape they can point at, with the shortfall written inside it."
+   },
+   {
+    "who": "investor",
+    "fit": 4,
+    "because": "One picture shows why a brand that is growing still runs short before the retailer pays."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "The words sit in the shape they describe, so the chart explains itself without a key."
+   }
+  ],
+  "use_when": "Two lines matter less than the space between them: cash in against cash out, forecast against actual, limit against drawn.",
+  "not_for": "Comparing more than two things: a third line makes several gaps and the shading stops meaning one thing.",
+  "recreate": [
+   {
+    "asset": "Two-line chart whose gap is shaded and changes colour at the crossing",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Find each crossing by interpolation, split the area there and fill pale: #f7dad7 where money out leads, a soft green where money in leads. Lines 2.5px and strong. Fill at full opacity in a pale tint, not a see-through strong colour, so gridlines stay clean.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "The verdict lettered inside the shaded area",
+    "made_with": "type",
+    "effort": "hours",
+    "how": "Find the widest stretch of each gap, set about 20px medium text there such as 'about $18,000 short, 3 to 21 March', and move it above the shape with a short leader if the gap is under 40px tall. Straight text, no curves.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Added amount that visibly closes the gap",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "As the amount changes, lift the money-in line from the arrival date and redraw the shaded path each frame. Any later payments must drop it again, or the picture lies.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Line names written along the line, twice",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "SVG textPath offset 6px from the stroke, once near each end, in the line's own colour at 13px. Drop the key altogether.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

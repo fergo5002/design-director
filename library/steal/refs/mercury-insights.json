@@ -1,0 +1,89 @@
+{
+ "id": "mercury-insights",
+ "name": "Mercury Insights, dragging a window along the year (live demo)",
+ "url": "https://demo.mercury.com/insights",
+ "made_by": "Mercury product design",
+ "kinds": [
+  "money",
+  "analytics",
+  "chart",
+  "date"
+ ],
+ "audiences": [
+  "operator",
+  "brand-founder"
+ ],
+ "gives": [
+  "interaction",
+  "data",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The date range is a window you hold on a ruler of months, so you see how much of the year you are looking at and can pull either edge. Net, in and out then stand in one line above the chart in the order you would do the sum.",
+ "steal": [
+  {
+   "move": "The date picker is a ruler",
+   "how": "full-width strip 48px high, 16 month labels at about 76px each, 13px labels, year printed above January, 1px baseline with small ticks. The chosen span is a box in pale blue with a 1px #5266eb border, 4px radius, a small white grip on each side, and a blue tag at its top left with white 12px text \"Sep 14 - Dec 23\". A red hairline marks today",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The sum is the headline",
+   "how": "3 figures on one line: Net cashflow large in weight 480 at about 36px, then Money in and Money out at 24px. Labels 15px #535461 with a dotted underline that opens the definition",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "In and out share one zero line",
+   "how": "for each month money in rises from zero in a blue wash and money out falls in a grey wash, each closed by a 2px cap line; the net is a line through them that is blue above zero and rose below. Gridlines are rows of dots, 1 axis on the left only",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Make the ruler carry the story: draw daily sales as a faint skyline inside it and mark each large payment in and out, so the reader aims at the event they want. Snap to months and seasons with a keyboard step.",
+ "avoid": "The column of generated paragraphs on the left. It is the wordy part, and in the demo its figures do not agree with the headline beside it. One line per chart is enough.",
+ "basis": "Seen and measured in the public demo on 2026-12-23. Read: Mercury chose this screen as the subject of its Insights campaign. I did not drag the window; the grips are visible at both edges.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 65,
+  "score_why": "Holding a window on a ruler of months beats any date menu; two charts' worth of generated paragraphs, with numbers that disagree with the headline, hold it at the middle.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Drags the window to a season and sees net, in and out change on one line above the chart."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Reads the sum in the order they'd do it: net, money in, money out."
+   }
+  ],
+  "use_when": "A chart needs a date range and people should see how much of the year they're looking at.",
+  "not_for": "A founder glancing on a phone: sixteen months of ruler at 76px each won't fit a thumb's width.",
+  "recreate": [
+   {
+    "asset": "Date range as a window on a month ruler",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "48px strip, 76px a month, year above January, pale blue window with a 1px border, 4px radius, white grips and a dated tag at its top left, red hairline for today. Drag the middle to move, the grips to resize, arrow keys to step, snap to months. Draw daily sales faintly inside.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "In and out sharing one zero line",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Money in rises and money out falls from one baseline as pale washes closed by a 2px cap line, net as a line that changes colour as it crosses zero, dotted gridlines and one axis.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Net, in and out as a one-line headline",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Net at 36px, the other two at 24px, 15px labels above with a dotted underline that opens the definition.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

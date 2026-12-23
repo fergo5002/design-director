@@ -1,0 +1,73 @@
+{
+ "id": "filepond-drop",
+ "name": "FilePond 5: the file turns into its own progress row",
+ "url": "https://filepond.com/",
+ "made_by": "Rik Schennink, PQINA",
+ "kinds": [
+  "upload",
+  "field",
+  "list-row"
+ ],
+ "audiences": [
+  "developer",
+  "business-buyer"
+ ],
+ "gives": [
+  "interaction",
+  "structure",
+  "colour",
+  "imagery"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "The demo uploader floats under the water line of a painted pond, already working, with a file in it. The drop area stays small and stays put, and each file becomes one solid dark bar inside it that carries name, size and the way out, so there is no second list to look at.",
+ "steal": [
+  {
+   "move": "Drop area small, file bar solid",
+   "how": "White panel 352px wide, 20px radius, 16px side padding, 'Drop files here, or browse' at 14px with only browse underlined, no dashes and no cloud icon; the file is a 320 by 40px bar in #5a646d, 12px radius, inside the same panel, which grows down as files arrive",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "All controls live in the bar",
+   "how": "Remove is a 24px square at the left end, name in white about 12px, size under it at about 9px in 60% white; upload state goes at the right end. Weight and colour of the row change with state, position never does",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The page shows the thing in its own world",
+   "how": "Name is pond, so the picture is a painted pond in 3 tints (#c6f6fc, #38d8dc, #ffe48d) with the water line crossing the page at 60% of the first screen and the live uploader under it. No screenshot anywhere",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "A document-checking tool needs a richer row at the same position: name, then what was read from it ('March to May, 3 files'), then done. Make it 56px high with 14px text, let the bar fill left to right while it uploads, settle to white with a green tick when read, and turn it amber with the reason in the bar when a page is missing.",
+ "avoid": "9px size text is too small to read. Dark bar on white is heavy when there are 12 files, so go light once a file is finished.",
+ "basis": "Seen live 2026-12-23; panel sizes read off the picture, radii and tints measured. Read: the author built one central animation loop to drive the whole interface (ITNext write-up), and Transloadit, who make the rival Uppy, publish a comparison calling it the most visually polished upload library.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 32,
+  "score_why": "The file becoming its own progress bar in place is useful, but the painted pond, 9px sizes and 'every stack' pitch are for engineers, and Squoosh asks for a file better.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "Sees the uploader working, with the install line beside it, before reading any docs."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 2,
+    "because": "The live demo on the first screen shows the thing exists, though not why to pay for it."
+   }
+  ],
+  "use_when": "Several files arrive at once and each needs its own state without a second list.",
+  "not_for": "Founders handing over bank statements: dark bars with tiny sizes look like an error log.",
+  "recreate": [
+   {
+    "asset": "File row that is its own progress bar",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "56px row, 12px radius, name at 14px and what was read under it at 13px. Fill runs left to right behind the text as it uploads, settles to white with a green tick, or turns amber with the missing page named. Position never changes.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

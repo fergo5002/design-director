@@ -1,0 +1,112 @@
+{
+ "id": "stripe-annual-letter",
+ "name": "Stripe's 2025 annual letter: a letter where every chart title is the finding",
+ "url": "https://stripe.com/annual-updates/2025",
+ "made_by": "Stripe",
+ "kinds": [
+  "memo",
+  "report",
+  "one-pager"
+ ],
+ "audiences": [
+  "investor",
+  "partner",
+  "operator"
+ ],
+ "gives": [
+  "structure",
+  "data",
+  "type",
+  "copy"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "It opens as a real letter: logo, date, a hole of white, Dear Stripe community. By page 2 you can read only the chart titles and still have the argument, because most are sentences with their number in them. One violet marks the highlighted series and everything else on the chart is slate.",
+ "steal": [
+  {
+   "move": "The chart title is the claim, the subtitle is the unit",
+   "how": "Title in ink about 13 to 14pt regular, \"US business loans under $1M are down 5% since 2010\"; under it about 7.5pt grey, \"Constant 2017$, Index: 2010 Q2 = 100\"; source about 7.5pt outside and below the panel. Never \"Loan volume by size\""
+  },
+  {
+   "move": "One violet, one slate, one orange event",
+   "how": "Highlighted line or bar (not always the title's subject: on page 7 the title is about loans under $1M and violet marks $1M and over) in violet #543afa at about 1.5pt, comparison in slate #97a2b3 at about 1pt, gridlines pale grey. A single dashed orange vertical carries a filled orange flag naming the event. In a 57-bar chart only the last bar is violet and only it has a value over it"
+  },
+  {
+   "move": "Lines are named by small flags at their ends",
+   "how": "Filled tag about 11pt high, radius 2pt, white text about 7.5pt, 3pt pointer down to the last point, in the line's own colour. No legend anywhere in the document"
+  },
+  {
+   "move": "Chart panel barely off white",
+   "how": "Panel fill #f7fbfe with radius about 3pt and 18pt padding, no border and no shadow, full text width (about 538 of 612pt) or two side by side with a 22pt gap"
+  },
+  {
+   "move": "A table of stages set as a hanging column",
+   "how": "Bold label in a column about 70pt wide, text in the remaining 450pt, one grey hairline between stages, and a quoted example in italic on the same #f7fbfe panel. It replaces a five-row table"
+  },
+  {
+   "move": "Letter furniture earns the voice",
+   "how": "Logo left and date right on one line, then about 100pt of white before the salutation; body on a 16pt line pitch with a 16pt gap between paragraphs; signed \"Until next year, Patrick and John\""
+  }
+ ],
+ "better": "A report for a client or partner can be 2 pages, not 13: the letter opening, then one figure a page at full width using real numbers in a strong accent against slate, and a hover on the web version that reads out the value under the pointer. Every chart title has to pass the test of being read alone.",
+ "avoid": "The middle pages (4, 5, 12) are full text pages with no figure and go grey. Do not copy the 13-page length or the violet, which says Stripe.",
+ "basis": "Seen: the PDF rendered page by page, colours sampled from the render, positions read from the PDF text boxes; type sizes are estimates because the fonts are outlined. Shown by: the argument survives when only the 6 chart titles are read; and Stripe has published a letter in this shape every year since 2021, so the form has held.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 80,
+  "score_why": "Chart titles that state the finding and flags in place of legends would fix most dull grey charts at once; full pages of text in the middle and slate comparison lines stop it scoring higher.",
+  "for": [
+   {
+    "who": "investor",
+    "fit": 5,
+    "because": "The reader can flick through and read only titles such as US business loans under $1M are down 5% since 2010, and have the argument."
+   },
+   {
+    "who": "partner",
+    "fit": 4,
+    "because": "Each panel gives its unit under the title and its source below the box, so a funder can check it."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "The end-of-line flags name each series where the eye already is, which suits an analyst reading many charts."
+   }
+  ],
+  "use_when": "You have charts to put in a deck, letter or memo and want each one to make a point by itself.",
+  "not_for": "A founder opening their app on a phone, because the letter is 13 pages of 9pt text and national statistics.",
+  "recreate": [
+   {
+    "asset": "Chart panel kit: finding as the title, unit as the subtitle, source outside the box",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Panel #f7fbfe, 4px radius, 24px padding, no border. Title 18px regular in ink, subtitle 12px grey, source 12px below the panel, gridlines pale grey at 1px. Refuse to render if the title has no verb.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Little flags at the ends of lines in place of a legend",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "White 12px text on a filled tag in the line's colour, 3px radius, a 5px pointer down to the last point. Nudge apart when two ends are within 20px.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Long bar history with only the latest bar in colour and only it labelled",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "All bars in a calm mid tone, the last in your accent colour with its value above. Consider a pale blue for the past, since slate can read as plain grey.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Dashed event line with a filled flag that names what happened",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "1px dashed vertical in orange at the date, flag at the top with white 12px text, one an axis. Good for the day a launch happened or a source was connected.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "id": "attio-table",
+ "name": "Attio table view, sorting, filters and column sums",
+ "url": "https://attio.com/help/reference/managing-your-data/views/create-and-manage-table-views",
+ "made_by": "Attio",
+ "kinds": [
+  "table",
+  "data-table",
+  "filter",
+  "list-row",
+  "menu"
+ ],
+ "audiences": [
+  "operator",
+  "team"
+ ],
+ "gives": [
+  "structure",
+  "density",
+  "colour",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The current order is written out as words on a button (Sorted by Created at), so you never wonder why the list looks this way. Each column tells you what kind of thing it holds from the small mark in its header, and people look like people.",
+ "steal": [
+  {
+   "move": "Column type shown by a small glyph in the header",
+   "how": "Header 39px high (2x picture halved), 14px weight 500 in near black, a 13px line glyph before the label: person, calendar, select, stage. Rows 36px, 1px rules both ways in about #eeeff1, columns 180px and the name column 246px.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Two kinds of value, two treatments",
+   "how": "Movement through stages is an 8px dot plus plain text. Categories are 22px pills with about 8px corners: pale fill, 1px slightly darker edge, text in the dark version of the same hue (fills such as #e7eefe, #e2f6fe, #f6fbd0). A column uses one treatment, never both.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Sort and filter are sentences on the bar",
+   "how": "A 28px button reads \"Sorted by\" in grey and \"Created at\" in black, with +1 when there are more. Filter sits beside it with a dashed outline until one is set. Opening sort shows draggable lines: field, direction, remove."
+  },
+  {
+   "move": "Every column can answer at its foot",
+   "how": "A sticky footer the height of a row: \"38 count\" under the names and a faint \"+ Add calculation\" under each other column. The menu is Count empty, Count filled, Percent empty, Percent filled, Sum, Average, Min, Max."
+  },
+  {
+   "move": "Filter groups as nested boxes",
+   "how": "Each condition is a line of three separate 29px white buttons 7px apart (field with glyph, \"is not\", value with its own dot or pill). A group sits in a pale box with its own Add filter, and one And/Or switch at the left joins the 2 boxes. The button that opens it carries the count: Advanced filter 4."
+  },
+  {
+   "move": "Choose columns in a list you can drag",
+   "how": "View settings opens a list about 270px wide, 9 columns at one 33px line each, with a drag grip at the left and three dots at the right, \"Add column\" at the foot. It reaches through linked records, written \"Person > Last ... > When\"."
+  }
+ ],
+ "better": "In any data table show the footer sum by default on money columns, and colour a pill only when the category changes what the user does. Fill the logo slot with the company's own mark or product shot instead of a generated pattern.",
+ "avoid": "Three pill columns side by side in seven hues, as in their own recruiting picture: nothing leads. Stage colours that carry no meaning (New and Screening are both red). Showing \"+ Add calculation\" under every column at rest is noise; show it on hover.",
+ "basis": "Seen in five product pictures from Attio's help centre (2x pictures, sizes halved, colours sampled); hover and selection not seen. Attio document the column calculations and view settings as core parts of the table, and the header glyph, dot and pill system repeats in their homepage product shots, seen separately.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 67,
+  "score_why": "Its sort written as words and its column footers are worth taking whole, and it is tidy; three columns of pastel pills in seven colours make it the usual CRM, not something to show a friend.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "The bar says 'Sorted by Created at', and each header's small mark says person, stage or date."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "Nested And and Or boxes let someone who does not write queries build 'not Won and not Lost'."
+   }
+  ],
+  "use_when": "People will build their own views of a list of deals or brands and need to see why it is in this order.",
+  "not_for": "Anyone with one decision to make: nothing in this recruiting list is louder than anything else.",
+  "recreate": [
+   {
+    "asset": "Sort button that reads as a sentence",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "28px outlined button, 'Sorted by' in grey, the field in black, '+1' when there are more. Opens draggable lines of field, direction, remove. The Filter button keeps a dashed outline until a filter is set.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Footer sum on a column",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Sticky row the height of the others. Money columns show their total by default; the rest show '+ Add calculation' on hover only. Menu: count, percent filled, sum, average, min, max, always over the filtered rows.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Filter groups as nested boxes",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Each condition is three white 29px buttons: field with its mark, 'is not', value with its own dot. Groups sit in pale boxes, one And/Or switch at the left joins them, the opening button carries the count.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Header marks for column types",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "A set of 13px line icons before 14px labels: person, date, stage, money, link, brand. 1.25px strokes, near black.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

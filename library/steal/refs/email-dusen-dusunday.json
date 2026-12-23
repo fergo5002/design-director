@@ -1,0 +1,75 @@
+{
+ "id": "email-dusen-dusunday",
+ "name": "Dusen Dusen, Dusen Dusunday newsletter",
+ "url": "https://reallygoodemails.com/emails/dusen-dusen-dusunday-newsletter",
+ "made_by": "Dusen Dusen (Ellen Van Dusen)",
+ "kinds": [
+  "email"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "idea",
+  "colour",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A textile brand sends a Sunday letter about apples, so the masthead is an apple. Red on green fills the first screen, the newsletter's name bends round the fruit, and only then do you meet a link or a product.",
+ "steal": [
+  {
+   "move": "The issue is about one thing, and that thing is the masthead",
+   "how": "Subject is the apple. A flat drawn apple about 535px wide in a 680px mail, issue title inside it in rounded capitals about 80px tall in tan, 2 lines. The next issue swaps the object, not the layout"
+  },
+  {
+   "move": "Name set on the contour of the object",
+   "how": "\"DUSEN DUSUNDAY\" in black rounded capitals about 45px tall, each letter turned to follow the shoulder of the apple, so title and drawing are 1 shape"
+  },
+  {
+   "move": "Two flat complementary colours do the work",
+   "how": "Ground #a0cb9b, apple #c32830, a red frame about 10px thick round the story section. Text stays black. Stories alternate picture left and picture right in 2 columns"
+  }
+ ],
+ "better": "A monthly letter to customers built on one product from the shelf (this month, the tin), drawn or photographed at this size, with three things worth knowing about how to use it.",
+ "avoid": "The body copy is centred system type and the story layout falls apart lower down. Left align it and cut to three stories.",
+ "basis": "1. Seen: in the sheet of 47 mails this is the one that needs no logo to be recognised. 2. The object is the subject of every story below it, so the picture is doing editorial work, checked in full.jpg. Sizes are read off the 680px-wide archive picture, so treat them as within a few pixels.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 62,
+  "score_why": "The apple masthead is worth stealing whole. Scroll past it and the layout drops into centred system type with uneven pictures.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Opens a Sunday letter and meets one big apple, not a shop."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Would read a letter about their own shelf's favourite tin before one about a sale."
+   }
+  ],
+  "use_when": "A newsletter needs a front that changes every issue without a new layout.",
+  "not_for": "A mail with an account number or a deadline. The name bends round a fruit and the first fact is 850px down.",
+  "recreate": [
+   {
+    "asset": "A masthead drawn as this issue's one object, with the title inside",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "680px mail. Flat object 535px wide in one strong colour on its opposite, such as #c32830 on #a0cb9b. Issue title inside in rounded capitals 80px tall, 2 lines. Soft blurred shadow under it.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A name set along the shoulder of a shape",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "textPath on the object's own top curve, offset 12px out, 45px heavy rounded capitals. Let the stalk or lid cut between two words. Export as a picture with alt text for mail.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

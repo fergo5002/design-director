@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your sales, added up</title>
+<style>
+@font-face { font-family: Outfit; src: url(Outfit.woff2) format("woff2"); font-weight: 100 900; }
+:root { --navy: #0d1e35; --blue: #2f4fd6; --gold: #ffb627; --green: #1baf7a; --red: #d03b3b; --edge: clamp(20px, 6vw, 96px); }
+* { box-sizing: border-box; margin: 0; }
+body { background: #fff; color: var(--navy); font: 500 18px/1.3 Outfit, system-ui, sans-serif; }
+
+.counted { min-height: 100dvh; display: grid; grid-template: 1fr auto / minmax(0, 1fr); overflow: hidden; container-type: inline-size; }
+.rows { align-self: center; padding: clamp(16px, 3vh, 32px) var(--edge) clamp(56px, 9vh, 80px); list-style: none; }
+.row { --lift: 0px; display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); width: 100%; min-height: clamp(76px, 12.5vh, 116px); padding: 0; border: 0; background: none; color: inherit; font: 600 clamp(22px, 3.2vw, 46px)/1.1 Outfit, system-ui, sans-serif; letter-spacing: -.01em; text-align: left; cursor: pointer; }
+.row:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 20px; }
+.disc { flex: none; width: clamp(48px, 5.4vw, 80px); aspect-ratio: 1; padding: clamp(12px, 1.35vw, 20px); border-radius: 50%; background: var(--c); color: #fff; }
+.disc svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.name { flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; padding-block: .1em; }
+.amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.switch { flex: none; position: relative; width: 56px; height: 34px; border-radius: 17px; background: var(--green); transition: background .2s; }
+.switch::after { content: ""; position: absolute; top: 4px; left: 26px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: left .2s cubic-bezier(.2, .8, .2, 1); }
+.row[aria-checked=false] .switch { background: #7f9bbd; } .row[aria-checked=false] .switch::after { left: 4px; }
+.row[aria-checked=false] .amount { font-size: .62em; font-weight: 500; }
+.row[aria-checked=false] .disc { background: #fff; color: var(--c); box-shadow: inset 0 0 0 3px var(--c); }
+.row.minus .amount { color: var(--red); }
+/* before its turn a row waits a little back; it comes forward when it is counted */
+.waiting .row:not(.in):not([aria-checked=false]) { opacity: .38; }
+.row { transition: opacity .15s; }
+
+.block { position: relative; padding: clamp(28px, 5vh, 52px) var(--edge) clamp(20px, 3.4vh, 32px); background: var(--blue); color: #fff; cursor: pointer; }
+.edge { position: absolute; left: 0; top: 0; height: 14px; width: 100%; display: flex; background: #084a92; }
+.edge i { flex: none; width: 0; background: var(--c); transition: width .22s cubic-bezier(.2, .8, .2, 1); }
+.total { display: block; width: max-content; transform-origin: 0 70%; font-size: min(230px, 30vh, calc((100cqi - 2 * var(--edge)) / var(--length) / .625)); font-weight: 700; line-height: .95; letter-spacing: .012em; font-variant-numeric: tabular-nums; }
+.chip { position: absolute; z-index: 1; bottom: calc(100% + 10px); padding: 8px 18px; border-radius: 26px; background: var(--c); color: #fff; font: 700 clamp(22px, 2.4vw, 34px)/1.1 Outfit, system-ui, sans-serif; font-variant-numeric: tabular-nums; pointer-events: none; }
+.chip::before { content: attr(data-says); }      /* for the eye only: the total is what gets read out */
+.under { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin-top: clamp(10px, 2vh, 20px); min-height: 48px; }
+.under p { flex: 1 1 auto; font-size: clamp(20px, 2vw, 28px); font-weight: 600; transition: opacity .3s; }
+.waiting .under p { opacity: 0; }
+.under button { height: 48px; padding: 0; border: 0; background: none; color: #fff; font: 600 18px Outfit, system-ui, sans-serif; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
+.under button:hover { color: var(--gold); }
+.under button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+.said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 700px) { .rows { align-self: stretch; display: flex; flex-direction: column; justify-content: space-evenly; } .under p { flex-basis: 100%; } .row { display: grid; grid-template: auto auto / auto 1fr auto; gap: 2px 18px; min-height: 104px; align-content: center; }
+  .disc { grid-row: 1 / 3; width: 76px; padding: 19px; } .switch { grid-area: 1 / 3 / 3 / 4; } .name { grid-area: 1 / 2; font-size: 22px; -webkit-line-clamp: 1; overflow-wrap: normal; word-break: break-all; padding: 0; } .amount { grid-area: 2 / 2; font-size: 36px; font-weight: 700; } .row[aria-checked=false] .amount { font-size: 20px; line-height: 33px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main class="counted" id="counted">
+  <ul class="rows" id="rows"></ul>
+  <section class="block" id="block">
+    <div class="edge" id="edge" aria-hidden="true"></div>
+    <output class="total" id="total" aria-live="off"></output>
+    <div class="under"><p id="what"></p><button id="again">Count again</button><button id="sound" aria-pressed="false">Sound on</button></div>
+    <div class="said" id="said" role="status"></div>
+  </section>
+</main>
+
+<script>
+const example = {
+  rows: [      // any number of rows; an amount below zero takes away
+    { name: 'Shopify', amount: 99800, colour: '#0c8a5c', icon: 'bag' },
+    { name: 'Amazon', amount: 41300, colour: '#d9580d', icon: 'parcel' },
+    { name: 'Faire', amount: 31000, colour: '#7a4bd0', icon: 'shop' },
+  ],
+  under: 'in sales every month', off: 'Not connected', none: 'Connect a store to see your sales',
+  once: 'counted-total',          // remembers that this person has seen the count; '' plays it every time
+  first: 450, last: 250,          // ms between steps, quicker towards the end
+};
+const icons = {
+  bag: '<path d="M5 8h14l1 13H4zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/>',
+  parcel: '<path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9zM3.5 7.5L12 12l8.5-4.5M12 12v9"/>',
+  shop: '<path d="M4 4h16l1.5 6a3.2 3.2 0 0 1-6.3 0 3.2 3.2 0 0 1-6.4 0 3.2 3.2 0 0 1-6.3 0zM4.5 13v8h15v-8"/>',
+};
+
+const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)');
+const money = n => (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US');
+let shown = 0, timer = 0, queue = null, audio = null;
+
+function build(rows) {
+  $('rows').innerHTML = rows.map((r, i) => `<li><button class="row in ${r.amount < 0 ? 'minus' : ''}" role="switch" aria-checked="true" data-i="${i}" style="--c:${r.colour}">
+    <span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[r.icon] || icons.shop}</svg></span><span class="name"></span><span class="amount"></span><span class="switch"></span></button></li>`).join('');
+  $('edge').innerHTML = rows.map(r => `<i style="--c:${r.amount < 0 ? 'transparent' : r.colour}"></i>`).join('');
+  [...$('rows').querySelectorAll('.row')].forEach((el, i) => { el.querySelector('.name').textContent = rows[i].name; rows[i].el = el; rows[i].on = true; });
+  const most = rows.reduce((s, r) => s + Math.max(0, r.amount), 0);      // the largest it can read sets the type size, so it never spills or jumps
+  $('total').style.setProperty('--length', Math.max(5, money(most).length));
+}
+const label = r => r.el.querySelector('.amount').textContent = r.on ? money(r.amount) : example.off;
+const sum = () => example.rows.reduce((s, r) => s + (r.on ? r.amount : 0), 0);
+
+// the cause and the effect in one frame: the row lifts, its chip appears, the total is hit
+function hit(r, sign, step) {
+  const amount = r.amount * sign, down = amount < 0; shown += amount;
+  $('total').textContent = money(shown); r.el.classList.toggle('in', sign > 0);
+  fill(r); pluck(sign > 0 ? step : step - 3);
+  if (still.matches) return;
+  r.el.animate([{ translate: '0 0' }, { translate: `0 ${down ? 4 : -4}px`, offset: .3 }, { translate: '0 0' }], { duration: 260, easing: 'ease-out' });
+  r.el.querySelector('.disc').animate([{ scale: 1 }, { scale: down ? .88 : 1.12, offset: .3 }, { scale: 1 }], { duration: 260, easing: 'ease-out' });
+  const big = down ? .96 : 1.08, small = down ? 1.02 : .97;
+  $('total').animate([{ scale: big }, { scale: big, offset: .19 }, { scale: small, offset: .2 }, { scale: small, offset: .4 }, { scale: 1 }], { duration: 180 });
+  if (down) $('block').animate([{ translate: '0 0' }, { translate: '0 4px', offset: .35 }, { translate: '0 0' }], { duration: 220 });
+  const chip = document.createElement('span'); chip.className = 'chip'; chip.ariaHidden = 'true'; chip.dataset.says = (down ? '−$' : '+$') + Math.abs(amount).toLocaleString('en-US');
+  chip.style.setProperty('--c', down ? 'var(--red)' : r.colour); 
+  document.querySelectorAll('.chip').forEach(old => old.remove()); $('block').append(chip);
+  const widths = example.rows.map(x => x === r || (x.on && x.el.classList.contains('in')) ? Math.max(0, x.amount) : 0), i = example.rows.indexOf(r), page = $('block').clientWidth;      // it pops out over its own piece of the bar
+  const middle = (widths.slice(0, i).reduce((a, b) => a + b, 0) + widths[i] / 2) / full() * page, half = chip.offsetWidth / 2;
+  chip.style.left = Math.min(page - 2 * half - 20, Math.max(20, middle - half)) + 'px';
+  chip.animate(down ? [{ translate: '0 -34px', scale: .9, opacity: 0 }, { translate: '0 0', scale: 1, opacity: 1, offset: .2 }, { translate: '0 0', scale: 1, opacity: 1, offset: .75 }, { translate: '0 60px', scale: 0, opacity: 1 }]
+    : [{ translate: '0 26px', scale: .7 }, { translate: '0 -5px', scale: 1.05, offset: .14 }, { translate: '0 0', scale: 1, offset: .24 }, { translate: '0 0', scale: 1, offset: .75 }, { translate: '0 34px', scale: 0 }],      // up it pops, then down into the bar
+    { duration: 800, easing: 'ease-out' }).onfinish = () => chip.remove();
+}
+const full = () => example.rows.reduce((s, r) => s + Math.max(0, r.amount), 0) || 1;
+function fill(only) {      // the bar along the top is all your sales; what's missing stays dark
+  example.rows.forEach((r, i) => { if (!only || r === only) $('edge').children[i].style.width = r.on && r.el.classList.contains('in') ? Math.max(0, r.amount) / full() * 100 + '%' : 0; });
+}
+function finish() {
+  clearTimeout(timer); queue = null; shown = sum();
+  example.rows.forEach(r => { r.el.classList.toggle('in', r.on); label(r); });
+  $('total').textContent = money(shown); $('counted').classList.remove('waiting'); fill();
+  const any = example.rows.some(r => r.on); $('what').textContent = any ? example.under : example.none; $('again').hidden = !any;
+  $('said').textContent = any ? `${money(shown)} ${example.under}` : example.none;
+}
+function count() {
+  clearTimeout(timer); queue = example.rows.filter(r => r.on); const n = queue.length; let step = 0;
+  shown = 0; $('total').textContent = money(0); $('said').textContent = ''; $('counted').classList.add('waiting');
+  example.rows.forEach(r => { r.el.classList.remove('in'); label(r); }); fill();
+  const next = () => {
+    const r = queue.shift(); if (!r) return finish();
+    hit(r, 1, step); step++;
+    timer = setTimeout(next, example.first + (example.last - example.first) * (n > 2 ? Math.min(1, step / (n - 1)) : 0));
+  };
+  timer = setTimeout(next, 500);
+}
+
+function pluck(step) {      // one soft note a step, each a semitone above the last
+  if (!audio) return;
+  const t = audio.currentTime, note = audio.createOscillator(), loud = audio.createGain(), soft = audio.createBiquadFilter();
+  note.type = 'triangle'; note.frequency.value = 392 * 2 ** (step / 12); soft.type = 'lowpass'; soft.frequency.setValueAtTime(2600, t); soft.frequency.exponentialRampToValueAtTime(500, t + .3);
+  loud.gain.setValueAtTime(0, t); loud.gain.linearRampToValueAtTime(.2, t + .006); loud.gain.exponentialRampToValueAtTime(.001, t + .5);
+  note.connect(soft).connect(loud).connect(audio.destination); note.start(t); note.stop(t + .52);
+}
+
+$('rows').onclick = e => {
+  const el = e.target.closest('.row'); if (!el) return;
+  if (queue) finish();
+  const r = example.rows[el.dataset.i]; r.on = !r.on; el.ariaChecked = r.on; label(r);
+  hit(r, r.on ? 1 : -1, el.dataset.i * 1); clearTimeout(timer); timer = setTimeout(finish, 300);
+};
+$('block').onclick = e => { if (e.target.closest('button')) return; if (queue) finish(); };      // a tap anywhere on the block goes straight to the end
+$('again').onclick = count;
+$('sound').onclick = () => { audio = audio ? (audio.close(), null) : new AudioContext(); $('sound').ariaPressed = !!audio; $('sound').textContent = audio ? 'Sound off' : 'Sound on'; pluck(0); };
+
+build(example.rows); finish();
+const seen = example.once && localStorage.getItem(example.once);
+if (!seen) { if (example.once) localStorage.setItem(example.once, 1); document.fonts.ready.then(count); }
+</script>
+</html>

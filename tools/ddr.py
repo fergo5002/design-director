@@ -7,6 +7,11 @@
     python tools/ddr.py mcp                        # recommended MCP servers with per-agent setup
     python tools/ddr.py mcp --tier core --agent claude --apply
     python tools/ddr.py sources search "editorial type pairings"
+    python tools/ddr.py library best --for brand-founder --kind landing   # great work in order, for a reader and a kind of thing
+    python tools/ddr.py library pictures --for brand-founder --kind landing   # photograph those on this machine
+    python tools/ddr.py library open                    # look through it in a browser, and vote
+    python tools/ddr.py direct start --kind landing --for brand-founder --ask "<their words>"   # reader, playbook and a hand to steal from
+    python tools/ddr.py direct look --file page.html    # ours beside what we stole from, and what is broken
     python tools/ddr.py taste brief
     python tools/ddr.py domain match "a booking site for a sauna"   # where you stand, and how sure
     python tools/ddr.py lint src/ [--json]          # exit 0 clean, 1 findings, 2 could not look
@@ -126,10 +131,10 @@ ROUTING = """## Design work
 
 For any design work (a page, component, flow, dashboard, brand, deck, motion, imagery, or a
 review of any of these), load the **design-director** skill before writing markup, choosing a
-colour or picking a font, and follow it through to its gate. It starts with
-`ddr domain match "<the brief>"`: say the confidence it reports in one line, and when it is
-below what the job needs, research the domain first with the design-research skill, without
-waiting to be asked. Project-specific design rules and the user's direct instructions outrank
+colour or picking a font, and follow its steps. It starts with
+`ddr direct start --kind <kind> --for <reader> --ask "<their words>"`, which hands you great work
+to look at and steal from. Open the pictures before you design. When the category is new to you,
+research it first with the design-research skill, without waiting to be asked. Project-specific design rules and the user's direct instructions outrank
 the skill. Generic design defaults anywhere else in this file do not."""
 INSTRUCTION_FILES = {"claude": HOME / ".claude" / "CLAUDE.md", "codex": HOME / ".codex" / "AGENTS.md"}
 # A competing skill claims interface or web design work; merely mentioning design-director does not count.
@@ -322,7 +327,7 @@ def init(argv):
             print(f"created {dst}")
     gi = target / ".gitignore"
     if not gi.exists():
-        gi.write_text("shots/\n", encoding="utf-8")
+        gi.write_text("shots/\ndirector/look/\ndirector/pair/\ndirector/*.jpg\n", encoding="utf-8")
     print("Commit .design/: it is this project's design memory. Screenshots are ignored.")
     return 0
 
@@ -575,6 +580,10 @@ def main(argv=None):
         return _run_py("taste", rest)
     if cmd in ("domain", "domains"):
         return _run_py("domains", rest)
+    if cmd == "library":
+        return _run_py("library", rest)
+    if cmd == "direct":
+        return _run_py("director", rest)
     if cmd == "lint":
         return _run_py("slop_lint", rest)
     if cmd == "radar":

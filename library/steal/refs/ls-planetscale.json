@@ -1,0 +1,93 @@
+{
+ "id": "ls-planetscale",
+ "name": "PlanetScale: a sales page set in one size of plain type",
+ "url": "https://planetscale.com",
+ "made_by": "PlanetScale; designer Jason Long",
+ "kinds": [
+  "landing",
+  "product-page",
+  "docs-site"
+ ],
+ "audiences": [
+  "developer",
+  "business-buyer"
+ ],
+ "gives": [
+  "type",
+  "structure",
+  "density",
+  "copy"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "The whole site is 16px monospace on near-white, with bordered tables of customer logos where a hero picture would be. A database buyer reads it as a manual written by people who have nothing to dress up, and the logos are the only colour, so they are what the eye goes to.",
+ "steal": [
+  {
+   "move": "One type size for everything",
+   "how": "ui-monospace 16px/24px for headings, body, nav and footer. Rank comes only from weight (400, 500, 700), ink (#000, #414141, #737373), an underline on h2, and a 2px orange bar #f35815 left of the h1",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The logo table is the hero",
+   "how": "5 columns in 1px dark lines, each cell about 108 by 54px at this width, logos in their own colours. It starts after three short paragraphs and runs for more than a screen",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Diagrams made from the same characters as the text",
+   "how": "Boxes with double rules, dashed branches and small solid arrowheads, a dot-filled bar for the gateway, all centred in a 1px frame with the quote below it. The designer drew it in Monodraw"
+  },
+  {
+   "move": "Two actions, one filled",
+   "how": "32px high, square corners, 8px side padding, 16px weight 600; 'Get in touch' filled #f35815, 'View sandbox' 2px outline in the same orange",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Use the rule, not the face: a partner page or terms page in one size of one good sans, rank from weight and ink only, with one table as the centrepiece. It is quick to check and there are no screenshots to go stale.",
+ "avoid": "Monospace for founders: they will read it as code. It also only works when you can fill that table with names people know.",
+ "basis": "Read: Jason Long told Anthony Hobday the logo grid is 'our hero piece', that he wanted one font size like a terminal, and that earlier minimal drafts sat in 'the uncanny valley'. Seen and measured: every size in the capture is 16px.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 38,
+  "score_why": "One size of type and a huge table of real logos takes conviction, yet copied without care it would be a grey page of monospace text.",
+  "use_when": "A plain reference page has to stay true for years with no screenshots to replace.",
+  "not_for": "A brand founder: monospace reads as code, and a page of software logos means nothing to someone who sells tonic.",
+  "recreate": [
+   {
+    "asset": "A ruled table of logos as the main picture",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Five columns, 1px dark lines, cells about 108 by 54px, each logo in its own colours sized by area and not by width, so none shouts. Two columns on a phone.",
+    "needs": "Permission to show each logo, and enough real names to fill three rows.",
+    "value": 4
+   },
+   {
+    "asset": "Diagrams drawn from box characters",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Double-ruled boxes, dashed branches and solid arrowheads in a pre block at 16px on 24px inside a 1px frame. Good for a readme or a developer page, and it can be edited as text.",
+    "needs": null,
+    "value": 2
+   },
+   {
+    "asset": "Page ranked by weight and ink alone",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "One size, 16 on 24, weights 400, 500 and 700, three inks (#000, #414141, #737373), a 2px orange bar beside the title. Use a good sans in place of the mono.",
+    "needs": null,
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "Reads it as a manual, with the architecture drawn in characters and no pitch to see through."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "Can tell a boss that Square, Cash App and Etsy are customers from the first screen."
+   }
+  ]
+ }
+}

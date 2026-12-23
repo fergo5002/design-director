@@ -1,0 +1,112 @@
+{
+ "id": "lf-editions",
+ "name": "Shopify Editions, Winter 26: a release note painted as a Renaissance ceiling",
+ "url": "https://www.shopify.com/editions/winter2026",
+ "made_by": "Shopify Design",
+ "kinds": [
+  "landing",
+  "launch",
+  "article"
+ ],
+ "audiences": [
+  "brand-founder",
+  "public",
+  "team"
+ ],
+ "gives": [
+  "idea",
+  "imagery",
+  "type",
+  "structure",
+  "motion"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Two painted figures reach for each other across the screen, carrying a hot pink coffee cup, shopping bags and a skateboard. The joke lands in a second and 150 product updates become something you scroll to see the next picture of.",
+ "steal": [
+  {
+   "move": "One wrong colour marks the modern things in an old picture",
+   "how": "Full-bleed painting in olive, umber and rust; only 4 objects (cup, bags, skateboard deck, wheels) are saturated pink, roughly #ff1fa8. Everything of the brand's is that colour, everything else belongs to the period",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The contents list is the poster's caption",
+   "how": "A 340 x 464px box with a 1px white line, centred between the two hands. Title Neue Montreal bold 32px/30.4px tracking -.96px, then 17px condensed serif in #f7f7ee, then 12 section names in bold 18px on a 17px pitch with roman numerals right-aligned",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "That same list becomes the page's side index",
+   "how": "On scroll the title moves to the top left and the 12 names shrink to 14px bold at the bottom left, 145px wide. Current one in #292919 with a thin rule running to its numeral, the rest in #909083"
+  },
+  {
+   "move": "Picture tears into the reading page",
+   "how": "Full-screen painting ends in a torn paper edge with a lit white rim, then flat stone #dcdcd0. Copy starts there: serif heading 45px with a script first letter, body serif 28px/27px tracking -.05em, column about 580px"
+  },
+  {
+   "move": "One letter pair carries the idea in the title",
+   "how": "Renaissance is set in the bold 32px sans with the 2 letters 'ai' alone in a thin slanted script, same size, same white",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "A yearly letter or product release can take one art-historical genre its readers know (the Dutch still life of a table of goods) and paint in real customer products as the only saturated things. Keep it to 6 screens, not 64.",
+ "avoid": "64 screens at desktop height. The capture needed over two minutes on a busy machine, 345 images and 2 canvases: someone on a phone will not wait. Painted figures at this scale need a skilled hand.",
+ "basis": "Seen (4 desktop frames) and measured 2026-12-23; the phone version was not captured. A judge's pick in RGD's 2026 in-house awards: 'The technical usage of the parallax effect is wonderful in its implementation' (Nitin Fernandes), read on rgd.ca, which also says 70% of sessions were on mobile.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 68,
+  "score_why": "Two Renaissance figures carrying hot pink shopping bags is a joke you get in a second, but 64 heavy screens and commissioned figure painting put most of it out of reach.",
+  "use_when": "A long list of releases has to be news and you have a week and an illustrator.",
+  "not_for": "Someone looking up one change on a phone: hundreds of images load before the line they want.",
+  "recreate": [
+   {
+    "asset": "Contents box that shrinks into a side index",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "340 by 464px box with a 1px white line, title 32px, names in bold 18px on a 17px pitch, roman numerals right. On scroll move the title to the top left and the list to the bottom left at 14px, current name dark with a rule running to its numeral. Animate with FLIP over 500ms.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Torn paper edge between a picture and the reading page",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Noise-displaced path as a mask on the picture's foot, a second offset path in white for the lit rim, 4px soft shadow on stone #dcdcd0. Generate one per section so no two tears match.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "One loud colour on the modern things in an old picture",
+    "made_with": "photo",
+    "effort": "hours",
+    "how": "Grade a dark still life to olive and rust, then mask the customers' packs and leave them at full saturation. Blender with one window light, or a real table and a phone, gives the still life.",
+    "needs": "Real packs with permission. The Shopify figures are painted, so you need a painter or an image generator that does people.",
+    "value": 3
+   },
+   {
+    "asset": "Two letters of a title in another hand",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Set two letters of a bold 32px word in a thin slanted script at the same size and colour. Works once, on a word that hides a meaning, as the ai does in Renaissance.",
+    "needs": "A script face. Pinyon Script is free.",
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Runs their shop on it, laughs at the skateboard, and finds the twelve areas listed right between the two hands."
+   },
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "Shares a software release because the picture is funny."
+   },
+   {
+    "who": "team",
+    "fit": 2,
+    "because": "Could take the twelve-name index as a pattern for a long release note."
+   }
+  ]
+ }
+}

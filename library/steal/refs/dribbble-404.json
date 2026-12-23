@@ -1,0 +1,66 @@
+{
+ "id": "dribbble-404",
+ "name": "Dribbble: the error is built from the work",
+ "url": "https://dribbble.com/404",
+ "made_by": "Dribbble",
+ "kinds": [
+  "empty-error",
+  "explorer"
+ ],
+ "audiences": [
+  "public"
+ ],
+ "gives": [
+  "idea",
+  "interaction",
+  "colour",
+  "data"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "The numbers 404 are laid out in dozens of real designs, all of one colour, with a rainbow slider under them. Move it and the numbers rebuild in another colour, so a dead end becomes something to play with that leads back into the site.",
+ "steal": [
+  {
+   "move": "Spell the message with real content",
+   "how": "'404' about 780px wide made of roughly 60 thumbnails about 45 by 34px, 4px radius, slightly overlapping, all popular designs from the site itself",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One control, and it changes everything",
+   "how": "A rainbow line about 320px wide and 6px thick with a white 36px round handle ringed in the chosen colour; the hex in the sentence ('matching the color #bb00ff') takes the same colour as you drag. Two visits opened on two different colours, #e9ff00 and #bb00ff",
+   "shot": "phone.jpg"
+  },
+  {
+   "move": "Say it, then offer",
+   "how": "H1 'Whoops, that page is gone.' 32px/700 #333333, 16px line at 40% black, then the slider, then a 30px search pill (#f1f3f4, 17.5px radius). 23 words in all",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "For an empty shop or catalogue page: build the figure from the actual packs of sellers on the site ('0 orders' spelt in tins and pouches), with one slider that filters by category. Load the first set before the text so it never flashes empty.",
+ "avoid": "Yellow text on white in the sentence cannot be read. It needs hundreds of good pictures; with ten it will look thin.",
+ "basis": "Seen at two sizes with two different colours 2026-12-23; the drag itself was not performed, only read. Read: Webflow's and Colorlib's round-ups both single it out, Webflow for sending people to designs by colour and not to the home page.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 27,
+  "score_why": "Spelling 404 from real work with a colour slider is a fun trick once; the yellow text on white is unreadable and it needs hundreds of pictures.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "A lost visitor gets something to slide and sixty designs to wander into."
+   }
+  ],
+  "use_when": "A site with a huge picture archive has a dead page to fill.",
+  "not_for": "Patients or customers who hit a broken link while booking: they want the way back, not a colour game.",
+  "recreate": [
+   {
+    "asset": "Word spelt out in small pictures",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Draw the word off screen, sample points 40px apart inside the strokes, place 45 by 34px thumbnails with 4px corners there with slight overlap, and refill from a list sorted by main colour as a hue slider moves.",
+    "needs": "At least a few hundred real pictures sorted by colour.",
+    "value": 2
+   }
+  ]
+ }
+}

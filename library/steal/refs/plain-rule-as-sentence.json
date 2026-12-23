@@ -1,0 +1,71 @@
+{
+ "id": "plain-rule-as-sentence",
+ "name": "Plain workflow condition node",
+ "url": "https://www.plain.com/product",
+ "made_by": "Plain",
+ "kinds": [
+  "rules"
+ ],
+ "audiences": [
+  "operator",
+  "team"
+ ],
+ "gives": [
+  "structure",
+  "copy",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The rule can be read aloud: if company is Brightnode and label is payment, assign to Joe. The values stand out and the grammar steps back, so checking a rule takes no training.",
+ "steal": [
+  {
+   "move": "Values in ink, grammar in outline",
+   "how": "Field and value ('Company', 'Brightnode') are near-black #141414 on a pale grey block #f7f8f9. Operators (IS, AND) are small light-grey capitals in a 1px outlined box of the same height. They wrap like words in a sentence, with even gaps."
+  },
+  {
+   "move": "Every branch is a box with its own exit",
+   "how": "If, Else if and Else are stacked 1px-outlined boxes inside one card, and each has a ring on the card's right edge at its own height. The line leaves from the branch that caused it."
+  },
+  {
+   "move": "An unhandled case stays visible",
+   "how": "Else is present in grey text with a grey ring and no line, so the reader sees that nothing happens in that case. Connected rings and lines are green #1cd47b, about 2px, with rounded bends."
+  },
+  {
+   "move": "The outcome shows the real thing",
+   "how": "'Assign to' holds the person's photo and name; 'Set priority' holds the red #e33e3e mark and 'Urgent', exactly as they look in the queue."
+  }
+ ],
+ "better": "For rules such as limits, alerts and who reviews: keep the sentence, drop the canvas for anything with fewer than four branches, and print beside each branch how many records it caught in the last 30 days, with their icons.",
+ "avoid": "The dotted canvas makes a two-line rule look like engineering, and long rules run off the screen.",
+ "basis": "Seen: Plain's own product picture, colours sampled. Second reason, seen: Ramp's policy card reaches the same end by other means, showing only the values and none of the machinery.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 44,
+  "score_why": "A rule you can read aloud is worth having, but this is a crop of one advert picture, the dotted canvas makes two lines look like engineering, and Ramp's policy card does the same job with less.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "Company IS Brightnode AND Label IS Payment can be checked without training."
+   },
+   {
+    "who": "team",
+    "fit": 2,
+    "because": "The empty grey Else shows a colleague which cases nobody has dealt with."
+   }
+  ],
+  "use_when": "Staff need to read or change an if-then rule and trust that they understood it.",
+  "not_for": "Any rule with one condition, where boxes, rings and wires cost more reading than the sentence they hold.",
+  "recreate": [
+   {
+    "asset": "Rule set as a sentence of blocks",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Field and value in near-black on #f7f8f9, IS and AND in 12px light grey capitals inside a 1px outline of the same height, wrapping like words. Else stays visible in grey when nothing handles it. No canvas.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

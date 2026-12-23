@@ -1,0 +1,71 @@
+{
+ "id": "pc-spectrum",
+ "name": "Adobe Spectrum: press by depth, not by percent",
+ "url": "https://react-spectrum.adobe.com/Button",
+ "made_by": "Adobe design and React Aria team",
+ "kinds": [
+  "button",
+  "micro"
+ ],
+ "audiences": [
+  "developer",
+  "operator"
+ ],
+ "gives": [
+  "interaction",
+  "motion"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Press Save and it goes away from you a little, as if it sat on a cushion. A small button and a full width one seem to sink by the same amount, which is why the whole set feels made of one material.",
+ "steal": [
+  {
+   "move": "Push it back 2px in space",
+   "how": "While pressed: transform perspective(P) translate3d(0,0,-2px), where P = max(height, width / 3, 24px). For a 60 x 32px button P is 32, so it draws at 94%; for a 300px wide one P is 100, so 98%. One rule for every size"
+  },
+  {
+   "move": "Three greys, one step each",
+   "how": "Rest #292929, hover and pressed #131313, white 14px bold label, 32px high, 16px radius and side padding; colours change in 150ms cubic-bezier(.45,0,.4,1)"
+  },
+  {
+   "move": "Press follows the finger, not the click",
+   "how": "Their press state ends if you drag off the button and starts again if you drag back, and hover is ignored on touch. Use 1 press hook (React Aria usePress) and not :active, or a scroll that starts on a button flashes it"
+  },
+  {
+   "move": "Search field with the shortcut inside",
+   "how": "40px high pill, 2px #dadada outline that goes to #c6c6c6 on hover, the key hint in its own small capsule on the right"
+  }
+ ],
+ "better": "Make this the house rule for every control, in one helper: pressed = 2px back, in 60ms, back out in 160ms. Then one thing on each page can have a stronger press and will stand out because the rest agree.",
+ "avoid": "The Spectrum look itself is Adobe's and plain. Text goes soft for the moment it is scaled, so do not apply this to large text blocks or table rows: darken those instead.",
+ "basis": "Seen and measured live 2026-12-23 (pressed matrix has -2 on the z axis). Read: pressScale.ts in adobe/react-spectrum, Apache 2.0 licence, 16k stars. Second reason: Airbnb's live buttons shrink by a constant 2px, measured in this library under pc-airbnb.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 49,
+  "score_why": "The rule that every button sinks 2px whatever its size is sound and free to use; nobody will see it, and the picture is a tiny black Save button.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "One formula replaces a different press scale for every button size."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "Buttons pressed two hundred times a day all give the same small answer."
+   }
+  ],
+  "use_when": "Setting the one press behaviour that every control in a product will share.",
+  "not_for": "Choosing a look: Adobe's grey pills and docs page offer no style worth showing anyone.",
+  "recreate": [
+   {
+    "asset": "House press rule",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "On press use perspective(P) translate3d(0,0,-2px) with P the largest of height, width / 3 and 24px. In over 60ms, out over 160ms. Cancel when the pointer drags off, and ignore hover on touch.",
+    "needs": null,
+    "value": 5
+   }
+  ]
+ }
+}

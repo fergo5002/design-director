@@ -1,0 +1,118 @@
+{
+ "id": "family-tray",
+ "name": "Family wallet, the tray system",
+ "url": "https://benji.org/family-values",
+ "made_by": "Benji Taylor and the Family team",
+ "kinds": [
+  "mobile",
+  "consumer-app",
+  "dialog",
+  "transition",
+  "micro",
+  "menu"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder",
+  "developer"
+ ],
+ "gives": [
+  "interaction",
+  "motion",
+  "structure"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A risky step (send, remove, reveal a key) arrives as a small card over the screen you were on, holding only that decision. The next step grows out of the same card, so people never lose where they are.",
+ "steal": [
+  {
+   "move": "One decision per tray, each a different height",
+   "how": "white card inset from the screen sides with a large radius over a dimmed page; a title top left, one round X top right, one subject, then 1 or 2 pills at the foot. Successive trays must differ in height so the step is visible; if two match, rewrite the content"
+  },
+  {
+   "move": "One icon, two jobs",
+   "how": "the same corner icon closes the first tray and steps back through later ones, so a chain of 3 or 4 trays needs no separate navigation"
+  },
+  {
+   "move": "The button turns into the next thing",
+   "how": "only the 1 part that changed moves: Continue to Confirm keeps the shared letters \"Con\" still and swaps the rest; after confirming, the spinner travels to the activity tab, which tells you where to look later. Tabs slide in the direction of the tab you tapped"
+  },
+  {
+   "move": "Web timing that feels like the phone",
+   "how": "Emil Kowalski's Vaul, which rebuilds the Family drawer as an example: transform 500ms cubic-bezier(0.32, 0.72, 0, 1); let go past 25% of its height or faster than 0.4px/ms and it closes; the parent sheet shifts 16px when a second one opens; ignore drags for 100ms after inner scrolling"
+  },
+  {
+   "move": "Show the money moving before you agree",
+   "how": "the Refuel tray lists what leaves (red arrow, - 0.01079) and what arrives (green arrow, + 0.003598) first, folds the rest under 'See All', then network, fee 'up to $1.82' and time '~45s'. Card inset 16pt each side, about 36pt radius, white over a page dimmed to #b3b3b3 (30% black). Cancel and Continue are 48pt pills, grey #f7f7f7 and blue #00b2ff"
+  },
+  {
+   "move": "An options menu your thumb can use",
+   "how": "3 rows of 48pt with 12pt between, 16pt radius, #f7f7f7 fill, icon plus 2 or 3 words; the one that destroys is last, in red text on a pale #fee7e4 fill"
+  },
+  {
+   "move": "Show the thing you are about to lose",
+   "how": "Remove Wallet puts the 1 wallet itself (its red card, name, balance, address) in the middle of the page with 'Back Up Now' on the card, and the Continue button takes the card's own red"
+  }
+ ],
+ "better": "A bill payment as three trays over the home page (amount, fees and date, confirm), each a different height, the Pay button itself growing into the first, and the pending state landing on the payment row it created. At desktop width keep the tray, anchored to the button instead of the foot of the page.",
+ "avoid": "Do not put a long form in a tray: they use trays for short, passing actions and full screens for the rest. Skip the clouds and coins illustration on the marketing site. The app was not found in the US store search on 2026-12-23, so judge it from the essay.",
+ "basis": "seen: the maker's essay and its embedded demos as stills, 2026-12-23. read: the rules above in Taylor's own words; the timing constants in Vaul's source on GitHub (constants.ts, style.css); Kowalski names Family's drawer in his write-up. The motion itself was not watched. The essay gives no timings: the numbers are Vaul's. Added from the maker's own full-size stills: sizes measured at 1.5px per point, colours sampled.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 81,
+  "score_why": "The best rule set for breaking up a money action, with the reasons written down; the pictures are small stills in an essay, and the feel has to be rebuilt from published timings.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Sees what leaves, what arrives, the $1.82 fee and 45 seconds on one small card before pressing Continue."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Paying becomes three short questions over the page they know, not a trip to a new screen."
+   },
+   {
+    "who": "developer",
+    "fit": 3,
+    "because": "Gets exact easing and drag numbers through Vaul, plus a clear rule that each tray must differ in height."
+   }
+  ],
+  "use_when": "A risky action has two to four short steps and a full page feels like leaving, or a dialog is turning into a form.",
+  "not_for": "A long application or a statement: trays hold passing choices, and 25 fields in one would trap people.",
+  "recreate": [
+   {
+    "asset": "Stacked trays that change height between steps",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "White card inset 16pt with a 36pt radius over 30% black. Animate height and content together over 500ms on cubic-bezier(.32,.72,0,1), close past 25% of the height or 0.4px per ms, and make the top-right cross become a back arrow after step one.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Button whose label changes only where it must",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Split the label into letters, keep the shared first letters still, slide and fade the rest over about 200ms; then send the spinner to the row the action created.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "What leaves and what arrives, before you agree",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Two rows with a red up arrow and a green down arrow and signed amounts, the rest folded, then fee and time as label and value, then two 48pt pills.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Removal screen that shows the thing itself",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Centre the real card you're about to lose with a backup button on it, and give the confirm button that card's own colour.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

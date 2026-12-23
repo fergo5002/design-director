@@ -1,0 +1,85 @@
+{
+ "id": "govuk-errors-tasks",
+ "name": "GOV.UK: the error and the to-do list",
+ "url": "https://design-system.service.gov.uk/components/error-summary/linking-multiple-fields/",
+ "made_by": "Government Digital Service",
+ "kinds": [
+  "application",
+  "field",
+  "empty-error",
+  "stepper",
+  "status"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "structure",
+  "copy",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "When something is wrong the page says what, twice in the same words: once in a red box at the top as a link, once beside the field, with a red bar down the side of only the part that is wrong. On the task list, finished work goes quiet and unfinished work keeps the colour, so the eye lands on what is left.",
+ "steal": [
+  {
+   "move": "Say the fix, in the same words, in both places",
+   "how": "Box at the top: about 5px solid #ca3535 border, 'There is a problem' 24px/700, then a link in 19px/700 red that jumps to the field. The same sentence sits under the question: 'Passport issue date must include a year', not 'Invalid date'",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Mark the one box that is wrong",
+   "how": "An about 5px red bar runs down the left of the question, but only the Year box gets a red border; Day and Month keep their 2px #0b0c0c border and their answers. Boxes 40px high, 0 radius, 19px text, as wide as the answer (2 digits, 2, 4)",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Done goes plain, not done keeps the colour",
+   "how": "Rows with a 1px rule between, link left, status right: Completed is plain #0b0c0c text, Incomplete sits on a #d2e2f1 tag in #0f385c. Two statuses only"
+  },
+  {
+   "move": "A long application is a list you can do in any order",
+   "how": "2 headed groups at 24px/700 (Check before you start, Prepare application), 7 rows at 19px, one green button at the end (#0f7a52 with a 2px darker floor)"
+  }
+ ],
+ "better": "A sign-up or set-up flow as this list, in your own type and ground: each row names the thing in the user's words ('Connect your calendar'), its right side shows the result once done ('24 events found') in place of the word Completed, and rows done for them arrive done. Keep the two-place error exactly.",
+ "avoid": "It is the skeleton, not the look: no pictures, state blue and full-strength red make a founder feel processed. Do not disable the button and leave people guessing.",
+ "basis": "Seen and measured live 2026-12-23 (border widths read off the picture). Read: the pattern came out of a cross-government collaboration, and its guidance says to start with the fewest statuses and give completed ones no background so attention stays on what is left (Complete multiple tasks pattern).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 62,
+  "score_why": "The strictest, best tested error and checklist pattern here; plain to the point of looking official, so take the bones and none of the face.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Sees which parts of the application are left and what's wrong with the one box that failed."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "'Must include a year' beside the empty Year box says how to fix it, twice, in the same words."
+   }
+  ],
+  "use_when": "A long form is losing people, or its error messages say 'invalid'.",
+  "not_for": "A brand's landing page or a pitch, where red borders and black boxes read as a government office.",
+  "recreate": [
+   {
+    "asset": "Checklist where finished rows go quiet",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Rows with a 1px rule, link left, status right; done is plain text with the result in it, not done keeps a pale blue tag #d2e2f1 with #0f385c text. Two states only.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Error said twice in the same words",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "On submit, focus a summary box with a 5px red border holding links to each field; repeat the exact sentence above the field, a 5px bar down its left and a red border only on the empty part. Keep what they typed.",
+    "needs": null,
+    "value": 5
+   }
+  ]
+ }
+}

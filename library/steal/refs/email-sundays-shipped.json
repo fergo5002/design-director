@@ -1,0 +1,85 @@
+{
+ "id": "email-sundays-shipped",
+ "name": "Sundays for Dogs, order shipped",
+ "url": "https://reallygoodemails.com/emails/your-order-has-shipped-sundays",
+ "made_by": "Sundays for Dogs",
+ "kinds": [
+  "email",
+  "status",
+  "stepper"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "structure",
+  "copy",
+  "data"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "Within one screen you learn that it shipped, where it is, when it lands and what is in it. The one human line, asking you to warn the dog, sits where the filler usually goes.",
+ "steal": [
+  {
+   "move": "State, one line, action, progress, item, in that order",
+   "how": "Centred headline about 38px heavy \"Your order has shipped.\", 1 line of copy at 18px, full-width black button 550 by 52px with 6px corners, then the progress line, then the item card"
+  },
+  {
+   "move": "Three dots and real dates",
+   "how": "Progress line about 380px wide: 3 circles of 30px, 1px black outline, done ones filled yellow #fedb5b with a black tick, the next one empty. Under each a label in 13px capitals and the date at 14px. The future one has a date too"
+  },
+  {
+   "move": "Answer the two questions people write in about",
+   "how": "Under the item, 2 blocks only: \"Need to change the ship date?\" and \"Moving or sending to a new address?\", each with a small ink drawing about 100px and its own outlined button"
+  }
+ ],
+ "better": "This is the skeleton for any status mail: Ordered, Sent, Arrived, with real times under each, the main thing as the item card and the two questions people really ask below it.",
+ "avoid": "The cream ground and brown footer date quickly and dull the page; use white or a cool grey. The page footer repeats links nobody needs.",
+ "basis": "1. Seen: each of the four answers (state, place, date, contents) is above 680px of scroll. 2. Compared with five other order mails in the archive (Blue Bottle, Onyx, Postmates, Recess, an old Stripe receipt); only Onyx also gives an arrival date, and it is a line of text, not a step. Sizes are read off the 680px-wide archive picture, so treat them as within a few pixels.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 76,
+  "score_why": "The plainest piece on the shelf and one of the most usable, because state, dates and contents all sit in the first 680px. The cream and brown keep it from going higher.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Learns it shipped, when it lands and what is in it, without tapping Track Order."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "The same three dots answer the only thing they ask after ordering: when will it be here?"
+   }
+  ],
+  "use_when": "You are writing any mail that says something is on its way.",
+  "not_for": "A campaign or a first hello. With no picture bigger than the dog food pack, it has nothing to make a stranger stop.",
+  "recreate": [
+   {
+    "asset": "A three-dot progress line with a real date under every step",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Line 380px wide, 30px circles with a 1px black outline. Done ones filled with an accent and a black tick, the next one empty. Label in 13px capitals, date at 14px. Build it as a table so mail clients keep it, and give the future step a date too.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A status mail in a fixed order of five parts",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Headline of 38px that states what happened, one line of 18px, full-width button 52px tall, progress line, item card. Then the two questions people really ask, each with its own outlined button. White ground, not cream.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Small two-ink spot drawings for the questions",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "100px drawings in a 2px black line with one yellow fill, like the calendar and the kennel for sale. For a clinic: an appointment slip, a calendar with a date moved.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

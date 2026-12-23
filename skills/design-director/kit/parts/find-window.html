@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Find</title>
+<style>
+  :root { --ink:#0d1e35; --ink-2:#4b5a70; --rule:#e3e8ef; --pale:#f0f4f9; --blue:#2f4fd6; --pick:#e4effb; --stop:#c0301c; --ease:cubic-bezier(.2,.8,.2,1); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font:14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; }
+  button, input { font:inherit; color:inherit; background:none; border:0; }
+  button { cursor:pointer; }
+  ul { list-style:none; }
+  :focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+  /* a brand's mark is its initial on its own colour */
+  .mark { flex:none; width:var(--d,22px); height:var(--d,22px); border-radius:50%; display:grid; place-items:center; color:#fff; font-size:calc(var(--d,22px)*.48); font-weight:700; line-height:1; box-shadow:inset 0 0 0 .5px rgb(13 30 53/.14); }
+  .mark svg { width:14px; height:14px; } .mark.page { background:var(--blue); color:#fff; box-shadow:none; }
+  svg.i { width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* the page behind, so the glass has something to be in front of */
+  .desk { max-width:1240px; margin:auto; padding:28px 40px; }
+  .open { display:flex; align-items:center; gap:10px; height:44px; padding:0 14px 0 16px; border-radius:22px; background:var(--pale); font-size:15px; width:330px; max-width:100%; margin-bottom:18px; }
+  .open .caps { margin-left:auto; }
+  .line { display:grid; grid-template-columns:36px minmax(0,220px) minmax(0,1fr) 190px; gap:16px; align-items:center; height:68px; border-top:1px solid var(--rule); }
+  .line .mark { --d:36px; } .line b { font-size:16px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .line .limit { height:26px; border-radius:6px; background:color-mix(in srgb, var(--c) 20%, #fff); }
+  .line .limit i { display:block; height:100%; border-radius:6px; background:var(--c); transition:width .3s var(--ease); }
+  .line span:last-child { text-align:right; font-size:16px; font-variant-numeric:tabular-nums; white-space:nowrap; } .bad { color:var(--stop); }
+
+  dialog { position:fixed; inset:0 auto auto 50%; top:max(24px, calc(44vh - 230px)); width:min(720px, calc(100vw - 32px)); height:min(460px, calc(100dvh - 48px)); max-width:none; max-height:none; border:0; border-radius:16px; color:inherit; overflow:hidden; outline:0;
+    background:#fff; box-shadow:inset 0 1px 0 #fff, 0 0 0 1px rgb(13 30 53/.09), 0 8px 24px rgb(13 30 53/.10), 0 40px 90px rgb(13 30 53/.28); transform:translateX(-50%); }
+  dialog[open] { display:flex; flex-direction:column; animation:rise .16s var(--ease); }
+  dialog::backdrop { background:rgb(240 244 249/.3); }
+  dialog.bye { opacity:0; transform:translateX(-50%) scale(.985); transition:.12s ease-out; } dialog.bye::backdrop { opacity:0; transition:.12s; }
+  @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) { dialog { background:rgb(255 255 255/.7); -webkit-backdrop-filter:blur(30px) saturate(190%); backdrop-filter:blur(30px) saturate(190%); } .panel { background:rgb(255 255 255/.84); -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px); } }
+  @keyframes rise { from { opacity:0; transform:translateX(-50%) scale(.985); } }
+
+  .field { flex:none; display:flex; align-items:center; height:56px; padding:0 20px; border-bottom:1px solid rgb(13 30 53/.09); }
+  .field input { flex:1; min-width:0; height:100%; font-size:18px; outline:0; caret-color:var(--blue); }
+  input::placeholder { color:var(--ink-2); opacity:1; }
+  .field .shut { display:none; }
+  .list { flex:1; overflow-y:auto; padding:8px; scroll-padding:8px; overscroll-behavior:contain; }
+  .list li { display:flex; align-items:center; border-radius:10px; }
+  .list li.at { background:var(--pick); }
+  .hit { flex:1; min-width:0; display:flex; align-items:center; gap:12px; height:40px; padding:0 12px; cursor:pointer; }
+  .hit b { font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:0 1 auto; } .hit.sought b { font-weight:450; } .hit u { text-decoration:none; font-weight:800; color:var(--blue); }
+  .hit small { font-size:14px; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1 1 40%; min-width:0; } .hit small.bad { color:var(--stop); }
+  .dots { display:none; }
+  .foot { flex:none; display:flex; justify-content:space-between; height:40px; padding:0 8px; border-top:1px solid rgb(13 30 53/.09); }
+  .foot button { display:flex; align-items:center; gap:8px; height:28px; margin:auto 0; padding:0 8px; border-radius:7px; font-size:13px; font-weight:550; } .foot button:hover { background:rgb(10 92 180/.1); }
+  .foot :focus-visible { outline-offset:-1px; }
+  .caps { display:flex; gap:2px; } .caps kbd { width:18px; height:18px; border:1px solid #b9c5d4; border-radius:5px; background:#fff; display:grid; place-items:center; font:600 11px/1 system-ui,sans-serif; color:var(--ink); }
+
+  .panel { position:absolute; right:8px; bottom:8px; width:330px; max-height:calc(100% - 16px); display:flex; flex-direction:column; border-radius:14px; overflow:hidden; background:rgb(255 255 255/.94); box-shadow:0 0 0 1px rgb(13 30 53/.10), 0 8px 20px rgb(13 30 53/.12), 0 24px 56px rgb(13 30 53/.26);
+    transform-origin:100% 100%; transform:scale(.96); opacity:0; visibility:hidden; transition:transform .16s var(--ease), opacity .12s, visibility .16s; }
+  .panel.on { transform:none; opacity:1; visibility:visible; transition:transform .16s var(--ease), opacity .12s; }   /* visible at once, or the focus has nowhere to land */
+  .panel header { display:flex; align-items:center; gap:10px; padding:14px 16px 6px; font-weight:650; } .panel header span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .acts { overflow-y:auto; padding:2px 8px 8px; outline:none; }
+  .acts li { display:flex; align-items:center; gap:12px; height:36px; padding:0 10px; border-radius:9px; font-weight:500; cursor:pointer; } .acts li .caps { margin-left:auto; }
+  .acts li svg { color:var(--blue); } .acts li.at { background:var(--pick); } .acts li.stop, .acts li.stop svg { color:var(--stop); } .acts li.stop.at { background:#fdeae7; }
+  .acts li.rule { height:1px; margin:6px 10px; padding:0; background:var(--rule); border-radius:0; }
+  .acts p { padding:9px 10px; }
+  .panel input { flex:none; height:42px; padding:0 18px; border-top:1px solid var(--rule); outline:0; caret-color:var(--blue); }
+
+  .said { position:fixed; left:50%; bottom:28px; z-index:5; padding:13px 22px; border-radius:24px; background:var(--ink); color:#fff; font-size:15px; font-weight:550; max-width:calc(100vw - 32px); opacity:0; transform:translate(-50%,12px); transition:.2s var(--ease); pointer-events:none; } .said.on { opacity:1; transform:translate(-50%,0); }
+
+  @media (max-width:1000px) { dialog { background:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; } }      /* too narrow for the table to show round it */
+  @media (max-width:600px) {
+    .desk { padding:16px 20px; } .open { width:100%; } .open .caps { display:none; }
+    .line { grid-template-columns:36px minmax(0,1fr) auto; } .line .limit { display:none; }
+    dialog { top:0; left:0; width:100vw; height:100dvh; border-radius:0; transform:none; } dialog.bye { transform:none; } @keyframes rise { from { transform:translateY(24px); opacity:0; } }
+    .field { height:60px; padding:0 8px 0 20px; } .field .shut { display:grid; place-items:center; width:44px; height:44px; }
+    .hit { height:56px; padding:0 0 0 10px; font-size:16px; --d:32px; flex-wrap:wrap; align-content:center; gap:0 12px; } .hit .mark { grid-row:span 2; }
+    .hit .words { flex:1; min-width:0; display:grid; } .hit small { font-size:14px; }
+    .mark svg { width:18px; height:18px; }
+    .dots { display:grid; place-items:center; width:48px; height:48px; flex:none; border-radius:10px; } .foot { display:none; }
+    .panel { left:8px; right:8px; bottom:max(8px, env(safe-area-inset-bottom)); width:auto; transform:translateY(24px); } .panel::before { content:""; position:fixed; }
+    .acts li { height:48px; font-size:16px; } .acts li .caps { display:none; } .acts li.rule { height:1px; }
+    .panel header { font-size:16px; padding-top:18px; } .panel input { display:none; }
+    dialog::after { content:""; position:absolute; inset:0; background:rgb(13 30 53/.32); opacity:0; pointer-events:none; transition:opacity .16s; } dialog:has(.panel.on)::after { opacity:1; pointer-events:auto; } .panel { z-index:1; background:#fff; }
+  }
+  @media (min-width:601px) { .hit .words { display:contents; } }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after, dialog::backdrop { transition:none !important; animation:none !important; } }
+</style>
+
+<div class="desk">
+  <button class="open" id="open"><svg class="i"><use href="#find"/></svg>Find<span class="caps"><kbd>&#8984;</kbd><kbd>K</kbd></span></button>
+  <div id="lines"></div>
+</div>
+
+<dialog id="win" aria-label="Find">
+  <div class="field"><input id="q" role="combobox" aria-expanded="true" aria-controls="hits" aria-autocomplete="list" aria-label="Find a brand, page or review" placeholder="Find a brand, page or review" autocomplete="off" spellcheck="false" enterkeyhint="go"><button class="shut" aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div>
+  <ul class="list" id="hits" role="listbox" aria-label="Results"></ul>
+  <div class="foot"><button id="go"><span id="goName">Open</span><span class="caps"><kbd>&#9166;</kbd></span></button><button id="more" aria-haspopup="listbox" aria-expanded="false">Actions<span class="caps"><kbd>&#8984;</kbd><kbd>K</kbd></span></button></div>
+  <div class="panel" id="panel" role="group" aria-labelledby="pname">
+    <header><span id="pmark"></span><span id="pname"></span></header>
+    <ul class="acts" id="acts" role="listbox" aria-labelledby="pname" tabindex="-1"></ul>
+    <input id="aq" role="combobox" aria-expanded="true" aria-controls="acts" aria-label="Find an action" placeholder="Find an action" autocomplete="off" spellcheck="false">
+  </div>
+</dialog>
+<div class="said" id="said" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="find" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5"/><path d="m12 12 3.5 3.5"/></symbol>
+  <symbol id="x" viewBox="0 0 18 18"><path d="m4 4 10 10M14 4 4 14"/></symbol>
+  <symbol id="go-to" viewBox="0 0 18 18"><path d="M3 9h11M10 4.5 14.5 9 10 13.5"/></symbol>
+  <symbol id="ask" viewBox="0 0 18 18"><path d="M15.5 8.6c0 3.2-2.9 5.7-6.5 5.7-.8 0-1.6-.1-2.3-.4L3 15l.9-2.9a5.300 5.300 0 0 1-1.400-3.500C2.500 5.400 5.400 3 9 3s6.500 2.400 6.500 5.600Z"/></symbol>
+  <symbol id="review" viewBox="0 0 18 18"><path d="M4 2.500h10v13H4zM6.500 9l2 2 3.500-4"/></symbol>
+  <symbol id="note" viewBox="0 0 18 18"><path d="m3 15 .7-3L12 3.700l2.300 2.300L6 14.300 3 15ZM10.500 5.200l2.300 2.300"/></symbol>
+  <symbol id="bank" viewBox="0 0 18 18"><path d="M3 5h12M3 9h12M3 13h7"/></symbol>
+  <symbol id="pause" viewBox="0 0 18 18"><path d="M6.500 4v10M11.500 4v10"/></symbol>
+  <symbol id="play" viewBox="0 0 18 18"><path d="m6 3.500 8 5.500-8 5.500z"/></symbol>
+  <symbol id="dots" viewBox="0 0 18 18"><path d="M9 4v.01M9 9v.01M9 14v.01" stroke-width="3"/></symbol>
+</svg>
+
+<script>
+const FIND = {
+  brands: [
+    { name: 'Brinmoor', colour: '#c43c74', limit: 300000, drawn: 88500 },
+    { name: 'Sunday Skarrow', colour: '#7a1f1f', limit: 150000, drawn: 40000, wrong: 'payment failed' },
+    { name: 'Pocket Dovra', colour: '#8f5a2a', limit: 420000, drawn: 212000 },
+    { name: 'Ona Velt', colour: '#c92a2a', limit: 180000, drawn: 0 },
+    { name: 'Little Marrok', colour: '#23803a', limit: 95000, drawn: 41200 },
+    { name: 'Quillfin', colour: '#c2540a', limit: 640000, drawn: 402750 },
+    { name: 'Hobbenly', colour: '#2b43d6', limit: 500000, drawn: 275000 },
+    { name: 'Loopwick', colour: '#14532d', limit: 210000, drawn: 64000 },
+    { name: 'Wimbrey', colour: '#9a6200', limit: 205000, drawn: 190400 },
+    { name: 'Pellock', colour: '#a2546a', limit: 75000, drawn: 12000 },
+  ],
+  others: [
+    { name: 'Portfolio', kind: 'Page', state: '10 brands', icon: 'bank' },
+    { name: 'Quillfin limit review', kind: 'Review', state: 'due 29 December', icon: 'review' },
+    { name: 'Bank lines', kind: 'Page', state: '14 new today', icon: 'bank' },
+  ],
+  recent: ['Brinmoor', 'Sunday Skarrow', 'Quillfin limit review', 'Pocket Dovra', 'Portfolio', 'Ona Velt', 'Little Marrok'],
+  // key is held with Option, in the list as well as in the panel. run gets the thing chosen; say what happened
+  actions: [
+    { name: 'Open', icon: 'go-to', key: null, run: (t) => `${t.name} opened` },
+    { name: 'Ask a question', icon: 'ask', key: 'Q', run: (t) => `New question about ${t.name}` },
+    { name: 'Start a review', icon: 'review', key: 'R', run: (t) => `Review of ${t.name} started`, only: 'Brand' },
+    { name: 'Add a note', icon: 'note', key: 'N', run: (t) => `New note on ${t.name}` },
+    { name: 'See bank lines', icon: 'bank', key: 'B', run: (t) => `${t.name}\u2019s bank lines opened`, only: 'Brand' },
+    { name: 'Pause draws', icon: 'pause', key: 'P', stop: true, only: 'Brand', when: (t) => !t.paused, run: (t) => (t.paused = true, `${t.name} can\u2019t draw until you resume`) },
+    { name: 'Resume draws', icon: 'play', key: 'P', rule: true, only: 'Brand', when: (t) => t.paused, run: (t) => (t.paused = false, `${t.name} can draw again`) },
+  ],
+};
+
+const $ = (id) => document.getElementById(id), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), usd = (n) => '$' + n.toLocaleString('en-US');
+const icon = (id) => `<svg class="i" aria-hidden="true"><use href="#${id}"/></svg>`;
+const things = [...FIND.brands.map((b) => Object.assign(b, { kind: 'Brand' })), ...FIND.others];
+const state = { hits: [], at: 0, acts: [], act: 0, panel: false };
+
+const stateOf = (t) => t.kind !== 'Brand' ? t.state : t.paused ? 'draws paused' : t.wrong || (t.drawn ? usd(t.drawn) + ' drawn' : 'nothing drawn');
+const isBad = (t) => t.wrong || t.paused;
+function mark(t) {
+  if (t.kind !== 'Brand') return `<span class="mark page">${icon(t.icon)}</span>`;
+  return `<span class="mark" style="background:${t.colour}" aria-hidden="true">${esc(t.name[0])}</span>`;
+}
+
+// ---- forgiving match: letters in order, best when they start words or sit together. 'brnm' finds Brinmoor
+function match(q, name) {
+  const s = name.toLowerCase(), at = []; let score = 0, from = 0;
+  const whole = s.search(new RegExp('(^| )' + q.replace(/[^a-z0-9 ]/g, '\\$&')));
+  if (whole >= 0) { const i = whole + (s[whole] === ' ' ? 1 : 0); return { score: 100 - i, at: [...q].map((_, k) => i + k) }; }
+  const inside = s.indexOf(q); if (inside > 0) return { score: 50 - inside, at: [...q].map((_, k) => inside + k) };
+  for (const c of q.replace(/ /g, '')) { const i = s.indexOf(c, from); if (i < 0) return null; score += i === from ? 3 : i === 0 || s[i - 1] === ' ' ? 4 : -(i - from) / 4; at.push(i); from = i + 1; }
+  return { score, at };
+}
+function search(q) {
+  q = q.trim().toLowerCase();
+  if (!q) return FIND.recent.map((n) => ({ t: things.find((t) => t.name === n), at: [] })).filter((h) => h.t);
+  const look = (word) => things.map((t) => ({ t, ...match(word, t.name) })).filter((h) => h.at);
+  let hits = look(q);
+  const byState = things.filter((t) => q.length > 2 && `${t.kind} ${stateOf(t)}`.toLowerCase().includes(q) && !hits.some((h) => h.t === t)).map((t) => ({ t, score: -50, at: [] }));
+  if (!hits.length && !byState.length && q.length > 3) for (let i = 0; i < q.length && !hits.length; i++) hits = look(q.slice(0, i) + q.slice(i + 1));   // one wrong letter
+  return [...hits, ...byState].sort((a, b) => b.score - a.score);
+}
+
+function render(keep) {
+  const q = $('q').value.trim(); state.hits = search(q); state.at = keep ? Math.min(state.at, state.hits.length - 1) : 0;
+  if (!state.hits.length) state.hits = [{ note: q }], state.at = 0;
+  $('hits').innerHTML = state.hits.map((h, i) => h.note !== undefined
+    ? `<li role="presentation" data-i="0"><div class="hit" id="h0" role="option"><span class="mark page">${icon('note')}</span><span class="words"><b>Add a note called \u201c${esc(h.note)}\u201d</b></span></div></li>`
+    : `<li role="presentation" data-i="${i}"><div class="hit ${h.at.length ? 'sought' : ''}" id="h${i}" role="option">${mark(h.t)}<span class="words"><b>${[...h.t.name].map((c, k) => h.at.includes(k) ? `<u>${esc(c)}</u>` : esc(c)).join('')}</b><small class="${isBad(h.t) ? 'bad' : ''}">${h.t.kind}, ${stateOf(h.t)}</small></span></div><button class="dots" aria-label="Actions for ${esc(h.t.name)}">${icon('dots')}</button></li>`).join('');
+  $('lines').innerHTML = FIND.brands.map((b) => `<div class="line" style="--c:${b.colour}">${mark(b)}<b>${b.name}</b><span class="limit"><i style="width:${b.drawn / b.limit * 100}%"></i></span><span class="${isBad(b) ? 'bad' : ''}">${isBad(b) ? stateOf(b)[0].toUpperCase() + stateOf(b).slice(1) : usd(b.drawn)}</span></div>`).join('');
+  point();
+}
+function point(i = state.at) {
+  state.at = i;
+  [...$('hits').children].forEach((li, k) => { li.classList.toggle('at', k === i); li.firstElementChild.setAttribute('aria-selected', k === i); });
+  $('q').setAttribute('aria-activedescendant', 'h' + i); $('hits').children[i]?.scrollIntoView({ block: 'nearest' });
+  const t = state.hits[i]?.t; $('more').style.visibility = t ? '' : 'hidden'; $('goName').textContent = t ? 'Open' : 'Add note';
+}
+
+// ---- the second list: what you can do to the thing chosen
+const allowed = (t) => FIND.actions.filter((a) => (!a.only || a.only === t.kind) && (!a.when || a.when(t)));
+function renderActs() {
+  const t = state.hits[state.at].t, q = $('aq').value.trim().toLowerCase();
+  state.acts = allowed(t).filter((a) => !q || match(q, a.name)); state.act = 0;
+  $('pmark').innerHTML = mark(t); $('pname').textContent = t.name;
+  $('acts').innerHTML = state.acts.map((a, i) => `${(a.stop || a.rule) && i ? '<li class="rule" role="presentation"></li>' : ''}<li id="a${i}" data-a="${i}" role="option" class="${a.stop ? 'stop' : ''}">${icon(a.icon)}${a.name}<span class="caps" aria-hidden="true">${a.key ? `<kbd>\u2325</kbd><kbd>${a.key}</kbd>` : '<kbd>\u23ce</kbd>'}</span></li>`).join('') || `<p>No action called \u201c${esc(q)}\u201d</p>`;
+  pointAct(0);
+}
+function pointAct(i) {
+  state.act = i;
+  for (const li of $('acts').querySelectorAll('[data-a]')) { const on = +li.dataset.a === i; li.classList.toggle('at', on); li.setAttribute('aria-selected', on); if (on) li.scrollIntoView({ block: 'nearest' }); }
+  $('aq').setAttribute('aria-activedescendant', 'a' + i);
+}
+function panel(on) {
+  if (on && !state.hits[state.at]?.t) return;
+  state.panel = on; if (on) { $('aq').value = ''; renderActs(); }
+  $('panel').classList.toggle('on', on); $('more').setAttribute('aria-expanded', on);
+  const phone = matchMedia('(max-width:600px)').matches; (on ? (phone ? $('acts') : $('aq')) : $('q')).focus({ preventScroll: true });   // on a phone the keyboard stays down
+}
+
+// ---- opening, closing, doing
+let hush;
+function say(text) { $('said').textContent = text; $('said').classList.add('on'); clearTimeout(hush); hush = setTimeout(() => $('said').classList.remove('on'), 2600); }
+function open() { $('win').classList.remove('bye'); if (!$('win').open) $('win').showModal(); $('q').value = ''; render(); $('q').focus(); }
+function close() { panel(false); $('win').classList.add('bye'); setTimeout(() => { if ($('win').classList.contains('bye')) $('win').close(); }, 120); }   // a dialog hands the focus back itself
+function run(a, t = state.hits[state.at]?.t) { say(t ? a.run(t) : `Note \u201c${state.hits[0].note}\u201d added`); render(true); close(); }
+
+$('open').onclick = open; $('go').onclick = () => run(FIND.actions[0]); $('more').onclick = () => panel(!state.panel);
+document.querySelector('.shut').onclick = close;
+$('q').oninput = () => render(); $('aq').oninput = renderActs;
+$('hits').onpointermove = (e) => { const li = e.target.closest('li'); if (li && !state.panel && e.pointerType === 'mouse' && +li.dataset.i !== state.at) point(+li.dataset.i); };
+$('hits').onclick = (e) => { const li = e.target.closest('li'); if (!li || state.panel) return; point(+li.dataset.i); e.target.closest('.dots') ? panel(true) : run(FIND.actions[0]); };
+$('acts').onpointermove = (e) => { const li = e.target.closest('[data-a]'); if (li && +li.dataset.a !== state.act) pointAct(+li.dataset.a); };
+$('acts').onclick = (e) => { const li = e.target.closest('[data-a]'); if (li) run(state.acts[+li.dataset.a]); };
+$('win').onpointerdown = (e) => { if (state.panel && !e.target.closest('.panel, #more')) { e.preventDefault(); panel(false); } else if (e.target === $('win')) { const r = $('win').getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); } };
+$('win').oncancel = (e) => e.preventDefault();
+
+addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); return $('win').open ? panel(!state.panel) : open(); }
+  if (!$('win').open) return;
+  const t = state.hits[state.at]?.t, n = state.panel ? state.acts.length : state.hits.length, step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (e.altKey && t) { const a = allowed(t).find((x) => x.key && e.code === 'Key' + x.key); if (a) { e.preventDefault(); return run(a, t); } }
+  if (step && n) { e.preventDefault(); return state.panel ? pointAct((state.act + step + n) % n) : point((state.at + step + n) % n); }
+  if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (!state.panel) return run(FIND.actions[0]); if (state.acts.length) run(state.acts[state.act]); return; }
+  if (e.key === 'Escape') { e.preventDefault(); if (state.panel) panel(false); else if ($('q').value) { $('q').value = ''; render(); } else close(); return; }
+  if (e.key === 'Tab') {                                               // round the panel's field, or round the window's own controls
+    const stops = state.panel ? [$('aq')] : [$('q'), ...$('win').querySelectorAll('button')].filter((x) => x.offsetParent && x.style.visibility !== 'hidden' && !x.closest('.panel'));
+    e.preventDefault(); const i = stops.indexOf(document.activeElement); stops[(i + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
+  }
+});
+open();
+</script>
+</html>

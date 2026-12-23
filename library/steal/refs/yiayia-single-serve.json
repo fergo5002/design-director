@@ -1,0 +1,82 @@
+{
+ "id": "yiayia-single-serve",
+ "name": "yiayia and friends sticks, one colour and a pair of eyes",
+ "url": "https://thedieline.com/the-tiny-olive-oil-sachet-that-carries-a-greek-grandmothers-worth-of-joy/",
+ "made_by": "Beetroot, Thessaloniki",
+ "kinds": [
+  "packaging",
+  "identity",
+  "mascot"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "idea",
+  "colour",
+  "imagery"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Eight little boxes stand among the lemons and tomatoes and look at you. A pack is one flat colour and two eyes, with no picture of oil, no grove and hardly a word, and you still know which one is basil.",
+ "steal": [
+  {
+   "move": "Two eyes do the work of a logo",
+   "how": "2 white almond shapes with black half-moon pupils looking the same way, about a third of the pack's width together, just above the middle. No nose, mouth or outline, so the pack is the face (except the black classic, where the eyes sit on a pink face disc)"
+  },
+  {
+   "move": "Colour is the flavour",
+   "how": "one flat field a pack: black for the classic, green for basil (about #269c3e in light), orange red for chili, yellow for lemon, brown for truffle, grey for garlic in the makers' list. Type is one small line in black",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The second range changes one thing",
+   "how": "2 juices keep the eyes but the field becomes the fruit: red (about #d11c1e) tomatoes with green stars repeated on white, one of them with eyes. You read 'same family, different product' at once"
+  },
+  {
+   "move": "The eyes leave the pack",
+   "how": "the same pair printed on the small glass, so the cup of oil becomes a character held against flat blue #0145cb with two hands and nothing else"
+  }
+ ],
+ "better": "A mascot that is two shapes can sit on anything: a button, an empty state, a customer's own pack photo. In a consumer app, let the eyes follow the pointer or look at the field with the error, 120ms and no bounce, which print cannot do.",
+ "avoid": "Eyes on a money screen or beside bad news. And do not add a mouth: the missing face is why it works.",
+ "basis": "Seen on the pack pictures 2026-12-23, colours sampled from photographs so they are near, not exact. First place, sauces and oils, Dieline Awards 2026 (read); Beetroot explains the colour code in the same piece (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 77,
+  "score_why": "Two white almonds make a face out of a plain box, and the row of eight is instantly a family. It is the cheapest mascot here to build and the easiest to misuse near money.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "The pack looks at you from the shelf, and its colour tells you basil or chili before the label does."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Shows a whole range held together by one colour a flavour and two shapes, at a print cost they can afford."
+   }
+  ],
+  "use_when": "A character is wanted and there is no time, budget or appetite for a full mascot.",
+  "not_for": "A decline, a late payment or any figure owed. Eyes watching you beside a debt are creepy.",
+  "recreate": [
+   {
+    "asset": "A pair of eyes that turns any flat shape into a character",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Two white almonds with black half-moon pupils, together a third of the object's width, just above the middle. Both look the same way. No mouth, no outline. Move the pupils toward the pointer or the field with the error in 120ms, no bounce.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A range of packs, one flat colour each, on a pale set",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Blender: 8 plain cartons in 2 staggered rows on an off-white sweep, one large soft light from the left. One saturated colour each and one small line of black type. The front pack may break the rule.",
+    "needs": "Real fruit and herbs around the packs would need photographs",
+    "value": 3
+   }
+  ]
+ }
+}

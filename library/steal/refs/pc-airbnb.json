@@ -1,0 +1,99 @@
+{
+ "id": "pc-airbnb",
+ "name": "Airbnb search: three fields that are one object",
+ "url": "https://www.airbnb.ie",
+ "made_by": "Airbnb",
+ "kinds": [
+  "field",
+  "select",
+  "nav",
+  "date",
+  "button"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "interaction",
+  "structure",
+  "density"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Where, when and who sit in one white pill. Touch one and the whole pill goes grey while your part turns white and lifts, and its panel drops below at exactly the pill's width. You always know which question you are answering and that there are only three.",
+ "steal": [
+  {
+   "move": "Pick one, the rest step back",
+   "how": "Pill 850 x 66px, radius 32px, white, shadow 0 8px 24px at 10% black plus a 1px ring at 2%. When a part is open the pill's ground goes to about #ebebeb and the active part (about 283px wide) becomes a white 32px-radius pill of its own with a shadow. Nothing gets a coloured border"
+  },
+  {
+   "move": "Label over answer, in one tap target",
+   "how": "Label 12px weight 500 in #222, value 14px in #6c6c6c, 4px apart, the whole 66px high part clickable. Hover fills that part with #dddddd at the same radius, and the divider lines beside it vanish"
+  },
+  {
+   "move": "The panel belongs to the pill",
+   "how": "Opens 12px below, same 850px width, 32px radius. Inside: a Dates / Flexible switch, two months side by side with days about 52px apart, past days in light grey, and a last row of chips (Exact dates, 1, 2, 3, 7, 14 days either way) that answers the real question: how fixed is that"
+  },
+  {
+   "move": "The round button grows a word",
+   "how": "Search is a 48px red circle at rest; once a part is open it widens to 100px and shows 'Search'. The label arrives when it is useful"
+  },
+  {
+   "move": "Press shrinks by 2px, whatever the size",
+   "how": "Measured: the 121 x 40px text button goes to 119 x 38, and the 40px round one to 38. So the scale is worked out per button (0.984 by 0.95, and 0.95), transform .25s cubic-bezier(.2,0,0,1). A flat .95 would pull a wide button in by 6px"
+  },
+  {
+   "move": "Focus is a 2px dark ring",
+   "how": "box-shadow 0 0 0 2px #222 on light parts; on the red button a 2px white gap first, then 2px #222"
+  }
+ ],
+ "better": "For a booking tool: 'What, for how long, starting when' as one pill at the top of the page, each part opening its own panel, with the price line updating under the pill as each answer lands. On a staff side the same object makes a filter bar: client, region, dates.",
+ "avoid": "The 3D icons in the nav are Airbnb's own signature. The pill needs about 700px: on a phone it becomes one line that opens a full sheet. More than 4 parts breaks it.",
+ "basis": "Seen and measured live 2026-12-23: shadows, radii, transitions and the press matrices come from the page; pill and panel sizes read off the picture. The spring in their CSS (a sampled linear() curve, 452ms) was read, not watched. Second reason: Adobe's Spectrum arrived separately at the same rule of pressing by distance and not by percent.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 78,
+  "score_why": "Three questions held in one pill is a lovely way to ask for an amount, a length and a start date; it needs about 700px.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Tap When and that part turns white while the rest go grey, so there is only one question on screen."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "How much, how long and from when could read as one sentence to finish instead of a form."
+   }
+  ],
+  "use_when": "Two to four linked answers are needed before the page can show anything useful.",
+  "not_for": "Anything with five or more fields, or phone-first pages: the pill has to become a full sheet there.",
+  "recreate": [
+   {
+    "asset": "One pill with three questions",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "White pill 850 by 66px, 32px radius, shadow 0 8px 24px at 10%. Opening a part turns the ground #ebebeb and that part into a white pill with its own shadow. Label 12px medium over a 14px answer, 4px apart. Dividers beside the active part vanish.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Panel cut to the pill's width",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "Opens 12px below at the same 850px width and 32px radius. Two months side by side, 52px between days, and a last row of chips for how fixed the date is.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Press that always shrinks by 2px",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Work the scale out for each button from its size: (width - 2) / width by (height - 2) / height, over 250ms cubic-bezier(.2,0,0,1).",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

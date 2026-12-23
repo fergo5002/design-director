@@ -1,0 +1,82 @@
+{
+ "id": "pc-fluid-hover",
+ "name": "Fluid Functionalism: the highlight glides, it does not blink",
+ "url": "https://www.fluidfunctionalism.com/docs/fluid-hover",
+ "made_by": "Micka (@micka_design)",
+ "kinds": [
+  "menu",
+  "select",
+  "micro",
+  "list-row"
+ ],
+ "audiences": [
+  "operator",
+  "developer"
+ ],
+ "gives": [
+  "interaction",
+  "motion"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Two lists side by side with a pointer passing down each. In one the row colours flick on and off at every gap. In the other a single grey bar slides under the pointer, and your eye stays on the words.",
+ "steal": [
+  {
+   "move": "One bar for the whole list",
+   "how": "A single absolutely placed fill moves with transform to the hovered row's box and takes its height and width. Spring, duration .08s, bounce 0; opacity fades over .08s, leaves in .06s. At 80ms it reads as contact, not as animation"
+  },
+  {
+   "move": "The gap still counts",
+   "how": "A pointer within 4px of two rows keeps the last one lit, and a click there goes to the lit row: what is lit is what you hit",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Fade in where you enter",
+   "how": "Come into the list and the bar fades in at that row over .08s; it does not fly from where it was last time. Only moves inside the list glide"
+  },
+  {
+   "move": "A clock for everything",
+   "how": "Three speeds for all motion: .08s for highlights, .16s for menus, tabs and drawers, .24s with bounce .12 for the largest things. Leaving is always quicker and never springs: .06, .12, .16s. 'The bigger the thing that moves, the slower the spring'"
+  }
+ ],
+ "better": "Tables, menus and the side nav share one bar and one hook, so the tool feels like one surface. In a dense table make the bar a 4% tint that keeps the row's own text colours, and let arrow keys drive the same bar, so mouse and keyboard look the same.",
+ "avoid": "The site's own look (square grey boxes, Inter) is plain and not worth taking. Do not use the 'nearest row' option beside destructive actions. If a list is longer than the screen, measure rows once, not on every move.",
+ "basis": "Seen as stills and measured live 2026-12-23, motion not watched. Read: springs.ts and use-fluid-hover.ts in mickadesign/fluid-functionalism, MIT licence, 1.2k stars, unusually well commented. Second reason: Rauno Freiberg's published interface guidelines also say lists should have no dead areas between items.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 48,
+  "score_why": "A highlight that glides instead of blinking makes a list feel solid and costs little; the effect is small and the site itself is grey boxes.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Running down a long queue, the eye stays on the names because the bar never flickers off between rows."
+   },
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "The hook is short, commented and MIT, with every timing written down."
+   }
+  ],
+  "use_when": "Polishing lists, menus and the side bar once their content is settled.",
+  "not_for": "Touch screens and marketing pages, where there is no pointer to follow.",
+  "recreate": [
+   {
+    "asset": "Highlight bar that glides between rows",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "One absolute bar at a 4% tint moved with transform to the hovered row, 80ms spring with no bounce. Fades in where you enter, holds across gaps under 4px, and arrow keys drive the same bar. Measure rows once.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Three speeds for all motion",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Variables: 80ms for highlights, 160ms for menus and tabs, 240ms with slight bounce for large panels. Leaving takes 60, 120 and 160ms and never bounces.",
+    "needs": null,
+    "value": 5
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "id": "lf-wedge",
+ "name": "Wedge: a food label at newspaper scale",
+ "url": "https://www.wedge.work",
+ "made_by": "Wedge, Montreal",
+ "kinds": [
+  "portfolio",
+  "landing",
+  "about"
+ ],
+ "audiences": [
+  "brand-founder",
+  "public"
+ ],
+ "gives": [
+  "type",
+  "structure",
+  "imagery",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A jar label fills a blue panel until you can read only the brand and the flavour, next to the studio's name in black at the same height as a front-page masthead. One sentence follows at the size most sites keep for headlines.",
+ "steal": [
+  {
+   "move": "Masthead and picture share a line",
+   "how": "Name about 525px wide in heavy black serif on the left, starting 20px under a 1px rule; picture 887 x 499px beside it with a 20px gap, square corners, right edge on the same 40px margin as the rule",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Crop the pack until only the label is left",
+   "how": "The jar is 347px wide in an 887px panel and runs off the top and bottom. Two flat colours behind and on it (blue ground, yellow label), red letters. No table, no props",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One sentence does the job of a page of copy",
+   "how": "Caslon Ionic 63.6px/63.6px weight 400, tracking -.64px, first line indented 160px like a paragraph, full 1410px width. 20 words are on the first screen; 236 on the whole page",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Work and news run side by side",
+   "how": "Two work pictures 525px wide, 20px apart, take the left three quarters; a 252px news column on the right with a 1px rule above each item, date in 15px and a small picture. Caption under each work: serif name, then one line in 17px sans",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Links answer by their underline only",
+   "how": "text-decoration-color fades over .2s cubic-bezier(.645,.045,.355,1); pictures and logo fade by opacity over .2 to .3s with the same curve",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "Use it for a customer story page: their label cropped at this scale, their name as the masthead, one sentence with the figure in it ('They shipped 40 pallets of jam in March'), and a narrow right column of dated orders and deliveries where Wedge has news.",
+ "avoid": "Black serif on white is close to a very familiar editorial look; it survives here because the packs bring all the colour. Do not put it on cream.",
+ "basis": "Seen on desktop (6 frames) and phone, measured 2026-12-23. The Dieline named Wedge studio of the year in 2024, 2025 and 2026, and the Matheson work won a D&AD Graphite pencil (both read as search results).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 57,
+  "score_why": "The label crop is a brilliant five-minute move, but the rest is black serif on white, close to a stock editorial look.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "A jar cropped until only Matheson and Green Olive are left treats the label as the hero, as a founder does."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "The studio's name at masthead size and one sentence tell a visitor who they are before the first scroll."
+   }
+  ],
+  "use_when": "You have one decent pack photograph and a customer page that looks empty.",
+  "not_for": "Investors or operators. A 64px sentence takes half the screen, and the figures they came for have no natural place in it.",
+  "recreate": [
+   {
+    "asset": "A pack cropped to its label between two flat colours",
+    "made_with": "photo",
+    "effort": "minutes",
+    "how": "887 by 499px panel with square corners. Scale the pack until it runs off the top and bottom at about 347px wide, cut it out, and set the ground to a colour opposite the label's",
+    "needs": "A sharp, straight-on photograph of a real pack",
+    "value": 5
+   },
+   {
+    "asset": "A dated side column running beside the pictures",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "252px column at the right, 1px rule above each item, date at 15px, one line of text. In a shop, each item could be an order or delivery with its amount",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "id": "squoosh-drop",
+ "name": "Squoosh: the upload is the page",
+ "url": "https://squoosh.app/",
+ "made_by": "Google Chrome Labs",
+ "kinds": [
+  "upload",
+  "empty-error",
+  "consumer-app"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder",
+  "player"
+ ],
+ "gives": [
+  "interaction",
+  "motion",
+  "colour",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "There is no dashed box. One big soft pink shape breathes in the middle of the page with an icon and three words, drops of it drift toward it like something being pulled in, and if you have no file there are four to try.",
+ "steal": [
+  {
+   "move": "One target nobody can miss",
+   "how": "A 29rem circle of 4 stacked blobs in #ff3385 at part opacity (36rem on large screens), icon 60px in white, 'Drop OR Paste' in italics at 14 to 16px with only Paste underlined. The whole window accepts the drop",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "It breathes, it does not pulse",
+   "how": "Each blob has 7 bezier points; every point wanders within 0.25 of the radius to a new random spot over 4 to 11 seconds, ease-in-out quad, and the group turns once every 120 seconds. Nothing is in step, so it never looks like a loop",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Small drops say where it goes",
+   "how": "Background drops 7 to 60px radius, opacity 0.2 to 0.8, about 1 per 40,000 square px, slow drift, pulled 15 times harder within 300px of the centre",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "No file? Try one of these",
+   "how": "Below a blue wave (#0099ff): 4 round 100px samples with their size under each (2.8MB, 2.9MB, 1.6MB), growing slightly on hover, 0.4s ease-in-out"
+  }
+ ],
+ "better": "For any document upload, such as statements or orders: one large shape in your own ground colour that leans toward the file while it is dragged, swallows it, and hands back the first line it read ('October, 214 rows'). 'Try a sample file' lets people see what gets read before handing over their own.",
+ "avoid": "The empty label disappears on phone beyond 'OR Paste', which reads broken. The offline message covers the samples. Keep to one moving thing on a money page and stop it for reduced motion.",
+ "basis": "Seen live 2026-12-23; motion values read from the open source (GoogleChromeLabs/squoosh, Intro/blob-anim), not timed by eye. The team says the shape is a pun on image data being passed around as a blob (web.dev, Announcing Squoosh v2), so the look comes from the thing itself.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 66,
+  "score_why": "One soft pink shape as the whole upload makes handing over a file feel easy, and 'try one of these' is generous; the colours and chequered ground are a toy's.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "There is one big target and four samples, so nobody is stuck for a file."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "A sample file to try first shows what gets read before they hand over their own."
+   },
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "The blob wobbles out of step and pulls droplets in, so you want to feed it."
+   }
+  ],
+  "use_when": "Handing over a file is the only job on the screen and people are unsure about doing it.",
+  "not_for": "Someone uploading twelve monthly statements: a giant blob has nowhere to list them.",
+  "recreate": [
+   {
+    "asset": "Soft shape that breathes and leans toward the file",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Four stacked blobs of 7 bezier points, each point wandering within a quarter of the radius over 4 to 11 seconds, whole group turning once in 120s. On drag, shift points nearest the pointer by up to 30px. On drop, shrink to 90% then settle. Stop for reduced motion.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Try one of these row",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Four 100px round samples with a size under each and a small grow on hover over 400ms. Make up the sample files and mark them as samples.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

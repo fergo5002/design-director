@@ -1,4 +1,4 @@
-"""ddr audit: measured faults on a rendered page, at every scroll stop, at the sizes Fergus uses.
+"""ddr audit: measured faults on a rendered page, at every scroll stop, at the sizes people use.
 
     ddr audit --url https://example.com
     ddr audit --file out/index.html --viewports mac-1512x820,phone-390x844 --json

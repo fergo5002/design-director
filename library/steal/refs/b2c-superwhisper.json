@@ -1,0 +1,93 @@
+{
+ "id": "b2c-superwhisper",
+ "name": "Superwhisper home: a mouth, a sky, a laptop",
+ "url": "https://superwhisper.com",
+ "made_by": "Superwhisper",
+ "kinds": [
+  "landing",
+  "hero-motion"
+ ],
+ "audiences": [
+  "consumer",
+  "public"
+ ],
+ "gives": [
+  "imagery",
+  "idea",
+  "structure",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A face in shadow at the top left speaks across an empty blue sky to a laptop at the bottom right. The product is the gap between them, so the picture explains dictation before the four-word headline does.",
+ "steal": [
+  {
+   "move": "Two cropped things and a gap",
+   "how": "Profile cut so only nose, mouth and jaw show, about 20% of the width, bled off the top left; laptop corner about 12% of the width, bled off the bottom right. Nothing in the middle but the words. The diagonal carries the eye from speaker to screen",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Sky as the ground",
+   "how": "One vertical gradient, #2568c3 at the top through #3981d3 to pale lilac #d0d0ec at the foot, behind a rim-lit photographic profile. White text throughout",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Four words and one button",
+   "how": "Inter 48px on 51px, weight 600, #fafafa, centred: Just speak. Write faster. Then one white button 42px high, 9px radius, shadow 0 2px 6px at 8% black; on hover its fill becomes a grey gradient (240 to 214) and the shadow grows to 0 4px 8px at 12%",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The hero shrinks into a stage",
+   "how": "On scroll the full-bleed picture pulls in to a card about 1070px wide with small round corners, the headline fades, and a Play Demo pill (50px high, 10% white) appears in the same place",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "Take the before and after in one photograph: for a delivery service, a full pallet at one edge and a shop shelf at the other with the headline in the gap. For a dictation app, let the visitor's own voice, once allowed, ripple the sky between mouth and screen.",
+ "avoid": "After the first screen it falls back to black sections with grey text and logo rows. Stop at the hero.",
+ "basis": "Seen and measured on 23 December 2026 (hover states recorded from the live page). Second reason, a judgement: the picture still says what the product does with the words covered; the heroes of Monologue and Aqua, captured the same day, do not.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 73,
+  "score_why": "A mouth, a gap and a laptop explain dictation without a word, but the idea lasts one screen and then the page goes black and ordinary.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "They see speech crossing to a screen and read four words, so they know what the app does in a glance."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "The cropped face in the blue sky is the picture they would describe to somebody else."
+   }
+  ],
+  "use_when": "The product moves something from A to B and you're about to draw an arrow between two icons.",
+  "not_for": "A founder who wants terms. The sky and four words hold no cost, limit or date, so it needs those directly under the button.",
+  "recreate": [
+   {
+    "asset": "A two-ends hero: one object bled off the top left, its result bled off the bottom right, words in the empty middle",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "First object about 20% of the width, second about 12%, nothing else but type. Rim-light both renders from the same side. For a delivery service, a pallet of cases and a shelf edge",
+    "needs": "Real customer packs on the shelf, or the render goes blank and generic",
+    "value": 4
+   },
+   {
+    "asset": "A full-bleed hero that pulls in to become a rounded stage for the demo",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Tie scale to scroll: full width down to about 1070px with an 18px radius while the headline fades and the demo control takes its place. Animate clip-path, not width",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A sky gradient that carries white type",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Vertical fade from a strong blue through a mid blue to pale at the foot, with light noise to stop banding. Keep white text in the top two thirds where contrast holds",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

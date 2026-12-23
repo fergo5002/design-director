@@ -1,0 +1,102 @@
+{
+ "id": "yellowbird",
+ "name": "Yellowbird, the mascot that stands in for a letter",
+ "url": "https://takeagander.com/project/yellowbird",
+ "made_by": "Gander, 2023",
+ "kinds": [
+  "identity",
+  "mascot",
+  "packaging",
+  "logo"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder",
+  "player"
+ ],
+ "gives": [
+  "imagery",
+  "type",
+  "colour",
+  "idea",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The bird is a spiky circle with a cross look. It is the sun, a pepper going off and a bird at once, and the size of a letter o, so it turns up inside words. Three colours in and you could spot the bottle from the end of the aisle.",
+ "steal": [
+  {
+   "move": "Build the mascot to the size of a letter",
+   "how": "A circle with about 14 scalloped points, 1 line weight all round, 2 eyes, 2 uneven brows, a wedge beak. In \"flavor\" it replaces the o; in \"sings\" it perches on the s"
+  },
+  {
+   "move": "Own one colour completely",
+   "how": "Flat #FEE746 and #030201, nothing else in the core. Flavour is a single coloured pill, 1 per product: green #07C640, pink #FD4584, red #F0472C, with a black outline and the name in 2 centred lines"
+  },
+  {
+   "move": "Change the character's behaviour per product, not its design",
+   "how": "3 labels, 1 bird: serrano sleeps, sriracha wears a mask and carries a sack, jalapeño chases butterflies with a net. The label edge changes too: round, cut-corner, wavy"
+  },
+  {
+   "move": "Stack the name so the lines lock",
+   "how": "Yellow / bird: heavy rounded slab leaning about 12 degrees, bird tucked up so its b and d rise into the gaps under Yellow and the dot of the i sits between two letters. The bird stands at the end like a full stop"
+  },
+  {
+   "move": "Plain sans for the sentence, cartoon letters for the one word",
+   "how": "\"Food's favorite\" in a neutral grotesque, then \"flavor\" about 2.5 times larger, outlined, tilted and overlapping the photograph, which itself is turned about 5 degrees"
+  }
+ ],
+ "better": "Use it for a motion piece or a game: draw the character inside the font's o first, so it can sit in the name, the loader, the cursor and the empty state without new art. Gander made its eyes follow the cursor on the site; do that and nothing more.",
+ "avoid": "Wobbly 70s lettering and rubber-hose feet are everywhere in snack brands now. What is worth taking is the letter-sized character and the one-colour shelf, not the period.",
+ "basis": "seen: 17 stills on the case page. measured: colours off the published boards. read: Gander's own account (put the bird and the yellow first), and its page links a D&AD entry and a Dieline award.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 68,
+  "score_why": "The bird that fits the o of flavor is a clever build, and the yellow is owned. The wobbly cartoon lettering around it is already common on snack shelves.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Spots flat yellow and a cross little sun from the end of the aisle."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Sees one character sleep, steal and chase across three sauces, which is a range they can extend for years."
+   },
+   {
+    "who": "player",
+    "fit": 3,
+    "because": "A cast of one with a different mood per item is how a game would label its pickups."
+   }
+  ],
+  "use_when": "A mascot has to live inside the name, the loader and the label without new art each time.",
+  "not_for": "Banking or billing screens. A scowling cartoon next to a payment looks like a snack brand has your bank details.",
+  "recreate": [
+   {
+    "asset": "A spiky round character the size of a letter o",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Circle with 14 scalloped points, one line weight, two eyes, two uneven brows, a wedge for a mouth. Scale it to the font's x-height plus 10% so it swaps in for an o. Draw your own creature, not a bird.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Product labels that differ by edge shape and one coloured pill",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Same ground and line weight on all. Change the outline: round corners, cut corners, wavy top. One pill each in green, pink or red with a black outline and a 2-line name.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "One outlined word breaking out over a tilted photo",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Plain grotesque for the sentence, the last word 2.5 times larger with a 6px outline, overlapping a photo turned 5 degrees with a 4px frame.",
+    "needs": "An appetising food photograph, which carries half of the picture",
+    "value": 3
+   }
+  ]
+ }
+}

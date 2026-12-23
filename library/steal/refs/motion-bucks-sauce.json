@@ -1,0 +1,87 @@
+{
+ "id": "motion-bucks-sauce",
+ "name": "Bucks Sauce: the bottle fills in seven snaps",
+ "url": "https://buckssauce.com/",
+ "made_by": "Buzzworthy with Juraj Molnar",
+ "kinds": [
+  "hero-motion",
+  "micro",
+  "product-page",
+  "shop"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "motion",
+  "imagery",
+  "idea",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "An empty glass bottle fills with tomato, then pineapple, herbs, peppers and spice, one hard cut at a time, so you see what is in the sauce without reading a list. Point at a bottle in the shop and antlers grow from behind it while the fruit swings round the front.",
+ "steal": [
+  {
+   "move": "Ingredients shown as stop motion",
+   "how": "7 cut-out photographs of the same bottle in the same place, swapped with no fade every 200 ms: empty, red to 25%, yellow and green together to 42%, mixed to 55%, mixed to 70%, dark to 75%, full to the neck. Holds one beat when full, then cuts to empty; the loop is about 1.4 s. CSS: a 7-frame sprite with steps(7). The bottle is about 70% of the screen height on #f3e3c9 and everything around it is still."
+  },
+  {
+   "move": "Hover brings the product's character out",
+   "how": "Card in the flavour's own colour (#b98c43, #e44929, #ca0a29). On hover, over about 300 to 400 ms: the bottle scales up a little, two bone-coloured antlers scale up from behind its shoulders, two cut-out pieces of the fruit swing out to left and right at label height, the title shrinks about 25% to make room for one line of copy, and Add to cart and View product fade up along the bottom edge. Leaving reverses it."
+  },
+  {
+   "move": "Claims drop in as signs and pile up",
+   "how": "Each claim is a 1px outlined card with a cream header bar (#f5e4c7, 48px high, a dot at each end). On scroll the next card swings in tilted by about 4 degrees, lands square, and pushes the last one up so only its header bar shows. Four headers stack, each older one one step dimmer."
+  }
+ ],
+ "better": "For a budget page, fill the business's own jar or pouch with where the money goes: 40% packaging, 35% co-packer, 25% retail slotting, each layer a real photograph snapped in at 200 ms and named beside it. That is a figure and a product shot in one. Reduced motion: show the full bottle, still.",
+ "avoid": "The dark brown smoke-and-fruit ground on the rest of the site, and 309 words on the first screen once menus are counted. No reduced-motion rule turned up in the files the home page links, so add one.",
+ "basis": "Seen: live page captured, and frames cut from the makers' own recordings on Awwwards. Measured: 200 ms steps, 7 states, hover length. Read: Awwwards Site of the Day, 3 July 2026, and the makers chose this clip themselves as a highlight.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 79,
+  "score_why": "A bottle filling with its real ingredients is a product shot and an explanation in one; the dark, crowded site round it and the cartoon onion keep it out of the top five.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Sees tomato, pineapple, herbs and spice go in, so the label's claims need no reading."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Recognises their own product as the chart: the jar fills with what the money paid for."
+   }
+  ],
+  "use_when": "One pack or container can carry a breakdown that would otherwise be a pie chart.",
+  "not_for": "Investors or analysts checking shares: a sloped layer in a shaped bottle misstates the percentages.",
+  "recreate": [
+   {
+    "asset": "Jar that fills in seven snaps",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Model a glass jar in Blender with one fixed camera. Render seven stills: empty, five fill levels, full. Join them as one strip and play with CSS steps(7) at 200ms a state, no fades. Hold the full one 600ms. Jar at 70% of screen height, everything else still.",
+    "needs": "The brand's label artwork, or photographs if the food has to look edible",
+    "value": 4
+   },
+   {
+    "asset": "Shop card whose product comes alive on hover",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Card in the flavour's own colour. Over 350ms the pack grows about 5%, two cut-outs swing out from behind it, the title drops 25% to free one line, and the buttons fade up at the foot. Reverse on leave. On touch, show it open.",
+    "needs": "Cut-out photographs of the pack and its ingredients",
+    "value": 3
+   },
+   {
+    "asset": "Claim cards that pile into a stack of headers",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Each card is a 1px outline with a 48px solid bar on top. Sticky, offset 48px more each time. The next swings in at 4 degrees, lands square and leaves only the last one's bar showing, each older bar a step dimmer.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "id": "duolingo-shapes",
+ "name": "Duolingo, a character has a shape budget",
+ "url": "https://blog.duolingo.com/shape-language-duolingos-art-style/",
+ "made_by": "Duolingo art team; written up by Megan Barker, 2020",
+ "kinds": [
+  "mascot",
+  "identity"
+ ],
+ "audiences": [
+  "consumer",
+  "player",
+  "learner"
+ ],
+ "gives": [
+  "imagery",
+  "structure",
+  "colour",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Three cats: six shapes is a blob, thirty is clip art, fourteen is a character. A rule that short lets dozens of people draw one world, and lets a learner read a picture the size of a thumb.",
+ "steal": [
+  {
+   "move": "Count the shapes",
+   "how": "Same cat at 6, 14 and 30 shapes, labelled \"too abstract\", \"Good!\" and \"too many\". Aim for about 14 flat vector shapes per figure: body, belly, muzzle, nose, tail and a couple of stripes. No outline"
+  },
+  {
+   "move": "Reduce an object to a silhouette and one inner shape",
+   "how": "Then and now icons: the flame lost its gradient, gloss and shadow and became 2 flat shapes, orange with a yellow drop; the gem went from about 20 facets to a rounded hexagon with 1 highlight"
+  },
+  {
+   "move": "Tell the cast apart by outline",
+   "how": "4 people and the owl in one line: one tall and thin, one square, one all hair, one triangular in the hips. Each has 1 owned hue (pink, yellow, purple, orange), heavy eyelids do the acting, and all feet are the same rounded bar on 1 grey ground line"
+  },
+  {
+   "move": "Leave white round it",
+   "how": "Art is placed on plain white (#FFFFFF) with 1 thick ground line with round ends, never in a scene box, so it sits in the interface like a control"
+  }
+ ],
+ "better": "Make the budget a test. Give the model a 14-path limit, render the figure at 48px in solid black, and reject it if you cannot name it. For an animated mascot, one figure with 5 eyelid positions does more than 20 poses.",
+ "avoid": "Flat rounded people are the default of half the web now. Without a cast of distinct outlines and attitudes you get generic illustration. Not for screens where someone is checking money.",
+ "basis": "seen: every figure in the article at full size. read: the team explain the move from raster to vector and the fewest-details rule in their own words. The article is from 2020; not compared with today's app.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 58,
+  "score_why": "Six, fourteen, thirty is a rule an agent can test by counting paths. Useful for any drawing, though the finished look is a familiar flat cartoon crowd.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Knows each character by outline at the size of a thumb."
+   },
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "The flame and gem read as streak and reward in two shapes."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "Gives a number to argue with when a generated character looks wrong."
+   }
+  ],
+  "use_when": "Generated icons or characters keep coming out fussy, or so plain nobody can name them.",
+  "not_for": "Business software buyers. The big-eyed cast in pink and purple says language app, and on an accounting or clinic page it looks bought in.",
+  "recreate": [
+   {
+    "asset": "A shape budget that passes or fails a drawing",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Count closed paths in the SVG: 2 to 3 for an icon, about 14 for a character. Render at 48px in solid black. Reject it if a model shown only that shape can't name it.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Reward icons made of a silhouette and one inner shape",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Flame, drop, gem: one flat silhouette, one lighter shape inside, no gradient, no gloss, no shadow. Corners rounded by 8% of the width.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

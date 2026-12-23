@@ -1,0 +1,95 @@
+{
+ "id": "ls-tigerbeetle",
+ "name": "TigerBeetle: drag the sliders and watch the old way hit the wall",
+ "url": "https://tigerbeetle.com",
+ "made_by": "TigerBeetle",
+ "kinds": [
+  "landing",
+  "product-page",
+  "explainer"
+ ],
+ "audiences": [
+  "developer",
+  "business-buyer",
+  "learner"
+ ],
+ "gives": [
+  "interaction",
+  "data",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The page argues that ordinary databases have a hard limit. Instead of stating it, it gives two sliders and three linked pictures: the curve, the path of one locked query, and the sum with the current numbers in it. The reader changes the conditions and sees the claim hold, so it stops being the seller's word.",
+ "steal": [
+  {
+   "move": "Two inputs drive three views of one fact",
+   "how": "Left: paragraph and a 490px slider panel. Right: one 660px panel split by hairlines into chart, mechanism and formula. All three share the same red for the limiting quantity"
+  },
+  {
+   "move": "The sum is shown with live numbers in it",
+   "how": "A stacked fraction in mono at about 16px, 1,000 ms over 1 ms, times 1 over 10%, equals 10,000 TPS; the inputs in red under white, the answer about 30px bold"
+  },
+  {
+   "move": "Direct labels at the reading line",
+   "how": "A 1px vertical marker at the slider's value with a 5px dot on each line and the figure beside it in that line's colour: 420,184 yellow, 10,000 white, 798 red"
+  },
+  {
+   "move": "Quiet slider, loud value",
+   "how": "4px track in grey filled red up to a 14px round pale thumb, label left and value right in 14px/24px JetBrains Mono, unit in grey"
+  }
+ ],
+ "better": "Use this for any price argument: two sliders for the two inputs, the two ways of charging as two lines, labelled a worked example, the sum underneath with the reader's own numbers in it. Put it on a light ground, allow a pointer drag on the chart as well as the sliders, and set it to a realistic order.",
+ "avoid": "Black page, neon card tops, a cartoon hero and sections with 700px of nothing between them. The chart's axis has no units printed beyond the ends. 798, 10,000 and 420,184 are spaced almost evenly, so it reads as a log scale that is not labelled.",
+ "basis": "Seen: looked at the linked panel at full size. Measured: sizes from the picture and the page's markup. The sliders were not dragged, so how smoothly it moves is unchecked. Second reason: the figures agree with the formula printed beside them (1,000 / 1 x 1 / 0.10 = 10,000), so it is a working model and not decoration.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 69,
+  "score_why": "Dark, mono and about database locks, it reads as very technical and narrow, though the two slider idea travels well.",
+  "use_when": "A claim rests on a sum with two inputs and people will not believe the answer unless they can move them.",
+  "not_for": "A brand founder as it stands: black ground, mono labels and a cartoon beetle would read as tech for tech people.",
+  "recreate": [
+   {
+    "asset": "Two sliders driving a chart, a mechanism and a live sum at once",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "One state object, three SVG or HTML views redrawn on input. Left a 490px slider panel, right a 660px panel split by hairlines. Same colour for the limiting quantity in all three. Let people drag on the chart too.",
+    "needs": "Real current rates for the figures, shown as a worked example and never as an offer.",
+    "value": 5
+   },
+   {
+    "asset": "A sum with the reader's own numbers sitting in it",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Stacked fractions with a 1px bar, inputs in one colour at 16px, times and equals signs between, the answer about 30px bold with its unit small. Roll digits over 120ms as the slider moves. For example: 240 bookings over 12 weeks, 20 a week.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A vertical marker that prints each line's value where it crosses",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "1px line at the current x, a 5px dot on every series and its figure beside it in that series' colour, pushed apart when closer than 16px. No legend needed. State the scale, which TigerBeetle leaves off.",
+    "needs": null,
+    "value": 4
+   }
+  ],
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "Changes the network delay and contention personally and checks the arithmetic, 1,000 over 1 times 1 over 10%, with no need to trust the seller."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "Sees the ceiling of the database already in use, in a picture that can be shown to a colleague."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "Learns a limit by pushing on it, with the formula filling in under the pointer."
+   }
+  ]
+ }
+}

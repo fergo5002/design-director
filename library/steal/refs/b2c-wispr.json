@@ -1,0 +1,86 @@
+{
+ "id": "b2c-wispr",
+ "name": "Wispr Flow home: the ramble goes in, the sentence comes out",
+ "url": "https://wisprflow.ai",
+ "made_by": "Wispr",
+ "kinds": [
+  "landing",
+  "hero-motion",
+  "micro"
+ ],
+ "audiences": [
+  "consumer",
+  "public"
+ ],
+ "gives": [
+  "idea",
+  "motion",
+  "interaction"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "A loose thread of half-finished speech loops across the page in grey, passes through the recording pill and comes out as a bold black ribbon of clean text. The headline promise is acted out in one line.",
+ "steal": [
+  {
+   "move": "Text on a path tells before and after",
+   "how": "Left: 16px-ish words in pale grey on a looping curve, no ground, wandering. Middle: the pill (about 145 by 70, 2px black outline, 20 level bars). Right: the same words, tidied, in white on a 32px-thick black ribbon with a gentle upward curve. Words run along both paths all the time"
+  },
+  {
+   "move": "Labels ripple like a voice",
+   "how": "On hover the letters of a link or button leave the baseline one after another in a travelling wave of about 3px, as if spoken; the button also shrinks to 0.98 over 200 ms. Button: 52px high, #f0d7ff, 2px near-black edge, 8px radius, 16px weight 600"
+  },
+  {
+   "move": "Speed shown as width",
+   "how": "45 wpm in a thin outlined box about 320px wide, 220 wpm in a blurred photograph about 830px wide beside it, the same words creeping in one and streaming in the other; on scroll the fast one squeezes the slow one out",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "Do the same with money: a tangle of invoices and payout dates goes in on one side, one steady line comes out. For a Mac app, let visitors speak and set their own words on the path.",
+ "avoid": "Cream ground with an italic serif headline is the weak part. The pill, the thread and the ripple are the finds.",
+ "basis": "Seen and measured on 23 December 2026: button states photographed, ripple height estimated from the picture. Second reason: it is the only one of the four dictation sites captured (with Superwhisper, Monologue and Aqua) that shows what the product changes, not only that it listens. The pill matches the bar the app itself puts at the foot of the screen (read, in a teardown).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 48,
+  "score_why": "Messy speech looping into a pill and leaving as a clean ribbon is a clever line of motion, let down by the cream page and italic serif around it.",
+  "use_when": "The product turns a mess into something tidy and you have one line across a page to show it.",
+  "not_for": "A bank or clinic front page: text running round a loop is hard to read, and nobody should have to chase words about money or health.",
+  "recreate": [
+   {
+    "asset": "Words that wander in on a loop and leave on a ribbon",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Two SVG paths with textPath, startOffset moving at the same rate. Left path pale grey 16px text with a loop, right path the same words tidied, white on a 32px black stroke curving gently up. A 145 by 70 pill with a 2px outline hides the join.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Speed shown as the width of two boxes",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Two rounded boxes in one row sized to the two numbers, 45 and 220 in theirs, with the wider one growing on scroll and the same words moving through both at each rate. Yours could be days to get an answer, if both have been measured.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Button letters that ripple on hover",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Split the label into letters, translateY 3px on a sine with 25ms between them, once per hover, while the button shrinks to .98 over 200ms. Turn off for reduced motion.",
+    "needs": null,
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Sees rambling go in and a finished sentence come out, which is the whole product."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "Would describe it to a friend as the one with the talking thread."
+   }
+  ]
+ }
+}

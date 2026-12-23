@@ -1,0 +1,77 @@
+{
+ "id": "excalidraw-empty",
+ "name": "Excalidraw: notes pencilled on the empty page",
+ "url": "https://excalidraw.com/",
+ "made_by": "Excalidraw",
+ "kinds": [
+  "empty-error",
+  "onboarding",
+  "command"
+ ],
+ "audiences": [
+  "team",
+  "consumer"
+ ],
+ "gives": [
+  "idea",
+  "copy",
+  "interaction",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The empty canvas has three handwritten notes on it, each with a loose arrow to the real button it is about, in grey light enough to look like pencil. Nothing blocks the canvas and there is nothing to dismiss: draw one line and the notes are gone.",
+ "steal": [
+  {
+   "move": "Three notes, on the page, pointing at the real control",
+   "how": "Excalifont at 16 to 18px in #b8b8b8, 3 to 4 words each ('Pick a tool & Start drawing!'), arrows hand-drawn as svg 38x78, 41x94 and 85x71px that end about 6px short of the button",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "It leaves the moment you begin",
+   "how": "Shown only while the canvas is empty and removed on the first tool or mark. No close button, no 'step 1 of 4', and the layer takes no pointer events so you can draw straight through it",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The first actions are a quiet list",
+   "how": "Open, Help, Live collaboration, Sign up in one 300px column, rows 42px, 14px text #999999, icon left and shortcut right; hover fills #f1f0ff with 6px radius and darkens the text, pressed adds a 1px #4440bf border. Sign up is last"
+  },
+  {
+   "move": "Hints go before the work does",
+   "how": "All arrows are dropped when the window is under 780px high, and the two corner ones under 1024px wide, leaving the logo and the list",
+   "shot": "phone.jpg"
+  }
+ ],
+ "better": "Use on an empty dashboard: two pencilled notes on the real page ('your orders land here tomorrow', 'export from here once they do'), each going when the thing it describes turns up. Set them in a hand drawn by a real person, at #767676 or darker so they can be read.",
+ "avoid": "Grey #b8b8b8 on white is about 2:1, too faint for anything that matters, and they put a warning about losing your work in it. The handwriting suits a sketching tool; do not paste it on a statement.",
+ "basis": "Seen and measured live 2026-12-23; arrow sizes, no-pointer-events and cut-offs read from the open source WelcomeScreen.scss. Excalidraw's docs publish the welcome screen as a component with menu, toolbar and help hints that goes when a tool is picked, so other products can use it as is.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 43,
+  "score_why": "Three pencil notes pointing at the real buttons and leaving by themselves is a kind first run; they're set so pale the warning about losing work can't be read.",
+  "for": [
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "Starts drawing at once because the tips sit beside the tools and take no clicks."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "Learns where things are in ten words with nothing to close."
+   }
+  ],
+  "use_when": "An empty tool needs a hint or two and someone has suggested a guided tour.",
+  "not_for": "A brand founder reading money: handwriting at 2 to 1 contrast on a balance page looks careless.",
+  "recreate": [
+   {
+    "asset": "Handwritten note with an arrow to the real control",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Place by the target's rectangle, 17px text in #767676, a loose two-curve arrow ending 6px short, pointer-events none, removed on the first action and dropped under 780px of height.",
+    "needs": "A handwriting face; Excalifont is open, your own lettering is better.",
+    "value": 3
+   }
+  ]
+ }
+}

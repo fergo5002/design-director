@@ -1,0 +1,96 @@
+{
+ "id": "game-metaphor",
+ "name": "Metaphor: ReFantazio, type built round a face",
+ "url": "https://store.steampowered.com/app/2679460/",
+ "made_by": "Atlus Studio Zero (UI lead Koji Ise)",
+ "kinds": [
+  "game-menu",
+  "hud",
+  "menu",
+  "list-row",
+  "type"
+ ],
+ "audiences": [
+  "player",
+  "public"
+ ],
+ "gives": [
+  "type",
+  "imagery",
+  "colour",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The hero lies back across the screen and the nine menu words fan out of his head like a crown. The portrait and the list are one picture, so opening the menu feels like looking into someone, and the chosen word is the only black one, on a splash of red.",
+ "steal": [
+  {
+   "move": "The list grows out of the picture",
+   "how": "9 words in a wide, sharp-serif display face fan round the crown of the head: about 25 degrees down at the top, near level in the middle, 38 degrees up at the foot. The first letter is about twice the height of the last, so each word tapers towards the face. The portrait fills the right 60% and keeps the sharpest detail at the eye"
+  },
+  {
+   "move": "One black word on one red splash",
+   "how": "8 words white over teal #52c9d1, the chosen one black, larger, on a paint splash of #f6254d that bleeds off the left edge. A 2-word line under it names what it does"
+  },
+  {
+   "move": "The row and the person are joined",
+   "how": "4 profiles overlap at the right; 5 rows sit on a 100px pitch at the left. The chosen row's red #fb3417 band runs from the left edge of the screen, through the row and on to the faces"
+  },
+  {
+   "move": "A dense row with one loud figure",
+   "how": "In 640x100: name 32px, 2 joined bars (green #16dba3, blue #12bad4) with their values sitting on top of them, level at 45px in the display face, role as a small label tucked into the curved corner. 5 facts, and the level is what you read first"
+  },
+  {
+   "move": "The title is cropped by the screen",
+   "how": "PARTY runs about 1,500px wide with the top of the letters cut by the edge and the question 'Whose stats?' in 27px grey under it: a huge title and a plain question"
+  }
+ ],
+ "better": "A profile page or product launch: a real cut-out photograph of the product or person, and the 4 or 5 navigation words set along its contour in one display face, the current one in the accent. For admin table rows, take only the row: one loud figure, two joined bars with values on top, and the role label in the corner.",
+ "avoid": "The paint texture and splatter turn to mud in weaker hands. The designer has said some players find these menus too much and that calmer options are needed, so offer still and quiet versions.",
+ "basis": "Seen and measured. The New York Times reports Ise built the menu around the hero's portrait, with letters falling like a crown and brushwork after Leonardo (read in syndication at DT Next). Ise presented it at GDC 2025 (GamesRadar, read as a search extract). PC Gamer reports his answer on overstimulation.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 45,
+  "score_why": "A portrait with nine words fanning from the crown is stunning to look at, but it all rests on painted artwork, and at this size every word shouts.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Opens a menu and finds the hero's head full of it, with Equipment in black on a red splash."
+   },
+   {
+    "who": "public",
+    "fit": 2,
+    "because": "A founder or artist page could set its few links along the edge of a real portrait and be remembered for it."
+   }
+  ],
+  "use_when": "You have one extraordinary cut-out portrait or product shot and four or five links to place, and a normal nav bar would waste it.",
+  "not_for": "An operator or a customer checking money. Splatter, teal marble and nine tilted headlines are very busy.",
+  "recreate": [
+   {
+    "asset": "Links fanned along the contour of a cut-out portrait",
+    "made_with": "type",
+    "effort": "hours",
+    "how": "Give each word its own turn, from 25 degrees down at the top to 38 up at the foot, first letters about twice the last so words taper towards the face. Portrait fills the right 60%. Four words, not nine.",
+    "needs": "A strong real photograph, cut out cleanly, and a licensed sharp-serif display face.",
+    "value": 2
+   },
+   {
+    "asset": "A dense row with one loud figure",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "640 x 100: name 32px, two joined bars with their values on top, one 45px figure in a display face at the right, role as a small label in the corner.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A headline cropped by the top of the screen over a plain question",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Word about 1,500px wide with the top fifth cut off, then a 27px question straight under it. Works in any heavy face, on a flat colour.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

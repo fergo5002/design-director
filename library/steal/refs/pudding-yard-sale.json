@@ -1,0 +1,106 @@
+{
+ "id": "pudding-yard-sale",
+ "name": "The Pudding, Why the super rich are inevitable",
+ "url": "https://pudding.cool/2022/12/yard-sale/",
+ "made_by": "Alvin Chang for The Pudding",
+ "kinds": [
+  "article",
+  "explainer",
+  "scroll-story"
+ ],
+ "audiences": [
+  "learner",
+  "public",
+  "brand-founder"
+ ],
+ "gives": [
+  "idea",
+  "structure",
+  "imagery",
+  "data",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "An argument about wealth starts with a $200 watch. Each scroll brings one short sentence over one drawing, the $50 loss becomes a coin, then hundreds of coins, and the title only arrives once you already care about the answer.",
+ "steal": [
+  {
+   "move": "Open on one small true purchase, title later",
+   "how": "About 7 screens of story come first. Title at the 8th: key words 100px on an 80px line, weight 700, #29003a, the small words lighter and pinker between them"
+  },
+  {
+   "move": "One frame, one sentence at a time",
+   "how": "A square picture of about 776px with a 3px black outline stays put on #ece6f0. Captions of at most 3 lines, 22.4px white on black at 80%, about 500px wide, pass over it as you scroll",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "An amount is a thing you can count",
+   "how": "Price is a paper tag tied to the watch. Gain and loss are inked coins, green for plus and magenta #ad1987 for minus, with the sum written on. One coin becomes a wall of them at the same size"
+  },
+  {
+   "move": "The model wears the same drawings",
+   "how": "Two people face each other with a score in the corners: name, wins, money ($733) and a bar 270px wide that fills. The reader is \"me\". No axis, no legend"
+  }
+ ],
+ "better": "Explain what a fee costs with one real object: a case of product with its price tag, the invoice paid in 60 days, the coin that goes to the fee. Let readers set the numbers at the end and see their own version.",
+ "avoid": "The long scroll hides the control for people who want the answer. Give a way to jump to the model. The caption box covers faces in several frames.",
+ "basis": "1. Seen: 12 screens captured, one sentence and one change per screen all the way. 2. Read: (Roughly) Daily calls it a beautifully told and illustrated primer, and it was passed on by beSpacific. I found no award and claim none.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 75,
+  "score_why": "It gets a hard idea about money across with a $200 watch, one short line and one drawing at a time, but the long scroll and hand-drawn cast make it slow to read and slow to make.",
+  "use_when": "The idea is counterintuitive and a chart on its own would be nodded at and forgotten.",
+  "not_for": "Anyone who came for one figure: about seven screens pass before the title and there is no shortcut to the model.",
+  "recreate": [
+   {
+    "asset": "A framed scene that holds still while one-line captions pass over it",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "position: sticky square about 776px with a 3px black outline on #ece6f0. IntersectionObserver on each caption changes one thing in the drawing. Captions 22.4px, three lines at most. Put them under the frame so they never cover a face, and add a skip link to the model.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Money drawn as coins with the sum written on them",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Rough ellipse with a 3px ink outline, green #58ad85 for plus and #ad1987 for minus, the amount in white, each turned a few degrees. Scale from one to a hundred by packing circles so the reader counts rather than reads.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Paper price tag tied to an object",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Cream five-sided tag with a hole, 3px outline, a curved string to the item, price at 40px, swinging 4 degrees on arrival and settling in 700ms.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Two people face to face with score bars",
+    "made_with": "svg",
+    "effort": "days",
+    "how": "Name, wins and money in each top corner with a 270px bar that fills. A variant could stand two shops side by side, one with stock and one sold out.",
+    "needs": "A drawn cast with its own style. Simple storefronts are easy to make, a crowd is not.",
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "Meets a real purchase first and the theory after, one sentence and one change per screen."
+   },
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "Is hooked by a bad watch deal before learning it is an essay on wealth."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Could follow an invoice the same way, a case of stock with a price tag and a coin for the cost, if it ended inside six screens."
+   }
+  ]
+ }
+}

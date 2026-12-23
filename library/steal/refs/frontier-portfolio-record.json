@@ -1,0 +1,101 @@
+{
+ "id": "frontier-portfolio-record",
+ "name": "Frontier portfolio: every record has the feel of its material",
+ "url": "https://frontierclimate.com/portfolio",
+ "made_by": "Frontier (owned by Stripe)",
+ "kinds": [
+  "record-doc",
+  "partner-brief",
+  "report"
+ ],
+ "audiences": [
+  "partner",
+  "investor",
+  "team"
+ ],
+ "gives": [
+  "structure",
+  "imagery",
+  "data",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Sixty contracts in one list and none of them blur, because each has a close-up of what it works with: cracked rock, sand, sea foam. The photo says which one, the paragraph says what, and the small grid on the right says how much and where. The totals above come from the same list, so page and proof are one thing.",
+ "steal": [
+  {
+   "move": "A macro photo of the stuff, not a logo or a person",
+   "how": "200 x 272px, radius 4px, cropped so tight it is texture: basalt, sand, foam, crushed limestone. One per record, colours left natural"
+  },
+  {
+   "move": "Three-part record row",
+   "how": "On a 1060px measure: photo 200, gap 48, name and paragraph 410 wide, gap 45, then a 2-column fact grid from x=932, columns about 182 apart. Rows split by a 1px dashed grey rule with about 34px above and below"
+  },
+  {
+   "move": "Facts as label over value, no table",
+   "how": "Label 12px w400 in #606373, value 14px w600 in #1b1e2d about 8px below it, 2 across. A fact that is not there yet shows a dash and keeps its place"
+  },
+  {
+   "move": "Totals first, made from the rows beneath",
+   "how": "Two figures at 32px, each with the change since a named month under it at 14px (\"$134.4M since Dec 2025\"); a dashed vertical rule; then 5 categories with the money right-aligned beside the ring. Filters sit above both",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Kind of deal is a small icon plus a dated link",
+   "how": "Bank for offtake, page for prepurchase, flask for R&D, then \"Offtake - 2026\" at 14px w600 with a dashed underline to the contract"
+  }
+ ],
+ "better": "Product or supplier records: the photo is the material up close (oats, bubbles, coffee grounds) shot on one light, and the fact grid carries stock, sold, next delivery and channel. Swap the ring for a single bar split by category so shares can be compared, and make the row itself open.",
+ "avoid": "The warm off-white band with a serif title is close to the overused cream-and-serif look: take the row, not the header. Fact cells stretch to the paragraph height, which leaves uneven gaps; fix the row gap at 24px instead.",
+ "basis": "Seen and measured (anatomy file and the 1512px full capture). Shown by: 60 records on one page stay tellable apart at a glance; and it does real reporting work, with money, tonnage delivered and gaps shown openly to the companies who fund it.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 62,
+  "score_why": "The close-up of rock or foam makes sixty similar contracts easy to tell apart, and the totals are made from the rows below; the cream header and serif are a tired look.",
+  "for": [
+   {
+    "who": "partner",
+    "fit": 5,
+    "because": "A funder sees $770M at the top and can walk down to every contract that makes it up."
+   },
+   {
+    "who": "investor",
+    "fit": 4,
+    "because": "Each company gets a texture, a paragraph and four facts, which is a portfolio slide already laid out."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "Blank facts keep their place with a dash, so colleagues see what is still missing on a deal."
+   }
+  ],
+  "use_when": "There is a list of deals, brands or suppliers that all look the same in a table, and an outsider will read it.",
+  "not_for": "Daily work in an admin tool, where one record takes a third of a screen and an operator needs thirty on it.",
+  "recreate": [
+   {
+    "asset": "Record row: tight texture photo, name and paragraph, then a two-column fact grid",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "1060px measure: photo 200 x 272px with 4px corners, 48px gap, text 410px, 45px gap, facts in two 182px columns. Label 12px over value 14px/600, fixed 24px row gap, 1px dashed rule between records.",
+    "needs": "A close-up photo for each brand.",
+    "value": 3
+   },
+   {
+    "asset": "Close-up of a material as a brand's identity picture",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Blender with a macro lens, one soft key light, shallow depth of field: oats, coffee grounds, bubbles, salt. Fill the frame so no edge shows, and render all of them under the same light.",
+    "needs": "Real photographs would beat renders for actual customers' products.",
+    "value": 3
+   },
+   {
+    "asset": "Totals that are added up from the rows below and change when you filter",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Two figures at 32px, each with its change since a named month at 14px, filters above both. Compute from the visible rows so the page can never disagree with itself.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "id": "mexico-68",
+ "name": "Mexico 68, the date drawn out of the five rings",
+ "url": "https://www.walkerart.org/reader/lance-wyman-mexico-68-olympics-tlatelolco-massacre/",
+ "made_by": "Lance Wyman with Eduardo Terrazas, Pedro Ramirez Vazquez and the organising committee; Huichol artists made the yarn versions",
+ "kinds": [
+  "identity",
+  "logo",
+  "type"
+ ],
+ "audiences": [
+  "public",
+  "consumer"
+ ],
+ "gives": [
+  "idea",
+  "structure",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "You see the Olympic rings, then find the number 68 growing out of them, then the word MEXICO growing out of the number. One line, repeated, becomes a logo, an alphabet, a stamp, a wall and a stadium floor, and a passer-by knows all of them as one event.",
+ "steal": [
+  {
+   "move": "Start from a shape the client already owns and draw outwards from it",
+   "how": "Compass sketch, 1674px scan: the ring stroke (35px) is the unit for everything. Concentric circles step out from the ring centres, and from a second pair of centres above them, by the same 33 to 34px, giving 6 outlines that make 3 bands and 2 gaps. The rings stay solid; the digits are their echo"
+  },
+  {
+   "move": "One construction rule becomes a whole alphabet",
+   "how": "Every glyph is 3 parallel strokes with gaps equal to the stroke (measured 5 to 6px line, 5 to 6px gap at about 113px cap height). Corners are concentric arcs, so the inner line turns tighter than the outer. No fill, no second weight"
+  },
+  {
+   "move": "Let the logo radiate until it is the page",
+   "how": "The same line and gap repeat outwards from the wordmark to all four edges of a square, black on white, and only the 5 rings carry colour. The mark sits at the middle and takes about an eighth of the height"
+  },
+  {
+   "move": "Hand the skeleton to another craft",
+   "how": "The plain 3-line mark was printed on a square plywood tablet stood on its corner, then Huichol artists filled it in yarn in pink, green, yellow and blue. The line structure held while every colour changed"
+  }
+ ],
+ "better": "Take a shape the business already has (the ring a jar leaves, the tear strip, the wave in a carton edge), make its stroke width the unit, and echo it at 1:1 until it is a pattern. Use the echo on covers and empty states, and put colour only on the thing being talked about.",
+ "avoid": "The parallel-line look on its own is a 1968 costume. Without a source shape inside it, it says nothing. Dense 1:1 stripes shimmer on screen below about 4px a line.",
+ "basis": "seen: the compass sketch, alphabet, stamps and mural at full size. measured: line and gap widths off the scans. read: Wyman in the Walker interview says the rings' geometry was central to building the 68 and that the three-line figures became the lettering for Mexico. The credit is shared and disputed (Terrazas, Ramirez Vazquez, Huichol artists).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 55,
+  "score_why": "Growing the date out of the rings is a masterclass, and the radiating version still hums. It is loud, optical and tied to one event, so few product pages could hold it.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Finds the 68 in the rings, then sees the same three lines on a wall and knows where they are."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "The lines pull you to the middle where the only colour is."
+   }
+  ],
+  "use_when": "You have one simple owned shape and need a pattern, a letter style and a cover from it.",
+  "not_for": "Anyone reading. The equal black and white lines shimmer, so nothing longer than a title can sit on them.",
+  "recreate": [
+   {
+    "asset": "A mark that echoes outward until it fills the page",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Take the mark's outline and offset it outward again and again by twice its stroke, line and gap equal, to the edges. Black on white, colour only in the centre. Use a polygon offset library so corners stay clean.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A three-line alphabet from one rule",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Each letter is one centre path with 3 parallel strokes, gap equal to stroke, about 5px each at a 113px cap height. Corners are concentric arcs. Draw only the letters you need.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

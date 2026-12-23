@@ -1,7 +1,7 @@
 """--storage-state: a page behind a sign-in renders as the signed-in person in shots, audit, motion and the gate.
 
 A local server stands in for an app: /dash answers only with a session cookie and sends everyone else to /login,
-as Draft's app does. Real Chromium; skipped cleanly when Node, `npm install` or Chromium is missing (as in CI).
+as most apps do. Real Chromium; skipped cleanly when Node, `npm install` or Chromium is missing (as in CI).
 """
 import contextlib
 import http.server

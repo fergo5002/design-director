@@ -1,0 +1,94 @@
+{
+ "id": "oatly-carton",
+ "name": "Oatly, the carton is the media",
+ "url": "https://fontsinuse.com/uses/37736/oatly-packaging-2015",
+ "made_by": "Lars Elfman and Martin Ringqvist at Forsman & Bodenfors, with John Schoolcraft and Toni Petersson at Oatly",
+ "kinds": [
+  "packaging",
+  "identity",
+  "type"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "copy",
+  "type",
+  "idea",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "It looks as if someone made it in the basement, so you turn it round, and the side is a page of opinions. By the time you have read about the Sasquatch you are holding the box.",
+ "steal": [
+  {
+   "move": "Break the name so it fills the width",
+   "how": "OAT- / LY! on 2 lines, hyphen and all, so 5 letters and a mark become a block about 90% of the panel wide. Line 1 near-white, line 2 #2E2C33, both on pale blue #93B9C6"
+  },
+  {
+   "move": "An arrow does the product shot's job",
+   "how": "A white block arrow holds the product name and points into a black, speckled drawing of a glass. The vessel tells you the use: glass, cup and saucer, bowl and spoon, pot. One drawing per use, about 6 across the range"
+  },
+  {
+   "move": "Give each side one job and one headline",
+   "how": "4 faces: the front sells, HERE'S WHAT WE BELIEVE: preaches, THE BORING (BUT VERY IMPORTANT) SIDE holds the legal text, FOR YOUR INFORMATION: gossips. Each headline is lettered differently"
+  },
+  {
+   "move": "Name the dull part honestly",
+   "how": "The ingredients panel opens with \"If this side bores you, please read no further.\" Then the facts, in a typewriter face with black label bars, in 2 columns, unhidden"
+  },
+  {
+   "move": "Imperfect drawing, strict layout",
+   "how": "Lettering wobbles and fills are speckled like a worn stamp, but name, arrow, vessel and round badge keep the same positions over about 25 packs, with 1 ground colour each"
+  }
+ ],
+ "better": "A membership or rental agreement can have a Boring (but very important) side: the legal terms in plain two-column type, under a headline that admits what it is. It treats the customer as an adult and gets the terms read.",
+ "avoid": "Every challenger brand has copied the chatty carton. Chat without an opinion is worse than silence, and jokes about someone's debt are out. No fake hand-lettering from a font.",
+ "basis": "seen: the four-side carton and the range at full size. read: Forsman & Bodenfors say they treated packaging as the main media channel because the budget was small; Fonts In Use credits John Rounded and Toni Grotesk to Elfman; Schoolcraft is quoted there on the basement idea.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 67,
+  "score_why": "THE BORING (BUT VERY IMPORTANT) SIDE is a superb answer to fine print. The rest is a wordy wall of chat that everyone has since copied.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "They all know this carton, and a shop that labels its boring part this way earns a smile and a read."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Turns the box round at breakfast because each side has a different thing to say."
+   }
+  ],
+  "use_when": "There is legal or dull text you must show and you want people to read it, not skip it.",
+  "not_for": "A first screen for anyone in a hurry. Two of the four sides are solid paragraphs, which only work on someone waiting for a kettle.",
+  "recreate": [
+   {
+    "asset": "An honest headline over a two-column block of dull facts",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Name the part as dull and as important in under 8 words of your own. Then 2 columns of plain type, each fact opened by a black label bar with white capitals. Nothing hidden behind a link.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A block arrow that carries the name into a drawing of the use",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "White block arrow 40% of the panel wide with the product name inside, pointing into one speckled black vessel. One drawing per use. Yours could point into a pallet, a shelf or a till.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Worn stamp speckle on flat ink",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "feTurbulence at a base frequency near 0.9, hard threshold, used as a mask that removes 3 to 5% of the ink. Keep the layout strict so only the ink is rough.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

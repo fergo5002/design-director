@@ -1,0 +1,104 @@
+{
+ "id": "37signals-numbered-memo",
+ "name": "37signals: 37 numbered beliefs on one flat colour",
+ "url": "https://37signals.com",
+ "made_by": "37signals",
+ "kinds": [
+  "memo",
+  "about",
+  "one-pager"
+ ],
+ "audiences": [
+  "public",
+  "team",
+  "learner"
+ ],
+ "gives": [
+  "idea",
+  "structure",
+  "colour",
+  "type",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The home page is a list of titles you want to argue with, numbered 00 to 37, white on one loud colour. Open one and the other titles vanish but their numbers stay, so you read five sentences and still know how much is left.",
+ "steal": [
+  {
+   "move": "One size for everything that matters",
+   "how": "Lab Grotesque 35.1px on a 45.7px line, tracking -0.35px, for list, title and body alike. w700 for titles, w400 for body. Only the nav is smaller, 22.8px w700"
+  },
+  {
+   "move": "Opening a line keeps its place",
+   "how": "Title stays at the same x and in the same list; body starts under it, aligned to the title and not the number, 1036px wide. The other rows drop to bare numerals at 44% white"
+  },
+  {
+   "move": "One flat field, a new colour each time",
+   "how": "Whole page one colour with white text only: #f0b103 amber, #cf6fb6 pink, violet on the phone. No second colour, no card, no line",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The list fades at the edges",
+   "how": "Rows lose strength over the last 5 or 6 lines above the footer, which says there is more without an arrow",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Titles are positions",
+   "how": "\"Work isn't war\", \"Meetings aren't free\", \"Planning is guessing\": 1 to 5 words, no topic names. Each memo is one paragraph",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "A decisions log in this form: number, the decision as a sentence, one paragraph of why, and the date and owner at the right in the same row. Choose colours dark enough for white text to pass 4.5:1 (a deep blue does, amber does not).",
+ "avoid": "White on amber is under 2:1 contrast and hard to read outdoors. Hidden titles on the open page mean you have to go back to browse; reveal them on hover.",
+ "basis": "Seen at desktop and phone, list and open page, and measured. Known: the makers have kept this numbered list as their front door since they went back to the 37signals name.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 58,
+  "score_why": "One loud flat colour with one text size is bold and instantly clear, and opening a belief keeps your place by its number; white on amber is hard to read and it is all words.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "A candidate reads five titles like Work isn't war and knows whether they would like it there."
+   },
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "Numbered positions are easy to refer to, so somebody can say that breaks number four."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "A reader can open one belief and get a single paragraph, with nothing else competing."
+   }
+  ],
+  "use_when": "You have a set of short opinions or rules and want people to argue with the titles.",
+  "not_for": "A founder deciding on money, because thirty-seven opinions tell them nothing about cost, payments or dates.",
+  "recreate": [
+   {
+    "asset": "Numbered list that opens in place while other rows drop to bare numerals",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "One size, 35px on 46px, 700 for titles and 400 for text. On open, body appears under the title at the same x, other titles fade to nothing and their numbers go to 44% white over 200ms. Bring titles back on hover.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Single flat field that takes a new colour on each visit",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Set one background variable from a list of tested colours, white text only. Keep to grounds that pass 4.5:1: a deep blue does and their amber does not.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "List that fades out above a fixed footer",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Mask on the scrolling list from solid to clear over the last 200px. End the mask above the footer, since theirs lets row 12 run into the links.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

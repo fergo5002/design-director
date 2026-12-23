@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank lines</title>
+<style>
+  :root { --ink:#0d1e35; --ink-2:#4b5a70; --rule:#e3e8ef; --pale:#f0f4f9; --blue:#2f4fd6; --pick:#e4effb; --in:#0c7a4d; --ease:cubic-bezier(.2,.8,.2,1); }
+  * { box-sizing:border-box; margin:0; }
+  body { font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; }
+  main { max-width:1240px; margin:auto; padding:32px 40px 96px; }
+  button, input { font:inherit; color:inherit; background:none; border:0; }
+  button { cursor:pointer; }
+  :focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+  /* an amount: whole dollars line up, cents step back */
+  .amt { font-variant-numeric:tabular-nums; white-space:nowrap; font-size:16px; line-height:1; }
+  .amt sup { font-size:.69em; line-height:1; vertical-align:baseline; position:relative; top:-.4em; margin-left:.06em; }
+  .amt span { display:inline-block; }
+  .amt.in { color:var(--in); }
+
+  .sums { display:grid; grid-template-columns:auto minmax(0,1fr); gap:20px 72px; align-items:end; }
+  .net .amt { font-size:clamp(40px,4.6vw,64px); font-weight:650; letter-spacing:-.035em; }
+  .net .amt sup { font-size:.42em; top:-.92em; letter-spacing:-.01em; }
+  .flow { display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 14px; align-items:center; padding-bottom:4px; }
+  .flow div { display:flex; align-items:center; gap:12px; }
+  .flow i { height:20px; min-width:3px; border-radius:4px; background:#1baf7a; flex:0 1 auto; transition:width .32s var(--ease); }
+  .flow .out i { background:#d03b3b; }
+  .flow .amt { font-size:18px; font-weight:600; flex:none; }
+
+  .tools { position:sticky; top:0; z-index:2; display:flex; gap:8px; align-items:center; margin:24px -12px 0; padding:10px 12px; background:#fff; }
+  .find { flex:0 1 330px; min-width:0; display:flex; align-items:center; gap:10px; height:40px; padding:0 14px; border-radius:20px; background:var(--pale); }
+  .find:focus-within { outline:2px solid var(--blue); }
+  .find input { flex:1; min-width:0; outline:0; height:100%; }
+  .find input::placeholder { color:var(--ink-2); }
+  .way { display:flex; }
+  .way button, .group { height:40px; padding:0 14px; border-radius:20px; font-weight:550; white-space:nowrap; transition:background .14s; }
+  .way button:hover, .group:hover { background:var(--pale); }
+  [aria-pressed=true] { background:var(--ink) !important; color:#fff; }
+  .group { margin-left:auto; background:var(--pale); } .group:hover { background:#dfe9f5; }
+
+  .list { outline-offset:6px; border-radius:4px; }
+  .row { position:relative; display:grid; grid-template-columns:84px 28px minmax(0,340px) 148px minmax(0,1fr) minmax(0,1fr); column-gap:14px; align-items:center; height:48px; margin-inline:-12px; padding-inline:12px; border-radius:8px; background:#fff; cursor:default; }
+  .row:not(.bar)::after { content:""; position:absolute; inset:auto 12px 0; height:1px; background:var(--rule); }
+  .row > :nth-child(4) { justify-self:end; margin-right:18px; }
+  .row .soft { color:var(--ink-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .who { display:flex; align-items:center; gap:8px; min-width:0; }
+  .who b { font-weight:550; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .who em { font-style:normal; font-weight:600; font-size:12px; line-height:18px; color:#b3261e; border:1px solid #e2a19b; border-radius:5px; padding:0 6px; flex:none; }
+  .who small { display:none; }
+  .row s { position:relative; text-decoration:none; } .row s::after { content:""; position:absolute; inset:50% 0 auto; height:2px; background:#ec8f85; }
+  mark { background:#ffe08a; color:inherit; border-radius:3px; box-shadow:0 0 0 1px #ffe08a; }
+  .disc { position:relative; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:11px; font-weight:700; color:var(--c); background:color-mix(in srgb, var(--c) 11%, #fff); }
+  .disc svg { position:absolute; inset:0; border-radius:50%; background:var(--blue); opacity:0; transform:scale(.7); transition:.14s var(--ease); }
+  [aria-selected=true] .disc svg { opacity:1; transform:none; }
+  @media (hover:hover) { .row:hover { background:#f7fafd; } }
+  .row.at { background:var(--pale); }
+  .row[aria-selected=true] { background:var(--pick); }
+  .list:focus-visible { outline:0; }
+  .list:focus-visible .at { outline:2px solid var(--blue); outline-offset:-1px; }
+
+  .bar { grid-template-columns:20px minmax(0,446px) 148px minmax(0,1fr); height:44px; margin-top:4px; background:var(--pale); cursor:pointer; }
+  .bar.at { background:#dfe9f5; }
+  .bar.row > :nth-child(3) { justify-self:end; margin-right:18px; font-weight:600; }
+  .bar.row > :nth-child(4) { justify-self:stretch; margin:0; }
+  .bar b { font-weight:650; } .bar .n { color:var(--ink-2); margin-left:8px; }
+  .bar .size { height:8px; border-radius:4px; background:var(--c); }
+  .bar svg { transition:transform .18s var(--ease); } .bar[aria-expanded=true] svg { transform:rotate(90deg); }
+
+  .none { padding:72px 0; text-align:center; font-size:22px; font-weight:600; text-wrap:balance; }
+  .none button { display:block; margin:18px auto 0; height:44px; padding:0 20px; border-radius:22px; background:var(--blue); color:#fff; font-size:15px; }
+
+  .picked { position:fixed; z-index:3; left:50%; bottom:24px; display:flex; align-items:center; gap:18px; height:56px; padding:0 8px 0 24px; border-radius:28px; background:var(--ink); color:#fff; box-shadow:0 12px 32px rgb(13 30 53/.28); transform:translate(-50%,calc(100% + 32px)); visibility:hidden; transition:transform .24s var(--ease), visibility .24s; white-space:nowrap; }
+  .picked.on { transform:translate(-50%,0); visibility:visible; }
+  .picked .amt { font-size:20px; font-weight:650; color:#fff; } .picked .amt.in { color:#6fe0b0; }
+  .picked button { height:40px; padding:0 16px; border-radius:20px; background:rgb(255 255 255/.14); }
+  .picked :focus-visible { outline-color:#fff; }
+
+  @media (max-width:900px) { .row:not(.bar) { grid-template-columns:62px 28px minmax(0,1fr) 124px minmax(0,150px); } .row:not(.bar) > :nth-child(5) { display:none; } }
+  @media (max-width:600px) {
+    main { padding:20px 20px 96px; }
+    .sums { grid-template-columns:minmax(0,1fr); }
+    .tools { flex-wrap:wrap; margin-top:14px; } .find { flex:1 1 100%; height:44px; } .find input { font-size:16px; } .way button, .group { height:44px; }
+    .row:not(.bar) { grid-template-columns:32px minmax(0,1fr) auto; height:60px; }
+    .row:not(.bar) > :nth-child(1), .row:not(.bar) > :nth-child(6) { display:none; }
+    .row > :nth-child(4), .bar.row > :nth-child(3) { margin-right:0; }
+    .who { flex-wrap:wrap; gap:0 8px; } .who b { max-width:100%; } .who small { display:block; order:3; flex:1 0 100%; font-size:13px; color:var(--ink-2); }
+    .who:has(em) b { max-width:calc(100% - 62px); }
+    .disc { width:32px; height:32px; }
+    .bar { grid-template-columns:20px minmax(0,1fr) auto; } .bar.row > :nth-child(4) { display:none; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+
+<main>
+  <section class="sums" aria-label="Totals for the lines shown">
+    <div class="net"><div>Net</div><div class="amt" id="net"></div></div>
+    <div class="flow">
+      <span>In</span><div><i id="inBar"></i><span class="amt in" id="in"></span></div>
+      <span>Out</span><div class="out"><i id="outBar"></i><span class="amt" id="out"></span></div>
+    </div>
+  </section>
+  <div class="tools">
+    <label class="find"><svg width="16" height="16" fill="none" stroke="#2f4fd6" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg><span class="sr">Search bank lines</span><input id="q" placeholder="Search" autocomplete="off" spellcheck="false"></label>
+    <div class="way" role="group" aria-label="Direction"></div>
+    <button class="group" id="group" aria-pressed="false">By category</button>
+  </div>
+  <div class="list" id="list" role="grid" tabindex="0" aria-multiselectable="true" aria-label="Bank lines. Arrow keys move, X selects"></div>
+</main>
+<div class="picked" id="picked"><span id="pickedN"></span><span class="amt" id="pickedSum"></span><button id="clear">Clear</button></div>
+<div class="sr" role="status" id="say"></div>
+
+<script>
+// The example loan. The repayment in the list is its first payment, worked out here so the two always agree.
+const LOAN = { amount: 40000, payments: 12, apr: 12, everyDays: 7 };
+const firstPayment = LOAN.amount / LOAN.payments + LOAN.amount * LOAN.apr / 100 * LOAN.everyDays / 365;
+const LEDGER = {
+  ways: { all: 'All', in: 'In', out: 'Out' },
+  // a category's colour is its discs and its bar when grouped
+  categories: { Sales: '#0c7a4d', 'Co-packing': '#a34908', Advertising: '#6b4fc0', Freight: '#2f4fd6', Payroll: '#b02a6b', Packaging: '#8a6400', Software: '#0b7285', Bank: '#33507a' },
+  // date, name, dollars (money out is below zero), account, category, failed
+  lines: [
+    ['22 Dec', 'Shopify payout', 4557.20, 'Operating 4471', 'Sales'],
+    ['22 Dec', 'Meta Ads', -1840.00, 'Card 0923', 'Advertising'],
+    ['21 Dec', 'Piedmont Canning Co', -18650.00, 'Operating 4471', 'Co-packing'],
+    ['21 Dec', 'Amazon payout', 21408.66, 'Operating 4471', 'Sales'],
+    ['21 Dec', 'Northgate Row Freight', -2315.75, 'Operating 4471', 'Freight'],
+    ['18 Dec', 'Gusto payroll', -11204.38, 'Payroll 8820', 'Payroll'],
+    ['18 Dec', 'Shopify payout', 6120.94, 'Operating 4471', 'Sales'],
+    ['17 Dec', 'Lakeland Label & Shrink Sleeve Company of Winter Haven', -3980.00, 'Operating 4471', 'Packaging'],
+    ['16 Dec', 'Harbour repayment', -firstPayment, 'Operating 4471', 'Bank', 'failed'],
+    ['16 Dec', 'Faire wholesale payout', 7842.10, 'Operating 4471', 'Sales'],
+    ['15 Dec', 'Google Ads', -965.41, 'Card 0923', 'Advertising'],
+    ['15 Dec', 'Klaviyo', -350.00, 'Card 0923', 'Software'],
+    ['14 Dec', 'Coldway Storage', -1127.08, 'Operating 4471', 'Freight'],
+    ['14 Dec', 'Shopify payout', 5233.07, 'Operating 4471', 'Sales'],
+  ],
+};
+
+const $ = (id) => document.getElementById(id), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const lines = LEDGER.lines.map(([date, name, usd, account, category, failed], i) => ({ id: 'l' + i, date, name, cents: Math.round(usd * 100), account, category, failed }));
+const state = { q: '', way: 'all', grouped: false, shut: new Set(), picked: new Set(), at: null };
+const nodes = new Map();
+let shown = [];                                                       // what the arrow keys walk through: lines and group bars
+
+// ---- money, always in whole cents so sums are exact
+const money = (cents) => (cents < 0 ? '\u2212' : '') + '$' + (Math.abs(cents) / 100).toLocaleString('en-US', { minimumFractionDigits: 2 });
+const amount = (cents) => money(cents).replace(/(\.\d\d)$/, '<sup>$1</sup>');
+const sum = (rows) => rows.reduce((t, l) => t + (l.failed ? 0 : l.cents), 0);      // a failed payment never moved
+
+// Only the figures that changed roll, up when the amount grows and down when it falls
+function roll(el, cents) {
+  const next = money(cents), was = el.dataset.now || '', up = cents >= +(el.dataset.cents || 0);
+  if (next === was) return;
+  el.dataset.now = next; el.dataset.cents = cents; el.classList.toggle('in', cents > 0);
+  const dot = next.length - 3, cell = (c, i) => `<span>${c}</span>`, cells = [...next].map(cell);
+  el.innerHTML = `<span class="sr">${next}</span><span aria-hidden="true">${cells.slice(0, dot).join('')}<sup>${cells.slice(dot).join('')}</sup></span>`;
+  if (!was || still.matches) return;
+  const spans = el.querySelectorAll('[aria-hidden] span');
+  spans.forEach((s, i) => { if (next.at(i - next.length) !== was.at(i - next.length)) s.animate({ transform: [`translateY(${up ? '' : '-'}.45em)`, 'none'], opacity: [0, 1] }, { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+}
+
+// ---- which lines, in which order
+const hit = (l, q = state.q) => !q || [l.name, l.category, l.account].some((t) => t.toLowerCase().includes(q.toLowerCase()));
+const goes = (l, way = state.way) => way === 'all' || (way === 'in' ? l.cents > 0 : l.cents < 0);
+const marked = (text) => { const i = state.q ? text.toLowerCase().indexOf(state.q.toLowerCase()) : -1; return i < 0 ? esc(text) : esc(text.slice(0, i)) + `<mark>${esc(text.slice(i, i + state.q.length))}</mark>` + esc(text.slice(i + state.q.length)); };
+
+function arrange(rows) {
+  if (!state.grouped) return rows;
+  const groups = Object.keys(LEDGER.categories).map((name) => ({ id: 'g-' + name.replace(/\W/g, ''), group: name, rows: rows.filter((l) => l.category === name) })).filter((g) => g.rows.length);
+  for (const g of groups) g.cents = sum(g.rows);
+  const top = Math.max(1, ...groups.map((g) => Math.abs(g.cents)));
+  return groups.sort((a, b) => Math.abs(b.cents) - Math.abs(a.cents)).flatMap((g) => (g.size = Math.abs(g.cents) / top, state.shut.has(g.group) ? [g] : [g, ...g.rows]));
+}
+
+const lineHTML = (l) => `
+  <span role="gridcell">${l.date}</span>
+  <span class="disc" role="gridcell" aria-hidden="true">${esc(l.name.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase())}<svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 14.5 3.7 3.7 7.3-8"/></svg></span>
+  <span class="who" role="gridcell" title="${esc(l.name)}"><b>${marked(l.name)}</b>${l.failed ? '<em>Failed</em>' : ''}<small>${l.date}</small></span>
+  <span class="amt ${l.cents > 0 ? 'in' : ''}" role="gridcell">${l.failed ? amount(l.cents).replace(/\$.*/, '<s>$&</s>') : amount(l.cents)}</span>
+  <span class="soft" role="gridcell">${marked(l.account)}</span>
+  <span class="soft" role="gridcell">${marked(l.category)}</span>`;
+const groupHTML = (g) => `
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg>
+  <span role="gridcell"><b>${g.group}</b><span class="n">${g.rows.length}</span></span>
+  <span class="amt ${g.cents > 0 ? 'in' : ''}" role="gridcell">${amount(g.cents)}</span>
+  <span aria-hidden="true"><i class="size" style="display:block;width:${Math.max(1, g.size * 100)}%"></i></span>`;
+
+function render() {
+  const list = $('list'), rows = lines.filter((l) => hit(l) && goes(l));
+  const before = new Map([...nodes].filter(([, n]) => n.isConnected).map(([id, n]) => [id, n.offsetTop]));
+  shown = arrange(rows);
+  if (!shown.some((s) => s.id === state.at)) state.at = shown[0]?.id;
+  const kids = shown.map((s) => {
+    const n = nodes.get(s.id) || nodes.set(s.id, document.createElement('div')).get(s.id);
+    n.id = s.id; n.setAttribute('role', 'row'); n.className = s.group ? 'row bar' : 'row';
+    n.style.setProperty('--c', LEDGER.categories[s.group || s.category]); n.innerHTML = s.group ? groupHTML(s) : lineHTML(s);
+    if (s.group) n.setAttribute('aria-expanded', !state.shut.has(s.group));
+    return n;
+  });
+  list.replaceChildren(...(kids.length ? kids : [empty()]));
+  if (!still.matches && before.size) for (const n of kids) {                       // every line glides from where it was
+    const from = before.get(n.id), move = from === undefined ? 0 : from - n.offsetTop;
+    if (from === undefined) n.animate({ opacity: [0, 1] }, { duration: 200 });
+    else if (move) n.animate({ transform: [`translateY(${move}px)`, 'none'] }, { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  const got = sum(rows.filter((l) => l.cents > 0)), spent = sum(rows.filter((l) => l.cents < 0)), most = Math.max(got, -spent, 1);
+  roll($('net'), got + spent); roll($('in'), got); roll($('out'), spent);
+  // the bar shares its line with its figure, so 100% is what is left after the longest figure
+  for (const [bar, v] of [['inBar', got], ['outBar', -spent]]) $(bar).style.width = `calc((100% - 150px) * ${v / most})`;
+  $('say').textContent = `${rows.length} lines, net ${money(got + spent)}`;
+  touch();
+}
+
+// the cheap part: highlight and selection, without rebuilding a row
+function touch(scroll) {
+  for (const s of shown) { const n = nodes.get(s.id); n.classList.toggle('at', s.id === state.at && $('list').matches(':focus-within')); if (!s.group) n.setAttribute('aria-selected', state.picked.has(s.id)); }
+  if (state.at) $('list').setAttribute('aria-activedescendant', state.at);
+  if (scroll) nodes.get(state.at)?.scrollIntoView({ block: 'nearest' });
+  const picked = lines.filter((l) => state.picked.has(l.id));
+  $('picked').classList.toggle('on', picked.length > 0);
+  if (picked.length) { $('pickedN').textContent = picked.length === 1 ? '1 line' : picked.length + ' lines'; roll($('pickedSum'), sum(picked)); }
+}
+
+// nothing found: say which filter is in the way and take it off
+function empty() {
+  const d = document.createElement('div'), b = document.createElement('button'), others = lines.filter((l) => hit(l)).length, word = LEDGER.ways[state.way].toLowerCase();
+  d.className = 'none'; d.textContent = others ? `Nothing ${state.way === 'in' ? 'coming in' : 'going out'} matches \u201c${state.q}\u201d` : `Nothing matches \u201c${state.q}\u201d`;
+  b.textContent = others ? `Take off ${LEDGER.ways[state.way]} and see ${others}` : 'Clear the search';
+  b.onclick = () => { if (others) setWay('all'); else { $('q').value = state.q = ''; render(); } $('q').focus(); };
+  d.append(b); return d;
+}
+
+const setWay = (way) => { state.way = way; for (const b of document.querySelectorAll('.way button')) b.setAttribute('aria-pressed', b.dataset.way === way); render(); };
+const setGroup = () => { state.grouped = !state.grouped; $('group').setAttribute('aria-pressed', state.grouped); render(); };
+const fold = (name, shut = !state.shut.has(name)) => { state.shut[shut ? 'add' : 'delete'](name); render(); };
+const pick = (id) => { state.picked.has(id) ? state.picked.delete(id) : state.picked.add(id); touch(); };
+const clear = () => { state.picked.clear(); touch(); };
+
+for (const [way, name] of Object.entries(LEDGER.ways)) { const b = Object.assign(document.createElement('button'), { textContent: name, onclick: () => setWay(way) }); b.dataset.way = way; document.querySelector('.way').append(b); }
+$('group').onclick = setGroup;
+$('clear').onclick = () => { clear(); $('list').focus(); };
+$('q').oninput = (e) => { state.q = e.target.value.trim(); render(); };
+$('list').onfocus = $('list').onblur = () => touch();
+$('list').onclick = (e) => { const row = e.target.closest('.row'); if (!row) return; state.at = row.id; const s = shown.find((x) => x.id === row.id); s.group ? fold(s.group) : pick(s.id); };
+
+addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const typing = e.target === $('q'), s = shown.find((x) => x.id === state.at), i = shown.indexOf(s);
+  if (e.key === '/' && !typing) { e.preventDefault(); return $('q').focus(); }
+  if (e.key === 'Escape') { if (state.picked.size) clear(); else if (state.q) { $('q').value = state.q = ''; render(); } return; }
+  if (typing) { if (e.key === 'ArrowDown') { e.preventDefault(); $('list').focus(); } return; }
+  if (e.target !== $('list') || !s) return;
+  const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: shown.length - 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); if (to < 0) return $('q').focus(); state.at = shown[Math.min(to, shown.length - 1)].id; return touch(true); }
+  if (s.group && ['Enter', ' ', 'ArrowLeft', 'ArrowRight'].includes(e.key)) { e.preventDefault(); return fold(s.group, { ArrowLeft: true, ArrowRight: false }[e.key]); }
+  if (!s.group && ['x', 'X', ' '].includes(e.key)) { e.preventDefault(); pick(s.id); }
+});
+setWay('all');
+</script>
+</html>

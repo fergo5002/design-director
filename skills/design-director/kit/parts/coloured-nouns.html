@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales move the limit</title>
+<style>
+  @font-face { font-family: Schibsted; src: url(Schibsted.woff2) format("woff2"); font-weight: 400 900; font-display: block; }
+  :root { --ground: #f8f9fb; --ink: #0d1e35; --out: cubic-bezier(.2, .8, .2, 1); }
+  /* One hue a part. c fills it, d outlines it, l is its light side, w is the hue as a word (4.5 to 1 on the ground). */
+  .sales   { --c: #5fae3c; --d: #35701c; --l: #8fce70; --w: #34731a; }
+  .limit   { --c: #4fa2e6; --d: #1f639f; --l: #8cc5f3; --w: #1b66a8; }
+  .draw    { --c: #e75b55; --d: #9c2d28; --l: #f39a95; --w: #bd342e; }
+  .payment { --c: #e9b33a; --d: #8f6510; --l: #f6d584; --w: #855a05; }
+  .part.away { --c: #dde2e8; --d: #b9c2cd; --l: #eceff3; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 500 20px/1.6 Schibsted, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  #machine { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; column-gap: 5vw; height: 100svh; min-height: 560px; margin: auto; padding: 3vh 6vw 6vh 0; }
+
+  #picture { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; overflow: visible; }
+  #picture * { transition: fill .3s, stroke .3s; }
+  .part { cursor: pointer; }
+  .c { fill: var(--c); } .l { fill: var(--l); } .o { fill: none; stroke: var(--d); stroke-width: 1.5; stroke-linejoin: round; }
+  .co { fill: var(--c); stroke: var(--d); stroke-width: 1.5; stroke-linejoin: round; } .glass { fill: var(--l); fill-opacity: .28; }
+  .pipe { fill: none; stroke-linejoin: round; } .pipe.edge { stroke: var(--d); } .pipe.body { stroke: var(--c); } .pipe.shine { stroke: var(--l); stroke-linecap: round; }
+  .flow { fill: none; stroke: var(--l); stroke-linecap: round; animation: run .7s linear infinite; }
+  .beads { fill: none; stroke: var(--c); stroke-width: 11; stroke-linecap: round; stroke-dasharray: 0 26; animation: beads 1.3s linear infinite; }
+  .beads.rim { stroke: var(--d); stroke-width: 14; }
+  .ring { fill: none; stroke: var(--l); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: ring 1.6s linear infinite; } .ring.two { animation-delay: -.8s; }
+  @keyframes run { to { stroke-dashoffset: -48; } } @keyframes beads { to { stroke-dashoffset: -26; } }
+  @keyframes ring { from { transform: scale(.25); opacity: 1; } to { transform: scale(1.15); opacity: 0; } }
+  .still .flow, .still .beads, .still .ring { animation-play-state: paused; }
+
+  #controls { grid-area: 2 / 1; display: flex; align-items: center; justify-content: center; gap: 22px; padding-left: 6vw; }
+  #pause { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: #e6eaf0; color: var(--ink); cursor: pointer; touch-action: manipulation; transition: background .15s, transform .2s var(--out); }
+  #pause:hover { background: #d8dee7; } #pause:active { transform: scale(.94); } #pause svg { display: block; margin: auto; } #pause .play, .still #pause .hold { display: none; } .still #pause .play { display: block; }
+  #sales { --at: 50%; appearance: none; flex: 0 1 380px; min-width: 0; height: 44px; margin: 0; background: none; cursor: grab; touch-action: pan-y; border-radius: 22px; } #sales:active { cursor: grabbing; }
+  #sales::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--c) var(--at), color-mix(in srgb, var(--c) 25%, transparent) var(--at)); }
+  #sales::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--c) var(--at), color-mix(in srgb, var(--c) 25%, transparent) var(--at)); }
+  #sales::-webkit-slider-thumb { appearance: none; width: 36px; height: 36px; margin-top: -16px; border: 0; border-radius: 50%; background: var(--c); transition: transform .2s var(--out); }
+  #sales::-moz-range-thumb { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--c); }
+  #sales:hover::-webkit-slider-thumb { transform: scale(1.08); } #sales:active::-webkit-slider-thumb { transform: scale(.94); }
+
+  #say { grid-area: 1 / 2 / 3 / 3; margin: 0; font-size: clamp(28px, 2.9vw, 84px); line-height: 1.42; font-weight: 500; letter-spacing: -.018em; }
+  #say i { font-style: normal; } #say span { display: block; text-wrap: balance; } #say span + span { margin-top: .7em; }
+  part-word { color: var(--w); font-weight: 700; white-space: nowrap; cursor: pointer; border-radius: .2em; padding: .06em .16em; margin: 0 -.16em; transition: background .2s; }
+  part-word svg { width: .5em; height: .5em; margin-right: .16em; vertical-align: .08em; overflow: visible; fill: var(--c); }
+  part-word { position: relative; } part-word::after { content: ''; position: absolute; inset: -6px 0; }
+  part-word:hover, part-word.on { background: color-mix(in srgb, var(--c) 24%, transparent); }
+  :focus-visible { outline: 3px solid #2f4fd6; outline-offset: 3px; }
+
+  @media (max-width: 899px) {
+    #machine { display: flex; flex-direction: column; align-items: stretch; min-height: 600px; padding: 10px 0 26px; }
+    #picture { flex: 1; } #controls { padding: 6px 20px 0; gap: 18px; } #sales { flex: 1; max-width: 380px; }
+    #say { padding: 20px 22px 0; font-size: clamp(22px, 6.2vw, 34px); line-height: 1.45; max-width: 24em; margin: 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, #picture * { transition: none !important; animation: none !important; } #pause { display: none; } }
+</style>
+
+<main id="machine">
+  <svg id="picture" aria-hidden="true"></svg>
+  <div id="controls" class="sales">
+    <button id="pause" aria-label="Pause the water"><svg width="18" height="18" fill="currentColor"><path class="hold" d="M3 2h4v14H3zM11 2h4v14h-4z"/><path class="play" d="M4 1.5v15L16 9z"/></svg></button>
+    <input id="sales" type="range" min="0" max="100" aria-label="Sales">
+  </div>
+  <p id="say">
+    <span>When <part-word of="sales">sales</part-word> <i data-way></i>, your <part-word of="limit">limit</part-word> <i data-way="s"></i>.</span>
+    <span>The <part-word of="draw">draw</part-word> you took stays the same, and so does its <part-word of="payment">payment plan</part-word>.</span>
+  </p>
+</main>
+
+
+<script>
+const S = {
+  opens: 28, rests: 72,              // the slider plays itself once between these two, then it is yours
+  rise: 'rise', fall: 'fall',
+  tank: { least: 92, most: 214 },    // how tall the tank stands at no sales, and at the most sales
+  // the little shape in front of each word, drawn in a 10 by 10 box
+  shapes: { sales: 'M5 0C8 4 9 5.4 9 6.6A4 3.6 0 0 1 1 6.6C1 5.4 2 4 5 0Z', limit: 'M1 0H9V10H1Z', draw: 'M2.5 0H7.5V2.5Q10 3.5 10 6V10H0V6Q0 3.5 2.5 2.5Z', payment: 'M5 0A5 5 0 1 1 4.99 0Z' },
+};
+
+const $ = (q) => document.querySelector(q), all = (q) => [...document.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 899px)');
+
+// <part-word of="limit">limit</part-word> anywhere in a sentence is that part of the picture.
+let kept = null, near = null;        // kept was pressed and stays, near is only while the pointer is over it
+customElements.define('part-word', class extends HTMLElement {
+  connectedCallback() {
+    const part = this.getAttribute('of');
+    this.classList.add(part); this.tabIndex = 0; this.setAttribute('role', 'button');
+    this.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${S.shapes[part]}"/></svg>`);
+  }
+});
+function light() {
+  const on = near || kept;
+  all('.part').forEach((g) => g.classList.toggle('away', !!on && g.dataset.part !== on));
+  all('part-word').forEach((w) => { const p = w.getAttribute('of'); w.classList.toggle('on', p === on); w.setAttribute('aria-pressed', p === kept); });
+}
+const partAt = (e) => e.target.closest?.('part-word')?.getAttribute('of') || e.target.closest?.('.part')?.dataset.part || null;
+document.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && partAt(e) !== near) { near = partAt(e); light(); } });
+document.addEventListener('click', (e) => { if (e.target.closest('#controls')) return; const p = partAt(e); kept = p === kept ? null : p; if (!kept) near = null; light(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { kept = near = null; light(); }
+  if (e.target.matches('part-word') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.target.click(); }
+});
+
+// The picture, in a 640 by 480 box. The sales pipe starts far off the left of the screen.
+const pipe = (d, w) => `<path class="pipe edge" stroke-width="${w + 3}" d="${d}"/><path class="pipe body" stroke-width="${w}" d="${d}"/>`;
+const wheel = (x, y, id) => `<g transform="translate(${x} ${y})"><path class="co" d="M-7 26V0H7V26Z"/><g id="${id}"><rect class="co" x="-34" y="-9" width="68" height="13" rx="6.5"/><circle class="co" cy="-2.5" r="10"/></g></g>`;
+const plan = 'M437 436H266Q250 436 250 420V350';
+$('#picture').innerHTML = `
+  <g class="part payment" data-part="payment">
+    <path class="pipe edge" stroke-width="27" d="${plan}"/><path class="pipe" stroke="#fdf4dc" stroke-width="24" d="${plan}" style="stroke:color-mix(in srgb, var(--l) 34%, #fff)"/>
+    <path class="beads rim" d="${plan}"/><path class="beads" d="${plan}"/>
+  </g>
+  <g class="part draw" data-part="draw">
+    ${pipe('M356 316H478Q500 316 500 338V346', 26)}<path class="pipe shine" stroke-width="5" d="M372 309H476"/>
+    <rect class="co" x="482" y="340" width="36" height="11" rx="3"/>${wheel(428, 277, 'fixed')}
+    <path class="pipe" style="stroke:var(--c)" stroke-width="12" d="M500 351V410"/><path class="flow" stroke-width="4" stroke-dasharray="14 34" d="M500 356V404"/>
+    <path class="c" d="M436 408H564V444Q564 456 552 456H448Q436 456 436 444Z"/><ellipse class="l" cx="500" cy="408" rx="64" ry="9"/><ellipse class="ring" cx="500" cy="408" rx="34" ry="5"/>
+    <path class="glass" d="M452 366H548V374Q564 382 564 398V444Q564 456 552 456H448Q436 456 436 444V398Q436 382 452 374Z"/>
+    <path class="o" d="M452 366V374Q436 382 436 398V444Q436 456 448 456H552Q564 456 564 444V398Q564 382 548 374V366"/><ellipse class="o" cx="500" cy="366" rx="48" ry="7"/>
+  </g>
+  <g class="part limit" data-part="limit">
+    <path class="co" d="M154 350H172V456H154ZM328 350H346V456H328Z"/>
+    <path class="glass" id="glass"/><path class="c" id="water"/><path class="l" id="side" opacity=".55"/><ellipse class="l" id="surface" cx="250" rx="115" ry="17"/><path class="o" id="walls"/><ellipse class="o" id="rim" cx="250" rx="115" ry="17"/>
+  </g>
+  <g class="part sales" data-part="sales">
+    <path class="pipe" id="stream" style="stroke:var(--c)"/><path class="flow" id="rush" stroke-dasharray="18 30"/>
+    <ellipse class="ring" id="ring1" cx="250" rx="60" ry="10"/><ellipse class="ring two" id="ring2" cx="250" rx="60" ry="10"/>
+    ${pipe('M-4000 66H218Q250 66 250 98V112', 42)}<path class="pipe shine" stroke-width="7" d="M-4000 54H216"/>
+    <rect class="co" x="60" y="38" width="16" height="56" rx="4"/><rect class="co" x="222" y="104" width="56" height="15" rx="4"/>${wheel(150, 20, 'tap')}
+  </g>
+  <g class="part limit" data-part="limit"><path class="o" id="lip"/></g>`;
+const frame = () => $('#picture').setAttribute('viewBox', narrow.matches ? '116 -4 466 470' : '20 -8 560 480');
+narrow.addEventListener('change', frame); frame();
+
+const set = (id, a) => { for (const k in a) $(id).setAttribute(k, a[k]); };
+function pour(sales) {                                   // sales runs 0 to 100. Only the tap and the tank read it.
+  const tall = S.tank.least + (S.tank.most - S.tank.least) * sales / 100, rim = 352 - tall, top = rim + 26, wide = sales ? 5 + sales * .27 : 0;
+  const box = (y) => `M135 ${y}V340A115 17 0 0 0 365 340V${y}`;
+  set('#glass', { d: box(rim) + `A115 17 0 0 0 135 ${rim}Z` }); set('#walls', { d: box(rim) }); set('#rim', { cy: rim }); set('#lip', { d: `M135 ${rim}A115 17 0 0 0 365 ${rim}` });   // the near edge passes in front of the water
+ 
+  set('#water', { d: box(top) + 'Z' }); set('#side', { d: `M149 ${top + 24}V336` + `h13V${top + 26}Z` }); set('#surface', { cy: top });
+  set('#stream', { d: `M250 118V${top}`, 'stroke-width': wide }); set('#rush', { d: `M250 126V${Math.max(127, top - 6)}`, 'stroke-width': wide * .3 });
+  for (const r of ['#ring1', '#ring2']) set(r, { cy: top, rx: 16 + wide * 2, ry: 3 + wide * .3, visibility: wide ? 'visible' : 'hidden' });
+  set('#tap', { transform: `scale(${(.72 + .28 * Math.cos(sales / 100 * Math.PI * 3.2)).toFixed(3)} 1)` });   // the handle seen side on, turning
+}
+
+const slider = $('#sales');
+let shown = S.opens, last = S.opens, going = 0;
+function say(way) { all('[data-way]').forEach((w) => { const word = way + w.dataset.way; if (w.textContent !== word) w.textContent = word; }); }
+function chase() { shown += (slider.value - shown) * .4; if (Math.abs(slider.value - shown) < .2) shown = +slider.value; pour(shown); going = shown === +slider.value ? 0 : requestAnimationFrame(chase); }
+function moved() {                                       // straight to the hand for a drag, a quick catch-up for a jump
+  const v = +slider.value; slider.style.setProperty('--at', `${v}%`);
+  if (v !== last) say(v > last ? S.rise : S.fall); last = v;
+  if (still.matches || Math.abs(v - shown) < 6) { shown = v; pour(v); } else if (!going) going = requestAnimationFrame(chase);
+}
+let playing = 0;
+slider.addEventListener('input', () => { cancelAnimationFrame(playing); moved(); });
+addEventListener('pointerdown', () => cancelAnimationFrame(playing)); addEventListener('keydown', () => cancelAnimationFrame(playing));
+$('#pause').addEventListener('click', () => { const off = $('#machine').classList.toggle('still'); $('#pause').setAttribute('aria-label', off ? 'Run the water' : 'Pause the water'); });
+new IntersectionObserver(([e]) => { $('#picture').classList.toggle('still', !e.isIntersecting); }).observe($('#picture'));   // no drawing out of sight
+
+say(S.rise); slider.value = still.matches ? S.rests : S.opens; moved(); pour(shown = +slider.value);
+if (!still.matches) {
+  const from = performance.now() + 500;
+  playing = requestAnimationFrame(function step(now) { const t = Math.min(1, Math.max(0, (now - from) / 1500)), e = t * t * (3 - 2 * t); slider.value = S.opens + (S.rests - S.opens) * e; moved(); if (t < 1) playing = requestAnimationFrame(step); });
+}
+</script>
+</html>

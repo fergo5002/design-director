@@ -1,0 +1,97 @@
+{
+ "id": "game-hades",
+ "name": "Hades, choose one of three without leaving the screen",
+ "url": "https://interfaceingame.com/games/hades/",
+ "made_by": "Supergiant Games (art direction Jen Zee)",
+ "kinds": [
+  "game-menu",
+  "reward",
+  "tooltip",
+  "card"
+ ],
+ "audiences": [
+  "player",
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "structure",
+  "copy",
+  "interaction",
+  "imagery"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Three gifts, one line each, a painted emblem the size of your palm. Any word you might not know is in bold, and what it means is already standing beside the row you are on.",
+ "steal": [
+  {
+   "move": "Meanings open beside the choice",
+   "how": "Point at a row and a card appears about 15px to its right for each bold word in it, 370x140, 24px title and 20px text. Dash and Life are explained at the moment they matter; the row itself stays at one sentence"
+  },
+  {
+   "move": "The definition uses your own figure",
+   "how": "The Life card does not define life. It says yours is 33/125, in green, then what happens at none"
+  },
+  {
+   "move": "Three rows with the same bones",
+   "how": "Rows 875x210 on a 220px pitch: a 200px diamond emblem, a 32px name, one sentence at 23px in grey with keywords in bold white and every number in green. Only the number and the keyword have weight, so 3 options compare in one pass"
+  },
+  {
+   "move": "The giver changes the room",
+   "how": "1 frame for every god; 3 things change with who is offering: the emblem in his hand, the hue of the 3 pictures (hot pink for Aphrodite, orange and gold for Hermes) and the line under the title. You know who it is from before you read"
+  }
+ ],
+ "better": "A plan picker: 3 options as 3 rows with the same bones, one sentence each, the price the only thing in weight. 'Deposit' or 'service fee' in bold, and its card beside it says what it means for this person: yours is $12 of an $80 booking. No hover-only: on a phone the meaning opens under the row on tap.",
+ "avoid": "Greek keys, gold frames and black panels are theme. In the full game the list of what you already hold cannot be opened while choosing, and players ask for it, so show it.",
+ "basis": "Seen and measured. The structure repeats across 4 different screens in the set (boons, weapon, shop, purge), which shows it is a system (seen). Players on Steam ask for the held list during the choice, which is where the 'avoid' comes from (read as a search extract). No write-up by the makers on this screen was found. Pictures are from the early access version, v0.27.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 72,
+  "score_why": "Three rows with the same bones and a definition that quotes your own 33 out of 125 is a real pricing-page idea; the black and gold Greek theatre around it belongs to the game.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Compares three gifts in one pass because only the keyword and the green number have any weight."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Finds what a service fee is, in their own dollars, beside the option they are looking at."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "Can choose between three plans without opening a comparison table or a help page."
+   }
+  ],
+  "use_when": "There are two to four options, each needs one odd word explained, and people keep asking what it means.",
+  "not_for": "Anyone comparing more than four options, or a founder shown these black panels and gold frames as they stand. It reads as fantasy, not money.",
+  "recreate": [
+   {
+    "asset": "A definition card that uses the reader's own number",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "The odd word is bold in the row; its card stands 15px to the right, 370 x 140, 24px title and 20px text. Write it as Yours is $12 of an $80 booking. On a phone it opens under the row on tap.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Three option rows with the same bones",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Rows 210px high on a 220px pitch: picture 200px, name 32px, one sentence at 23px in mid ink, with numbers and keywords alone in bold. Cut any sentence that runs to two lines.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A selected row edged in shifting colour",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "2px border with a conic gradient of four pale hues, turning once every 6 s, 10px corners. Lovely in a game shop; on a work product use a solid 2px blue line.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

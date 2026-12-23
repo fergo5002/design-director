@@ -1,0 +1,104 @@
+{
+ "id": "perfumer-h",
+ "name": "Perfumer H, a season told in wrapping paper",
+ "url": "https://perfumerh.com",
+ "made_by": "Studio Frith (Frith Kerr, Claire Koster)",
+ "kinds": [
+  "shop",
+  "landing",
+  "packaging"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder",
+  "partner"
+ ],
+ "gives": [
+  "imagery",
+  "type",
+  "colour",
+  "structure"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "Two hands turn over a parcel wrapped in inky blue paper with a gold letter on a stamp. You never see the perfume, only the care taken in giving it, and the whole season's shop is then coloured from that one sheet of paper.",
+ "steal": [
+  {
+   "move": "Sell the giving, not the goods",
+   "how": "full-bleed 1512 by 820 film still: hands, paper, a handwritten sheet, a foil mark. The title sits in the middle as 3 stacked words, the small one at about half size, with one italic line under it, and the only button is 56px high, white, bottom left: 'watch the film'",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One object gives the page its accent",
+   "how": "blue #2d4f9e, lifted from the wrapping paper, colours the logo, menu and headings when its section is on screen; elsewhere they are bronze #8c7353. Ground is a neutral #fafafa and #edeceb, not cream"
+  },
+  {
+   "move": "The picture is twice the product",
+   "how": "4 columns: a photo takes 2 of them (about 705px), products take 1 each on bare ground with no card, frame or shadow, every item at its true size against the others",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Two typefaces with two jobs",
+   "how": "Lutz Headline capitals, a lettering you would see on a sign, for names; Eidetic Neo at 15 to 17px for everything said about them, italic for the type of thing ('Notebook', 'Candle')",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Stamps, tags and seals as the graphics",
+   "how": "perforated paper stamps with a gold letter, a foil apple seal and a round postmark in thin orange line at about 125px, all photographed or printed and never drawn as icons",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "For a partner document or a letter of offer: photograph the real thing (printed terms, a seal, the brand's own pack) once, sample one colour from it and let that be the only accent for that customer. Swap the accent per section as you scroll, 250ms.",
+ "avoid": "Bronze 15px text on near white is hard to read. The sign-up box that lands on the visitor after a few screens is a guest interrupting its own shop.",
+ "basis": "Seen and measured 2026-12-23. Wallpaper* wrote up ten years of Studio Frith shaping the packaging, site and campaigns (read). Fonts read from the live page's own CSS.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 52,
+  "score_why": "Lovely photographs of blue wrapping paper set the colour of a whole season, but it sells care more than a product and nearly all the value is in the photography.",
+  "use_when": "One printed thing, a letter or a signed agreement, should feel as if a person made it.",
+  "not_for": "Someone in a hurry to act: the only button on the first screen is watch the film.",
+  "recreate": [
+   {
+    "asset": "A paper letter with a foil seal and a perforated stamp",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Blender: paper plane with fibre noise bump, stamp edge cut by a row of circle booleans, seal as an embossed initial with a gold metal at roughness .25, one window light from the left. Put the brand's initial on the stamp.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Menu and headings that change to the section's colour",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "One accent variable, sampled from the main picture in each section (#2d4f9e from the wrapping paper), swapped by IntersectionObserver over 250ms. Check the sampled colour passes 4.5 to 1 and darken it if not.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Shop grid where the picture takes two columns",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Four columns, the photograph 705px across two of them, products one each on bare #fafafa at true size with no card, names in capitals and the kind of thing in italic under it.",
+    "needs": "Real product photographs. Lutz Headline and Eidetic Neo are licensed.",
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Wants to give the parcel before knowing what is in it."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Notices the stamps, foil seal and torn paper, and that someone chose each one."
+   },
+   {
+    "who": "partner",
+    "fit": 2,
+    "because": "Might like a letter of offer finished this carefully, though the shop itself tells them nothing."
+   }
+  ]
+ }
+}

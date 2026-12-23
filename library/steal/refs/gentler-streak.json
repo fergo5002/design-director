@@ -1,0 +1,96 @@
+{
+ "id": "gentler-streak",
+ "name": "Gentler Streak, the activity path",
+ "url": "https://apps.apple.com/us/app/gentler-streak-workout-tracker/id1576857102",
+ "made_by": "Gentler Stories (Katarina Lotric, Andrej Mihelic and team)",
+ "kinds": [
+  "mobile",
+  "consumer-app",
+  "chart",
+  "home"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder",
+  "operator"
+ ],
+ "gives": [
+  "data",
+  "copy",
+  "colour"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Your line runs through a green river that is your own healthy range. Inside it you are fine, under it you are resting, and nobody needs an axis to see that. The words above say the same thing in one kind sentence.",
+ "steal": [
+  {
+   "move": "Draw the healthy range, then the person inside it",
+   "how": "a full-bleed band about 105pt tall that swells and narrows with the person's own history, in 3 flat greens (#25b97b, #28c986, #2bd48f); over it a thin black line with a small dot per day, hollow or filled. No gridlines and no y axis, only 4 dates"
+  },
+  {
+   "move": "A thin strip answers \"how often\"",
+   "how": "under the chart a 7pt strip with one cell per day in green, amber or blue #608ce7, lined up with the dots above"
+  },
+  {
+   "move": "Verdict before numbers",
+   "how": "greeting in small text, then a 3-word bold verdict (\"Great Effort Today\", capitals about 18pt tall), then 2 or 3 lines of plain reason, then the chart. The verdict judges you against your own past, never against other people"
+  },
+  {
+   "move": "The path becomes the picture",
+   "how": "the same green river scaled up to fill the bottom half of the screen, line 4 times thicker, round black tokens with a white pictogram for each activity"
+  }
+ ],
+ "better": "Any monitoring view: a clinic's daily bookings as the line, its own normal range for the season as the band, a daily strip for busy days, verdict in 3 words (\"Comfortable until March\"). In an admin tool the same drawing at 28px high in a table row replaces a health score.",
+ "avoid": "The running heart mascot is right for them and wrong beside a bill. Do not use green for \"good\" where the brand colour is also green.",
+ "basis": "seen: the maker's App Store screenshots looked at full size on 2026-12-23; measured: sizes and colours read off those pixels, scaled to a 393pt wide phone. read: Apple \"Behind the Design\" quotes the team: \"Statistics are just numbers. Without knowing how to interpret them, they are meaningless\", and the first prototype \"guided but it didn't push\"; Apple Design Award 2024, Social Impact.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 79,
+  "score_why": "A healthy range drawn as a river is an excellent chart idea for telling someone they're fine; the cheerful paragraph above it is wordier than it needs to be.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Sees their line inside the green and knows today was fine without an axis."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Cash against their own normal season says 'usual dip' or 'not usual' with no ratio to learn."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "Shrunk to a row, the band shows which brand has left its own range, which a score hides."
+   }
+  ],
+  "use_when": "You need to say 'normal for you' or 'not normal for you' about a figure that moves with the seasons.",
+  "not_for": "A funder testing covenants: no y axis and no threshold printed means they can't check a single value.",
+  "recreate": [
+   {
+    "asset": "Healthy-range river with the owner's line running through it",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Three stacked smooth areas in close shades of one hue, the outer edges at the brand's 10th and 90th percentile for that week, a 1.5px black line with a dot per day, hollow in range and filled out of it. Four dates, no grid.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "One-cell-per-day strip under a chart",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "7px high strip with a flat colour per day, lined up to the dots above, rounded only at the two ends.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Three-word verdict above the picture",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "18pt bold capitals height, three words judged against their own past, then at most one plain line of reason.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

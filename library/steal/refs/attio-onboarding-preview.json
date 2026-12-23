@@ -1,0 +1,94 @@
+{
+ "id": "attio-onboarding-preview",
+ "name": "Attio onboarding: the product fills in beside the form",
+ "url": "https://app.attio.com/welcome/sign-in",
+ "made_by": "Attio",
+ "kinds": [
+  "onboarding",
+  "sign-in",
+  "stepper"
+ ],
+ "audiences": [
+  "business-buyer",
+  "brand-founder"
+ ],
+ "gives": [
+  "idea",
+  "structure",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The left half asks five small steps; the right half is the workspace itself as a grey drawing. On the step that names the workspace the drawing moves in close to the corner where that name will sit, so the person can see what each answer is for without being told.",
+ "steal": [
+  {
+   "move": "A picture of the real product, minus the words",
+   "how": "Right half in flat #eeeeee holding the actual screen with every label replaced by a grey bar (about 5px high, round ends) and only the parts you are deciding left in colour: the blue square, 'Workspace title'"
+  },
+  {
+   "move": "The camera goes to what you are answering",
+   "how": "Step 1 shows the whole screen at about 0.4 scale; step 2 (name and logo) shows the same drawing about 2.2 times larger, cropped to its top left corner and faded out at the bottom. One drawing, two framings"
+  },
+  {
+   "move": "One card, two halves, never moves",
+   "how": "One rounded card (16px radius on today's page) split 50/50, logo centred above it, form column 264px wide in a 960px capture. Count '2/5' in small grey text above a bold title, 3 or 4 fields a step, full-width blue Continue"
+  },
+  {
+   "move": "What is already known is filled in",
+   "how": "1 of the 4 fields on step 1, the email, is shown greyed (#eeeeee) and locked, not asked again; the picture has Upload with Remove beside it, disabled until there is something to remove"
+  },
+  {
+   "move": "The email field carries its own button",
+   "how": "On today's sign-up a 28px blue square (#266df0, #215bc4 on hover, 8px radius) sits inside the right end of the email field, under a 36px Google button",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "A shop tool can go further because the right side can be true: as the owner connects their online store, the grey bars turn into their own sales lines and the first chart starts to draw itself. Glide between framings in about 500ms, and on phone put a 180px strip of the picture above the field and keep the camera move.",
+ "avoid": "Today's live first screen has swapped the drawing for a serif quote and 146 words, half of it 11px legal text: the older mid-flow is the one to take. Do not add the paragraph of positioning.",
+ "basis": "Seen: live first screen captured and measured 2026-12-23; the step pictures are a third party's captures of the real flow from 2023 (saasframe.io/flows/attio-ai-concierge-onboarding), so sizes there are read off the picture and the camera move between them is inferred from two stills. Attio's own team published the onboarding flow as a showpiece on Dribbble.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 68,
+  "score_why": "The product drawing moving in on the thing you're naming makes a dull step make sense; the captures are from 2023 and the live page has since swapped it for a quote.",
+  "for": [
+   {
+    "who": "business-buyer",
+    "fit": 4,
+    "because": "Watches the workspace they'd defend to a boss take shape while typing its name."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Sees what a logo or a shop connection is for, so handing it over feels less like paperwork."
+   }
+  ],
+  "use_when": "Setup asks for things whose purpose isn't clear, and a help sentence is about to be written.",
+  "not_for": "A two-field sign-in: half a page of grey placeholder bars beside an email box is just dressing.",
+  "recreate": [
+   {
+    "asset": "Wordless drawing of your own screen",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Take the real layout, replace each label with a 5px round-ended grey bar on #eeeeee, and keep colour only on the parts being decided.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Camera that moves to the answer",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "One drawing in an overflow-hidden frame, scale .4 for the whole and about 2.2 times that for the corner, transform-origin on the target, 500ms ease in and out, bottom faded with a mask. Skip the move for reduced motion.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Fifty-fifty step card that never changes size",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "One 16px-radius card, 264px form column on the left, small '2/5' over a bold title, at most four fields and one full-width button.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

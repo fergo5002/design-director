@@ -1,0 +1,106 @@
+{
+ "id": "oxide-rfd",
+ "name": "Oxide RFD: the record's facts as full-width ruled rows under the title",
+ "url": "https://rfd.shared.oxide.computer/rfd/0001",
+ "made_by": "Oxide Computer (Ben Leonard, design)",
+ "kinds": [
+  "record-doc",
+  "memo"
+ ],
+ "audiences": [
+  "developer",
+  "team",
+  "learner"
+ ],
+ "gives": [
+  "structure",
+  "type",
+  "interaction",
+  "density"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Number, state, title, who, updated: you have all five before the first paragraph, and they sit on the same left edge as the text so the eye drops straight from facts to argument. It reads as an official record and not a wiki page.",
+ "steal": [
+  {
+   "move": "Facts are table rows that run edge to edge",
+   "how": "Rows about 40px high, 1px rule at 8% grey across the full window; label in capitals mono about 12px at x=155, value 16px at x=360, the same x as title and body. Authors, Labels, Updated: 3 rows and stop. In light mode the ground is #fdfdfd and the rules #e7e7e7"
+  },
+  {
+   "move": "The number lives in the margin",
+   "how": "\"RFD 1\" in the accent about 18px at x=155, on the title's baseline; title 36px on 42px, w400, at x=360. Section numbers hang in the same way, left of the heading",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "State first, above the title",
+   "how": "PUBLISHED in mono about 12px, 2px radius, accent text on a tint of the accent (#bef4dd in light mode). It is read before the title, which is right for a record"
+  },
+  {
+   "move": "References are typed and show if you can open them",
+   "how": "[rfd21] in brackets as a link; one you have no right to see is grey with a small lock beside it",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Contents track on the right",
+   "how": "13px list from x=1140, current section in accent with a 1px bar at its left; on the phone it becomes one bar fixed at the foot",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Jump between records from the header",
+   "how": "32px-high control showing number and title with up and down arrows, opens a search over every record"
+  }
+ ],
+ "better": "Decision records in light, with one more fact row that's rarely there: how sure the authors are, in fixed words (gwern.net puts 'certainty: highly likely' beside the date), and what would change their mind. The decision itself goes above the facts as one bold sentence.",
+ "avoid": "The page opens in near black with green, a generic developer glow: steal from the light mode in light.jpg. The access banner in amber (#f6e2c7) shouts louder than the title.",
+ "basis": "Seen and measured on desktop and phone. Ben Leonard wrote up why it is built this way in A Tool for Discussion on the Oxide blog, 2 February 2023 (read as a search summary), and Oxide runs its own hardware decisions through it.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 48,
+  "score_why": "Number, state, owner and date above the argument is a tidy form for a decision record; near-black with green mono is a stock developer look, and even the light page is mostly grey text.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "They get a stable number, typed links such as [rfd21] and a lock on what they can't open."
+   },
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "Three ruled rows say who wrote it and when it changed before anyone starts reading."
+   },
+   {
+    "who": "learner",
+    "fit": 2,
+    "because": "They could check the state of a decision in a second, then would want a picture that isn't there."
+   }
+  ],
+  "use_when": "A decision needs a permanent address, a state and an owner, and people will link to it for years.",
+  "not_for": "Outside partners, who would meet mono capitals, an access banner and a numbered request before any point.",
+  "recreate": [
+   {
+    "asset": "Fact rows that run the full window under the title",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "40px rows, 1px #e7e7e7 rules edge to edge, label 12px capitals at the margin, value 16px on the same left edge as title and body. Stop at four rows; add one for how sure the authors are.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Quick jump between records from the header",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "32px control with number and title, up and down arrows for neighbours, opening a search over all records with keyboard moves and recent ones first.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Typed references that show a lock when you can't open them",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Bracketed id as a link, grey with a 12px lock when access is refused, title on hover.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

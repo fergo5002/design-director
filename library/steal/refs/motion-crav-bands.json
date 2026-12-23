@@ -1,0 +1,78 @@
+{
+ "id": "motion-crav-bands",
+ "name": "Crav: the page changes under three bands of sauce",
+ "url": "https://www.cravburgers.shop/",
+ "made_by": "Vasav Prajapati, Pritam Das and Gaurav Verma",
+ "kinds": [
+  "transition",
+  "loading",
+  "hero-motion",
+  "shop"
+ ],
+ "audiences": [
+  "consumer",
+  "player"
+ ],
+ "gives": [
+  "motion",
+  "colour",
+  "imagery"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Press a link and three curved bands, red, orange, mustard, rise like sauce up the screen with 'Craving...' left behind them. The wait turns into something about food. Then the title bangs in too big, shrinks to size, and the burger rises in front of it.",
+ "steal": [
+  {
+   "move": "Three bands wipe the page, one behind the other",
+   "how": "Full-width shapes with a domed leading edge, starting about 100 ms apart, in #f91814, #ec632c and #f4a803. The dome is highest mid-travel and flattens as it reaches the top, so it looks liquid. Cover takes about 900 ms from click; the last band is the ground for a one-word message. On the way out the curve is turned over and the page's own cream (#f5e3cd) is the last band. An SVG path with a quadratic edge whose control point moves is enough."
+  },
+  {
+   "move": "The title arrives too big, then settles",
+   "how": "About 400 ms after the bands clear, the two title words start at about 40% size and part opacity, grow in about 200 ms to about 108% so they touch, then ease back to 100% over about 400 ms. The two words start one frame apart."
+  },
+  {
+   "move": "The object comes last and covers the words",
+   "how": "The cut-out burger starts about 500 ms after the title, rising about 60px from 50% size and clear to full in about 500 ms, overlapping the letters by a third; the sticker words land after it. Order is ground, words, product, name."
+  }
+ ],
+ "better": "Colour the bands from the customer's own pack (jar, lid, label) so each brand's page changes in its own three colours, and cut the cover to 450 ms with no 'Craving...' stop when the next page is already loaded. Reduced motion: a 150 ms cross-fade and no bands.",
+ "avoid": "Making people wait 1.5 s on every click. The googly-eyed burger and wavy section edges further down are too much for a clinic. Use the wipe once, on the way in.",
+ "basis": "Seen: frames cut from the makers' recordings and the live page captured. Measured: offsets and lengths to the nearest 100 ms. Read: Awwwards Site of the Day, 13 June 2026. The site's scripts mention prefers-reduced-motion; what it does then was not checked.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 56,
+  "score_why": "Three sauce-coloured bands make a page change taste of the brand, and an SVG path does it; the googly eyes and a second and a half of waiting on every click drag it down.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "The wait is made of ketchup, orange and mustard, so it still feels like the burger."
+   },
+   {
+    "who": "player",
+    "fit": 3,
+    "because": "The title bangs in too big and the burger jumps in front of it."
+   }
+  ],
+  "use_when": "A playful brand's page needs an entrance and has three strong pack colours to use.",
+  "not_for": "A clinic's pages or any work tool: a cartoon burger and a wait on each click say nobody here is serious.",
+  "recreate": [
+   {
+    "asset": "Three-band curved page wipe",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Three full-width paths with a quadratic top edge, 100ms apart. The control point is highest mid-travel and flat at the top. #f91814, #ec632c and #f4a803 here, your own brand's colours elsewhere. Cover in 450ms, flip the curve on the way out.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Title that lands too big, then the product",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Words go from 40% to 108% in 200ms, then to 100% in 400ms. The cut-out follows 500ms later, up 60px from half size in 500ms, covering a third of the letters.",
+    "needs": "A cut-out photograph good enough to be the hero",
+    "value": 3
+   }
+  ]
+ }
+}

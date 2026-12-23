@@ -1,0 +1,83 @@
+{
+ "id": "lv-getbalance",
+ "name": "Balance: chrome that is liquid on one side and coins on the other",
+ "url": "https://www.getbalance.com",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "business-buyer",
+  "partner"
+ ],
+ "gives": [
+  "imagery",
+  "colour",
+  "type",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A splash of chrome runs in from the left, breaks into drops, and leaves the right side as coins. The headline sits in the gap. Goods turning into cash is explained by the object, with no diagram and no colour.",
+ "steal": [
+  {
+   "move": "Show the change of state and put the words where it happens",
+   "how": "Liquid enters from the left edge to about 25% of the width, coins from about 72% to the right edge, both centred on the headline's baseline; the middle 45% is kept clear for type",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "A silver page",
+   "how": "Vertical gradient from #d6d6d6 at the top through #ebebeb at mid screen to #fefefe at the bottom; chrome in the same greys, so nothing is cut out or boxed",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Light type, one dark button",
+   "how": "Aeonik 78.6px/78.6px weight 300, centred, two lines; button #1d2d44 pill about 54px high with 0 10px 20px rgba(0,0,0,.12) under it, the only dark shape on the screen",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Customers shown as scale models",
+   "how": "Nine or so small industries (container ship, warehouse, pylons, solar and wind, a building site) as detailed miniatures about 200px wide on one silver panel 1140px wide, radius 32px, no labels",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "The thing on the left is product (granola, cans, bottles in one silver material) and it becomes the result on the right, such as money or parcels, and the pointer or scroll moves the change along. Give the headline a figure.",
+ "avoid": "Below the fold it becomes ordinary software: rows of blue gradient pills and cut-off cards in a carousel. The h1 is painted with a gradient, which adds nothing. Chrome blobs are close to a fashion; it works here because the change of state means something.",
+ "basis": "Five screens seen and colours sampled 2026-12-23, type from the anatomy file. The first screen was unchanged from a month earlier.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 62,
+  "score_why": "Liquid turning into coins puts the whole business in one line of sight, but the page is all grey and turns into ordinary software after one screen.",
+  "for": [
+   {
+    "who": "business-buyer",
+    "fit": 4,
+    "because": "A finance lead at a wholesaler reads goods becoming cash, then sees GE Vernova and Alibaba in the logo rows."
+   },
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "The silver page and scale-model industries tell a bank that this company deals in physical trade."
+   }
+  ],
+  "use_when": "The product turns one thing into another and you want the headline to sit exactly where the change happens.",
+  "not_for": "A founder with bright packaging. Everything here is silver, so nothing on the page looks like their shelf.",
+  "recreate": [
+   {
+    "asset": "A stream of cans and pouches that becomes coins across the page",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Blender: about 12 packs entering from the left to 25% of the width, coins from 72% to the right edge, both on the headline's baseline, middle 45% empty. Keep real pack colours on the left and let them drain to metal as they turn",
+    "needs": "Customer pack artwork",
+    "value": 3
+   },
+   {
+    "asset": "Scale models of a trade: a warehouse, a container ship, a co-packer line",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Low-detail Blender models about 200px wide, one three-quarter camera, one soft light, all standing on a single 1140px panel with a 32px radius. Add a dot on each that opens one fact",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "id": "pudding-sizing",
+ "name": "The Pudding, Sizing chaos",
+ "url": "https://pudding.cool/2026/02/womens-sizing/",
+ "made_by": "Amanda Sakuma with Jan Diehm for The Pudding",
+ "kinds": [
+  "article",
+  "explainer",
+  "chart"
+ ],
+ "audiences": [
+  "public",
+  "learner",
+  "consumer"
+ ],
+ "gives": [
+  "data",
+  "idea",
+  "motion",
+  "structure"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The chart is a crowd. Every dot is a drawn girl standing at her own waist measurement, and one of them, the median, keeps her coloured clothes. You follow her as she ages and watch the sizes stop fitting the people around her.",
+ "steal": [
+  {
+   "move": "People, not dots, and one of them has colour",
+   "how": "Swarm chart with well over a hundred small line drawings of about 40px, all grey and white. The median girl alone is coloured (lilac top, lime trousers) with a white tag reading MEDIAN. Later the 10th and 90th percentile get the same treatment"
+  },
+  {
+   "move": "Meet one, then pull back",
+   "how": "She appears alone first, walks into a small framed box with only S, M, L, and the view opens to the crowd and an axis of 20 to 60 inches. The chart is learnt before it is full",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Categories are bands you stand in",
+   "how": "Sizes are vertical bands of blue rgba(154,187,217,0.75), the middle one darker, letters at the foot. Whoever is outside the blue has no size. An orange #d96f32 outline marks the part being discussed"
+  },
+  {
+   "move": "Notes ride beside the chart",
+   "how": "White cards about 500px wide, 8px corners, shadow 0 4px 15px at 8% black, 18px text with the key word in bold Menlo. Chart changes take 0.5s ease-in-out"
+  }
+ ],
+ "better": "Draw a product's peers as their actual packs along one axis (price per serving, say), keep the reader's own pack in colour, and shade the target band. They see where they stand without a legend.",
+ "avoid": "871 pictures and 70 screens is heavy. A lighter version should draw the items once on a canvas and stop at five steps. The cut-out letter headings are for this subject only.",
+ "basis": "1. Read: Walt Hickey (Numlock) calls the interactive charts superb and eye-opening; FlowingData also featured it. 2. Seen and measured: 12 screens captured, and every colour on the chart has one job.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 89,
+  "score_why": "Superb: the crowd reads in a second even at thumbnail size.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "They follow one girl with lime trousers through the sizes and feel the misfit without knowing what a percentile is."
+   },
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "They get the picture first and one new idea a step, with the note card beside the part it explains."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Anyone who has stood in a changing room finds their own size band and looks for themselves."
+   }
+  ],
+  "use_when": "You have to show where one person or company stands among many and a scatter of dots leaves people cold.",
+  "not_for": "An analyst who needs exact values fast. Overlapping figures hide the count, and the story arrives only at scrolling speed.",
+  "recreate": [
+   {
+    "asset": "A crowd chart of small packs with only the reader's own in colour",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "About 120 pack drawings at 40px, packed by a beeswarm along one axis, all in light greys, the chosen one in full colour with a white tag. Draw each sprite once, then move it",
+    "needs": "Real days-to-pay data for the peers, or a clear example label",
+    "value": 5
+   },
+   {
+    "asset": "Meet one, then pull back: the opening that teaches a chart before filling it",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Step 1 one pack alone, step 2 it stands in a small three-band box, step 3 the view scales out to the full axis and the crowd. Five steps at most, .5s ease-in-out each",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Shaded bands you stand in, with letters at the foot",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Vertical bands in one blue, rgba(154,187,217,.75) with the middle darker, bold label at the foot. Anyone outside the shading is visibly not covered",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A set of small line-drawn grocery packs in one hand",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "About 12 shapes (pouch, can, jar, carton, bottle, tube) at 40px, one 1.5px stroke, three grey fills and a colour version of each. Vary the labels so none is blank",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

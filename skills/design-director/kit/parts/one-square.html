@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One square is $5,000</title>
+<style>
+@font-face { font-family: Outfit; src: url(Outfit.woff2); font-weight: 100 900; font-display: block }
+:root { --ink: #0d1e35; --square: #2f4fd6; --edge: clamp(20px, 6.4vw, 200px) }
+* { box-sizing: border-box; margin: 0 }
+html, body { height: 100% }
+body { font: 500 24px/1.25 Outfit, system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-tap-highlight-color: transparent }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer }
+
+.live { position: relative; height: 100svh; min-height: 480px; overflow: hidden; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: pan-y }
+canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.label { position: absolute; left: var(--edge); right: var(--edge); top: 0; transition: opacity .22s }
+.label.gone { opacity: 0; transition-duration: .1s }
+.amount { display: block; font-weight: 700; font-size: clamp(60px, 8.4vw, 200px); line-height: 1; letter-spacing: -.02em; margin-left: -.035em; color: var(--square); white-space: nowrap }
+.name { display: block; margin-top: .1em; font-size: clamp(26px, 2.65vw, 60px); font-weight: 600; line-height: 1.15 }
+.note { display: block; margin-top: .5em; font-size: clamp(17px, 1.45vw, 32px) }
+.tip { position: absolute; left: 0; top: 0; padding: 8px 14px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; transition: opacity .12s; white-space: nowrap }
+.tip.on { opacity: 1 }
+
+.foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px var(--edge) 20px; background: #fff; display: flex; align-items: center; cursor: default }
+.worth { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-right: auto }
+.worth i { display: block; background: var(--square) }
+.dot { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px }
+.dot::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--square); transition: background .2s }
+.dot[aria-current]::before { background: var(--square) } .dot:hover::before { background: #9cc3ea } .dot[aria-current]:hover::before { background: var(--square) }
+.all { white-space: nowrap; margin-left: 14px; height: 44px; padding: 0 18px; border-radius: 22px; background: #e4effb; color: var(--square); font-size: 18px; font-weight: 600 } .all:hover { background: #d0e3f8 }
+button:focus-visible, .live:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px }
+
+.still { display: none; padding: 48px var(--edge) 32px }
+.still section { margin-bottom: 34px; break-inside: avoid } .still svg { display: block; width: 100%; height: auto; overflow: visible; fill: var(--square) }
+.still p { margin-top: 12px; font-size: 28px } .still b { font-size: 44px; letter-spacing: -.03em; color: var(--square); margin-right: 10px } .still small { display: block; font-size: 18px }
+.stacked .still { display: block } .stacked .live { display: none }
+.still .all { display: block; margin: 0 }
+@media (max-width: 600px) { .still { padding-top: 28px } .still p { font-size: 22px } .still b { font-size: 36px } .foot { padding-bottom: 12px } .dot { width: 39px } .live .all { margin-left: 2px; padding: 0 12px; font-size: 17px } body { font-size: 20px } }
+@media print { @page { margin: 12mm } .live, .still .all { display: none } .still { display: block; padding: 0 } * { print-color-adjust: exact; -webkit-print-color-adjust: exact } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+
+<main class="live" tabindex="0" aria-label="Amounts drawn in squares. Right arrow for the next, left arrow to go back.">
+  <canvas aria-hidden="true"></canvas>
+  <p class="label" aria-live="polite"><span class="amount"></span><span class="name"></span><span class="note"></span></p>
+  <div class="tip" aria-live="polite"></div>
+  <div class="foot"><span class="worth"><i></i><span></span></span><span class="dots"></span><button class="all">See all</button></div>
+</main>
+<div class="still"></div>
+
+<script>
+// Largest first. Change the unit and the list, and the piece redraws for any subject.
+const LOAN = { amount: 40000, payments: 12, apr: 12, everyDays: 7 };                // equal weekly slices, with interest on what is still owed
+const interest = LOAN.amount * LOAN.apr / 100 * LOAN.everyDays / 365 * (LOAN.payments + 1) / 2;
+const SCALE = {
+  unit: 5000,
+  perRow: { wide: 60, phone: 20 },
+  most: 4000,                                        // squares; past this nobody can feel the count
+  amounts: [
+    { amount: 3600000, name: 'A year’s sales' },
+    { amount: 300000,  name: 'The credit line' },
+    { amount: LOAN.amount, name: 'This one order' },
+    { amount: Math.round(interest), name: 'What it costs', note: `Worked example: ${LOAN.payments} weekly payments at ${LOAN.apr}% APR` },
+  ],
+};
+const FALL = 700, HOLD = 600, OUTLINE = 350;         // ms
+
+const $ = (q) => document.querySelector(q), live = $('.live'), canvas = $('canvas'), pen = canvas.getContext('2d'), label = $('.label'), tip = $('.tip');
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-US'), list = SCALE.amounts, squares = (i) => list[i].amount / SCALE.unit;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const still = () => calm.matches;
+
+const biggest = Math.max(...list.map((a) => a.amount));
+if (biggest / SCALE.unit > SCALE.most) {
+  const least = biggest / SCALE.most, ten = 10 ** Math.floor(Math.log10(least)), better = [1, 2, 5, 10].map((n) => n * ten).find((n) => n >= least);
+  live.innerHTML = `<p class="label" style="top:30%"><span class="name">${usd(biggest)} is ${Math.ceil(biggest / SCALE.unit).toLocaleString('en-US')} squares, too many to feel. Make one square ${usd(better)}.</span></p>`;
+  throw new Error(`Set SCALE.unit to ${better}`);
+}
+
+let W, H, edge, row, pitch, side, top0, at = 0, from = 0, began = -1e9, frame, over = -1, timers = [];
+
+function measure() {
+  const dpr = devicePixelRatio || 1;
+  W = live.clientWidth; H = live.clientHeight; edge = parseFloat(getComputedStyle(label).left);
+  canvas.width = W * dpr; canvas.height = H * dpr; pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const text = Math.min(210, Math.max(60, Math.min(200, W * .084)) + W * .06 + 40), room = H - text - 66 - 28;
+  const most = Math.max(...list.map((_, i) => squares(i)));
+  row = W < 700 ? SCALE.perRow.phone : SCALE.perRow.wide;
+  const tall = () => Math.ceil(most / row) * (W - edge * 2) / row;
+  while (tall() > room) row += 5;                    // a huge amount gets more squares to a row, never a cut-off block
+  pitch = (W - edge * 2) / (row - .25); side = pitch * .75;
+  top0 = Math.max(24, (H - 66 - tall() - text) * .42);
+  $('.worth i').style.cssText = `width:${side}px;height:${side}px`;
+  $('.worth span').textContent = usd(SCALE.unit);
+  words(at); draw(performance.now());
+}
+
+const bottom = (i) => top0 + Math.max(1, Math.ceil(squares(i) / row)) * pitch;
+function words(i) {
+  const a = list[i], big = $('.amount');
+  big.textContent = usd(a.amount); $('.name').textContent = a.name; $('.note').textContent = a.note || '';
+  big.style.fontSize = ''; const wide = big.scrollWidth, room = label.clientWidth;
+  if (wide > room) big.style.fontSize = parseFloat(getComputedStyle(big).fontSize) * room / wide + 'px';
+  label.style.transform = `translateY(${bottom(i) + Math.min(28, H * .03)}px)`;
+}
+
+// A small steady shuffle, so neighbours don't fall in a line.
+const jitter = (n) => { const s = Math.sin(n * 127.1) * 43758.5; return s - Math.floor(s); };
+
+function draw(now) {
+  cancelAnimationFrame(frame);
+  const t = still() ? 1e9 : now - began, was = squares(from), is = squares(at), few = Math.min(was, is), many = Math.max(was, is), rows = Math.ceil(many / row);
+  pen.clearRect(0, 0, W, H);
+  const box = (i, a, b, y = 0) => pen.fillRect(edge + (i % row) * pitch + a * side, top0 + Math.floor(i / row) * pitch + y, (b - a) * side, side);
+  pen.fillStyle = '#2f4fd6';
+  for (let i = 0; i < many; i++) {
+    const stay = Math.max(0, Math.min(1, few - i)), end = Math.min(1, many - i);
+    if (stay) { pen.globalAlpha = over >= 0 && i > over ? .3 : 1; box(i, 0, stay); pen.globalAlpha = 1; }
+    if (stay === end) continue;
+    // The rest leave from the bottom row up; going back, the same path runs the other way.
+    const late = ((rows - 1 - Math.floor(i / row)) / Math.max(1, rows) * .3 + jitter(i) * .16) * FALL, gone = Math.max(0, Math.min(1, ((is < was ? t : FALL - t) - late) / (FALL * .54)));
+    if (gone < 1) { pen.globalAlpha = over >= 0 && i > over ? .3 : 1; box(i, stay, end, gone * gone * (H + side - top0)); pen.globalAlpha = 1; }
+  }
+  // Less than one square: draw the whole one round it, so what is missing can be judged.
+  const ring = Math.max(0, Math.min(1, (t - FALL - HOLD) / OUTLINE));
+  if (is < 1 && ring) {
+    pen.strokeStyle = '#2f4fd6'; pen.lineWidth = 1; pen.setLineDash([(side + 1) * 4 * ring, (side + 1) * 4]);
+    pen.strokeRect(edge - .5, top0 - .5, side + 1, side + 1); pen.setLineDash([]);
+  }
+  if (t < FALL + (is < 1 ? HOLD + OUTLINE : 0)) frame = requestAnimationFrame(draw);
+}
+
+function go(to) {
+  to = Math.max(0, Math.min(list.length - 1, to));
+  if (to === at) return;
+  count(-1); from = at; at = to; began = performance.now();
+  timers.forEach(clearTimeout);
+  label.classList.add('gone');
+  timers = [setTimeout(() => { words(at); label.classList.remove('gone'); }, still() ? 0 : squares(at) < 1 ? FALL + HOLD + OUTLINE : FALL * .7)];
+  dots(); draw(began);
+}
+
+function dots() { document.querySelectorAll('.dot').forEach((d, i) => i === at ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current')); }
+list.forEach((a, i) => $('.dots').append(Object.assign(document.createElement('button'), { className: 'dot', ariaLabel: `${usd(a.amount)}, ${a.name}`, onclick: () => go(i) })));
+$('.dots').style.display = 'flex';
+
+// Running total, up to the square under the pointer.
+function count(i) {
+  if (i === over) return;
+  over = i; tip.classList.toggle('on', i >= 0);
+  if (i >= 0) {
+    tip.textContent = usd(Math.min(list[at].amount, (i + 1) * SCALE.unit));
+    const x = edge + (i % row + .5) * pitch, y = top0 + Math.floor(i / row) * pitch, w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.transform = `translate(${Math.max(8, Math.min(W - w - 8, x - w / 2))}px, ${y - h - 8 < 4 ? y + pitch + 8 : y - h - 8}px)`;
+  }
+  draw(performance.now());
+}
+const under = (e) => {
+  const c = Math.floor((e.clientX - edge) / pitch), r = Math.floor((e.clientY - live.getBoundingClientRect().top - top0) / pitch), i = r * row + c;
+  return c >= 0 && c < row && r >= 0 && i < Math.ceil(squares(at)) && squares(at) >= 1 && performance.now() - began > (still() ? 0 : FALL) ? i : -1;
+};
+live.onpointermove = (e) => count(under(e));
+live.onpointerleave = () => count(-1);
+live.onclick = (e) => { if (!e.target.closest('.foot')) go(at + 1); };
+
+addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || (e.target.closest('button') && /^( |Enter)$/.test(e.key))) return;
+  const all = Math.ceil(squares(at)), hop = { ArrowDown: row, ArrowUp: -row }[e.key];
+  if (/^( |ArrowRight|PageDown|Enter)$/.test(e.key)) go(at + 1);
+  else if (/^(ArrowLeft|PageUp)$/.test(e.key)) go(at - 1);
+  else if (e.key === 'Home') go(0); else if (e.key === 'End') go(list.length - 1);
+  else if (hop && all > 1) count(Math.max(-1, Math.min(all - 1, over < 0 ? (hop > 0 ? row - 1 : all - 1) : over + hop)));   // up and down add or take a row
+  else if (e.key === 'Escape') count(-1);
+  else return;
+  e.preventDefault();
+});
+
+// All of them on one sheet, as vectors. Printing always uses this.
+const per = innerWidth < 700 ? SCALE.perRow.phone : SCALE.perRow.wide;
+$('.still').innerHTML = list.map((a) => {
+  const n = a.amount / SCALE.unit; let d = '';
+  for (let i = 0; i < n; i++) d += `M${i % per * 16} ${Math.floor(i / per) * 16}h${12 * Math.min(1, n - i)}v12h${-12 * Math.min(1, n - i)}z`;
+  return `<section><svg viewBox="0 0 ${per * 16 - 4} ${Math.max(1, Math.ceil(n / per)) * 16 - 4}" aria-hidden="true"><path d="${d}"/>${n < 1 ? '<path fill="none" stroke="#2f4fd6" d="M0 0h12v12h-12z"/>' : ''}</svg><p><b>${usd(a.amount)}</b>${a.name}${a.note ? `<small>${a.note}</small>` : ''}</p></section>`;
+}).join('') + '<button class="all">One at a time</button>';
+const stack = (on) => { document.body.classList.toggle('stacked', on); $(on ? '.still .all' : '.live').focus({ preventScroll: true }); if (!on) measure(); };
+$('.live .all').onclick = () => stack(true); $('.still .all').onclick = () => stack(false);
+if (location.hash === '#all') stack(true);
+
+document.fonts.load('700 48px Outfit').then(() => { dots(); new ResizeObserver(() => live.clientWidth && measure()).observe(live); });
+</script>
+</html>

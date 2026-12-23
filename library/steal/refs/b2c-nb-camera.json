@@ -1,0 +1,112 @@
+{
+ "id": "b2c-nb-camera",
+ "name": "(Not Boring) Camera",
+ "url": "https://notboring.software/product/camera",
+ "made_by": "Andy Allen and Not Boring Software",
+ "kinds": [
+  "consumer-app",
+  "product-page",
+  "button",
+  "mobile",
+  "micro",
+  "game-feel"
+ ],
+ "audiences": [
+  "player",
+  "consumer",
+  "learner"
+ ],
+ "gives": [
+  "interaction",
+  "imagery",
+  "colour",
+  "idea"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The controls are objects: a ridged thumbwheel in a slot, a flash switch with a real throw, a geared ring that turns round the picture. You know what each does from its shape, and the product page sells the app by photographing it from above as if it were a camera on a table.",
+ "steal": [
+  {
+   "move": "Shape says how to move it",
+   "how": "Wheel: 9 or so ridges in a recessed slot, for a value you roll. Switch: a pill track lit yellow #ffdf00 with a flat dark knob covering 40% of it, for on or off. Round domes for one-shot actions. All the same body colour #2b2b2b, told apart only by form and shadow"
+  },
+  {
+   "move": "Only the live control is in colour",
+   "how": "Everything at rest is #2a2a2a on #2a2a2a, separated by a dark gap ring and one light from the upper left. When a control is on, the cavity behind it lights: yellow #ffdf00 with an orange inner edge at the lip"
+  },
+  {
+   "move": "The dial wraps the thing it changes",
+   "how": "In manual focus a geared ring of about 20 teeth surrounds the round preview, yellow #fdf451 at the top to burnt orange #d66627 at the bottom; a thin arc scale above it runs from .02m to infinity with one white tick, so the hand, the value and the result sit in one place"
+  },
+  {
+   "move": "Eight settings, eight coloured shapes",
+   "how": "2 columns of 4, each a small flat symbol of its own colour and outline (amber exposure, blue diamond shutter, red white balance, pink ISO, teal focus brackets, grey triangle, blue stripes, purple bars) beside a mono caps label; you find it by shape before reading"
+  },
+  {
+   "move": "Sell software as a still life",
+   "how": "6 renders of the app as a camera in different two-tone skins, seen from directly above on near-white, cropped by the frame, each with a long soft shadow tinted by its body colour. 9 words on the first screen; heading 76px bold Founders Grotesk",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Never the same click twice",
+   "how": "each press plays one of about 12 slightly different recordings of one click, the trick games use for footsteps; buttons tilt towards the point pressed (from the maker's interview, not heard first-hand)"
+  },
+  {
+   "move": "Colour choice as beads",
+   "how": "17 shaded spheres in 3 rows of 6, 45pt wide on a 57pt pitch, selected one ringed in white; category names above are plain large words that scroll sideways"
+  }
+ ],
+ "better": "Draw the one thing the user touches most (say an oven timer) as a real thumbwheel with detents at sensible steps, lit only while moving. For a Mac app: put the toy-like object on the page from above, and let the visitor turn the actual dial there. Ship 12 click samples and tilt towards the pointer by up to 4 degrees (a suggested figure), on a light body in the brand colour.",
+ "avoid": "Do not make every control 3D; it works because one tool has six of them. The App Store panels are crowded, take single controls from them. Apple quotes the studio itself keeping other controls \"fairly off-the-shelf\".",
+ "basis": "Seen: product page captured and App Store pictures from the maker; colours sampled from pixels. Read: the App Store pictures carry an Apple Design Award, and the RevenueCat interview with Andy Allen describes 3D-modelled controls, a preview inset like a viewfinder and buttons that tilt towards the finger. Motion not seen. GeekWire reports it won Apple's 2026 iPhone App of the Year.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 85,
+  "score_why": "Controls you understand by shape are the strongest craft here; it's a toy's answer though, so only one part at a time suits a serious product.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "The ridged wheel, the yellow switch and the geared ring each ask to be moved before you know what they do."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Six bright cameras seen from above sell a piece of software as a thing you'd want on your desk."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "A worked example of making software feel like an object, right down to twelve recordings of one click."
+   }
+  ],
+  "use_when": "One control deserves to be an object, or a page has to sell an app without showing a screenshot.",
+  "not_for": "A settings page or admin tool: forty modelled dials would slow every task and hide which one is on.",
+  "recreate": [
+   {
+    "asset": "Ridged thumbwheel that lights only while it turns",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Nine ridges as a repeating gradient in a recessed slot on #2b2b2b, light from the upper left. Drag shifts background-position and snaps at each step with a click; the slot glows #ffdf00 with an orange lip while moving. Use a light body in your own colour.",
+    "needs": "A dozen short recorded clicks, played at random so none repeats.",
+    "value": 4
+   },
+   {
+    "asset": "Geared ring round the thing it changes",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "About twenty teeth on a ring, yellow #fdf451 at the top to orange #d66627 at the foot, a thin arc scale above with one white tick; rotate by pointer angle and update the picture inside live.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Product line-up shot from directly above",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Blender, orthographic camera straight down, six two-tone variants of one simple body turned at odd angles and cropped by the frame on near-white, one large soft light giving a long shadow tinted by the body colour.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "id": "mercury-tasks-queue",
+ "name": "Mercury's Tasks page and approvals tab (live public demo)",
+ "url": "https://demo.mercury.com/tasks",
+ "made_by": "Mercury",
+ "kinds": [
+  "queue",
+  "list-row",
+  "status"
+ ],
+ "audiences": [
+  "operator",
+  "team"
+ ],
+ "gives": [
+  "structure",
+  "density",
+  "copy",
+  "interaction",
+  "type"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Eleven unlike jobs (a receipt, a card, a limit change, a payment) sit in one list because each is written as the sentence a colleague would say, with the person and the amount inside it. The operator knows what is being asked without opening anything or learning columns.",
+ "steal": [
+  {
+   "move": "Write each queue item as one sentence, not as a row of fields",
+   "how": "Shape: who + asked for what + how much + where, e.g. 'Landon Shepherd requested a receipt exception for a purchase of $1,343.88 at Monarch Books'. 15px weight 400 in #363644, one line, 51px row pitch, 1px hairline between rows, a 16px line icon at the left that says the type, the date right-aligned. No header row, no status pill, no avatar. The h1 is only 'Tasks', 28px/36px weight 380."
+  },
+  {
+   "move": "The date turns into the action under the pointer",
+   "how": "At rest the right edge shows 'Dec 22'. On the highlighted row (it matches where the pointer rested, so read as hover) that same slot shows 'View' with a chevron in the brand blue, and the row gets a pale grey ground with about 8px corners that reaches roughly 16px past the text on both sides, so the text itself does not move. The site's background transitions are 0.16s ease-out.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Approval progress as a count with a tiny ring",
+   "how": "In Needs approval each row reads '0 of 2' followed by a grey ring about 13px wide, next to who asked. Every ring in the demo is empty; that it fills with each approval is an inference. Rows 66px, headers 13px weight 400 #70707d, cells 16px weight 360 #1e1e2a. The tab carries its own count: 'Needs approval 8', 'Scheduled 7'."
+  },
+  {
+   "move": "Cents set small",
+   "how": "Amounts are right-aligned, dollars 16px weight 360 and cents 11px weight 400 raised to the top of the figures, so a column is compared on the part that matters. Minus sign on money out."
+  }
+ ],
+ "better": "For any approvals inbox: same sentence row, but put the real product photo or logo (32px) where the type icon is, bold only the name and the amount, and let Enter approve and J/K move so nobody opens a page to say yes. Sort by money at stake times days waiting and say so in the sort control.",
+ "avoid": "On a phone the sentence is cut to one line and the amount disappears ('Landon Shepherd requested a r...'): wrap to two lines instead. The Payments table scrolls sideways on a phone.",
+ "basis": "Measured on the live demo at 1512 and 390 wide on 2026-12-23. Second reason, seen: eleven task types fit one list with no legend and no column headers, which a field-per-column table cannot do.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 87,
+  "score_why": "Eleven different jobs fit one list with no columns because each is a plain sentence, which is the cure for wordy grey queues; it stops short of the best because every row is the same weight, so nothing says which is urgent.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "The row says who wants what and for how much, so the decision can be made without opening it."
+   },
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "Someone from another desk can read 'requested to set the daily payment limit to $30,000' and know what it means."
+   }
+  ],
+  "use_when": "One inbox has to hold jobs of very different kinds and you are about to add a Type column.",
+  "not_for": "Anyone comparing amounts down a column: the $5,000 and the $300.03 sit at different places in each sentence and never line up.",
+  "recreate": [
+   {
+    "asset": "Task written as a sentence",
+    "made_with": "writing",
+    "effort": "hours",
+    "how": "Pattern: who, asked for what, how much, where. 15px/400 in #363644 on a 51px row with a 1px rule, 16px line icon for the type, date at the right. Bold only the brand and the amount. Write one template per job type and cap it at about 95 characters.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Date that turns into the action",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "On hover or focus the date slot swaps to 'View' and a chevron in the brand blue, and a pale ground with 8px corners reaches 16px past the text on both sides, 0.16s ease-out. The words do not move. On touch show the chevron always.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Approval count with a ring",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "'1 of 2' followed by a 13px ring drawn with stroke-dasharray, grey track, filled by that share.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "id": "flighty",
+ "name": "Flighty, flight list, Live Activity and Where's My Plane",
+ "url": "https://apps.apple.com/us/app/flighty-live-flight-tracker/id1358823008",
+ "made_by": "Ryan Jones and the Flighty team",
+ "kinds": [
+  "mobile",
+  "consumer-app",
+  "status",
+  "timeline",
+  "record"
+ ],
+ "audiences": [
+  "consumer",
+  "operator",
+  "brand-founder"
+ ],
+ "gives": [
+  "structure",
+  "data",
+  "imagery",
+  "copy"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A late flight shows the actual aircraft in its livery, the delay in minutes and the reason in one line, so the worry (\"will I make it, and why not\") is answered before you ask. On the lock screen the same flight is reduced to one line and a curve.",
+ "steal": [
+  {
+   "move": "One line per thing, like the airport board",
+   "how": "left and right halves mirror each other: code and time \"SFO 11:00AM\" against \"12:00PM JFK\" on one line, white code, green time (about #00fc90 on #311f2f), smaller terminal and status under each. Card about 370 x 158pt"
+  },
+  {
+   "move": "Progress drawn as the shape of the event",
+   "how": "a single thin line climbs, cruises and descends across the full card width; the travelled part is bright green, the rest is dimmed, with the one remaining figure (\"1h 20m, until gate arrival\") sitting inside the curve"
+  },
+  {
+   "move": "The real object heads the bad news",
+   "how": "a side-on photoreal aircraft fills 88% of the card width on a sky gradient starting #257abb, then a solid #ec0002 \"Running late\" tag, one sentence giving size and cause (\"35m delay predicted due to late arriving aircraft\"), then a vertical chain of the flights that caused it with each delay right-aligned in red"
+  },
+  {
+   "move": "Colour only carries state",
+   "how": "the list is black on white; green #068b54 means on time, amber #feba03 is where to walk (gate A10), red is late. Nothing else is coloured",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "A delayed parcel or repair shown the same way. The customer's own item as a photo at the top, one tag, one sentence with days and cause, then the chain (supplier sends, part arrives, workshop fits) with the late link in red. For a savings goal, draw the balance curve itself as the progress line.",
+ "avoid": "The store frames sit on purple space gradients and dotted terrain; take the white app screens, not the poster around them.",
+ "basis": "seen: the maker's App Store screenshots looked at full size on 2026-12-23; measured: sizes and colours read off those pixels, scaled to a 393pt wide phone. read: Apple \"Behind the Design: Flighty\" quotes Jones: airport boards \"have one line per flight, and that's a good guiding light, they've had 50 years of figuring out what's important\"; Apple Design Award 2023, Interaction.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 78,
+  "score_why": "Bad news told with the real plane, one red tag, one cause and the chain behind it is a rare skill; the photoreal aircraft library is very hard to match, so it ranks below the range chart.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Learns the flight is 35 minutes late and which earlier plane caused it, before reaching the gate."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "A mirrored one-line card holds both ends, both times and what's left, like a departures board."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "A held payout explained as one sentence and a chain is far easier to forgive than 'in review'."
+   }
+  ],
+  "use_when": "Something is late or held and the person will ask why, or a trip has a start, a middle and one figure left.",
+  "not_for": "A quiet list where nothing is wrong: red tags and a big picture for routine payments would teach people to panic.",
+  "recreate": [
+   {
+    "asset": "Progress as the shape of the journey",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "One 3px line that climbs, holds and falls across the card, bright to the current point and dimmed after it, the remaining figure set inside the curve. For a budget or stock level use its real curve.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Cause chain with the late link in red",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Vertical 2px rail with an icon at each stop, bold name, grey place, and the delay right-aligned in red only where it is late. Head it with a solid red tag and one sentence giving size and cause.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Mirrored one-line card, start against finish",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "370 by 158pt card, left half reads code then time, right half time then code, status under each, centre glyph with two dots either side.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

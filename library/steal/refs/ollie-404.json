@@ -1,0 +1,85 @@
+{
+ "id": "ollie-404",
+ "name": "Ollie: the error page keeps the brand's best picture",
+ "url": "https://www.ollie.com/get-started/",
+ "made_by": "Ollie",
+ "kinds": [
+  "empty-error",
+  "shop"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "imagery",
+  "colour",
+  "copy",
+  "type"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "A dead link lands on a deep plum half with one word, 'Whoops!', and on the other half a dog, a kitchen and the whole product range spilling out of its box. The joke is the customer's own life (a puppy ate the page) and the button carries it on, so the mistake still sells dog food.",
+ "steal": [
+  {
+   "move": "Half colour, half life",
+   "how": "Split 50/50 under the header: left flat #4c0f51, right one edge-to-edge photograph about 670px high with every pack in view and in brand colours. No illustration, no giant 404",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One word, then one line, then one way out",
+   "how": "'Whoops!' New Spirit Condensed 72px/72px weight 500, -1.28px; 16px/400 line on 2 rows in white; button about 240 by 56px, fully round, #f1ccff with #4c0f51 text",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The button stays in character",
+   "how": "'Run Back Home' (3 words, 18px/700) with a dog kennel icon in place of 'Go to homepage'. Only the button and the reason are jokes; what happened is still said plainly first ('Something's gone wrong')",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "On phone the picture leads",
+   "how": "Photograph on top at about 345px high, then the word, the line and a button about 240px wide, all inside one screen",
+   "shot": "phone.jpg"
+  }
+ ],
+ "better": "Give each error and empty page one real photograph from the business or its customers, chosen to fit the state: a bare shelf for no sales yet, a dropped box for a failed upload. Where money is involved add the line people need: 'Nothing was charged and your order is safe.'",
+ "avoid": "A joke on a payment failure or a decline. The person smiling with the product is close to stock; it survives because the packs and the dog are the subject.",
+ "basis": "Seen and measured live 2026-12-23, found by accident on a dead link. Read: a designer's own case study of Ollie's onboarding reports that a shorter quiz with more brand imagery raised start-to-plan conversion by 10% (anneliseb.github.io), her figure and not audited; no outside praise for this page was found.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 58,
+  "score_why": "A dead link that still shows every pack and stays in character is a neat, cheap lesson; it rests entirely on one good photograph and a joke.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "A mistake turns into a puppy, a kitchen and a box of food they might buy."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Recognises a brand like theirs doing the small pages properly."
+   }
+  ],
+  "use_when": "A 404, empty page or failed upload is about to get a grey icon and an apology.",
+  "not_for": "Someone whose payment or application just failed: 'a puppy made a meal out of it' would be insulting.",
+  "recreate": [
+   {
+    "asset": "Half colour, half photograph error page",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "50/50 split under the header, flat deep ground with a 72px word, one 16px line and a 56px round button; the photo runs edge to edge at about 670px high. On phone the picture goes on top at 345px.",
+    "needs": "A lively real photograph with the packs in view.",
+    "value": 4
+   },
+   {
+    "asset": "Way-out button in the brand's own voice",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Three words and one small drawn icon that still say where you'll land, after a plain sentence saying what went wrong.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

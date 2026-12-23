@@ -1,0 +1,90 @@
+{
+ "id": "partiful-create",
+ "name": "Partiful: the form is the invitation",
+ "url": "https://partiful.com/create",
+ "made_by": "Partiful",
+ "kinds": [
+  "onboarding",
+  "field",
+  "consumer-app"
+ ],
+ "audiences": [
+  "consumer"
+ ],
+ "gives": [
+  "idea",
+  "interaction",
+  "type",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "There is no form page. You land on the finished invitation with 'Untitled Event' already in party type and a poster in place, and each empty field sits exactly where the guest will read it, so filling it in is decorating and you can see how it looks from the first second. The whole page is there before you sign in.",
+ "steal": [
+  {
+   "move": "Edit on the finished thing",
+   "how": "Two columns, 504px of fields and a 472px square poster. The title is an input set at final size, 61px/700 (47px on phone); the date is the next size down at 30px/500; the rest are 16px/400. Field size equals how much the guest cares, so order needs no labels",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Each option is shown in itself",
+   "how": "5+ type styles as chips 36px high, padding 0 15px, fully round, each word (Classic, Eclectic, Fancy, Digital, Literary) set in its own typeface; chosen is rgba(255,255,255,.15) with a 1px 60% white border, others .05 with no border, 25% white border on hover, 0.2s ease-out"
+  },
+  {
+   "move": "Optional things are chips, not empty fields",
+   "how": "Link, Playlist, Registry and Dress code wait as 28px pills with a plus, 12px/600, 1px 40% white border, fill .05 at rest, .10 on hover, .25 pressed; a field appears only when asked for"
+  },
+  {
+   "move": "Fields are tinted glass on the chosen ground",
+   "how": "rgba(255,255,255,.15) fill, 4px radius, rows about 46px high with 3px between them so four read as one block, icon at 16px, placeholder at 40% white. Change the theme and every field changes with it because none has its own colour",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "A way out of the hard question",
+   "how": "Under the date: 'Can't decide when? Poll your guests' at 16px, the second half in 600 weight as the link"
+  }
+ ],
+ "better": "Where the thing being made is the user's own public page, such as a shop or a booking page, let them drop in their logo and main photo and watch the page take its colours while the few required facts sit where they will later be read. Keep contrast by darkening the ground under fields to hold 4.5:1.",
+ "avoid": "Placeholder text at 40% white over a moving picture fails contrast; labels vanish once filled. The nightclub ground is for parties, not money or serious tasks. Hover that fades a button to 60% reads as disabled. Dark purple glow dates fast, so take the structure and none of the paint.",
+ "basis": "Seen and measured live while signed out, 2026-12-23; nothing was typed or saved, so where the account is asked for is not known. Read: Google Play named Partiful its best app of 2024 (TechCrunch, 18 November 2024) and it was a finalist in Apple's App Store Awards for cultural impact.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 61,
+  "score_why": "Editing the finished invitation is a better idea than a plain form; purple club light and 40% white placeholders make it hard to read and wrong for serious tasks.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Decorates a party page that already looks finished, and sees the type styles in themselves."
+   }
+  ],
+  "use_when": "Someone is making a thing other people will see, and the form hides what it will look like.",
+  "not_for": "Patients filling in a clinic form: a nightclub ground and faint labels make a serious form look unserious and hard to read.",
+  "recreate": [
+   {
+    "asset": "Form that is the finished page",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Inputs styled at final size and place, title 61px bold, date 30px, the rest 16px, borders only on hover and focus, a real label kept above for screen readers and after filling.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Options that show themselves",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "36px pills, each word set in the style it picks, chosen one with a 1px strong border; pressing restyles the title at once.",
+    "needs": "Four or five display typefaces with web licences.",
+    "value": 4
+   },
+   {
+    "asset": "Optional fields as plus chips",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "28px pills with a plus and one word; pressing swaps the chip for the field and focuses it.",
+    "needs": null,
+    "value": 5
+   }
+  ]
+ }
+}

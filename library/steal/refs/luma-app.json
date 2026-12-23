@@ -1,0 +1,87 @@
+{
+ "id": "luma-app",
+ "name": "Luma event page, coloured by its cover",
+ "url": "https://apps.apple.com/us/app/luma-events-invites/id1546150895",
+ "made_by": "Luma (Victor Pontis and team)",
+ "kinds": [
+  "mobile",
+  "consumer-app",
+  "record",
+  "card"
+ ],
+ "audiences": [
+  "consumer",
+  "operator"
+ ],
+ "gives": [
+  "colour",
+  "structure",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The host's square artwork sits at the top and the whole page behind it takes its colour, so a book club and a rave feel like different places with the same buttons in the same order.",
+ "steal": [
+  {
+   "move": "The page takes its ground from the picture",
+   "how": "cover 357pt square at the full content width with a radius of about 12pt; art is #f05df3, page behind it a blurred, darkened run of the same hue from #753071 to #543054, text white and secondary text the same hue lightened"
+  },
+  {
+   "move": "One solid action among glass ones",
+   "how": "3 equal buttons 115 x 48pt in a row, icon over a small label; the main one (Register) is solid white with black text, the other two are the ground lifted slightly (#794d82)"
+  },
+  {
+   "move": "Host picks one colour, system keeps it legible",
+   "how": "the maker lets a host set 1 base colour and adjusts it for contrast automatically; layout never changes between more than 40 themes",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "In any tool with many clients or projects: take one colour from each one's main picture, darken it until white text passes 4.5:1, and use it as the ground of its record header, shared summary and report cover. In a list of 40 you then know where you are before reading the name.",
+ "avoid": "Do not tint tables or money figures; keep the colour to the header. The animated themes (Matrix, emoji) are for parties.",
+ "basis": "seen: the maker's App Store screenshots looked at full size on 2026-12-23; measured: sizes and colours read off those pixels, scaled to a 393pt wide phone. read: Luma's own help page confirms the base colour rule and the 40+ themes. Praise from independent designers was not found, hence A.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 65,
+  "score_why": "One picture colouring the whole page is a cheap way to make each brand's record its own; the big effect depends on the host's artwork being good.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "A collage club's page feels like the club, and Register is the one solid white button."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "A tinted header tells staff which brand they've landed on before they read the name."
+   }
+  ],
+  "use_when": "Many records share one layout and people lose track of which one they're in.",
+  "not_for": "A page with charts: a magenta ground would fight green for good and red for bad.",
+  "recreate": [
+   {
+    "asset": "Page ground taken from one picture",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Draw the picture at 32px, pick the most common saturated colour, darken in OKLCH until white text passes 4.5 to 1, lay a heavily blurred copy of the picture behind at low strength. Cache the colour per item.",
+    "needs": "A decent hero picture for each brand.",
+    "value": 4
+   },
+   {
+    "asset": "One solid button among tinted ones",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Three equal 115 by 48pt buttons, icon over label, the main one solid white with black text, the other two the ground lifted by about 8% lightness.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Scatter of real event covers",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Fourteen square covers at three sizes with white 6px borders, loosely overlapping down one side of a white page.",
+    "needs": "Finished covers worth showing, such as real customers' product artwork.",
+    "value": 2
+   }
+  ]
+ }
+}

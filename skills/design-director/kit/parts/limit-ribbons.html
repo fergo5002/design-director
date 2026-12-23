@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Available to draw</title>
+<style>
+@font-face { font-family: Outfit; src: url(Outfit.woff2); font-weight: 100 900; font-display: block }
+:root { --navy: #0d1e35; --blue: #2f4fd6; --gold: #ffb627; --ease: cubic-bezier(.3, .8, .3, 1) }
+* { box-sizing: border-box; margin: 0 }
+body { font: 500 18px/1.3 Outfit, system-ui, sans-serif; color: var(--navy); background: #fff }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+
+.line { position: relative; min-height: max(620px, 100svh); display: grid; align-items: center; padding: 48px 72px 48px 47%; overflow: hidden }
+.ribbons { position: absolute; inset: 0; width: 100%; height: 100%; animation: pour .7s var(--ease) both }
+.ribbons path { opacity: .62; transition: opacity .2s; cursor: pointer }
+.line[data-on] .ribbons path { opacity: .2 }
+.line[data-on] .ribbons path[data-lit] { opacity: 1 }
+
+.shop { position: absolute; left: 60px; padding: 6px 12px; text-align: left; transform: translateY(-50%); border-radius: 10px; white-space: nowrap; font-size: 18px; line-height: 1.25; max-width: 24vw; transition: opacity .2s }
+.shop b { display: block; font-size: 22px; font-weight: 700; overflow: hidden; text-overflow: ellipsis }
+.line[data-on] .shop:not([data-lit]) { opacity: .6 }
+
+.answer { position: relative; min-width: 0; display: grid; container-type: inline-size }
+.figure { font-size: min(144px, calc(100cqw / var(--chars) / .57)); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; margin-left: -.04em; white-space: nowrap }
+.act { display: flex; align-items: center; gap: 12px; min-height: 60px; margin: 16px 0 56px }
+.draw { height: 60px; padding: 0 28px; border-radius: 16px; background: var(--gold); font-size: 21px; font-weight: 700; transition: background .15s, transform .15s var(--ease) }
+@media (hover: hover) { .draw:hover { background: #ffd35c } } .draw:active { transform: scale(.97) }
+.undo { height: 60px; padding: 0 16px; border-radius: 16px; color: var(--blue); font-weight: 600; animation: appear .25s both }
+.undo:hover { text-decoration: underline; text-underline-offset: 4px }
+.next { font-size: 22px; font-weight: 600 }
+
+.bar { position: relative; height: 72px; animation: fill .5s .55s var(--ease) backwards }
+.bar i { position: absolute; inset: 0; border-radius: 0 14px 14px 0; transition: clip-path .4s var(--ease) }
+.bar[data-held] i { transition: none }
+.left { background: var(--blue) } .now { background: var(--gold) } .drawn { background: var(--navy) }
+.grip { position: absolute; top: 50%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px #0d1e3530, 0 6px 18px #0d1e3540; cursor: grab; touch-action: none; display: grid; place-items: center; transition: left .4s var(--ease), scale .15s var(--ease) }
+.bar[data-held] .grip { transition: scale .15s; scale: 1.12; cursor: grabbing }
+.grip:hover { scale: 1.06 }
+.ends { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-weight: 600 }
+[hidden] { display: none !important }
+.sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+
+.cell { position: relative; display: inline-block; clip-path: inset(0 -.1em) }
+.cell s { position: absolute; left: 0; text-decoration: none }
+
+@keyframes pour { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+@keyframes fall { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
+@keyframes fill { from { clip-path: inset(-40px 100% -40px -40px) } to { clip-path: inset(-40px) } }
+@keyframes appear { from { opacity: 0 } }
+
+@media (max-width: 799px) {
+  .line { min-height: max(700px, 100svh); padding: 0 20px 28px; align-items: end }
+  .ribbons { animation-name: fall }
+  .shop { left: 0; padding: 4px 0; text-align: center; transform: translateX(-50%); font-size: 16px } .shop b { font-size: 16px }
+  .answer { padding-top: 320px }
+  .meter { order: -1; margin-bottom: 36px }
+  .bar { height: 60px } .bar i { border-radius: 14px }
+  .act { margin: 14px 0 0 } .draw { flex: 1 }
+  .ends { font-size: 16px }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important } }
+</style>
+
+<main class="line">
+  <svg class="ribbons" aria-hidden="true"></svg>
+  <div class="answer">
+    <div>
+      <p>Available to draw</p>
+      <p class="figure"></p>
+      <div class="act">
+        <button class="draw"></button>
+        <p class="next" hidden></p>
+        <button class="undo" hidden>Undo</button>
+      </div>
+    </div>
+    <div class="meter">
+      <div class="bar">
+        <i class="left"></i><i class="now"></i><i class="drawn"></i>
+        <div class="grip" role="slider" tabindex="0" aria-label="Amount to draw">
+          <svg width="22" height="14" fill="none" stroke="#2f4fd6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2 2 7l5 5M15 2l5 5-5 5"/></svg>
+        </div>
+      </div>
+      <div class="ends"><span class="used"></span><span class="limit"></span></div>
+    </div>
+  </div>
+  <p class="sr" role="status"></p>
+</main>
+
+<script>
+const LINE = {
+  limit: 300000,
+  drawn: 88500,
+  draw: 30000,                       // what the button offers first
+  step: 5000,
+  nextPayment: 'Next payment Wednesday, December 30',
+  shops: [                           // sales a month
+    { name: 'Shopify', sales: 99800, colour: '#1baf7a' },
+    { name: 'Amazon', sales: 41300, colour: '#ff8f45' },
+    { name: 'Faire', sales: 31000, colour: '#f27ba4' },
+  ],
+};
+// Open the file with #drawn=0 or #drawn=300000 to see an untouched or a full line.
+for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in LINE && +v >= 0) LINE[k] = +v;
+
+const $ = (q) => document.querySelector(q), usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const line = $('.line'), bar = $('.bar'), grip = $('.grip'), figure = $('.figure');
+const room = () => LINE.limit - LINE.drawn, total = LINE.shops.reduce((sum, s) => sum + s.sales, 0) || 1;
+let now = Math.min(LINE.draw, room()), last = null;
+
+// Rolls only the characters that changed, counted from the right.
+function roll(el, text, down) {
+  const was = (el.dataset.text ?? '').padStart(text.length), run = el.run = (el.run || 0) + 1;
+  el.dataset.text = text;
+  if (still.matches || !was.trim()) return el.textContent = text;
+  el.innerHTML = [...text].map((c, i) => c === was.at(i - text.length) ? c : `<span class="cell"><s>${was.at(i - text.length)}</s><span class="cell">${c}</span></span>`).join('');
+  const far = down ? 100 : -100, move = { duration: 400, easing: 'cubic-bezier(.3,.8,.3,1)', fill: 'both' };
+  for (const s of el.querySelectorAll('s')) {
+    s.animate({ transform: ['none', `translateY(${far}%)`] }, move);
+    s.nextSibling.animate({ transform: [`translateY(${-far}%)`, 'none'] }, move).onfinish = () => { if (el.run === run) el.textContent = text; };
+  }
+}
+
+function show(down) {
+  const at = (n) => 100 * n / LINE.limit, full = room() <= 0;
+  figure.style.setProperty('--chars', Math.max(6, usd(LINE.limit).length));
+  roll(figure, usd(room()), down);
+  $('.drawn').style.clipPath = `inset(0 ${100 - at(LINE.drawn)}% 0 0)`;
+  $('.now').style.clipPath = `inset(0 ${100 - at(LINE.drawn + now)}% 0 ${at(LINE.drawn)}%)`;
+  $('.left').style.clipPath = `inset(0 0 0 ${at(LINE.drawn + now)}%)`;
+  grip.style.left = at(LINE.drawn + now) + '%';
+  $('.draw').textContent = `Draw ${usd(now)}`;
+  $('.used').textContent = LINE.drawn ? `${usd(LINE.drawn)} drawn` : 'Nothing drawn';
+  $('.limit').textContent = `${usd(LINE.limit)} line`;
+  $('.next').textContent = LINE.nextPayment;
+  $('.next').hidden = !full; $('.draw').hidden = grip.hidden = full; $('.undo').hidden = !last;
+  for (const [k, v] of Object.entries({ valuemin: Math.min(LINE.step, room()), valuemax: room(), valuenow: now, valuetext: usd(now) })) grip.setAttribute('aria-' + k, v);
+}
+
+const choose = (n) => { now = Math.max(Math.min(LINE.step, room()), Math.min(room(), Math.round(n / LINE.step) * LINE.step)); show(); };
+$('.draw').onclick = () => {
+  last = { drawn: LINE.drawn, now }; LINE.drawn += now;
+  $('[role=status]').textContent = `${usd(now)} drawn. ${usd(room())} left to draw.`;
+  now = Math.min(LINE.draw, room()); show(true);
+  if (!room()) $('.undo').focus({ preventScroll: true });
+};
+$('.undo').onclick = () => { LINE.drawn = last.drawn; now = last.now; last = null; show(false); $('[role=status]').textContent = 'Undone.'; $('.draw').focus({ preventScroll: true }); };
+
+const pull = (e) => { const r = bar.getBoundingClientRect(), n = (e.clientX - r.left) / r.width * LINE.limit - LINE.drawn; choose(r.right - e.clientX < 6 ? room() + LINE.step : n); };
+bar.onpointerdown = (e) => { if (!room()) return; bar.setPointerCapture(e.pointerId); bar.dataset.held = ''; if (e.target !== grip) pull(e); e.preventDefault(); grip.focus({ preventScroll: true, focusVisible: false }); };
+bar.onpointermove = (e) => { if ('held' in bar.dataset) pull(e); };
+bar.onpointerup = bar.onpointercancel = () => delete bar.dataset.held;
+grip.onkeydown = (e) => {
+  const to = { ArrowRight: now + LINE.step, ArrowUp: now + LINE.step, ArrowLeft: now - LINE.step, ArrowDown: now - LINE.step, PageUp: now + LINE.step * 5, PageDown: now - LINE.step * 5, Home: 0, End: LINE.limit }[e.key];
+  if (to !== undefined) { e.preventDefault(); choose(e.key === 'ArrowLeft' && now % LINE.step ? Math.floor(now / LINE.step) * LINE.step : to); }
+};
+
+// The shops: a button for the words, a ribbon for the money. Either one lights the pair.
+const shops = LINE.shops.map((s) => {
+  const words = document.createElement('button'), path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  words.className = 'shop'; words.append(Object.assign(document.createElement('b'), { textContent: s.name }), document.createElement('span'));
+  path.setAttribute('fill', s.colour);
+  $('.ribbons').append(path); line.insertBefore(words, $('.answer'));
+  const me = { ...s, words, path };
+  for (const el of [words, path]) { el.onpointerenter = (e) => e.pointerType === 'mouse' && light(me); el.onpointerleave = (e) => e.pointerType === 'mouse' && light(); el.onclick = () => light(lit === me && !words.matches(':hover') ? null : me); }
+  words.onfocus = () => words.matches(':focus-visible') && light(me); words.onblur = () => light();
+  return me;
+});
+let lit = null;
+function light(shop) {
+  lit = shop || null; line.toggleAttribute('data-on', !!lit);
+  for (const s of shops) {
+    for (const el of [s.words, s.path]) el.toggleAttribute('data-lit', s === lit);
+    const [n, of] = s === lit ? [Math.round(100 * s.sales / total) + '%', ' of sales'] : [usd(s.sales), ' a month'];
+    s.words.lastChild.replaceChildren(n, phone() ? document.createElement('br') : '', of);
+  }
+}
+
+const phone = () => innerWidth < 800;
+function pour() {
+  const box = line.getBoundingClientRect(), b = bar.getBoundingClientRect(), down = phone();
+  const bx = b.left - box.left, by = b.top - box.top, gap = down ? 16 : 44;
+  const span = down ? box.width - gap * 2 : Math.min(box.height * .6, 520), least = down ? 68 : 58;
+  const thick = shops.map((s) => s.sales ? Math.max(2, span * s.sales / total) : 0), seat = thick.map((t) => Math.max(t, least));
+  // Labels need a little room even when a shop sells next to nothing, so the big ones give some up.
+  const over = seat.reduce((a, t) => a + t, 0) - span, big = Math.max(...seat); if (down && over > 0) { const i = seat.indexOf(big); seat[i] -= over; thick[i] = Math.min(thick[i], seat[i]); }
+  const mouth = down ? b.width * .42 : b.height;                         // how wide the money is where it meets the bar
+  let from = down ? 0 : (box.height - seat.reduce((a, t) => a + t, 0) - gap * (shops.length - 1)) / 2, to = down ? bx + (b.width - mouth) / 2 : by;
+  const flat = down ? 100 : 72 + Math.max(...shops.map((s) => s.words.offsetWidth));
+  shops.forEach((s, i) => {
+    const a = from + (seat[i] - thick[i]) / 2, z = a + thick[i], end = mouth * s.sales / total, far = down ? by : bx, mid = (flat + far) / 2;
+    const p = down ? (x, y) => `${y.toFixed(1)} ${x.toFixed(1)}` : (x, y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+    const start = thick[i] > 40 ? 0 : down ? flat : 84 + s.words.offsetWidth - 12;      // a thin ribbon starts after its words, never through them
+    s.path.setAttribute('d', `M${p(start, a)}L${p(Math.max(start, flat), a)}C${p(mid, a)} ${p(mid, to)} ${p(far + .5, to)}L${p(far + .5, to + end)}C${p(mid, to + end)} ${p(mid, z)} ${p(Math.max(start, flat), z)}L${p(start, z)}Z`);
+    s.words.style.cssText = down ? `left:${from + seat[i] / 2}px;top:20px;max-width:${seat[i]}px` : `top:${from + seat[i] / 2}px`;
+    from += seat[i] + gap; to += end;
+  });
+}
+show(); light(); document.fonts.ready.then(() => { pour(); new ResizeObserver(() => { light(lit); pour(); }).observe(line); });
+</script>

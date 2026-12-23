@@ -1,0 +1,81 @@
+{
+ "id": "b2c-superwhisper-recorder",
+ "name": "Superwhisper recording window",
+ "url": "https://superwhisper.com/docs/get-started/interface-rec-window",
+ "made_by": "Superwhisper",
+ "kinds": [
+  "consumer-app",
+  "status",
+  "assistant"
+ ],
+ "audiences": [
+  "operator",
+  "consumer"
+ ],
+ "gives": [
+  "structure",
+  "interaction",
+  "density"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A small dark slab floats over whatever you were doing. The top shows that it hears you; the bottom strip gives the only two ways out, each printed as the key you would press.",
+ "steal": [
+  {
+   "move": "The exit is written on the window",
+   "how": "Footer strip holds the mode name on the left (mic icon, Voice to text) and on the right Stop with keys option and Space, then Cancel with esc. Keycaps are #4a4a4a chips with white text beside grey #858585 words, so the eye lands on the keys"
+  },
+  {
+   "move": "Two surfaces, no borders",
+   "how": "Window about 430 by 121pt, radius about 23pt, #313231 with a hairline lighter edge; footer inset 6pt from the sides and bottom, 35pt high, #1f2020, its radius following the outer corner"
+  },
+  {
+   "move": "Silence is a flat dotted line, speech is the text itself",
+   "how": "Idle: one centred row of tiny grey dots across the window that become level bars with sound. With a live model the words replace it at about 14pt white, and 3 small moving bars sit where the caret would be"
+  },
+  {
+   "move": "One corner to shrink it",
+   "how": "A two-arrow glyph about 13pt across at the top right, faint until hovered, folds the window to a mini version with only the level; hovering the mini shows 1 stop button"
+  }
+ ],
+ "better": "Keep the footer of keys but fade it after the third successful dictation, when the hand knows them. Show the target app's icon in the strip so people see where the words will land, and hold the window for 400 ms with the final sentence before it leaves.",
+ "avoid": "The grey on grey footer text (#858585 on #1f2020) is about as faint as it can go. The numbered circles in the first picture belong to the docs, not the app.",
+ "basis": "Seen: the maker's docs pictures; colours sampled, sizes estimated assuming 2x pictures. Read: the docs describe the resize control and the mini hover stop button. Not used live.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 47,
+  "score_why": "Printing Stop and Cancel as the keys you press is tidy and copyable; dim grey on dark grey makes it a small, plain reference.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Keeps their hands on the keyboard because the way out is written on the window."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "Sees their words arrive and knows it's hearing them."
+   }
+  ],
+  "use_when": "A small floating window sits over other work and must say how to finish or leave.",
+  "not_for": "Phone users and brand founders: key names like option and Space mean nothing on a touch screen.",
+  "recreate": [
+   {
+    "asset": "Footer strip that prints the keys",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "35px strip inset 6px, corner radius equal to the outer 23px less the inset, action word beside a small raised keycap chip. Lift the word to at least 4.5 to 1.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Dotted line that wakes into sound bars",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "One row of 2px dots across the window; map microphone level to dot height with fast rise and slow fall, then swap to live words with three small bars at the caret.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

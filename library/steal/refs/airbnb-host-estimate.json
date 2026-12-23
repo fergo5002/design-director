@@ -1,0 +1,98 @@
+{
+ "id": "airbnb-host-estimate",
+ "name": "Airbnb host page: the estimate before the sign-up",
+ "url": "https://www.airbnb.com/host/homes",
+ "made_by": "Airbnb",
+ "kinds": [
+  "onboarding",
+  "application",
+  "landing",
+  "field"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "idea",
+  "interaction",
+  "data",
+  "structure"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The headline is the answer: 'Your home could make €2,093 on Airbnb', already worked out for the visitor's city before a single field is filled in. One slider changes the nights, and a map of real nightly rates beside it shows where the number comes from, so the person is adjusting their own figure and not filling in a form.",
+ "steal": [
+  {
+   "move": "The result is the headline and it is there on arrival",
+   "how": "H1 on 3 centred lines, 60px weight 700 Airbnb Cereal in #222222, the money figure set inside the sentence at the same size, 32px/700 on phone. Location is guessed (Dublin) and defaults are chosen (Entire place, 2 bedrooms, 7 nights) so no input is needed to get a number",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One slider is the whole form",
+   "how": "Slider about 304px wide with a 4px track, radius 8px, filled part in the brand red gradient (#e61e4d to #d80669), rest light grey, white round thumb about 36px with a soft shadow. Directly above it the sum in words: '7 nights · €299/night' at 16px/500, nights underlined because it is the part you can change",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Everything else folds into one pill",
+   "how": "The other three answers sit in one 418 by 64px white pill, radius 40px, 1px #dddddd border, padding 12px 20px, read as a phrase: city in #222222, the rest in #6a6a6a. Focus swaps to a 2px #222222 border on #f7f7f7. It opens the detail only when wanted"
+  },
+  {
+   "move": "Evidence stands beside the claim",
+   "how": "Map about 632 by 600px, right half, with white rate pills 28px high at 11px bold (€135 to €471) from nearby homes and one 48px brand-red circle for yours",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Press shrinks by a fixed few pixels",
+   "how": "Get started is 48px high, padding 14px 28px, radius 40px; pressed it scales to 0.986 wide by 0.958 high (2px off each axis), 0.25s cubic-bezier(0.2,0,0,1); focus is a 2px white ring then 2px #222222"
+  }
+ ],
+ "better": "A sign-up page for tutors opens on a figure too: pick weekly hours on one slider and read a worked example at 60px ('At 10 hours a week, you could earn about $Y a month'), labelled as an example, with the sum under it (hours x typical rate) and local rates drawn beside it where Airbnb puts the map. State it as an estimate with its range, and carry the slider value into sign-up so it is never asked twice.",
+ "avoid": "Do not show a figure you could not stand behind: for anything about money it needs a range and the word estimate next to it. Do not copy the overlapping rate pills, which hide each other.",
+ "basis": "Seen and measured on the live page at desktop and phone, 2026-12-23. Read: Airbnb's own help pages say the number comes from the last 12 months of bookings for similar listings nearby times the nights chosen, so the claim has a real source; the tool has been kept and rebuilt since its 2021 launch and was reissued for the 2026 World Cup.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 91,
+  "score_why": "The answer as the headline is superb, but the page itself is a plain map and one line, so it sits just under the very best.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Reads a figure about their own business on arrival and moves one slider, so the page gives before it asks for an email."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "A homeowner sees €2,093 for seven nights in their own city and knows in one look if it is worth the bother."
+   }
+  ],
+  "use_when": "A first screen or an apply page where people want to know 'how much' and the usual answer is a form.",
+  "not_for": "A partner or lawyer checking terms: a guessed headline figure with the method behind a link is just what they distrust.",
+  "recreate": [
+   {
+    "asset": "One-slider calculator where the answer is the headline",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "60px bold sentence on three centred lines with the figure set inside it at the same size, 32px on phone. Under it the sum in words at 16px with the changeable part underlined, then a 304px slider with a 4px track and a 36px white thumb. Update the figure on every input event with tabular digits so the line never jumps.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Three answers folded into one readable pill",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "418 by 64px white pill, 40px radius, 1px #dddddd border; the main answer in near-black and the other two in #6a6a6a, split by middle dots; opens a small sheet with the real fields.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Evidence map with small price pills round one marker",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Flat drawn map or a plain grid, 28px white pills with 11px bold figures, one 48px solid circle for 'you'. Nudge overlapping pills apart, which theirs fails to do.",
+    "needs": "Real comparable figures; the picture is worthless with invented ones.",
+    "value": 3
+   }
+  ]
+ }
+}

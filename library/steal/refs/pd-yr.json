@@ -1,0 +1,91 @@
+{
+ "id": "pd-yr",
+ "name": "Yr: a week of weather in rows with the zeros left out",
+ "url": "https://www.yr.no/en/forecast/daily-table/2-2643743/United%20Kingdom/England/Greater%20London/London",
+ "made_by": "NRK and the Norwegian Meteorological Institute",
+ "kinds": [
+  "data-table",
+  "list-row",
+  "chart",
+  "stat"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "data",
+  "structure",
+  "colour",
+  "imagery"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Dry days have nothing at all in the rain column, so in the first days shown the one wet day is the only blue figure in the table. Four small pictures across each row tell the day's story in the order it will happen.",
+ "steal": [
+  {
+   "move": "Leave the cell empty when there is nothing to say",
+   "how": "Precip. shows 6.9 mm, 0.2 mm or nothing, never 0 mm in the table (the current conditions card does show a blue 0 mm). The blank is what makes the wet day findable",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Colour belongs to the measure",
+   "how": "Temperature always #b21002, rain always #1767ce, wind always ink #061629, in the current figure, the table and the graph alike, so no key is needed",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The row is a card with one job",
+   "how": "White row on #eef5ff, 8px corners, 8px or less between rows, 16px type: date in 700, then four weather pictures under Night, Morning, Afternoon, Evening, then figures in 500. Shadow 0 2px 3px at 3%",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "On the phone the figures stack under the date and the pictures keep their columns",
+   "how": "Date 700 on line one, high and low in red, rain in blue and wind below it at the left; the pictures stay in fixed columns on the right, so nothing scrolls sideways",
+   "shot": "phone.jpg"
+  },
+  {
+   "move": "Table and Graph are two pages of one switch",
+   "how": "Two 143 by 42px halves in one white box, 4px corners, chosen side #b2cff5, hover #8bb5eb"
+  }
+ ],
+ "better": "Cash coming up for a founder: one row a week, blank where nothing moves, money out in one fixed colour everywhere it appears, small real marks of who is paying (Target, Amazon, Shopify) where the weather is. The big payment week then finds itself.",
+ "avoid": "The sky-blue ground and weather art are theirs. Wide desktop rows leave about 170px of dead space on the right: size columns to the content.",
+ "basis": "Seen on desktop and phone and measured. One of Norway's two public institutions' joint service, running since 2007 by its own footer. Icons are published separately by Yr under MIT as far as I know (read from memory, check before use); the site's design has no open licence.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 75,
+  "score_why": "Leaving the rain cell empty on dry days makes the wet one jump out, a lesson any payment list can take; the wide rows and dull blue ground are ordinary.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Four small skies across a row tell the day in the order it will happen."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Swap rain for payments and the one heavy week finds itself, because quiet weeks say nothing."
+   }
+  ],
+  "use_when": "A coming week or month has mostly quiet days and one or two that matter.",
+  "not_for": "Records where a zero is a fact to be checked, such as a bank statement: a blank there reads as missing data.",
+  "recreate": [
+   {
+    "asset": "Week rows with the empty cell left empty",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "White rows with 8px corners and 8px gaps on a pale ground, 16px type, date in 700, figures in 500. Each measure keeps one colour everywhere. Print nothing for none, and 'not known' when data is missing. Size columns to the content.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Set of small rendered marks for the parts of a row",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Eight 32px objects from one Blender scene with one light: truck, till, parcel, bank card, pallet and so on, soft shadow, clear ground, exported at 3x.",
+    "needs": "Retailer names such as Target or Amazon need their own logos; home-made renders can cover only generic things.",
+    "value": 3
+   }
+  ]
+ }
+}

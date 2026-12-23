@@ -1,0 +1,109 @@
+{
+ "id": "strangers-candies",
+ "name": "Strangers Candies, a pattern made from the taste",
+ "url": "https://thedieline.com/strangers-candies-is-a-sweet-treat-for-people-who-like-a-little-mystery/",
+ "made_by": "Auge Design",
+ "kinds": [
+  "packaging",
+  "identity",
+  "type"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer",
+  "investor"
+ ],
+ "gives": [
+  "idea",
+  "colour",
+  "type",
+  "copy",
+  "imagery"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Each box is a blurred, grainy wave of two colours that looks like heat or sound, and it is not decoration: the studio built a small tool with sliders for acidity, sweetness and spice, and the pack is what that flavour's settings draw. Six boxes look like one family and no two match.",
+ "steal": [
+  {
+   "move": "The data draws the pack",
+   "how": "a generator with 8 sliders (acidity, sweetness, persistence, fruity, spicyness, power, time, mode) and 2 colours. The raspberry, pepper and lychee pack is sweetness 1.72, persistence 10, fruity 0.46, spicyness 0.54, coral #f56467 over sage #aeb6a9: soft horizontal bands with rippled, noisy edges"
+  },
+  {
+   "move": "Two colours, blurred edge, hard black type on top",
+   "how": "bands blurred over roughly 5% of the pack height with visible grain; over them a glossy black script wordmark at about 80% of the width and Diatype in black capitals at about a tenth of its height. The blur only works because the type is razor sharp"
+  },
+  {
+   "move": "Four corners hold the facts",
+   "how": "name across the top, flavour centred in 2 lines, 'Hard candies' bottom left, 'Rare blends' bottom right. Nothing else on the front"
+  },
+  {
+   "move": "The lid speaks",
+   "how": "black inside flap, one small white line: 'Dare to take candy from Strangers.' Below it 7 lines of tight bold capitals that open 'Hello stranger. I don't think we've met before.'"
+  },
+  {
+   "move": "The pack and its fruit in one light",
+   "how": "box balanced on a single mango, background a smooth fall from burnt orange #9e340e to near black, so set, fruit and pack share one hue"
+  }
+ ],
+ "better": "Give every client or account its own drawn pattern: sliders become a few real traits such as season, growth and mix, the two colours are sampled from its brand, and the same figure heads its page, statement and offer. It is identity and data at once, and live, which a printed box cannot be. Show the settings on hover so it can be read.",
+ "avoid": "Using the blur with no data behind it: that is the grainy gradient every start-up site already has.",
+ "basis": "Seen on the pack pictures 2026-12-23; colours sampled from the published artwork and slider values read off the studio's own screenshot. First place, confectionery, Dieline Awards 2026 (read); BP&O reviewed it and quotes Auge on the generative system (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 91,
+  "score_why": "Striking packs and a rule that code can run, just short of the very strongest identity work.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Sees a pack where every wave means something about the flavour, which is how they brief their own packaging."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Six hot, blurry boxes stacked in the dark, and you want to know what raspberry with pepper tastes like."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "The same generator run on each client's figures shows at a glance that each business is read differently."
+   }
+  ],
+  "use_when": "You need every brand, flavour or account to have its own picture and there is no budget to draw each one.",
+  "not_for": "An operator comparing brands in a table: two blurred bands look rich and carry no value anyone can read off.",
+  "recreate": [
+   {
+    "asset": "A grainy two-colour wave field that a brand's own figures draw",
+    "made_with": "webgl",
+    "effort": "hours",
+    "how": "One fragment shader. Distort y with two sine waves and low noise, repeat it as 3 to 5 bands, and smoothstep between two colours over about 5% of the height. Add grain at 8 to 12%. Map season to wave height, growth to band spacing and channel mix to roughness. Fix the seed per brand and export a PNG for mail and PDF.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A slider panel that redraws the pattern as you drag",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Black panel top left, 8 rows of name, bar and value in 11px, the bar filling the row. Bind each row to a shader uniform. Name the rows after your own data, such as sales figures, not tastes.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A pack front with four facts pinned to the corners over the blur",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Name at 80% of the width, product centred on 2 lines, one fact in each bottom corner, black capitals at a tenth of the name's height. Keep every edge of the type razor sharp.",
+    "needs": "Their glossy script is drawn lettering. Set the brand's own logo there.",
+    "value": 4
+   },
+   {
+    "asset": "A box standing on its own ingredient, lit in one hue",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Blender: pack balanced on one fruit, one softbox high on the left, background falling from #9e340e to near black, rim light in the same orange.",
+    "needs": "A real customer's pack artwork, and a scanned or photographed fruit",
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "id": "sf-symphony",
+ "name": "San Francisco Symphony, letters that take the volume",
+ "url": "https://wearecollins.com/case-studies/san-francisco-symphony/",
+ "made_by": "COLLINS, 2020",
+ "kinds": [
+  "identity",
+  "type",
+  "logo"
+ ],
+ "audiences": [
+  "consumer",
+  "player",
+  "public"
+ ],
+ "gives": [
+  "type",
+  "motion",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The words get taller where the music gets louder. A quiet serif stretches to four or five times its height and drops back, so you can see a phrase before you hear it, and a still frame still looks loud.",
+ "steal": [
+  {
+   "move": "Map one input to one axis of the type",
+   "how": "Volume drives height only. At volume 0 the A is a normal capital; at volume 5 it is about 5 times as tall with nearly the same stem and serif, so it is drawn taller, not scaled. Base and width stay put"
+  },
+  {
+   "move": "Bend the mapping",
+   "how": "The published curve is not straight: volume 1.5 gives 4 of 10, 3 gives 6, 5 gives about 8, 10 gives 10. Quiet sounds show and loud ones do not break the frame. In code about (v/10)^0.45. Skew wakes only above 7.5"
+  },
+  {
+   "move": "Let neighbours differ",
+   "how": "SFSYMPHONY hangs from one top line; letter heights run tall, short, tall as a smooth dip over 10 letters, so the word has a contour and still reads"
+  },
+  {
+   "move": "Freeze it for print",
+   "how": "WELCOME on a window: 7 letters at 7 heights and slants, white on dark green glass, filling the pane and cropped by it"
+  }
+ ],
+ "better": "A dictation tool is a natural home: the speaker's own voice drives the height of the words as they are dictated, with that curve, 60ms up and 250ms back. It replaces the waveform bar, because the word is the meter.",
+ "avoid": "Needs a variable font with a height axis; a CSS scaleY thickens the crossbars and looks cheap. Never on figures, buttons or body text, and hold it still for reduced motion.",
+ "basis": "seen: the wordmark, the curve film at six points and the window. measured: the curve read off its own grid, to within about half a unit. read: COLLINS say variable font technology lets each character change form in reaction to sound.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 65,
+  "score_why": "Seeing a word grow with sound is a lovely, simple idea and the curve is published. It needs a font with a height axis and has few places to go in an everyday product.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Sees the music get louder in the word itself, before pressing play."
+   },
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Your own voice stretching the letters is instant feedback with nothing to learn."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "WELCOME cropped by the glass tells a passer-by that this building is loud inside."
+   }
+  ],
+  "use_when": "Sound, voice or one live reading has to be visible and a waveform bar is the boring answer.",
+  "not_for": "A page with amounts on it. If letters change height for effect, a founder will wonder which figures are being stretched too.",
+  "recreate": [
+   {
+    "asset": "Letters that grow taller with the volume of a voice",
+    "made_with": "type",
+    "effort": "hours",
+    "how": "Web Audio level, 0 to 10, through (v/10)^0.45, on to a variable font's height or optical axis per letter. Rise in 60ms, fall in 250ms. Pin the top line so letters hang down. Hold still for reduced motion.",
+    "needs": "A variable face with a real height axis. Stretching with scaleY thickens the bars.",
+    "value": 2
+   },
+   {
+    "asset": "A word whose bottom edge dips like an arch",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Hang 10 letters from one line and set heights tall, short, tall on a smooth curve, from 100% to about 30%. Redraw each letter from a condensed cut so stems stay near one width.",
+    "needs": "A serif family with several widths or heights",
+    "value": 2
+   }
+  ]
+ }
+}

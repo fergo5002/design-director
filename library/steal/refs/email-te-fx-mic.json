@@ -1,0 +1,84 @@
+{
+ "id": "email-te-fx-mic",
+ "name": "Teenage Engineering, FX mic launch email",
+ "url": "https://reallygoodemails.com/emails/teenage-engineering-fx-mic-launch",
+ "made_by": "Teenage Engineering",
+ "kinds": [
+  "email",
+  "launch"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "imagery",
+  "structure",
+  "colour"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The mail opens on one microphone, taller than anything else on the screen, with its cable running off the bottom of the picture. You know what is for sale before you read a word, and the orange of the switch is the orange of the only button.",
+ "steal": [
+  {
+   "move": "One object fills the first screen and its cable pulls the eye down",
+   "how": "680px mail, first panel 680 by about 950px in one flat cool grey near #f0f2f2. The product stands about 520px tall, centred, soft light and almost no shadow. The cable is cut by the panel edge, which leads down to the name. No headline sits on the picture"
+  },
+  {
+   "move": "The accent is taken from the thing itself",
+   "how": "Everything is grey, white and black except the part of the mic that is orange. The button copies that orange (near #f15a24): about 150 by 48px, small corners near 8px, white capitals. One accent, used in 2 places"
+  },
+  {
+   "move": "Name, six lines, one button, then the bundles",
+   "how": "Name centred in about 36px thin capitals over 2 lines, 6 lines of copy, 1 button, a 1px rule, then 2 product panels in the same pale grey, one per row with a one-line caption"
+  }
+ ],
+ "better": "For a shop's first launch mail, photograph its own product at this size on the same cool grey, take the button colour off the pack, and let the product name sit large and alone.",
+ "avoid": "The six lines of centred capitals are hard to read. Set the copy in sentence case, left aligned, two lines.",
+ "basis": "1. Seen: compared with 46 other archived mails side by side at 290px wide, the object still reads at once. 2. Measured: one hue in the whole picture, used by product and button. Sizes are read off the 680px-wide archive picture, so treat them as within a few pixels.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 87,
+  "score_why": "One object and one orange is perfect, but it is a single picture mail that needs a product shot as good as theirs.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Their product given this much room feels respected, and the button in their pack's colour feels made for them."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Sees the microphone, its cable and one orange button, and knows what is for sale in a second."
+   }
+  ],
+  "use_when": "You are opening a launch mail, an approval mail or a product page and the object is good enough to stand alone.",
+  "not_for": "A mail about terms or a missed payment: the first 950px hold no words, so the news arrives a full scroll late.",
+  "recreate": [
+   {
+    "asset": "A tall product panel whose cable leads down to the name",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "680px mail, panel 680 by 950 on #f0f2f2, object 520px tall and centred, 100px clear above it. Let one part, a cable, pour or ribbon, run off the bottom edge. No words on the picture except a small logo.",
+    "needs": "A clean cut-out photograph or 3D model of the real product",
+    "value": 5
+   },
+   {
+    "asset": "One accent colour lifted from the product for the button",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Sample the most saturated colour that covers more than 2% of the pack. Use it on the button only: 150 by 48px, 8px corners, white label if it passes 4.5 to 1, near black if not.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A soft studio render of a hard plastic device",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Blender: bevel every edge 0.5 to 1mm, warm white plastic at roughness 0.45, one wide softbox overhead, a pale grey world, and almost no contact shadow. Model an everyday object, such as a card reader or a label printer.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

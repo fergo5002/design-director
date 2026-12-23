@@ -1,0 +1,110 @@
+{
+ "id": "ls-stripe",
+ "name": "Stripe home, 2026: one ribbon crosses the headline and the words change colour under it",
+ "url": "https://stripe.com",
+ "made_by": "Stripe design, led by Katie Dill",
+ "kinds": [
+  "landing",
+  "product-page"
+ ],
+ "audiences": [
+  "business-buyer",
+  "developer",
+  "investor"
+ ],
+ "gives": [
+  "colour",
+  "type",
+  "motion",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A white page with hairline columns, one paragraph set at headline size, and a single striped ribbon of orange, pink and violet that enters from the top right and passes behind the text. Where it passes, the letters pick up its colour, so words and picture are one thing. Above the headline a live percentage of world GDP does the work of a claim.",
+ "steal": [
+  {
+   "move": "Headline and explanation are one paragraph in two inks",
+   "how": "48px/55px, weight 300, -0.96px tracking, four lines, 959px wide. First sentence near-black navy #061b31, the rest slate blue. No separate subheading"
+  },
+  {
+   "move": "Type blended with the artwork",
+   "how": "The h1 is drawn twice, one copy over the ribbon with mix-blend-mode: hard-light and a half-clear blue (#000eff80), so letters shift to violet and plum where colour runs behind and stay calm on white",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One figure with more decimals than anyone needs",
+   "how": "12px bold label 'Global GDP running on Stripe:' then 1.77117472% in tabular light figures, digits rolling through a soft mask at top and bottom. The tail digits moving is what shows it is live",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The frame is visible but nearly silent",
+   "how": "1px #e5edf5 lines at the content edges, about 1266px apart, running the full page; logos sit in a row cut by the same line, buttons 48px high, radius 4px"
+  },
+  {
+   "move": "Product tiles cropped at the bottom, unequal widths",
+   "how": "White tiles, one short title at about 22px weight 300, real screen or object running off the lower edge, one colour field behind it, a 40px expand button top right",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "Take the two-ink paragraph and the blend, and put a real object where the ribbon is: a jar or a can crossing the headline, letters tinting where it passes. Make any live figure a useful one, such as days from order to delivery, not a boast.",
+ "avoid": "The gradient ribbon itself, which is the most copied thing in software and now says 'Stripe'. Also the chat card covering the corner.",
+ "basis": "Seen and measured: desktop, scrolls, phone; blend values are in Stripe's own CSS. Read: summaries of Katie Dill's Y Combinator interview (April 2026) say the old wave did not scale, that many versions were tried, and that the GDP counter is there as proof. I read summaries, not the transcript.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 79,
+  "score_why": "The headline that changes colour where the ribbon passes is superb craft; the ribbon itself is Stripe's signature, so only the method moves over.",
+  "for": [
+   {
+    "who": "business-buyer",
+    "fit": 5,
+    "because": "The first sentence says what it does, the paler ones say how much it covers, and Amazon and Nvidia sit right below for the boss."
+   },
+   {
+    "who": "developer",
+    "fit": 3,
+    "because": "Get started is one click away, though the first screen shows them no code."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "Global GDP running on Stripe to eight decimals is the one number they'd repeat."
+   }
+  ],
+  "use_when": "Your headline and your picture feel like two separate layers and you want them to touch.",
+  "not_for": "A small founder comparing offers. The scale talk is about billion-transaction companies, and no price appears on the screen.",
+  "recreate": [
+   {
+    "asset": "A headline whose letters change colour where an object passes behind them",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Draw the h1 twice. Lower copy in ink, upper copy in a half-clear brand colour with mix-blend-mode: hard-light over the picture. Hide the copy from screen readers. Check contrast at the worst crossing",
+    "needs": "A real pack photograph on transparent to take the ribbon's place",
+    "value": 4
+   },
+   {
+    "asset": "Headline and explanation as one paragraph in two inks",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "48/55px, tracking -0.96px, about 959px wide, four lines at most. First sentence near-black, the rest in a mid blue-grey. No separate subheading",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A live figure whose last digits roll",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "12 to 14px label and tabular figures, each digit a vertical strip behind a soft top and bottom mask, 400ms per change. Tie it to a real event count, never a timer",
+    "needs": "A real live figure worth showing",
+    "value": 3
+   },
+   {
+    "asset": "Product tiles with a real screen running off the bottom edge",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "White tiles of unequal width, one 22px title, a colour field behind one cropped screen, 1px pale border, 4px radius, an expand button at the top right",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "id": "input-otp",
+ "name": "input-otp: six boxes that are really one field",
+ "url": "https://input-otp.rodz.dev/",
+ "made_by": "Guilherme Rodz",
+ "kinds": [
+  "sign-in",
+  "field"
+ ],
+ "audiences": [
+  "developer",
+  "consumer"
+ ],
+ "gives": [
+  "interaction",
+  "structure",
+  "motion"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The code looks like six boxes and behaves like one line of text: paste fills them all, backspace walks back, the phone's suggested code drops straight in. One bright ring marks where you are, and it is the only bright thing in the row.",
+ "steal": [
+  {
+   "move": "One real field under the drawing",
+   "how": "A single transparent text input lies across all 6 slots with inputmode numeric and autocomplete one-time-code; the slots only draw its state. Six separate inputs break paste, autofill and screen readers"
+  },
+  {
+   "move": "The ring moves, the boxes stay",
+   "how": "Slots about 81 by 103px on the showcase, 16px radius, about 10px apart, a small mark splitting 3 and 3; the active one takes a 2px #fafafa ring and a thin drawn caret. For product use the readme gives 48 by 56px slots, 22px/500 tabular figures, 2px outline, 0.2s"
+  },
+  {
+   "move": "Leaves room for the password manager",
+   "how": "When an extension badge is found the hidden field grows 40px to the right behind a clip-path, so the badge never sits on the last digit and nothing shifts",
+   "shot": "phone.jpg"
+  },
+  {
+   "move": "Finish without a button",
+   "how": "onComplete fires once when digit 6 lands; send then, with no Continue to press"
+  }
+ ],
+ "better": "Any sign-in: 48 by 56px slots in your own ground, sent on the sixth digit, the row turning into a tick on success. When wrong, keep the digits, put the ring on the first slot, say 'That code has expired, we sent a new one to ...' and do it. Phone users never have to leave: autofill does it.",
+ "avoid": "The black page, dotted glow and code card around it, a developer look that suits few products. Do not animate every digit.",
+ "basis": "Seen live 2026-12-23, ring and radii measured, slot spacing read off the picture, behaviour read from the author's readme and not typed in. 3.3k stars on GitHub, and Clerk, whose whole business is sign-in, is the partner the page sends people to.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 52,
+  "score_why": "It gets sign-in codes exactly right with one hidden field; it's one part, shown on a generic black dotted page.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "Copies a field that survives paste, autofill and password managers."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "The phone's suggested code drops in and the page moves on by itself."
+   }
+  ],
+  "use_when": "A sign-in or confirm step asks for a six-digit code.",
+  "not_for": "Anyone judging the brand by this page: black ground, faint slots and an npm line sell only to engineers.",
+  "recreate": [
+   {
+    "asset": "Six-slot code field over one real input",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "One transparent input across the row with inputmode numeric and autocomplete one-time-code; draw six 48 by 56px slots from its value, 22px tabular digits, 2px ring on the active one with a thin blinking caret, submit on the sixth digit. On error keep the digits and say why.",
+    "needs": null,
+    "value": 5
+   }
+  ]
+ }
+}

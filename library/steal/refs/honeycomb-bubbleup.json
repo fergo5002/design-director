@@ -1,0 +1,81 @@
+{
+ "id": "honeycomb-bubbleup",
+ "name": "Honeycomb BubbleUp",
+ "url": "https://docs.honeycomb.io/investigate/analyze/identify-outliers/",
+ "made_by": "Honeycomb",
+ "kinds": [
+  "explorer",
+  "chart",
+  "analytics"
+ ],
+ "audiences": [
+  "operator",
+  "team"
+ ],
+ "gives": [
+  "idea",
+  "interaction",
+  "data"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "You see a strange patch on a chart, draw a box round it, and the tool tells you what the things in the box have in common that the rest do not. The question is asked with the hand and answered as pairs of bars.",
+ "steal": [
+  {
+   "move": "Draw a box, ask why",
+   "how": "Heatmap of every event (time across, duration up, about 5 steps from pale teal to navy for count) so outliers show as a shape and not as an average. Drag a rectangle: it stays on the chart as a pale yellow block, and the events inside turn from teal to the same yellow that marks them in every chart below."
+  },
+  {
+   "move": "Selected against the rest, for every field",
+   "how": "One small chart per field in a bordered card about 285 x 150px, three or more across. Pairs of bars per value: baseline navy #113774, selection yellow #fab10b, touching, with values beneath. Two small rings at the top right show how many events have the field at all. Hover names the value and prints both rates: Baseline 9%, Selection 100%."
+  },
+  {
+   "move": "Order by how different they are",
+   "how": "Charts are ranked by the biggest gap between selection and baseline and paged 12 at a time (\"Showing 1-12 of 306\"), so the answer is top left and nobody hunts through 306 fields."
+  },
+  {
+   "move": "Then say it with both numbers",
+   "how": "Field, one sentence with both rates (\"54.6% of outlier events but only 2% of baseline events\"), and a High or Medium mark."
+  }
+ ],
+ "better": "Shop monitoring: drag across the three weeks sales fell and get the branches, products and channels that moved, ranked by how far they moved, each as this period against the usual one, with the money in pounds or dollars beside it. Let the shop owner see the same answer.",
+ "avoid": "The summary paragraph in its rainbow border above the table, and raw field names (app.build_id) shown to anyone who is not an engineer.",
+ "basis": "Seen in Honeycomb's documentation pictures, the drawn box included; bar colours sampled from them. Read: the docs set out the ranking and the selection against baseline method; a user on Hacker News (pondidum, 37299292) names drawing a box round something weird as what makes it useful.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 63,
+  "score_why": "Drawing a box round a strange patch and getting ranked reasons is a superb idea for monitoring; the pictures are engineer's screens with labels cut to '/a...', so the idea transfers and the look does not.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Circle the odd patch and the top left chart is the thing those events share."
+   },
+   {
+    "who": "team",
+    "fit": 2,
+    "because": "'54.6% of outlier events but only 2% of baseline' can be pasted into a message as the whole finding."
+   }
+  ],
+  "use_when": "A chart shows something odd and the next question is always what those points have in common.",
+  "not_for": "A small brand with thirty orders: with so few points every difference looks large and the ranking will mislead.",
+  "recreate": [
+   {
+    "asset": "Drag a box, get ranked reasons",
+    "made_with": "interaction",
+    "effort": "days",
+    "how": "Drag draws a pale yellow block that stays. For every field compare the share inside the box with the share outside, rank by the biggest gap, show the top twelve. Set a smallest count below which a field is left out.",
+    "needs": "Sales by product, retailer and channel per day.",
+    "value": 3
+   },
+   {
+    "asset": "Inside against outside bars",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "285 by 150px card per field, touching pairs of bars, navy #113774 for usual and yellow #fab10b for the selection. Print the top value in full above the chart, since cut labels are useless.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

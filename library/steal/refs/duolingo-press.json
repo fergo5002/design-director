@@ -1,0 +1,83 @@
+{
+ "id": "duolingo-press",
+ "name": "Duolingo, the button and the word tile",
+ "url": "https://www.duolingo.com",
+ "made_by": "Duolingo design",
+ "kinds": [
+  "mobile",
+  "consumer-app",
+  "button",
+  "micro",
+  "reward"
+ ],
+ "audiences": [
+  "player",
+  "consumer"
+ ],
+ "gives": [
+  "interaction",
+  "colour",
+  "imagery"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Buttons and word tiles have a visible bottom edge and sink onto it when pressed, so a tap on glass has a floor. A used tile leaves a grey hole of the same size, so you see the sentence being built from pieces.",
+ "steal": [
+  {
+   "move": "A button with a floor",
+   "how": "50px high, 12px radius, 15px bold capitals. Face #58cc02 with a 4px solid #58a700 lip under it (no blur). Pressed: translateY(4px), instantly, with no transition measured on the press, and the lip goes, so the bottom edge never moves. Hover: filter brightness(1.1), 0.2s"
+  },
+  {
+   "move": "The second button has a thinner floor",
+   "how": "same 50px and 12px, white face, 2px grey outline, blue #1cb0f6 text; pressed moves only 2px and hover darkens with brightness(0.9). Depth of press ranks the two actions"
+  },
+  {
+   "move": "Taken tiles leave their shape behind",
+   "how": "white tiles with a thin #e5e5e5 outline and a lip of about 4pt; when used, a flat #e5e5e5 slot of exactly the same width stays in the tray. Correct answers turn the tile #d7ffb8 with green outline and text"
+  },
+  {
+   "move": "The week is seven circles",
+   "how": "reward screen: character, one orange numeral about a sixth of the screen high, 2 words, then 7 equal circles with today's letters in orange, done ones filled orange with a white tick, the rest #e5e5e5"
+  }
+ ],
+ "better": "Take the floor, not the candy. For a calmer product: 44px button, 10px radius, 2px lip in a darker cut of the brand colour, 1px less travel than the lip so it never goes fully flat, 90ms down and 160ms back (suggested figures). Use the empty slot for documents: each one needed is a grey shape that the upload fills.",
+ "avoid": "Full depth on every control makes a money screen look like a toy: one lipped button per screen. No streaks or nagging about debt.",
+ "basis": "measured: rest, hover and pressed read from duolingo.com on 2026-12-23 (anatomy file). seen: the live phone page and the App Store screenshots at full size. read: Apple Design Award 2023, Delight and Fun.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 63,
+  "score_why": "The cheapest satisfying button there is, with measured values for every state; at full strength it turns money into a game, so it ranks below the calmer pieces.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Every tap lands on a floor and used tiles leave a hole, so building a sentence feels like handling pieces."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "The green lip says which button matters before the words do."
+   }
+  ],
+  "use_when": "A button or tile feels dead on a touch screen, or people must fill a known set of slots.",
+  "not_for": "An overdue bill or rejection screen, where a bouncing sweet-coloured button makes light of bad news.",
+  "recreate": [
+   {
+    "asset": "Button with a floor under it",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "50px high, 12px radius, 4px solid lip in a darker cut of the face via box-shadow 0 4px 0, translateY(4px) with the shadow gone on press and no transition down. For money use a 2px lip.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Slot that keeps the shape of what's missing",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Flat #e5e5e5 block of the exact tile width stays when the tile leaves; animate the tile between places with a shared-position move over 200ms. Reverse it for uploads: the slot waits, the file fills it.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

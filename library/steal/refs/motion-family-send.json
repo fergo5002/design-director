@@ -1,0 +1,99 @@
+{
+ "id": "motion-family-send",
+ "name": "Family: the amount you typed is the amount that arrives",
+ "url": "https://benji.org/family-values",
+ "made_by": "Benji Taylor and the Family team",
+ "kinds": [
+  "transition",
+  "micro",
+  "money",
+  "consumer-app",
+  "mobile"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "motion",
+  "interaction",
+  "idea"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "You type a sum, press Continue, and that same sum shrinks and slides into the Total value row of the confirm screen while the keypad fades. Nobody has to compare two screens to know the figure is the same one. After you confirm, the spinner drops into the Activity tab, so you know where the payment went.",
+ "steal": [
+  {
+   "move": "The figure travels, everything else fades",
+   "how": "The headline sum (about 40pt bold, centred) and its converted line are shared elements: they move and scale to about 13pt at the right edge of their rows in one spring that reads as settled 230 to 300 ms after release. The old screen's keypad and fields fade out in about 100 ms and the new rows fade in behind the moving figure. Only 2 things move; the button stays in the same place at the same size on both screens. On the web: a view-transition-name on the sum, 280 ms, cubic-bezier(0.32, 0.72, 0, 1)."
+  },
+  {
+   "move": "The button label changes only the letters that change",
+   "how": "Continue becomes Confirm: the shared letters 'Con' stay still, 'tinue' fades out as 'firm' fades in over about 130 ms, and the Face ID glyph slides in from the left at the same time. The pill never moves or resizes, so the thumb is already on the next step."
+  },
+  {
+   "move": "Digits rise in, commas slide between them",
+   "how": "A new digit comes up from about half a line below with a fade and is seated in about 100 ms; when the number crosses 1,000 the comma slides in from below and the digits part sideways to make room, all inside about 170 ms. The $ sign is set at about 55% size, top aligned, and shifts left as the number widens."
+  },
+  {
+   "move": "The spinner goes home",
+   "how": "After Confirm the button collapses into a 24pt ring where the button was; when the app returns to the wallet the same ring shrinks into the clock icon of the Activity tab in about 200 to 280 ms and keeps turning there until the payment lands."
+  }
+ ],
+ "better": "Use it on a bank transfer: the sender types $40,000, presses Continue, and $40,000 flies to 'Arrives Thursday' while the same ribbon on the balance bar fills by that amount. Confirmed, the ring lands on the new row in Activity rather than on a tab icon. Reduced motion: no travel, cross-fade both screens in 150 ms and keep the figure in bold on both.",
+ "avoid": "The black ground and the crypto styling. Do not let anything else on the page travel at the same time, or the figure stops being the thing you follow.",
+ "basis": "Seen: frames cut from Benji Taylor's own 60 fps recordings, timings measured from them. Read: his write-up says the transition 'gives them confidence that the amount entered is indeed the amount being sent'; Emil Kowalski uses Family as his example of motion with a purpose. The web values in the first move were chosen to match the measured feel.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 90,
+  "score_why": "The best money movement in the set, a little lower because it is one 300 ms moment in a dark app.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Watches the typed amount travel into the confirm row, so nobody has to check that $40,000 is still $40,000."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "The thumb stays on one button while Continue becomes Confirm, so sending money feels like one step."
+   }
+  ],
+  "use_when": "A figure someone chose on one screen has to be trusted on the next, above all just before money moves.",
+  "not_for": "An operator approving forty payments: watching each sum fly to its row is a delay the fortieth time.",
+  "recreate": [
+   {
+    "asset": "Sum that flies from the keypad to its confirm row",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Give the sum the same view-transition-name on both screens. 280ms on cubic-bezier(0.32, 0.72, 0, 1), 40px bold centred down to 13px at the row's right edge. Old screen fades in 100ms, new rows fade in behind. Nothing else travels.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Button label that changes only its different letters",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Continue to Confirm: hold 'Con' still, cross-fade the rest over 130ms, keep the pill the same width and place. Measure the shared start of the two words and split the spans there.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Amount field where the comma slides in",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "New digit rises half a line and fades in over 100ms. Crossing 1,000, the comma comes up from below and the digits part, all within 170ms. Dollar sign at 55% size, top aligned. Tabular figures.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Spinner that lands on the new Activity row",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "The confirm button shrinks to a 24px ring. On the next screen that ring moves to the new row's status spot in 240ms, keeps turning, then becomes a tick only when the bank says it is paid.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

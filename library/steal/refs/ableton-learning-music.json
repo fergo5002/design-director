@@ -1,0 +1,100 @@
+{
+ "id": "ableton-learning-music",
+ "name": "Ableton, Learning Music",
+ "url": "https://learningmusic.ableton.com/make-beats/make-beats.html",
+ "made_by": "Ableton (Dennis DeSantis and Jack Schaedler)",
+ "kinds": [
+  "docs-site",
+  "explainer",
+  "guide"
+ ],
+ "audiences": [
+  "learner",
+  "player",
+  "public"
+ ],
+ "gives": [
+  "interaction",
+  "structure",
+  "copy",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Two sentences, then a working drum grid that already has a beat in it. You press play before you have learnt a term, change a square, hear the difference, and the lesson has happened.",
+ "steal": [
+  {
+   "move": "Start from something that already works",
+   "how": "The grid loads with a finished pattern: 4 rows by 16 steps, filled cells #fed235, empty #858585, 2px gaps on a #666666 page. A darker line every 4 steps shows the bar. The reader edits, never starts from blank",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Two sentences, then the thing",
+   "how": "Title 48px bold, text 20px on a 30px line in a 480px column, 25 words in all, then the grid at about 1270px wide. The control is over twice as wide as the text",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One obvious way in",
+   "how": "Play is a 60px white square, the only white block on the page, with 1 black note pointing at it: \"Click this button to start and stop playback.\" Clear and Export are plain 20px words",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One idea per page, next one named",
+   "how": "Position reads \"1/10: Beats\". Next is a 368 by 110px block that says what is coming (\"What are these sounds?\"), Previous is only text",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "Teach a shop's cash flow this way: a grid of 12 months with real sales already in it. Press play, watch stock and cash move, then drag one month down and see what changes. One question per page.",
+ "avoid": "The controls show no change on hover or press (measured), which feels dead for a page about playing. Controls must answer the hand. The mid-grey page also needs more contrast.",
+ "basis": "1. Read: covered as a teaching design by CDM and by music teacher Ethan Hein, who names the two makers; Awwwards honourable mention, 2017. 2. Seen and measured: 25 words before a working control, which is already loaded with an example.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 70,
+  "score_why": "The best lesson opening on the shelf, 25 words and then a drum grid that already plays, held down by a flat grey page and squares that don't react to the hand.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "A newcomer gets the working thing first: change one yellow square, hear the difference, and the idea is learnt before the term arrives."
+   },
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "The loaded beat pays off the first press of play, so there is no blank grid to be scared of."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "Someone with no music training can finish page 1 of 10, because each page asks for one action."
+   }
+  ],
+  "use_when": "You have to teach how a system behaves and you're about to write three paragraphs before the diagram.",
+  "not_for": "An analyst checking a figure. One idea a page across ten pages makes them click for something a table shows at once.",
+  "recreate": [
+   {
+    "asset": "A 12-month shop sequencer: rows for orders, stock, staff and takings, with a playhead sweeping across and the stock level moving",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "4 rows by 12 columns, cells about 70 by 58px with 2px gaps and a darker rule every 3 months for the quarter. Load a finished example. The playhead crosses in 6s; clicking a cell toggles it, scales it to .94 for 80ms and recalculates the balance line above",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A lesson page frame with a position count and a Next block that names the next question",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Title 48px, two sentences at 20/30px in a 480px column, then the control at about 1270px wide. Next is a 368 by 110px block carrying the next question; Previous is only text",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A single first-use note pinned to the one control that starts everything",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Black 200px box, 16px text, an arrow touching the 60px white play square, one Close button. Show it once and remove it on the first press of play as well",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "id": "missive-work-in-thread",
+ "name": "Missive: private team talk and tasks inside the customer's thread",
+ "url": "https://missiveapp.com",
+ "made_by": "Missive (Philippe Lehoux and team)",
+ "kinds": [
+  "queue",
+  "timeline",
+  "record"
+ ],
+ "audiences": [
+  "team",
+  "operator"
+ ],
+ "gives": [
+  "structure",
+  "interaction",
+  "density"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The customer's email, a colleague's aside, a rule that fired and two tasks run down one column. Nobody has to open Slack to learn why a reply said what it said.",
+ "steal": [
+  {
+   "move": "Shape tells outside from inside",
+   "how": "Mail to and from the customer is a full-width white card with a 1px border and about 12px corners, sender, address and time in its head. Team talk is a small bubble as wide as its words, pale blue #d7e4f7 or grey, avatar outside it. Machine events are one centred grey line ('Rule applied', then the label)."
+  },
+  {
+   "move": "A task is made in the conversation and stays there",
+   "how": "A card with rows of checkbox, plain words, owner's face, due day ('Friday', 'Tomorrow') and team. The thread header shows '0/2' and so does the row in the list, so unfinished work shows without opening it."
+  },
+  {
+   "move": "Urgency as a 3px edge on the queue row",
+   "how": "Red #cf3b34 or amber #e5a037 strip on the left edge of the row, nothing else changes. The selected row is filled in blue #4462e6 with white text."
+  },
+  {
+   "move": "The last line of the row is the last thing that happened, whoever did it",
+   "how": "3 lines to a row: sender and time, subject with task count, then the newest comment or open task with that person's face ('[ ] Follow up with Sarah')."
+  }
+ ],
+ "better": "For any customer history: the same three shapes for customer mail, staff notes and automated work, with a booking or decision as a fourth, wider block showing the figure. Fold runs of machine lines to a count.",
+ "avoid": "Two rows of toolbar icons and an unlabelled right rail. A one-line composer at the bottom is for the team, not the customer, and could be mistaken for a reply.",
+ "basis": "Seen: Missive's own product picture, colours sampled. Second reason, seen: GitHub's pull request page separates speech from events by the same difference in weight.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 58,
+  "score_why": "Customer mail, team talk and robot notes told apart by shape alone is a sound rule for a shared history; the screen is crowded with icons and looks like any mail app.",
+  "for": [
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "Rafael's question and answer sit under the email they are about, so the reply explains itself later."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "The '0/2' on the list row shows unfinished work without opening the thread."
+   }
+  ],
+  "use_when": "Outside mail, inside talk and automatic events have to live in one column.",
+  "not_for": "A founder's view of the same thread: the team's private bubbles sit a few pixels from the mail and one slip shows them.",
+  "recreate": [
+   {
+    "asset": "Three shapes for three voices",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Outside mail is a full-width white card, 1px border, 12px corners. Team talk is a bubble as wide as its words in #d7e4f7. Machine lines are 13px grey and centred, folded to a count after two. Sort strictly by time.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Task card inside the thread",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "White card of rows: tick box, words, owner's face, due day as a pill. The thread head and the list row both show '0/2' from the same count.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Urgency edge on a list row",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "3px strip on the left edge, red #cf3b34 or amber #e5a037, and nothing else on the row changes.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

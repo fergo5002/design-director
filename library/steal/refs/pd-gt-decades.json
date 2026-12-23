@@ -1,0 +1,100 @@
+{
+ "id": "pd-gt-decades",
+ "name": "Great Tables: two finance tables with the picture in the cell",
+ "url": "https://posit-dev.github.io/great-tables/examples/finance/sp500-decades/index.html",
+ "made_by": "Posit (Rich Iannone and Michael Chow)",
+ "kinds": [
+  "data-table",
+  "report",
+  "chart",
+  "statement"
+ ],
+ "audiences": [
+  "partner",
+  "operator",
+  "investor"
+ ],
+ "gives": [
+  "data",
+  "density",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Ten years of monthly returns are 120 printed numbers, yet the bad spring of 2020 and the long red of 2022 are visible from across the room, because the cell's own ground carries the size of the move and the number stays there to be checked.",
+ "steal": [
+  {
+   "move": "Heat the cell, keep the number",
+   "how": "Diverging scale through white at 0: deep red near #6a021d at -12.5%, pale orange near -4%, pale blue near +3%, deep navy near #06346f at +12.7%; text flips to white on dark cells. Explicit + and a true minus sign on every value, one decimal"
+  },
+  {
+   "move": "The total is a column apart",
+   "how": "A 2 to 3px grey rule before Year, bold figures, same scale, so months and year are never summed by eye"
+  },
+  {
+   "move": "A line in the row, scaled to its own row, and said so",
+   "how": "About 90px wide navy line with a faint fill in the middle column; the footnote states each plot spans its own decade's range"
+  },
+  {
+   "move": "Headings in two levels",
+   "how": "The index spans Start, End, Per year, Each month's close; Its biggest days spans Rise and Fall; a hairline under each span groups the columns with no vertical rules. Row 43px, 16 to 17px text, #a8a8a8 2px rule top and bottom, #d3d3d3 1px between"
+  },
+  {
+   "move": "Figure and date as one fact",
+   "how": "-20.5% on Oct 19, 1987 sits in a single right-aligned cell rather than two columns"
+  }
+ ],
+ "better": "A shop's sales by month and year: same grid, one brand hue for growth and one warm for falls, click a cell to open that month's orders. Drop the boxed white seams, set tabular figures, and put the finding in the title instead of the dataset's name.",
+ "avoid": "Red to blue is safe for colour-blind readers but reads as politics in the US; test it. The surrounding text is default grey Helvetica-ish document style: do not copy the type. A row-scaled line cannot be compared down the column.",
+ "basis": "Seen and measured; cell colours sampled from the capture. Each example page prints its full code and reasons. MIT, about 2,900 stars, the Python sibling of R's gt.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 73,
+  "score_why": "Tinted cells that keep their number make 120 months readable from across a room and still checkable; the default type around them is dull.",
+  "for": [
+   {
+    "who": "partner",
+    "fit": 5,
+    "because": "A funder sees the bad months at once and can still copy every figure."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "A brand's seasons show as stripes down the columns, so a weak March is not mistaken for trouble."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "The bold year column at the end gives the answer to anyone who skips the months."
+   }
+  ],
+  "use_when": "Months across and years down, and the reader needs the pattern and the exact figure together.",
+  "not_for": "Founders on a phone: thirteen columns will not fit, and red cells about their own shop feel like a telling-off.",
+  "recreate": [
+   {
+    "asset": "Month by year grid with tinted cells",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "CSS grid of 13 columns, 32px rows, tabular figures, explicit plus and minus. Scale through white at zero, two hues that both read for colour-blind people, text flips to white past about 60% depth. A 2px rule before the bold Year column.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Two-level column heads with a spanning rule",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "A group name centred over its columns with a 1px line under it that stops 6px short at each side, so groups part without vertical rules.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Row line that admits its own scale",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "90 by 24px line with a faint fill in the middle column and a footnote saying each spans its own range. Use one shared range when rows must be compared.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

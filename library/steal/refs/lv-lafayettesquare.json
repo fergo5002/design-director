@@ -1,0 +1,99 @@
+{
+ "id": "lv-lafayettesquare",
+ "name": "Lafayette Square: three shapes that mean three things, all the way down",
+ "url": "https://www.lafayettesquare.com/",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "investor",
+  "partner",
+  "team"
+ ],
+ "gives": [
+  "structure",
+  "colour",
+  "data",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A lender's first sentence carries a red diamond, a purple square and a blue circle, one for each thing it does. The same three shapes then mark every figure and every service further down, so the reader learns a key once and reads the rest without labels. Goals are drawn as squares filled to how much of each target is reached.",
+ "steal": [
+  {
+   "move": "Teach a three-part key inside the first sentence",
+   "how": "Acumin 80px, line-height 1, tracking -0.05em: verbs weight 600 in #0e292d, the rest weight 400 at 72% strength; each verb followed by its shape at letter height, red #ff0000, purple #aa0dff, blue #0013f5",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Use the key again on every figure",
+   "how": "White cards about 308px square on #0e292d, 16px gaps, four columns with alternate columns shifted about 90px; 20px shape top left, figure 56px weight 400, a 1px rule, 18px label at the foot"
+  },
+  {
+   "move": "Pointing at a card floods it with its own colour",
+   "how": "On hover the ground of the red-diamond card goes to solid #ff0000 and its text and shape to white (the CSS has a red variant of the card with that hover rule); the others stay white. Run it at .3s cubic-bezier(.19,1,.22,1), the time their links use"
+  },
+  {
+   "move": "Progress as a filled square",
+   "how": "Square with aspect-ratio 1 in white, dark fill rising from the bottom to the share of the target reached (52% against a 50% goal fills the square), percentage at 56px in the top right of the fill; three side by side with the target written above",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Buttons are corner blocks",
+   "how": "#0e292d rectangle 128 x 74px, no radius, padding 32px 16px 16px 32px so the 14px bold label and arrow sit in the bottom right corner"
+  }
+ ],
+ "better": "Find your own three, such as booked, paid and still to come. Give each a shape and a colour in the first sentence of the site and use them again in the app, the invoice and the deck. Fill the squares from live data.",
+ "avoid": "Pure red, purple and blue together only work because the shapes stay small. The staggered wall is hard to scan if figures need comparing, so keep it off working screens. Red also means danger in a money product.",
+ "basis": "Sizes, colours and the graph markup read from their CSS and the anatomy file, 2026-12-23. Strong evidence of use: the same three shapes appear in the logo, the sentence, the figures and the service cards.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 68,
+  "score_why": "Teaching a three-shape key in the first sentence and reusing it on every figure is a proper system from a real lender, though the staggered wall and institutional words limit it.",
+  "for": [
+   {
+    "who": "investor",
+    "fit": 5,
+    "because": "They learn red diamond means investing, then find $942.9M and $483.7M by shape without a legend."
+   },
+   {
+    "who": "partner",
+    "fit": 4,
+    "because": "A lender or lawyer sees dated goals, an as-of date and a scope note, which is how a serious credit firm talks."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "Three shapes give colleagues one shared way to mark which part of the business a number belongs to."
+   }
+  ],
+  "use_when": "The same three parts of the business keep coming back across a site, a deck and a statement and need one code.",
+  "not_for": "A brand founder. Middle market companies and Working-Class people is language for funds, and red beside money reads as a warning.",
+  "recreate": [
+   {
+    "asset": "An opening sentence that teaches a three-shape key",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "80px, line-height 1, tracking -0.05em. The three verbs in weight 600 full ink, the rest at 72%. A shape at letter height follows each verb. Choose colours that don't mean danger",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Goal squares that fill to show how close each target is",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Square with aspect-ratio 1, dark fill rising from the bottom, figure at 56px inside the fill. Fill by share of target and print the target above, because theirs shows 52% as a full square against a 50% goal",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Figure cards marked by shape that flood with their colour when pointed at",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "308px cards, 20px shape, 56px figure, 1px rule, 18px label at the foot. Ground and text swap over .3s. Keep them in one straight grid, not staggered, so figures compare",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

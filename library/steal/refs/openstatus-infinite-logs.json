@@ -1,0 +1,104 @@
+{
+ "id": "openstatus-infinite-logs",
+ "name": "OpenStatus infinite log table with faceted filters",
+ "url": "https://data-table.openstatus.dev/infinite",
+ "made_by": "Maximilian Kaske, OpenStatus",
+ "kinds": [
+  "table",
+  "data-table",
+  "filter",
+  "explorer"
+ ],
+ "audiences": [
+  "operator",
+  "developer"
+ ],
+ "gives": [
+  "density",
+  "interaction",
+  "data",
+  "structure",
+  "colour"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Out of 2.9k rows the two that failed are the only tinted ones on screen, and the strip of bars above says which day it got worse. You find the problem, tick Error, and the bars, the count and the rows all become just the errors.",
+ "steal": [
+  {
+   "move": "Only bad rows tint edge to edge",
+   "how": "37px rows, 14px text, 8px cell padding, 1px rules both ways. A 14px rounded square leads the row: pale grey for fine, solid red or orange for bad. Only bad rows take a ground: the status colour at 5% opacity, 10% on hover, over 0.15s. Healthy rows take no tint, though each still shows a green 200 and a bright timing bar, and hover to a 50% pale grey. Keyboard focus is a 1px dark outline round the row."
+  },
+  {
+   "move": "A histogram of the filtered rows between toolbar and header",
+   "how": "30 stacked bars across the full table width, about 30px tall, one per time bucket, in the same red, orange and pale grey as the rows, 12px dates below, no axis and no legend. Tick Error and it redraws as red bars only."
+  },
+  {
+   "move": "Filters that show their counts before you click",
+   "how": "Left rail 288px. Each value is a 37px row in a bordered list: checkbox, name, colour square, grey code (5xx), count right-aligned in mono (2.6k, 190, 122). The first two facets are open and the rest are closed 45px headings. An active facet gets a small \"1 x\" chip in its heading, and Reset appears at the top only when something is set."
+  },
+  {
+   "move": "One search box that speaks the filters",
+   "how": "44px field across the table with a Cmd K hint. Ticking Error writes level:error in it, so mouse and typed filters are one state, and the same state is in the address (?level=error), so a view is a link. Beside it: \"122 of 2.9k row(s) filtered\" with the numbers in mono."
+  },
+  {
+   "move": "Magnitude drawn inside the number cell",
+   "how": "The latency cell keeps 1,375 in ink and \"ms\" in grey, over a very pale grey fill whose width is the value against the column maximum. Next to it a 16px high split bar shows what the total is made of in 4 colours."
+  }
+ ],
+ "better": "Run it on bank lines or monitoring alerts: the bars become days of cash in and out, the tint marks a missed payment, and the split bar shows where the sales came from. Name the state in words beside the square so colour is not the only signal.",
+ "avoid": "The date column takes 360px it does not need while pathnames truncate. Latency is left-aligned, so digits do not line up. When every row on screen is an error, drop the tint: it stops meaning anything.",
+ "basis": "Seen in both states and measured, hover and focus recorded. The maker writes that it was the reference for Supabase's Unified Logs, that Supabase credited it in their post, and that Langfuse took inspiration for their tables (openstatus.dev/blog, 2026: his account, Supabase's own post not opened), and the GitHub repo shows 2.2k stars.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 77,
+  "score_why": "The red rows work, but it is a wall of mono log lines, which makes a techy, busy screen.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Tick Error and the strip, the count and the rows all become the 122 failures, so a bad day shows at once."
+   },
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "level:error in the box and in the address means a filtered view can be typed, pasted and sent."
+   }
+  ],
+  "use_when": "There are thousands of rows, most are fine, and someone has to find the ones that are not.",
+  "not_for": "A founder or partner: mono dates, method codes and nine folded filter groups read as an engineer's screen.",
+  "recreate": [
+   {
+    "asset": "Strip of bars that follows the filter",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "30 stacked bars across the table's full width, 30px tall, coloured as the rows are, 12px dates beneath, no axis. Redraw from the filtered rows, and let a drag across it set the date range.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Filter rail with counts shown first",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "288px rail, 37px rows in a bordered list: tick box, name, colour square, count in mono at the right. Two groups open, the rest folded to 45px headings, a small '1 x' chip on any in use.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Bad row tint",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Status colour at 5% across the whole row, 10% on hover, plus a 14px solid square at the left. Healthy rows get no colour at all. Turn the tint off when the filter shows only bad rows.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Number cell with its size behind it",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Pale grey fill behind the figure, width as a share of the column's largest, unit in lighter grey. Right-align the digits, which theirs does not.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "id": "apple-iphone-compare",
+ "name": "Apple iPhone compare: the choice stays on screen while the evidence scrolls",
+ "url": "https://www.apple.com/iphone/compare/",
+ "made_by": "Apple",
+ "kinds": [
+  "comparison"
+ ],
+ "audiences": [
+  "consumer",
+  "business-buyer",
+  "brand-founder"
+ ],
+ "gives": [
+  "structure",
+  "interaction",
+  "data",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Three things, three columns, and no table lines at all. The products are shown first at true relative size; then as you go down, the names, prices and Buy buttons fold into a bar that stays at the top, so a fact forty rows down still belongs to something you can act on.",
+ "steal": [
+  {
+   "move": "The header row shrinks and stays",
+   "how": "Three selects about 306 x 58px, 1px pale border, name 17px w600 with a blue chevron. Past the pictures they pin to the top with price and a blue pill Buy (#0071e3) on 2 lines beneath, total height about 170px, then a 1px rule",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Change what you compare from the header itself",
+   "how": "The column title is the picker: 3 selects, 1 per column, 58px high, preset to the 3 newest phones so the page is full before you choose. No set-up screen",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Lead with one big number per column",
+   "how": "Summary row: 7.6\", 6.9\", 6.3\" at about 64px w600 in #1d1d1f, the plain-words line under it 14px w600. After it, groups start with a 60 to 70px drawing of the part (chip, battery, camera plate) and not a heading",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Missing is a dash in the same slot",
+   "how": "A bold dash about 14px wide in #1d1d1f holds the row, so an absence in one column lines up with a presence in the next. No red cross, no greyed text"
+  },
+  {
+   "move": "No rules between rows",
+   "how": "980px measure, 3 columns of about 306 with a 30px gap, everything centred, about 45px from one fact to the next and about 80px between groups. Alignment does the work of the grid"
+  },
+  {
+   "move": "Two columns on a phone, never a sideways scroll",
+   "how": "390px: 2 columns with the same pinned pickers; the third choice is behind the picker",
+   "shot": "phone.jpg"
+  }
+ ],
+ "better": "Any plan or vendor comparison can open with a one-line pick above the columns, then hide rows where all columns agree behind \"12 the same\", so only differences show. Cost is worked out on one stated case (10 users for 12 months) in the big-number row, not left as rates.",
+ "avoid": "It never says which to choose and it repeats identical rows three times over (\"Dynamic Island\" x 3). Centred text only works for short facts; left-align anything over 6 words.",
+ "basis": "Seen on 6 scroll positions at desktop and phone, sizes measured from the captures. Shown by: the pinned header does its job at every depth captured. The CXL comparison guidelines ask for the controls to stay in view (read as a search summary).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 64,
+  "score_why": "Pinned names, prices and buttons are the right bones for any comparison, and it is plainly clear; it repeats the same facts across three columns and never says which to pick.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "They keep the price and Buy button for each phone in view while checking a detail forty rows down."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 4,
+    "because": "A dash holds the place of a missing feature, so gaps are honest and easy to defend to a boss."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "They know this page already, so an offer comparison set the same way needs no learning."
+   }
+  ],
+  "use_when": "Two or three options sit side by side and the list of differences is longer than a screen.",
+  "not_for": "An analyst comparing twenty suppliers, since three wide centred columns waste the room a table would use.",
+  "recreate": [
+   {
+    "asset": "Header that shrinks from pictures to a pinned bar of picker, price and button",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Three 306px columns on 980px, sticky at the top once the pictures pass. Picker 58px high with the name at 17px/600, price and a pill button below, 1px rule at the foot. Two columns at 390px.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Big-figure row: one huge number for each option with its meaning below",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "64px at weight 600, 14px/600 line below, equal columns. For a price plan it is the dollars it costs for the same usage, worked out live.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Show differences only: matching rows fold behind a count",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Compare the values in each row; when all agree, move the row to a closed group labelled 12 the same. Keep a bold 14px dash where one option lacks something.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

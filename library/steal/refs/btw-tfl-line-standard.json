@@ -1,0 +1,97 @@
+{
+ "id": "btw-tfl-line-standard",
+ "name": "Beck's Tube diagram, as Transport for London's drawing rules",
+ "url": "https://content.tfl.gov.uk/tfl-line-diagram-standard.pdf",
+ "made_by": "Harry Beck (1931 to 1933), kept by Transport for London, issue 4, January 2025",
+ "kinds": [
+  "system-map",
+  "stepper",
+  "timeline",
+  "explainer"
+ ],
+ "audiences": [
+  "team",
+  "brand-founder",
+  "operator"
+ ],
+ "gives": [
+  "structure",
+  "data",
+  "colour",
+  "type"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Every size on the sheet comes from one number, the thickness of the line. A stop is a small tick, a place where you can change is a ring, and the end is a bar, so you know what kind of place each one is before you read its name.",
+ "steal": [
+  {
+   "move": "One unit sets the whole drawing",
+   "how": "x = line thickness = x-height of the label. Tick 0.66x square. Label sits 1.66x from the line. Ring: 2x hole with a 0.5x black wall. Arrow head 1.5x + x + 1.5x. For a 15px label with an 8px x-height, draw an 8px line, 5px ticks and a 24px ring with a 4px wall"
+  },
+  {
+   "move": "Only 45 or 90 degrees, and one bend",
+   "how": "Every turn is 45 or 90 degrees with an inner radius of 3x. When lines run side by side, 3x goes on the innermost curve and the rest stay parallel, so an 8px line bends at 24px, its neighbour at 32px"
+  },
+  {
+   "move": "Three marks, three kinds of place",
+   "how": "Tick = ordinary step. White-centred black ring = you can change to something else here. Double tab = the end. Two rings joined by a 0.5x white strip = same place, but you have to walk. Arrow = it carries on past this picture"
+  },
+  {
+   "move": "A vertical version for a narrow column",
+   "how": "Line width n, name cap height 3n, names ranged left 3n from the line. Branches drop 15n to the side. The place you are standing is first and is the only name reversed out of a solid blue box (#0019a8), with 1.5n padding. Connections are flat plates 1.5n deep, mostly solid colour with a few white outlined ones (Gatwick, Charing Cross), never pills"
+  }
+ ],
+ "better": "Use the vertical version for a patient's path from referral to treatment to discharge, on a phone: 6px line, 18px cap-height names, ticks for steps the clinic does, rings only where the patient has something to do, the current step reversed out. In a staff tool use the horizontal one to show which source feeds which figure, one colour a source. On screen it can be live: the ring fills when the step is done.",
+ "avoid": "Do not copy the roundel or the line colours. Do not use a metro map for things that have no route through them. Past about six colours people stop matching them.",
+ "basis": "Seen and measured: values are printed in TfL's own standard, read from the PDF. V&A holds the 1931 sketch and says all versions and imitations of the modern map derive from it (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 75,
+  "score_why": "Every size comes from the line's thickness, so anyone can draw a correct one, and the vertical version is ready for a phone; the proportions are the safe part to take, not the railway costume.",
+  "for": [
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "Colleagues can tell a normal step, a place to change and the end of the line from three marks alone."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "On a phone the solid blue box says you are here, and the stops below say how much is left."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "Lines sharing one track show which providers feed the same figure without a crossing in sight."
+   }
+  ],
+  "use_when": "There is a route with stops and someone is standing at one of them: a booking, a set-up, a delivery.",
+  "not_for": "Networks with no direction, such as a relationship graph, where a tube map invents journeys nobody takes, and any page dressed up as a railway.",
+  "recreate": [
+   {
+    "asset": "Vertical stop list with ticks, rings and a reversed-out box for where you are",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Line n = 6px, names with an 18px cap height set 18px from the line, ticks 4px square for the service's steps, rings with a 12px hole and 3px wall for the user's steps. Current name is white in a solid cobalt box with 9px padding.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Route-drawing function that takes a list of stops and one line width",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Everything as multiples of x: tick 0.66x, label gap 1.66x, ring hole 2x with a 0.5x wall, inner bend 3x, turns only at 45 or 90 degrees. Parallel lines share a centre so bends stay even.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Joined rings that say same place, but you have to walk",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Two rings linked by a neck with a 0.5x white strip through it. Use it where a step leaves the app and comes back, as with signing in to a bank.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

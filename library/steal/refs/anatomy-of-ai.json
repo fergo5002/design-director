@@ -1,0 +1,81 @@
+{
+ "id": "anatomy-of-ai",
+ "name": "Anatomy of an AI System, one thick line through a very large map",
+ "url": "https://anatomyof.ai/",
+ "made_by": "Kate Crawford and Vladan Joler",
+ "kinds": [
+  "system-map",
+  "explainer"
+ ],
+ "audiences": [
+  "public",
+  "learner"
+ ],
+ "gives": [
+  "structure",
+  "density",
+  "idea",
+  "imagery"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Hundreds of parts are on one sheet and you still know where to begin, because one white trunk drops from a person's head to the machine and back. Birth is on the left, use in the middle, disposal on the right, and all three end in the earth.",
+ "steal": [
+  {
+   "move": "Rank by line weight alone",
+   "how": "On a sheet 2827px wide the trunk is two bands of about 25px, the side routes 6px, the links 4px, and everything else 1px. Same white throughout. From across the room you see three routes; at reading distance you see the parts"
+  },
+  {
+   "move": "Three acts, left to right, on shared floors",
+   "how": "Columns for making, using and throwing away, 3 in all, each cut by 1px dashed horizontal rules into 5 or more named stages (Mines, Smelters, Assemblers, Distributors). Stage name bold at the left of the rule, about twice the size of the notes"
+  },
+  {
+   "move": "One small glyph repeated at every stage",
+   "how": "A triangle of owner, worker and product with a circle in the middle, 4px links on a 2827px sheet, drawn the same way 5 times down the left route, so you compare stages by their labels and not by relearning a diagram"
+  },
+  {
+   "move": "Up and down are separate lanes",
+   "how": "Two parallel bands with rings 25px across at the shared stops and small arrowheads inside: request goes down, answer comes up. The turn at the bottom is a visible U"
+  }
+ ],
+ "better": "A supply chain as one sheet: a grower at the top, the trunk through roasting, shipping and shop shelf, back up as payment. Paper ground and one strong colour for the trunk, no more than 40 parts, and clicking a stage brings it to reading size.",
+ "avoid": "Black ground with 5pt notes: most of it cannot be read without a wall. The web page puts a plain Arial essay under it that the map does not need.",
+ "basis": "In MoMA's collection and the V&A's; Design Museum's overall Beazley Design of the Year 2019. Seen: the full map from the makers' PDF. Line widths measured on that picture; other sizes judged by eye.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 40,
+  "score_why": "One thick white trunk makes a huge map enterable, which is worth learning; black with thousands of tiny notes is the busiest thing on this shelf and nearly unreadable on a screen.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Gallery visitors feel the size of what sits behind one spoken request before they read a word."
+   },
+   {
+    "who": "learner",
+    "fit": 2,
+    "because": "A casual reader would enjoy the line weights as a lesson, then give up on text too small to read without a wall."
+   }
+  ],
+  "use_when": "You have a map with far too many parts and need people to find the main route from across a room.",
+  "not_for": "Anybody at a laptop who needs a fact, because the notes come out at a few pixels high at normal size.",
+  "recreate": [
+   {
+    "asset": "Map ranked by line weight alone: trunk, routes, links, hairlines",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "One ink at four widths in the ratio 25, 6, 4 and 1. Trunk is two parallel bands with rings at shared stops and small arrows inside, down for the request and up for the answer. Everything else hangs off it.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Zoomable sheet that opens at the trunk and brings a stage to reading size on click",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "One SVG, animate the view box over 500ms to a stage's bounds, hide 1px notes until the scale passes 2, Escape goes back out.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

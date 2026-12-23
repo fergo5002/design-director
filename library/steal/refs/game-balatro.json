@@ -1,0 +1,107 @@
+{
+ "id": "game-balatro",
+ "name": "Balatro, the score you can feel building",
+ "url": "https://store.steampowered.com/app/2379780/",
+ "made_by": "LocalThunk",
+ "kinds": [
+  "hud",
+  "game-feel",
+  "reward",
+  "stat",
+  "tooltip"
+ ],
+ "audiences": [
+  "player",
+  "operator",
+  "brand-founder"
+ ],
+ "gives": [
+  "data",
+  "colour",
+  "interaction",
+  "structure",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Two numbers sit side by side, one on blue and one on red, with a cross between them. Every card that counts adds to one of them in front of you, and when the product is going to clear the target both boxes catch fire before the total is shown. You know you have won before you have done the sum.",
+ "steal": [
+  {
+   "move": "A sum shown as its two halves",
+   "how": "2 boxes of about 190x90 at 1080p, #0092ff and #fd4d40, white 60px numerals, a red x between, the name of the hand above. Each colour means the same thing everywhere it appears: in the panel, in the 9-row list of hands and inside tooltip text"
+  },
+  {
+   "move": "Certainty arrives before the total",
+   "how": "When the running product (here 340 x 21,600, over 7 million) passes the target (1,340,000, printed in the same panel) flames of the box's own colour climb about 110px out of the top and cover the label. The effect is tied to a threshold and is not decoration"
+  },
+  {
+   "move": "A row that shows its level at a glance",
+   "how": "Rows on a 90px pitch in #a3adb9: a 198px level pill (white at 1, #89a4ff at 2, #53f1a7 at 3), the name, then the blue and red pair, then times played. The hovered row darkens to grey and a card opens on it showing 5 real cards, with 6 words of text"
+  },
+  {
+   "move": "The table changes colour, the panel follows",
+   "how": "The ground and the 487px panel (a quarter of the width) share one hue: green with an amber header for an ordinary round, blue #3560e3 or plum for a boss, near black for the shop. 1 hue shift tells you which room you are in; the layout never moves"
+  }
+ ],
+ "better": "A quote that is a product of two things (hours and rate, guests and price a head) can show the two halves as two solid figures in two fixed colours, reuse those colours wherever either appears, and let the total answer as each detail is added. One visible change at the moment a threshold is cleared, such as free delivery, and none before it.",
+ "avoid": "Pixel type, scan lines and the swirling ground belong to this game. No fire on money: take the threshold idea, not the flames.",
+ "basis": "Seen and measured from store screenshots. LocalThunk names the flame that appears when a hand beats the requirement as the feature he is proudest of (GamesRadar, read as a search extract). Won an Apple Design Award in 2025 (read). Animation times are not measured.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 69,
+  "score_why": "The sum shown as a blue half and a red half is a strong fixed colour code, but the moving entry on the same game teaches it better and this one's full screen is loud with clowns and boxes.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Finds the target, the score and both halves of the sum in one side panel that never moves, whatever the room's colour."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "Rows of level pill, name, paired figures and count are a dense table that still reads from across a desk."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 2,
+    "because": "Only the two-part sum serves them: hours in one colour, the rate in another, wherever either appears."
+   }
+  ],
+  "use_when": "A number is the product of two things and people keep asking which of them moved, or a game needs a side panel that holds nine facts.",
+  "not_for": "Anyone calm who came to check a balance. Every box here is saturated and outlined, so nothing can be the quiet part.",
+  "recreate": [
+   {
+    "asset": "A sum shown as two solid coloured halves with a cross between",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Two boxes about 190 x 90, white 60px figures, right-aligned in the left box and left-aligned in the right, so both lean on the cross. Lock each colour to one meaning everywhere, tooltips included.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A row whose pill colour gives the level",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "198px pill at the left, white at 1, #89a4ff at 2, #53f1a7 at 3, then the name, then the paired figures. Keep the level written in the pill so colour is only the shortcut.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A tooltip that shows the real thing, not a description",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "The hovered row darkens and a white card opens on it with five actual cards fanned a few degrees each, over 6 words. For an admin tool: hover a rule and see three real orders it would catch.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A slow swirling painted ground",
+    "made_with": "webgl",
+    "effort": "hours",
+    "how": "Warp a noise field twice through itself, cut it to three close shades of one hue, and turn it at under 2 degrees a second. For games and title cards only; it would swallow any table.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

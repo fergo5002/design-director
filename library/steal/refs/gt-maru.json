@@ -1,0 +1,97 @@
+{
+ "id": "gt-maru",
+ "name": "GT Maru, a typeface sold by a sleeping face",
+ "url": "https://www.gt-maru.com",
+ "made_by": "Grilli Type; typeface by Thierry Blancpain",
+ "kinds": [
+  "type",
+  "mascot"
+ ],
+ "audiences": [
+  "player",
+  "consumer"
+ ],
+ "gives": [
+  "idea",
+  "interaction",
+  "colour",
+  "imagery",
+  "motion"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Maru means round. Before you read a word about the typeface a round pink face is asleep on a blue sky with a bubble at its nose, and scrolling wakes it. You have learnt what the letters feel like from a circle.",
+ "steal": [
+  {
+   "move": "Draw the mascot with the font's own rule",
+   "how": "1 circle about 305px wide, #FFC9C9, thin black outline, features made only of arcs, dots and round-ended lines, the same ends the letters have. 5 states seen over 6 screens: asleep, yawning, singing, surprised, awake",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Three flat colours and a hard shadow",
+   "how": "Field #0068FF, title #FFFF55 at 196.6px on 196.6px leading, tracking -5.9px (3%), black shadow offset with no blur. White clouds with the same black line drift behind",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The menu is the progress bar",
+   "how": "7 chips about 173px wide, 10px radius, 25px type, each fills with its own colour as you reach it (#FF8080, #FF9600, then yellow, green, teal, blue) under 1 thin bar that fills with the current colour"
+  },
+  {
+   "move": "Speech at reading size",
+   "how": "2 to 4 lines at 25px on 32.5px in a yellow bubble, one at a time, typed out next to the face. Never a column of text"
+  },
+  {
+   "move": "A small overshoot",
+   "how": "controls move in 0.4s with cubic-bezier(0.34, 1.56, 0.64, 1), which passes the end and settles; plain moves are 0.25s ease-out",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "For an onboarding or a game menu: 5 to 7 chips that colour in as you finish them replace the step counter, and one face with 5 states replaces the explanatory line. Keep a skip and honour reduced motion.",
+ "avoid": "Slow to give facts: a buyer wanting weights and price has to hunt. Not for pages about money. The snot bubble is a Japanese cartoon sign for sleep, so check it means something to your reader.",
+ "basis": "measured: sizes, colours and easings from the live page on 2026-12-23. seen: six screens. read: Grilli Type's story of Japanese construction signs, rounded sign painting and short ascenders.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 63,
+  "score_why": "The menu that colours in as you go is a neat part, and the sleeping face explains round letters in one look. The rest is slow, and only the font needed this much play.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Scrolling wakes a sleeping face, so your first act gets a reaction."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Smiles at the pink face and learns that the letters are round before reading."
+   }
+  ],
+  "use_when": "A short guided story or a game's first minute needs steps that feel like progress.",
+  "not_for": "A buyer who wants the price or the weights. Speech arrives a few lines at a time and there is no way to skim it.",
+  "recreate": [
+   {
+    "asset": "Chapter chips that fill with their own colour as you reach them",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "7 chips about 173px wide, 10px corners, 2px black line, white until reached. Then each takes its own flat colour. One thin bar above fills across all of them in the current colour. Drive it with scroll position.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A round face with five moods made of arcs and dots",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "One 305px circle, #FFC9C9, thin black line, round line ends. Swap eyes and mouth between asleep, yawning, singing, surprised and awake by scroll step, with a 0.4s overshoot.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Flat yellow letters with a hard offset shadow on hot blue",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Letters #FFFF55 on #0068FF at 196px, tracking minus 3%, black shadow 8px right and down with no blur, 2px black outline.",
+    "needs": "A round face such as GT Maru, which is paid. An open rounded sans is close.",
+    "value": 2
+   }
+  ]
+ }
+}

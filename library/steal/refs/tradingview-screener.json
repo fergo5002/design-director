@@ -1,0 +1,100 @@
+{
+ "id": "tradingview-screener",
+ "name": "TradingView stock screener",
+ "url": "https://www.tradingview.com/screener/",
+ "made_by": "TradingView",
+ "kinds": [
+  "table",
+  "data-table",
+  "filter",
+  "explorer"
+ ],
+ "audiences": [
+  "operator",
+  "investor"
+ ],
+ "gives": [
+  "density",
+  "data",
+  "structure",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "8,348 companies and nine or more sets of figures about each, and you still see 13 columns at a time. The tabs above the table swap the question (valuation, dividends, profitability) while the companies and their order stay where they are.",
+ "steal": [
+  {
+   "move": "Many columns become named column sets, not a sideways scroll",
+   "how": "A row of tabs directly above the header, 34px high: Overview, Performance, Technicals, Extended hours, Forecasts, Valuation, Dividends, Profitability, Income statement, More. Selected is a pale grey block (#f2f2f2) with bold text. Each tab swaps the measure columns; the Symbol column stays. A plus at the right end of the header row adds one column.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Three separate levels: which rows, which filters, which columns",
+   "how": "Top line: saved screens as 28px pills with 14px corners, the chosen one solid #222 with white text. Second line: filter buttons 34px high plus Add filter. Third line: column-set tabs. Nothing that picks rows sits on the line that picks columns.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Unit small, number large, always right-aligned",
+   "how": "14px figures in black, then the unit after them at about 10px weight 500 (USD, M, T). Headers wrap to two or three lines, bottom period in about 10px (TTM, TTM YoY), right-aligned over the digits, so a narrow column can carry a long name.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Rows of 41px with one hairline",
+   "how": "1px #f2f2f2 rule, no vertical rules, no zebra. Logo 24px, ticker in a 56 by 24px grey block, then the name. On the hovered row the ground goes #f2f2f2 and the ticker block turns solid blue #2962ff, so the part that opens the record is the part that lights up.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The sorted column is the only dark header",
+   "how": "All headers are grey about #707070; the sorted one is black with a down arrow to its left. The row count (8348) sits under the word Symbol in the header itself.",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "For a long client list: five column sets (such as Money, Sales, Risk, Paperwork, Contact), each with at most 9 measures, the name column pinned with its real logo and the set remembered per person. Add a small bar or trend inside the one column each set is about.",
+ "avoid": "Four rows of controls before the first row of data is one too many; fold saved screens into the title menu. Red and green on every change figure competes with the green on ratings. The orange D superscripts mean nothing to a newcomer.",
+ "basis": "Seen and measured on the live public page (13 columns, 101 rows, 41px); hover read from the row under the pointer; the swap of columns on other tabs is read from their names, not clicked. Independent reason: it answers the many-column problem with grouping by question while keeping Matthew Strom's rules (numbers right-aligned, headers aligned with their data, as little ink as possible) from Design better data tables, matthewstrom.com/writing/tables.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 72,
+  "score_why": "Column sets as tabs are the right answer to a table with sixty possible columns, and logos make every row findable; three rows of controls and red and green everywhere make it too busy.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Switch from Overview to Valuation while the company column stays pinned."
+   },
+   {
+    "who": "investor",
+    "fit": 4,
+    "because": "Many investors read tables like this one daily, so P/E and market cap sit where they expect."
+   }
+  ],
+  "use_when": "A list needs far more columns than fit and people ask different questions of the same rows.",
+  "not_for": "A founder or a partner with one question: 13 columns and 8,348 companies is a tool for someone who already knows the words.",
+  "recreate": [
+   {
+    "asset": "Column sets as tabs",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "34px tab row directly above the header, chosen one #f2f2f2 with bold text. The tab swaps the measures while the name column, its order and the scroll position stay. Remember the last set per person; nine measures at most.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Unit smaller than its number",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "14px figure, then the unit at 10px weight 500 after it: 4.96T USD. Right-align the pair and let long headers wrap to three lines over it.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Hover that lights the part you open",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Row ground goes #f2f2f2 and the 56 by 24px code block beside the logo turns solid brand blue with white text.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

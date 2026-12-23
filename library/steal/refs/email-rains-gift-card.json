@@ -1,0 +1,83 @@
+{
+ "id": "email-rains-gift-card",
+ "name": "Rains, gift card email",
+ "url": "https://reallygoodemails.com/emails/rains-last-minute-christmas-gift-card",
+ "made_by": "Rains",
+ "kinds": [
+  "email"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "imagery",
+  "idea",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A gift card is a code in an inbox, so there is nothing to photograph. Rains makes it a sheet of brushed steel hanging in front of a mountain, and a thing with no body suddenly has weight and looks worth giving.",
+ "steal": [
+  {
+   "move": "Give the invisible product a body",
+   "how": "A brushed metal card about 425px wide in a 590px photo, tilted 2 to 3 degrees with slight perspective, one diagonal band of light, name and label debossed instead of printed, corners about 14px"
+  },
+  {
+   "move": "Warm single-tone photo, cold object",
+   "how": "The mountain is black and white pushed to a warm stone tone (about #d3c6b9 and #0c0b0a) with visible grain. The card stays neutral silver, so it separates without a drop shadow or an outline"
+  },
+  {
+   "move": "Two short sentences as the headline",
+   "how": "\"Ett presentkort. Oändliga möjligheter.\" (Swedish for one gift card, endless possibilities) set at about 58px bold, black, line pitch 54px, tight tracking, centred over 2 lines. The button below is a full-width black pill, 590 by about 51px"
+  }
+ ],
+ "better": "A membership or warranty has the same problem as a gift card. Make it an object in the customer's world, for example a debossed plate among their own jars, with the real terms pressed into it, and use it once at sign-up.",
+ "avoid": "A floating card over scenery turns into fintech stock very fast. The material has to be real (render or photograph it) and the setting has to belong to the customer.",
+ "basis": "1. Seen: the only mail of the 47 that solves an intangible product with a picture. 2. It rests on one strong real object and real photography. Sizes are read off the 680px-wide archive picture, so treat them as within a few pixels.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 73,
+  "score_why": "It solves a hard problem, a product with no body, with one steel card. A floating card over a mountain is also one step from stock imagery.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "A code in an inbox becomes a slab of brushed steel you could hand to someone."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Would take an intangible thing as more real if it had weight, provided the setting is their own shelf and not a peak."
+   }
+  ],
+  "use_when": "The thing you sell is a number, a code or a service and there is nothing to point a camera at.",
+  "not_for": "A page about cost. The two-line headline promises endless possibilities and says no price, which is what careful buyers distrust.",
+  "recreate": [
+   {
+    "asset": "A brushed metal card with the amount pressed into it",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Blender: 85 by 54mm plate, 14px-looking corners, anisotropic metal at roughness 0.3 with fine horizontal scratches. Deboss the figure 0.3mm with a soft bevel. Tilt 2 to 3 degrees, one diagonal band of light.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A black and white photo toned to warm stone with grain",
+    "made_with": "canvas",
+    "effort": "minutes",
+    "how": "Greyscale, map black to #0c0b0a and white to #d3c6b9, add 6% grain. Leave the object on top neutral so it separates without a shadow.",
+    "needs": "A real photograph of the customer's place",
+    "value": 3
+   },
+   {
+    "asset": "Two four-word sentences as a mail headline",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "58px bold on a 54px line, tight tracking, centred over 2 lines, then the picture. One claim and one consequence, both under five words.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

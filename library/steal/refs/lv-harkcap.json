@@ -1,0 +1,101 @@
+{
+ "id": "lv-harkcap",
+ "name": "Hark Capital: a lender shown as light through glass",
+ "url": "https://www.harkcap.com/",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "investor",
+  "partner",
+  "public"
+ ],
+ "gives": [
+  "imagery",
+  "structure",
+  "type",
+  "motion"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A fund lender with nothing to photograph shows a slow film of blue glass bending light, one four-word line in the bottom corner and nothing else. 14 words on the first screen, and it already feels expensive and calm.",
+ "steal": [
+  {
+   "move": "One material, filmed close, carries the whole site",
+   "how": "Full-bleed video of blue and white glass forms, one hue family (steel #6f9dbd to deep #0b3a78, near-white highlights). The same glass returns behind the figures lower down, so there is one image idea, not five",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Headline sits low and left, not centred",
+   "how": "Aeonik Pro regular 94px in white, lines 85px apart, starting 24px from the left edge with the last baseline about 42px from the bottom, max two lines; the middle of the picture stays empty",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Menu as a small folder tab that is open on arrival",
+   "how": "A 207px wide block pinned 20px from the top right, background #11416799 with blur(70px) and a 1px pale border, radius about 5px. On load it is open and lists 3 links; on scroll it closes to one 48px row with a plus and the word Menu. Transition all .2s ease-out",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Figures on glass panes that arrive as stairs",
+   "how": "Four panes across, blur(50px), 1px pale border: figure top left in a serif at about 60px, a hairline three quarters down, 16px label under it. Each pane starts lower than the last, so they climb into line while scrolling"
+  },
+  {
+   "move": "Team list that lights one person at a time",
+   "how": "Rows about 70px high with 1px blue rules, names 30px in pale grey. The row level with the fixed 350 x 450px portrait turns near-black and shows a plus and the job title in navy; scrolling swaps the portrait"
+  }
+ ],
+ "better": "Use a material that means something: light through a real bottle or jar from a customer, in your accent colour. Put a price or an available amount on the first screen where Hark only has a slogan, and use the one-row-lit list for bookings or orders, not staff.",
+ "avoid": "White copy on the pale part of the glass is hard to read (scroll-1.jpg). 13 screens is long for this much content. The people photos are ordinary headshots.",
+ "basis": "Seen and measured 2026-12-23. Also listed by Awwwards (homepage preloader, hero and menu entries), Maxibestof and LBB; the listings were read as search results, not opened.",
+ "made_by": "Malvah (as listed on Awwwards, not confirmed elsewhere)",
+ "added": "2026-12-23",
+ "place": {
+  "score": 77,
+  "score_why": "Calm and well made, but blue glass shapes would suit any fund and say nothing about who it is for.",
+  "for": [
+   {
+    "who": "investor",
+    "fit": 5,
+    "because": "Feels calm and money at once, then gets $2.1B deployed and 70 sponsors on glass panes."
+   },
+   {
+    "who": "partner",
+    "fit": 4,
+    "because": "A bank or fund counterparty meets a peer that looks settled, and can find the people by name."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "Leaves with one image, blue glass bending light, even without knowing what NAV means."
+   }
+  ],
+  "use_when": "The reader works in finance, the subject can't be photographed and the page has to feel solid in five seconds.",
+  "not_for": "A snack founder: nothing in the glass is theirs, and 'Pioneers in NAV financing' would send them back to Shopify.",
+  "recreate": [
+   {
+    "asset": "Slow film of blue glass bending light",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Blender: three thick curved sheets, glass at IOR 1.45 with slight blue absorption, white and #0b3a78 area lights, shallow depth of field. Rotate 8 degrees over 12 seconds and loop. Render 1920 wide.",
+    "needs": "Nothing for abstract glass; for a customer's bottle you need its real shape and label",
+    "value": 4
+   },
+   {
+    "asset": "Figures on glass panes that climb into line",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Four panes, blur(50px), 1px pale border, 60px figure at the top left, hairline three quarters down, 16px label. Each starts about 40px lower than the last and settles with scroll.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Row list where only one person is lit",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "70px rows with 1px rules, 30px names in pale grey; the row level with a fixed 350 by 450px picture turns near-black and shows its detail at the right. Use it for draws, with the bar as the picture.",
+    "needs": "Real portraits if it stays a team list",
+    "value": 3
+   }
+  ]
+ }
+}

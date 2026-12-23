@@ -1,0 +1,93 @@
+{
+ "id": "duolingo-register",
+ "name": "Duolingo: the first question is what you want",
+ "url": "https://www.duolingo.com/register",
+ "made_by": "Duolingo",
+ "kinds": [
+  "onboarding",
+  "consumer-app",
+  "card"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "structure",
+  "interaction",
+  "copy",
+  "data"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The address says register and the page asks nothing about you. It says 'I want to learn...' and lays out thick cards you can press, each with a flag and how many other people chose it. You are choosing, not registering.",
+ "steal": [
+  {
+   "move": "The heading is the start of the visitor's own sentence",
+   "how": "'I want to learn...' 32px/40px weight 700 #4b4b4b, centred, and the card finishes the sentence. 27 words on the first screen",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Cards with a floor",
+   "how": "About 200 by 217px, 4 across on a desktop and 2 on a phone, white, 16px radius, 2px #e5e5e5 border and a 4px bottom edge in the same grey, so each looks pressable with no shadow at all; gap about 13px"
+  },
+  {
+   "move": "Proof sits on each choice",
+   "how": "Name 17px/700 #4b4b4b, under it '41.8M learners' 17px/400 #777777, sorted by that number so the likely answer is top left. The two odd ones (Chess, Math) have no number and nobody minds",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One picture a card, one drawing style",
+   "how": "Flag redrawn as a rounded tile about 80 by 60px in flat colour, same corner on all of them, so 40 countries read as one set",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "A booking app's first screen: 'I want to book...' with cards for a haircut, a colour, a full treatment, each with a real photograph of the result and the usual price and time under it. That answer also sets the rest of the sign-up.",
+ "avoid": "The chunky toy edge is Duolingo's own; for a serious product take the size, order and proof and use your own surface. Do not put a made-up count on a card.",
+ "basis": "Seen and measured live 2026-12-23. Read: moving sign-up back a few steps gave about 20% more daily active users, and tuning the optional and required sign-up walls a further 8.2% (Gina Gotthilf, then VP Growth, First Round Review).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 71,
+  "score_why": "Turning a sign-up into finishing your own sentence is an easy, strong steal; the chunky flag cards are so much Duolingo's own that only the structure moves.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Picks Spanish from big cards and has started before anyone asks for an email."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "'I want to' with three concrete jobs starts on the visitor's problem, not the company's."
+   }
+  ],
+  "use_when": "The first step of a sign-up asks for details and you want it to ask what the person came for.",
+  "not_for": "A lawyer or funder onboarding: playful cards and learner counts would feel wrong for a data request.",
+  "recreate": [
+   {
+    "asset": "Heading that starts the visitor's sentence, cards that end it",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "32px bold unfinished line with three dots, centred, then cards whose titles complete it. Order by what most people choose.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Choice card with a solid bottom edge",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "200 by 217px, 16px radius, 2px #e5e5e5 border and 4px bottom border, press moves it down 2px and thins the edge. 13px gaps, four across, two on phone.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "One drawn family of flat tiles",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "80 by 60px rounded tiles, same corner, no more than four flat colours each: a pallet, a shelf, a purchase order, a shipping box.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

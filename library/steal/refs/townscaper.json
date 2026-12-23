@@ -1,0 +1,98 @@
+{
+ "id": "townscaper",
+ "name": "Townscaper, putting down a block",
+ "url": "https://oskarstalberg.com/Townscaper/",
+ "made_by": "Oskar Stalberg",
+ "kinds": [
+  "game-feel",
+  "micro",
+  "game-onboarding"
+ ],
+ "audiences": [
+  "player",
+  "consumer",
+  "learner"
+ ],
+ "gives": [
+  "interaction",
+  "motion",
+  "colour",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "An empty sea and a strip of colours. Click and a block pops out of the water too big, squeezes to size, and throws up a splash; click above it and it has already become a house with a roof, a window and a chimney you didn't ask for. There is no wrong place to click.",
+ "steal": [
+  {
+   "move": "Too big, then right",
+   "how": "The block is there in full on the first frame after the click, about 13% over size and bulging at the sides, and settles in 3 to 4 frames (about 60 ms at 60 fps). Nothing grows from zero, so the click feels like the cause"
+  },
+  {
+   "move": "Details arrive after the mass",
+   "how": "Frame 1 plain wall, frame 2 a small window, full size by about frame 8. The splash starts with the block, peaks at about 0.27 s, is gone by 0.75 s, and 4 or 5 loose bricks fly off the roof and fade over the same time. You can place the next one after 10 frames, before any of it has finished"
+  },
+  {
+   "move": "One choice on screen",
+   "how": "15 swatches 28px square, 40px apart, down the left edge, the chosen one in a white ring; 1 settings gear top right. No title, no words, no goal. The scene opens with 1 small finished island so you see what a click makes",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The person decides the big shape, the system the small ones",
+   "how": "1 click = 1 block. Arches, stairs, railings, gardens and birds are worked out from the neighbours, and change when the neighbours do",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Anywhere a person builds something from parts (a deck, a report, a bundle, a page) let one click place a finished, good-looking piece and let its joins be worked out for them. Show new objects at 1.1 and settle in 60 ms instead of fading up from 0 over 300 ms.",
+ "avoid": "It has no undo button in sight on the web version and no way to say what you want precisely; a tool needs both.",
+ "basis": "Measured from the maker's 60 fps trailer and seen in the free web version. Read: Stalberg in PC Gamer calls it radically casual, 'how simple the interaction model is and how clear the division of labor between the user and the algorithm is'; MCV reports 380,000 sold on Steam alone.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 67,
+  "score_why": "The block that arrives too big and settles in 60 ms fixes the common limp fade-in, and the toy is gorgeous; but the magic of the roofs is an algorithm that would take days to match.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Clicks an empty sea, gets a house with a chimney they never asked for, and can't get it wrong."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Any build-your-own page feels generous when one tap places a finished piece and the joins sort themselves out."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "A page builder or deck maker could borrow the split: the user picks the big shape, the system picks the details."
+   }
+  ],
+  "use_when": "A person adds something to a scene, a page or a basket and the new item currently fades in like fog.",
+  "not_for": "An operator who needs a precise result. There is no undo in sight and no way to ask for a particular window.",
+  "recreate": [
+   {
+    "asset": "Things that land too big, then right",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Show the item whole on the first frame at 1.13 with slightly bulged sides, settle to 1 in 60 ms, and let the next click in after 160 ms. Never start from zero or from clear.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A splash ring and flying bricks when a block meets water",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Low-poly crown of 10 to 14 spikes that peaks at 0.27 s and is gone by 0.75 s, with 4 or 5 loose bricks fading over the same time. Flat colours, thin dark outlines, a mirrored copy below the waterline at 40%.",
+    "needs": null,
+    "value": 2
+   },
+   {
+    "asset": "Blocks that grow their own roofs, arches and stairs from their neighbours",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Three.js grid, 1 click for 1 block. Look up the 8 corners round each cell and pick from about 20 hand-built Blender pieces, turned to fit. Redraw the neighbours each time.",
+    "needs": "Your own kit of building pieces, modelled from scratch.",
+    "value": 2
+   }
+  ]
+ }
+}

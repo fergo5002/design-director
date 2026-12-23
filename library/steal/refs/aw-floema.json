@@ -1,0 +1,105 @@
+{
+ "id": "aw-floema",
+ "name": "Floema: the logo as a mossy stone, the nav as drops",
+ "url": "https://www.floema.com/en",
+ "made_by": "Bürocratik",
+ "kinds": [
+  "landing",
+  "about",
+  "product-page",
+  "nav"
+ ],
+ "audiences": [
+  "public",
+  "business-buyer",
+  "partner"
+ ],
+ "gives": [
+  "imagery",
+  "interaction",
+  "structure",
+  "motion"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A street furniture maker from Portugal shows its own logo as a block of stone with moss, grass and a kingfisher that lands on it. Inside, a bike station stands beside its real measured drawing.",
+ "steal": [
+  {
+   "move": "The mark becomes a real object",
+   "how": "On About: wordmark in #241f21 about 59% of the page wide, and in front of it the logo's F as weathered stone about 26% wide, standing on turf that bleeds off the bottom. It covers the lower part of 3 letters. A blurred leaf shadow moves over the empty wall; one bird is the only fast thing"
+  },
+  {
+   "move": "Nav items that part like drops",
+   "how": "4 white pills, 14 to 15px capitals, 12px radius, touching so they read as one bar. The one you point at or are on pulls about 6px away and a thin neck joins it to the next; the current page has a 4px dot below. Same join between a button's icon and its label. 0.5s cubic-bezier(0.19, 1, 0.22, 1)"
+  },
+  {
+   "move": "The product stands beside its drawing",
+   "how": "Page split in half by a 1px line. Left: the object turning under the hand with one long floor shadow and a plus and minus. Right: a red tag, name at about 60px, 3 lines of text whose first line is indented past a small What is it, one button, then 4 line drawings with real millimetres along the foot"
+  },
+  {
+   "move": "Scenes wipe up while the words hold still",
+   "how": "3 full-page photographs under a dark veil replace each other from below, and the block of number, tag, 45px line and button stays in place; the 1px line across the page fills by a third each time"
+  }
+ ],
+ "better": "Any maker can do the first move with their own pack: the mark as a thing on a shelf with real light. Use the parting pills for the site nav, but keep the gap change under 200ms because people cross it on the way to something else. Put a drawing with true numbers beside any claim about a product.",
+ "avoid": "The ground is beige #ebe7df to #f2efea, close to cream; a cool grey would be crisper. The hero of floating thumbnails on the home page is the weaker idea of the two.",
+ "basis": "Measured from the page and its CSS (colours, radii, easing). Seen in the maker's recordings on Awwwards for About, nav and product (film-*.jpg). Site of the Month, May 2026.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 66,
+  "score_why": "The word growing out of moss and stone is memorable.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "They remember the F as a stone in the grass, so the name sticks without a claim being read."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 4,
+    "because": "A council buying a bike station sees it turn on the left and its 1451 mm height drawn on the right, which is what they need to specify it."
+   },
+   {
+    "who": "partner",
+    "fit": 2,
+    "because": "The measured drawings under the product say these people actually manufacture things."
+   }
+  ],
+  "use_when": "You want a logo to become a physical thing on an About page, or a product to stand beside its own measured drawing.",
+  "not_for": "A founder looking for the cost of money. Moss, a bird and a wordmark fill the whole screen before one useful fact.",
+  "recreate": [
+   {
+    "asset": "The logo mark as a block of stacked shipping cartons, standing in front of the wordmark and covering the feet of three letters",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Extrude the mark in Blender and fill it with carton faces and tape seams. Render on transparent at about 26% of page width, over a wordmark at 59%. One soft key light, a contact shadow, and one small moving thing on top",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Nav pills that part like drops, with a thin neck joining the one you point at to its neighbour",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "4 white pills, 12px radius, 14px capitals, touching at rest. On hover move the pill 6px and draw the neck with a blur and threshold filter. Use 180ms, not their 500ms",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A blurred leaf shadow drifting over an empty wall",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "One dark leaf silhouette at about 6% opacity, 30px blur, drifting 20px over 12s behind the type. Stop it under reduced motion",
+    "needs": null,
+    "value": 2
+   },
+   {
+    "asset": "A turning product beside its own line elevations with real millimetres",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Split the page with a 1px line. Left, a drag-to-turn model with one long floor shadow. Right, front, side and top views traced from the same model as 1px lines with dimension ticks",
+    "needs": "A model or accurate measurements of the actual product",
+    "value": 2
+   }
+  ]
+ }
+}

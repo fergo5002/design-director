@@ -1,0 +1,87 @@
+{
+ "id": "apple-card-wheel",
+ "name": "Apple Card, the payment wheel",
+ "url": "https://www.apple.com/apple-card/financial-health/",
+ "made_by": "Apple",
+ "kinds": [
+  "money",
+  "field",
+  "mobile",
+  "application"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "interaction",
+  "colour",
+  "data",
+  "idea"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "You turn a ring to choose how much to pay, and the cost of that choice changes in the middle as you turn. At $350 the ring is red and says $22.07 interest; at $1,180.78 it is green and says no interest charges. The lender is showing you how to pay it less.",
+ "steal": [
+  {
+   "move": "The price of the choice sits under the choice",
+   "how": "inside a ring whose track is about 11% of its diameter: amount in black, digits about 13% of the diameter high with the currency sign raised at half size; straight below, the interest in the ring's own red (about #f56865) at just over half that height. Two captions of small grey capitals bend along the inner edge: CARD BALANCE on top, INTEREST CHARGE ON MAR 31 below"
+  },
+  {
+   "move": "Colour gives the verdict as you turn",
+   "how": "arc from 12 o'clock to the knob; track #e2e1e7. Red when interest is due, green (from about #28b568 to #a1e770 at the knob) once none is. Knob is about 14% of the diameter, filled with the arc colour, 3px white rim and soft shadow, so it overhangs the track slightly"
+  },
+  {
+   "move": "Useful stops marked on the track",
+   "how": "4 small dots on the ring (minimum, suggested amounts, full balance at 12 o'clock), darker than the track. Landing on one swaps a title and one plain reason below (\"Pay February Balance\"). Then 2 pills: Schedule in grey, and Pay $1,180.78 in black with the figure inside the button"
+  }
+ ],
+ "better": "For a savings top-up: turn to choose the amount and let the centre show the new balance in dollars and the date the goal is met, with dots at 'covers next month' and 'the full goal'. Give it a text field and arrow keys from the start, and round to sensible steps.",
+ "avoid": "A ring on a wide desktop page wastes the width: use a straight track there with the same centre logic. Do not copy red for a normal, healthy choice; red is only for a choice that hurts them.",
+ "basis": "Seen in Apple's own screens at two amounts. Independent: Digital Trends' review describes the wheel turning yellow then green as the interest falls, and Built for Mars lists the colour-changing ring among its notable patterns. Ratios measured from the picture; I have not used the live control.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 83,
+  "score_why": "The only control here that shows a borrower the price of their choice while their thumb is still on it; it loses points because a ring is awkward on a desktop page and hard for the keyboard.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Turns to an amount and sees $22.07 of interest under it, so the cost is never found later."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Red then green tells them the kinder payment without a word about rates."
+   }
+  ],
+  "use_when": "Someone picks how much to pay or repay and the cost depends on the choice.",
+  "not_for": "A wide desktop form or a back-office tool used all day, where typing 1180.78 beats turning a ring to it.",
+  "recreate": [
+   {
+    "asset": "Payment ring with the cost in the middle",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Track 11% of the diameter in #e2e1e7, arc from 12 o'clock to a knob of 14% with a 3px white rim. Pointer angle sets the amount; centre shows the amount with a half-size raised currency sign and the interest at just over half that height in the arc's colour. Wrap it in role=slider with arrow keys and a text field.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Marked stops with a plain reason",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Four dots on the track at sensible amounts; within 3 degrees the knob snaps, a haptic tick fires on phone, and a title with one line of reason swaps in below.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Captions bent along the inside of a ring",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Two textPath arcs just inside the track, small grey capitals, balance above and the dated interest below.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

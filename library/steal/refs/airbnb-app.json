@@ -1,0 +1,88 @@
+{
+ "id": "airbnb-app",
+ "name": "Airbnb app, home and itinerary",
+ "url": "https://apps.apple.com/us/app/airbnb/id401626263",
+ "made_by": "Airbnb in-house design",
+ "kinds": [
+  "mobile",
+  "consumer-app",
+  "home",
+  "filter",
+  "timeline",
+  "card"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "imagery",
+  "interaction",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The one modelled object on a white screen is the trip you already have: a desk calendar showing 7 days to go. Everything else is photographs and black text, so your eye goes to your own trip first.",
+ "steal": [
+  {
+   "move": "An object that carries the live number",
+   "how": "white card about 110pt high and full width: title and dates on the left, and on the right an 83pt modelled tear-off calendar with a curled corner that prints the real countdown (\"Starts in 7 days\") in red"
+  },
+  {
+   "move": "The chosen chip is pressed in, not coloured in",
+   "how": "row of white pills 37pt high, each with a small modelled object (globe, house, balloon, service bell), raised on a soft shadow; the selected one goes grey (#d4d4d2 to #e4e4e4) with a dark inner top edge (#808080) so it reads as pushed down"
+  },
+  {
+   "move": "Days on a rail, things on cards",
+   "how": "left rail of small weekday plus a round date token joined by a thin line; right column of white cards, each led by a square photo or object (an open door for check-in) at about 65pt; the map stays above with a black #222222 home pin as the anchor"
+  }
+ ],
+ "better": "A booking app home: the next appointment as one modelled desk calendar printing the real date, the only object on the page. Use the pressed-in chip for category filters (hair, nails, massage) with real comb, bottle and towel objects.",
+ "avoid": "Do not copy the icons themselves or scatter objects on every row: a newsletter already noted people copying the style with AI, so it will date fast. The warm off-white #f4f1ec poster ground reads close to cream.",
+ "basis": "seen: the maker's App Store screenshots looked at full size on 2026-12-23; measured: sizes and colours read off those pixels, scaled to a 393pt wide phone. read: Bloomberg (13 June 2025) names Airbnb's icons as a turn back to dimensional interface design; It's Nice That and Wallpaper both covered the May 2025 redesign. The icons animate in the app; the motion was not watched.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 72,
+  "score_why": "The tear-off calendar printing the real number of days is a lovely single object; the rest leans on hundreds of holiday photographs that few products have.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Spots their own trip first because the calendar is the only modelled thing on a white page."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "A next payment printed on a desk calendar is friendlier than a due-date label."
+   }
+  ],
+  "use_when": "One date or count should be the thing people notice on an otherwise plain home screen.",
+  "not_for": "Internal admin tools: modelled globes and bells on filter chips slow down staff who switch filters all day.",
+  "recreate": [
+   {
+    "asset": "Desk calendar that prints the live count",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Model a tan base, white pad, two rings and one curled corner in Blender, soft light from the upper left, render at 83pt times three on transparent with the page left blank, then set the number in HTML on top in red with a slight skew to match.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Filter chip that looks pushed in",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "37pt white pill with a soft drop shadow at rest; selected goes #d4d4d2 to #e4e4e4 with an inset dark top edge and no outer shadow, 150ms.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Day rail beside event cards",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Left rail with a small weekday over a round date token and a thin joining line, white cards on the right each led by a 65pt square picture.",
+    "needs": "Real pictures for the events; a payment can use the pack shot it paid for.",
+    "value": 4
+   }
+  ]
+ }
+}

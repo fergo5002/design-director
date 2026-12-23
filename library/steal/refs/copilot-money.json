@@ -1,0 +1,79 @@
+{
+ "id": "copilot-money",
+ "name": "Copilot Money, pace line and budget rings",
+ "url": "https://copilot.money",
+ "made_by": "Copilot Money; led by Andres Ugarte",
+ "kinds": [
+  "home",
+  "money",
+  "mobile",
+  "chart",
+  "stat"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "data",
+  "colour",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The page opens with what is left, and a line that runs beside a dotted one showing where you ought to be today. Cross it and the end of the line turns red with a flag that says how much over. You know if you are fine before you know the figures.",
+ "steal": [
+  {
+   "move": "Draw the pace, then the person against it",
+   "how": "white card on a saturated blue header. Centred \"$2,272 left\" in bold, \"out of $5,400 budgeted\" in grey below. Chart has no axes and no grid: a thin dotted grey line climbs from corner to corner, and the actual line stops at today with an open ring. Line is green #30c359, turns red #f84737 where it passes the dotted line"
+  },
+  {
+   "move": "The label rides on the point",
+   "how": "a small red flag with tight corners and a pointer sits on the ring and says \"$130 over\" in white. When under, the same flag is green. 1 label on the whole chart"
+  },
+  {
+   "move": "Rings that finish the sentence",
+   "how": "5 rings in a row, about 40pt across with a 3pt stroke and a picture in the middle. Fill shows the share used; red, amber #ef9c21 or green #23bd5f gives the state; below in 2 short lines \"$110\" and \"over\", or \"$67\" and \"left\". Words change, so colour is never the only signal"
+  }
+ ],
+ "better": "The pace line suits any target: dotted line is the agreed finish, solid line is what has been done so far, flag reads '9 days ahead'. In the rings use photos of the shop's own products to show weeks of stock left.",
+ "avoid": "Emoji as the pictures and the pale blue haze on their marketing page. Red for being slightly over is harsh for a founder in a slow month; hold red for a missed payment.",
+ "basis": "Seen on the maker's site at two states, under and over. Independent: finalist in the 2024 Apple Design Awards, and John Gruber praised it at Daring Fireball as a true native design. Colours sampled from the pictures; pt sizes estimated.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 66,
+  "score_why": "A dotted 'where you should be' line with a flag on today's point is instantly readable; emoji rings and the pale blue marketing haze make the rest ordinary.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Knows it's '$130 over' for this point in the month from one flag."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Saved so far against the planned line tells them they're on track without a schedule."
+   }
+  ],
+  "use_when": "A figure only makes sense against where it ought to be by today.",
+  "not_for": "An analyst comparing twelve brands: no axis and one line means nothing can be compared or read off.",
+  "recreate": [
+   {
+    "asset": "Pace line with a flag on today",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "1.5px dotted grey line corner to corner, 3px actual line stopping at an open ring, 4px-corner flag with a pointer and one white label. Split the stroke where the lines cross so only the part past the plan turns red.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Ring that finishes a sentence",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "40pt ring, 3pt stroke by share used, picture in the middle, then '$67' and 'left' on two lines so the word carries the state too. Put product cut-outs in the middle, not emoji.",
+    "needs": "Small cut-out product photographs.",
+    "value": 4
+   }
+  ]
+ }
+}

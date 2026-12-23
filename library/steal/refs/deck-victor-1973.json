@@ -1,0 +1,69 @@
+{
+ "id": "deck-victor-1973",
+ "name": "The Future of Programming, given as if it were 1973",
+ "url": "https://worrydream.com/dbx/",
+ "made_by": "Bret Victor, DBX conference, 2013",
+ "kinds": [
+  "deck",
+  "demo"
+ ],
+ "audiences": [
+  "public",
+  "team"
+ ],
+ "gives": [
+  "idea",
+  "imagery",
+  "structure",
+  "type"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "The date on the title slide is 9 July 1973, and everything obeys it: transparencies in typewriter capitals, black on white, on an overhead projector. Because he never drops it, the audience notices for themselves that forty years later we still work the old way.",
+ "steal": [
+  {
+   "move": "Set the talk in a time and never wink",
+   "how": "One face for all text, monospaced capitals in black on #FFFFFF, near square slides. No colour except in period photographs. The date is the only clue, on slide 1."
+  },
+  {
+   "move": "Name, thing, year, then the evidence",
+   "how": "Each exhibit has 3 centred lines: maker in small type, the invention in large capitals, the year in the same size. Under them one photograph or a 2 by 2 of film stills, nothing more."
+  },
+  {
+   "move": "Diagrams with the fewest possible marks",
+   "how": "CPU and MEMORY as 2 boxes and 1 double arrow; the alternative as a 6 by 6 grid of identical boxes joined up. The difference between the two drawings is the point."
+  }
+ ],
+ "better": "Pitch from the future or the past: a 1986 doctor's file on a patient, on the surgery's own stationery, then the same visit today. The prop has to be real paper, photographed.",
+ "avoid": "It works once and needs a performer. Typewriter type without the date and the projector is only a costume.",
+ "basis": "Seen: 18 slides from his own references page. Read: accounts of the talk describe the engineer's outfit and the overhead projector, and it is still passed round over ten years later.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 28,
+  "score_why": "A brave joke that needs his performance, a projector and a costume; on screen it is typewriter text on white, and very little carries over to product work.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "Works out the joke from the date on the first slide, and that makes the point stick."
+   },
+   {
+    "who": "team",
+    "fit": 2,
+    "because": "Sees how little a diagram needs: two boxes and an arrow, then a grid of boxes."
+   }
+  ],
+  "use_when": "You are giving one live talk to insiders and can stay in character to the end.",
+  "not_for": "Investors or founders: the typewriter page looks legacy, and the point has to be decoded.",
+  "recreate": [
+   {
+    "asset": "Two diagrams that differ in one idea",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Slide 1: two boxes and one double arrow. Slide 2: a 6 by 6 grid of identical boxes joined up. Same line weight and the same area. The contrast is the message, so add only a title.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

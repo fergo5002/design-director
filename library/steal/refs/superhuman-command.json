@@ -1,0 +1,84 @@
+{
+ "id": "superhuman-command",
+ "name": "Superhuman Command",
+ "url": "https://blog.superhuman.com/how-to-build-a-remarkable-command-palette/",
+ "made_by": "Superhuman (write-up by Tim Boucher)",
+ "kinds": [
+  "command",
+  "menu"
+ ],
+ "audiences": [
+  "operator",
+  "developer"
+ ],
+ "gives": [
+  "interaction",
+  "idea",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Every command shows the key that would have done it, so using the menu teaches you not to need it. The last row is cut through the middle of its letters, which tells you there is more without a scrollbar.",
+ "steal": [
+  {
+   "move": "Cut the last row in half",
+   "how": "Set the list height so the last visible row is sliced: 4 full rows then half of the fifth. Row pitch here is 87px in a 2000px-wide 2x picture, about 44px.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The palette teaches the shortcut",
+   "how": "Every row: 16px outline icon, name, and its key at the right in an 18px square #4f4f50 cap. Selected row is a full-width #323232 band on #1b1b1b, and its text goes from grey to white.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Match what people type, show the system name",
+   "how": "Score 0 to 1 with a fuzzy matcher (their command-score), take the best of title and aliases, keep anything above 0.0015. When an alias matched, show it in brackets after the real name: \"Mark Done (archive)\".",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "A lit edge marks where typing goes",
+   "how": "A 3px lilac #acafdb bar on the panel edge level with the caret, and no box around the field.",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "In a team tool, alias the words colleagues actually use to the names in the system (booking, slot, visit all find Appointment), and order the empty state by what this screen's record needs next, not by the alphabet.",
+ "avoid": "Monospaced command names and a black panel over a light product.",
+ "basis": "Seen in the maker's picture, with the sizes measured from it. Read: the author's own account of the cut row, one shortcut everywhere, aliases and the 0.0015 threshold.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 66,
+  "score_why": "Teaching the shortcut and cutting the last row in half are two clever details, but it covers half of what Raycast covers and the black panel in a mono font sits beside a photograph that has nothing to do with it.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Mark Done shows an E beside it, so after a week you press E and never open the menu."
+   },
+   {
+    "who": "developer",
+    "fit": 3,
+    "because": "The write-up gives the matching rule, aliases and the 0.0015 cut-off, ready to code."
+   }
+  ],
+  "use_when": "You have a command menu and nobody is learning the keys or finding the command under its other name.",
+  "not_for": "A phone user or a first-time founder, for whom the letter in the grey square means nothing.",
+  "recreate": [
+   {
+    "asset": "List cut through its last row",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Set the list height to 4.5 rows, 44px each, so the fifth is sliced through its letters. Recompute when the row height changes, and never let the total land on a whole row.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Aliases that show the real name",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Score the typed text against title and aliases with a fuzzy matcher, keep the best, drop anything under 0.0015. When an alias won, print it in brackets: 'Mark Done (archive)'.",
+    "needs": "A list of the words the team actually says.",
+    "value": 4
+   }
+  ]
+ }
+}

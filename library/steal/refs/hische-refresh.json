@@ -1,0 +1,83 @@
+{
+ "id": "hische-refresh",
+ "name": "How a wordmark is mended without being replaced",
+ "url": "https://also.kottke.org/23/02/the-art-of-the-logo-refresh",
+ "made_by": "Jessica Hische (MailChimp, Eventbrite); crossing study by the type designer behind Scannerlicker",
+ "kinds": [
+  "logo",
+  "type"
+ ],
+ "audiences": [
+  "learner",
+  "developer"
+ ],
+ "gives": [
+  "type",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Put the two versions one above the other and most people cannot say what changed, only that the lower one looks calmer and is easier to read small. That is the test for a refresh.",
+ "steal": [
+  {
+   "move": "Make every stem lean the same way and sit on one line",
+   "how": "In the update all downstrokes share one slant, all letters touch one baseline, and the M's three strokes are evenly spaced. The original's letters lean 3 or 4 different ways"
+  },
+  {
+   "move": "Open the loops",
+   "how": "Holes in a, l, h and p are enlarged and the p descender becomes a real loop, about twice as wide as before, so they survive at 16px. C stops running into h along the baseline and keeps its own ending"
+  },
+  {
+   "move": "Thin the strokes where they cross",
+   "how": "Enlarged X: straight strokes measure 209px deep at the crossing; the corrected one 173px, 17% less, tapering in over about the middle half with small flat notches at the 4 corners. At reading size it then looks even"
+  },
+  {
+   "move": "Tune the curve, not only the corner",
+   "how": "The S keeps its height, but its arcs start earlier and tighten gradually into the straight, instead of a circle joined to a line at 1 point"
+  },
+  {
+   "move": "Trim the ending",
+   "how": "Eventbrite: the last e's tail is cut from a long sweep to roughly 70% of its rise, so the word is shorter and can be set bigger in the same box"
+  }
+ ],
+ "better": "Run it as a checklist on any generated logo: overlay slant lines, fill the counters and compare areas, view at 16, 24 and 400px, blur by 4px and look for dark spots at joins, then thin those by 10 to 20%.",
+ "avoid": "Do not call this a rebrand or sand off the odd thing people love. Mailchimp later dropped the script altogether; the craft is the lesson, not the style.",
+ "basis": "seen: both before and after boards. measured: the crossing, off the 1920px panel; loop and tail sizes are by eye. read: Creative Bloq and Fast Company describe the lighter weight, straighter baseline and opened letters; Scannerlicker's essay \"On Logotype Calibration\" explains its own corrections.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 46,
+  "score_why": "Excellent craft notes for the day a logo needs mending, and no use on any other day. The scripts themselves are dated.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "Before and after on one sheet lets a client see why a mark feels calmer without the jargon."
+   },
+   {
+    "who": "developer",
+    "fit": 3,
+    "because": "The thinned crossing gives a measurement to apply to a path, 209px down to 173px."
+   }
+  ],
+  "use_when": "A wordmark is nearly right but looks lumpy, dark in places or weak at 16px.",
+  "not_for": "A founder being shown a new brand. Most people can't see what changed, so it is a poor thing to present and a good thing to do.",
+  "recreate": [
+   {
+    "asset": "Crossings thinned so they don't look dark",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Where two strokes cross, cut the depth by about 17% over the middle half of the stroke, with a smooth taper and small flat notches in the 4 corners. Blur by 4px and check for dark spots before and after.",
+    "needs": null,
+    "value": 2
+   },
+   {
+    "asset": "A before and after sheet that proves a refresh",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Old above, new below, same width, one hairline between, two small labels. Add a third row of both at 16px, which theirs lacks.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

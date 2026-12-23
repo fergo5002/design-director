@@ -1,0 +1,93 @@
+{
+ "id": "ls-posthog-pricing",
+ "name": "PostHog pricing: the free tier as a boxed product, and a button with a real edge",
+ "url": "https://posthog.com/pricing",
+ "made_by": "PostHog; website design by Cory Watilo and team",
+ "kinds": [
+  "pricing",
+  "landing",
+  "product-page"
+ ],
+ "audiences": [
+  "developer",
+  "business-buyer"
+ ],
+ "gives": [
+  "copy",
+  "interaction",
+  "imagery",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The page opens by saying that 97% of companies pay nothing, next to a 1990s software box and CD standing in grass. Software you cannot hold is given a body, and the most useful pricing fact is the headline. The button has a visible thickness and moves by half-pixels under the pointer.",
+ "steal": [
+  {
+   "move": "Lead with the fact the seller would hide",
+   "how": "60px/60px bold, -1.5px tracking, #374151: '97% of companies use PostHog for free.' The last two words sit on a pale green highlighter block. Under it: 'One day we'd like your money, but not today.'",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "A button with two parts, a plate and a face",
+   "how": "Plate #cd8407 with 1.5px border #b17816, radius 6 to 8px. The face is a separate layer in #eb9d2a with the same border, 15px bold, padding 8px 20px, resting 4px above the plate; hover 6px above; press 2px above in 100ms. The plate never moves"
+  },
+  {
+   "move": "Give the intangible a package",
+   "how": "A box about 260px high in three-quarter view with a disc leaning on it, grass blades overlapping its base so it stands in the page's own scene",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Allowances in a row, in units",
+   "how": "Each product: small coloured icon, name bold, then the number free each month ('1M requests', '100K exceptions'), no paragraph",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "A food or retail version is a real carton with the offer printed on it like a nutrition panel: amount, weeks, total cost in dollars. Use the two-part button in your accent colour for the one money action and nowhere else, and add a small sound-free settle on release.",
+ "avoid": "The desktop of icons round the page: 369 words before scrolling and two rows of links competing with the price. The jokes about the cookie banner are theirs.",
+ "basis": "Seen: looked at the box and at all four button states. Measured: offsets are in the page's own classes (-translate-y-1, hover -1.5, active -0.5). Read: Watilo's 'Why our website looks like an operating system' argues for better ways to read than a long scroll; that explains the window, not the pricing.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 64,
+  "score_why": "Funny, but with icons down both sides and a cookie joke on top, the page is very busy.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "Is told that 97% pay nothing and gets the free limits in requests and recordings, with no form."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "Can see the monthly allowance for each product in units they can check against their own use."
+   }
+  ],
+  "use_when": "You need one important button to feel physical, or a price page that should open with its most surprising true number.",
+  "not_for": "A brand founder: a grass desktop with sixteen icons and a cookie joke is tech people amusing each other.",
+  "recreate": [
+   {
+    "asset": "Button with a fixed plate and a face that moves",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Two layers with the same 1.5px border and 6 to 8px radius. Face rests 4px above the plate, 6px on hover, 2px on press in 100ms. Plate never moves. Recolour in your accent colour with a darker plate.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Carton with a plan's terms printed as a nutrition panel",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Blender carton in three-quarter view, panel drawn as SVG and mapped on: amount, weeks, total cost, yearly rate, each payment. Soft contact shadow, one object leaning on it.",
+    "needs": "Real terms, so the panel is never made up",
+    "value": 4
+   },
+   {
+    "asset": "Highlighter block on the two words that matter",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Pale block behind the last words of a 60px bold headline, padding 0 .1em, 4px radius, text in a darker shade of the same hue. One a page.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

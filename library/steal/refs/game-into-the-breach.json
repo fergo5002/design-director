@@ -1,0 +1,109 @@
+{
+ "id": "game-into-the-breach",
+ "name": "Into the Breach, nothing is hidden before you commit",
+ "url": "https://store.steampowered.com/app/590380/",
+ "made_by": "Subset Games (Justin Ma, Matthew Davis)",
+ "kinds": [
+  "hud",
+  "game-onboarding",
+  "tooltip"
+ ],
+ "audiences": [
+  "player",
+  "operator",
+  "brand-founder"
+ ],
+ "gives": [
+  "interaction",
+  "data",
+  "idea",
+  "structure",
+  "copy"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Before you end your turn the board already shows what every enemy is about to do, to which square and for how much. Losing is never a surprise, so you spend your time thinking and none of it guessing.",
+ "steal": [
+  {
+   "move": "Draw the consequence on the thing it will happen to",
+   "how": "Aim and the 6 squares in the path turn translucent red with a 2px orange edge, each carries its number in yellow with a black outline, and each unit's health bar already shows the loss as dark green blocks. Release and nothing new is learnt"
+  },
+  {
+   "move": "Threat has its own fixed marks",
+   "how": "Diagonal red and white stripes mean this square will be hit; a red arrow in a crack means something comes up here next turn; a dotted red path shows from whom. 3 marks, used for nothing else, readable with no legend"
+  },
+  {
+   "move": "Commit is big, undo is next to it, reset is further off",
+   "how": "At 1280 wide: End Turn 208x58 top left in 32px type, Undo Move 103x58 touching it, Reset Turn smaller and dim on the line above. The size falls with how much each one costs you"
+  },
+  {
+   "move": "Explain the thing under the pointer, in the same corner every time",
+   "how": "Bottom right 350x95: a picture of the tile, its name and one sentence of up to 14 words. Bottom left, the chosen unit and its weapons"
+  },
+  {
+   "move": "Show it, do not describe it",
+   "how": "Weapon tooltips play a small loop of the weapon being used. Ma calls this the most important decision they made: testers read 3 sentences and still did not understand"
+  }
+ ],
+ "better": "In a subscription flow, as the person changes the plan, mark each coming charge on a calendar with what will leave and shade the costly weeks, before the button is pressed. In an admin tool, a rule change shows which accounts it would move and by how much, on their rows, with Undo touching Apply.",
+ "avoid": "Small isometric art and a dark frame are its own style. The moves work on a plain light page.",
+ "basis": "Seen and measured. Justin Ma: 'we would sacrifice cool ideas for the sake of clarity every time', and animated tooltips are 'a thousand times more effective' than text (Game Developer, read). Davis gave the design postmortem at GDC 2019. The animated tooltips were read about, not seen moving.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 86,
+  "score_why": "Showing what will happen before you commit is a great rule, but the screen itself is dense and dark.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Aims a rocket and sees six squares, six numbers and the health each unit will lose before letting go, so a loss is their own doing."
+   },
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Gets End Turn huge, Undo Move touching it and Reset Turn faint above, which is the right order of courage for any bulk change."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Changing an amount and seeing each payment date mark itself on the calendar takes the fear out of the button."
+   }
+  ],
+  "use_when": "Someone is about to do a thing with consequences: spend money, change a rule, send to a list, delete a batch.",
+  "not_for": "A first-time visitor on the front page. This board takes a player's patience to read, and its stripes, arrows and numbers all at once look like work.",
+  "recreate": [
+   {
+    "asset": "Live consequences: drag an amount and the days ahead fill in",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "A slider on top of a month grid. Each payday gets the sum that will leave as a solid number, tight days get diagonal stripes, and the balance bar shows the part about to go in a darker shade of itself. Nothing new appears on confirm.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Commit, undo and reset sized by what they cost you",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Main button 208 x 58 in 32px type, undo 103 x 58 touching it, reset on another line at about 40% strength. After commit, undo stays live for a stated number of seconds.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A striped warning that means one thing only",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "repeating-linear-gradient at 45 degrees, 8px red and 8px clear, over the cell's own colour. Reserve it for this will be hit and write that rule beside the token so nobody uses it as decoration.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Tooltips that play the action instead of describing it",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "A 160 x 90 loop under 2 s of the control doing its job, title above, one line of up to 14 words below, always in the same corner. The library's still pictures do not show the original moving, so time it ourselves.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

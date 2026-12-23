@@ -1,0 +1,76 @@
+{
+ "id": "motion-hold-to-confirm",
+ "name": "Hold to delete: two seconds to mean it, a fifth to change your mind",
+ "url": "https://emilkowal.ski/ui/building-a-hold-to-delete-component",
+ "made_by": "Emil Kowalski",
+ "kinds": [
+  "micro",
+  "button",
+  "rules",
+  "queue"
+ ],
+ "audiences": [
+  "operator",
+  "brand-founder",
+  "developer"
+ ],
+ "gives": [
+  "motion",
+  "interaction",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Press and the red fills the button from the left while you hold. Let go early and it empties at once. The control asks 'are you sure?' with time, so there is no dialog to click through without reading.",
+ "steal": [
+  {
+   "move": "Slow in, fast out",
+   "how": "A red copy of the button (#ffdbdc, red text and icon) lies exactly over the grey one (#f6f5f5), clipped with inset(0 100% 0 0). On :active it goes to inset(0 0 0 0) over 2s linear, so the fill is an honest clock. On release it goes back over 200ms ease-out."
+  },
+  {
+   "move": "The words change colour where the fill reaches them",
+   "how": "Because the overlay holds its own label in the same place, the text turns from near-black to red (#e5484d family) letter by letter at the edge of the fill: 0 colour transitions, only the clip moves."
+  },
+  {
+   "move": "It gives on press",
+   "how": "scale(0.97) over 160ms cubic-bezier(0.25, 0.46, 0.45, 0.94), measured, so the hand knows the hold has begun before the fill is visible. 40px high, 24px side padding, 16px medium label, full pill."
+  }
+ ],
+ "better": "Use it in an admin tool for the few actions a dialog has made numb: close an account, void a contract, send money. 1.2 s is enough for a trained operator; keep 2 s for money. When full, swap the label to the past tense and offer Undo for 10 s. It needs a second way for keyboard and screen reader: Enter opens a plain confirm. Reduced motion: keep the fill, since it is information, and drop the scale.",
+ "avoid": "Using it for everyday actions, or without saying 'Hold' in the label. CSS alone does not fire anything: the timer must live in code and be cancelled on pointer up, leave and blur.",
+ "basis": "Read: the full code is in the article. Seen: the live button captured at rest, hover, pressed and focus; hold.jpg is redrawn from his CSS to show the whole two seconds. Second source: Motion ships the same idea as its Hold to confirm example, and Rauno Freiberg lists 'Hold Enter to confirm' from 2021.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 68,
+  "score_why": "It replaces an 'are you sure' box with an honest two seconds and the code is a few lines; it is one button, for a handful of actions.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Cannot freeze a line by reflex, and can let go to change their mind."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Holds to send a payment and knows the money moves only when the fill reaches the end."
+   },
+   {
+    "who": "developer",
+    "fit": 3,
+    "because": "Can lift the whole overlay from the article in a minute."
+   }
+  ],
+  "use_when": "An action is rare, hard to undo and people have stopped reading the dialog.",
+  "not_for": "Anything done many times an hour, or a person who cannot hold a press: it needs a plain confirm as well.",
+  "recreate": [
+   {
+    "asset": "Hold-to-confirm button",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Lay a coloured copy of the button over the plain one, clipped inset(0 100% 0 0). On press run to inset(0) over 2s linear, back in 200ms ease-out on release, scale 0.97. A timer in code fires it and cancels on pointer up, leave and blur. Enter opens a plain confirm.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

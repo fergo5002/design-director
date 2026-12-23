@@ -1,0 +1,102 @@
+{
+ "id": "btw-braun-t1000",
+ "name": "Braun T 1000 radio and ET 66 calculator, controls that explain themselves",
+ "url": "https://commons.wikimedia.org/wiki/File:Braun_T1000CD_Closeup.jpg",
+ "made_by": "Dieter Rams (T 1000, 1963); Dieter Rams and Dietrich Lubs (ET 66, 1987)",
+ "kinds": [
+  "button",
+  "settings",
+  "field",
+  "consumer-app",
+  "nav"
+ ],
+ "audiences": [
+  "player",
+  "operator",
+  "learner"
+ ],
+ "gives": [
+  "interaction",
+  "colour",
+  "structure",
+  "density"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Knobs turn, rockers flip, buttons push, and you can tell which is which from across the room. Of everything on the panel only one button is red, and on the calculator only one key is yellow, so your hand goes there.",
+ "steal": [
+  {
+   "move": "One coloured control on the whole surface",
+   "how": "T 1000: three off-white buttons #d3d4ce and one #f73f21, all the same size, about 138px across on a 165px pitch in the photograph. ET 66: 25 round keys in a 5 by 5 grid and only the equals key is yellow (#fae631), with dark lettering where the others have white"
+  },
+  {
+   "move": "Group by finish before you group by box",
+   "how": "ET 66: number keys glossy black, operators warm brown, memory dark green, on and off as two small domes in green and red. No lines or panels between the groups"
+  },
+  {
+   "move": "Shape says what the hand does",
+   "how": "3 forms. Round with ribbed edge and a white pointer line = turn. Square in a well = flip, with a word above and a word below for the two ends. Convex dome = press. Never the same shape for two actions"
+  },
+  {
+   "move": "A button sits in a hole",
+   "how": "Each cap is offset inside a black ring about 6% of its width, so there is a visible gap for it to travel into. On screen: a 2px dark ring, cap inset, moves 2px down on press in about 80ms and the ring thickens on the upper side"
+  },
+  {
+   "move": "Labels are small, lower case and always in the same place",
+   "how": "One size of light grotesque in near-black on #a09f95 metal, about a fifth of the button's height, centred over knobs and beside buttons. Zero marks are drawn where zero is"
+  }
+ ],
+ "better": "Rebuild a control set, say for a motion tool or a checkout screen, on these rules: turn, flip and press get three shapes, one coloured control a screen, and the ring that gives the cap somewhere to go. A screen can add what Braun could not: the label swaps to the live value while you hold it, and a soft click.",
+ "avoid": "No brushed metal, photographed knobs or drop shadows. The steal is grouping, travel and the single colour. A knob is poor with a mouse: use it only where drag up and down also works.",
+ "basis": "Seen and measured on photographs, so sizes are ratios and colours carry the room's light. In the collections of the V&A, Brooklyn Museum and Centre Pompidou (read). The V&A also says its waveband controls needed a thick manual, so copy the control language and not the complexity.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 62,
+  "score_why": "One red button and one yellow key teach where to put colour better than any rule; it is a lesson in photographs, so little can be lifted whole.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Turn, flip and press each have their own shape, so a control panel in a game needs no labels to try."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Grouping by finish, black, brown and green keys, removes the boxes a busy tool usually adds."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "Shows why a screen with one coloured button feels calm and one with five does not."
+   }
+  ],
+  "use_when": "Designing a set of controls that are used together, and deciding which single one gets the colour.",
+  "not_for": "A founder's sign-up page, where a panel of knobs would be a costume and not a help.",
+  "recreate": [
+   {
+    "asset": "Press button seated in a dark well",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Round cap with a soft top light, in a near-black ring about 6% of its width and offset upwards. Press moves the cap 2px down in 80ms and thickens the ring above. One in the set is red, the rest off-white #d3d4ce.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Number pad with one yellow key",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "5 by 4 round keys, number keys near black, helpers in warm brown, only the key that finishes is #fae631 with dark lettering. No boxes between groups.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Turning knob with a drawn scale",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Ribbed cylinder in Blender rendered as 60 frames, white pointer line, 270 degree ring of fine marks in SVG. Dragging up and down also turns it, arrow keys step it.",
+    "needs": "A soft click, which can be made in Web Audio and must be tuned by ear.",
+    "value": 2
+   }
+  ]
+ }
+}

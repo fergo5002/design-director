@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The payment in each week</title>
+<style>
+@font-face { font-family: Outfit; src: url(Outfit.woff2); font-weight: 100 900; font-display: block }
+:root { --navy: #0d1e35; --blue: #2f4fd6; --pale: #f0f4f9; --sales: #1baf7a; --tight: #c92f2f; --ease: cubic-bezier(.65, .05, .36, 1) }
+* { box-sizing: border-box; margin: 0 }
+body { font: 500 18px/1.35 Outfit, system-ui, sans-serif; color: var(--navy); background: #fff }
+
+.trade { min-height: max(620px, 100svh); padding: 56px 64px 44px; display: grid; grid-template-columns: 264px 1fr; gap: 72px }
+.side { align-self: center }
+.loans { border: 0; padding: 0; min-width: 0; display: grid; gap: 14px }
+.loans label { position: relative; padding: 20px 24px; border-radius: 18px; background: var(--pale); cursor: pointer; transition: background .25s, box-shadow .25s; -webkit-tap-highlight-color: transparent }
+.loans b { display: block; font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em }
+.loans span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin: 0 6px 0 3px; vertical-align: -1px; border-radius: 4px; border: 1.5px solid var(--blue); background: repeating-linear-gradient(135deg, var(--blue) 0 1.5px, #e4effb 0 4px) }
+.loans input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer }
+@media (hover: hover) { .loans label:hover { background: #e2ebf6 } }
+.loans label:has(:checked) { background: #fff; box-shadow: inset 0 0 0 3px var(--blue), 0 10px 30px #2f4fd626 }
+.loans label:has(:checked) b { color: var(--blue) }
+.loans label:has(:focus-visible) { outline: 3px solid var(--navy); outline-offset: 3px }
+.terms { margin-top: 20px; padding-left: 24px; font-size: 16px }
+
+.chart { position: relative; min-width: 0; min-height: 0 }
+.chart svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible }
+.sale { fill: var(--sales) }
+.cut { fill: url(#hatch); stroke: var(--blue); stroke-width: 2 }
+text { fill: var(--navy); text-anchor: middle; font-weight: 700; font-variant-numeric: tabular-nums }
+text.week { font-weight: 500 } text.bad { fill: var(--tight) }
+.col { outline: none; cursor: default }
+.hit { fill: transparent } .ring { fill: none }
+.col:focus-visible .ring { stroke: var(--navy); stroke-width: 3 }
+
+.tip { position: absolute; left: 0; top: 0; z-index: 1; padding: 14px 18px; border-radius: 14px; background: var(--navy); color: #fff; font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; display: grid; grid-template-columns: auto auto; gap: 3px 20px; opacity: 0; transition: opacity .15s }
+.tip[data-on] { opacity: 1 }
+.tip b { text-align: right }
+
+@media (max-width: 1099px) {
+  .trade { padding: 16px 12px 20px; grid-template: auto 1fr / 1fr; gap: 28px }
+  .side { align-self: start }
+  .loans { grid-template-columns: repeat(3, 1fr); gap: 0; background: var(--pale); border-radius: 18px }
+  .loans label { padding: 12px 2px; min-width: 0; text-align: center; background: none; font-size: 16px } .loans b { font-size: 22px } .loans span { display: block }
+  .terms { margin-top: 12px; padding: 0; text-align: center }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+
+<main class="trade">
+  <div class="side">
+    <fieldset class="loans" aria-label="How much to draw"></fieldset>
+    <p class="terms"></p>
+  </div>
+  <div class="chart">
+    <svg role="group" aria-label="What is left of each week's sales after the payment">
+      <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path fill="#e4effb" d="M0 0h8v8H0z"/><path fill="#2f4fd6" d="M0 0h2.4v8H0z"/></pattern></defs>
+    </svg>
+    <div class="tip"></div>
+  </div>
+</main>
+
+<script>
+const LOAN = {
+  amounts: [30000, 40000, 50000], chosen: 30000,
+  apr: 12, weeks: 8, every: 7,                       // days between payments
+  label: 'Worked example',
+  sales: [10400, 12900, 6100, 11600, 0, 8900, 10700, 13800],
+};
+
+const $ = (q) => document.querySelector(q), NS = 'http://www.w3.org/2000/svg';
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const brief = (n) => n < 1000 ? usd(n) : '$' + (n < 1e6 ? +(n / 1e3).toFixed(n < 1e5 ? 1 : 0) + 'k' : +(n / 1e6).toFixed(1) + 'M');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const svg = $('.chart svg'), tip = $('.tip');
+
+// Equal slices of the amount, plus interest by the day on what is still owed.
+const payments = (amount) => Array.from({ length: LOAN.weeks }, (_, i) => amount / LOAN.weeks + (amount - amount / LOAN.weeks * i) * LOAN.apr / 100 * LOAN.every / 365);
+
+const cols = LOAN.sales.map((_, i) => {
+  const g = document.createElementNS(NS, 'g'), add = (tag, cls) => { const el = document.createElementNS(NS, tag); el.setAttribute('class', cls); g.append(el); return el; };
+  g.setAttribute('class', 'col'); g.setAttribute('role', 'img'); g.setAttribute('tabindex', i ? -1 : 0); svg.append(g);
+  return { g, sale: add('path', 'sale'), cut: add('path', 'cut'), left: add('text', 'left'), note: add('text', 'left'), week: add('text', 'week'), ring: add('rect', 'ring'), hit: add('rect', 'hit') };
+});
+const set = (el, o) => { for (const k in o) el.setAttribute(k, o[k]); };
+const block = (x, y, w, h, r) => { r = Math.min(r, h, w / 2); return `M${x} ${y + h}v${r - h}q0 ${-r} ${r} ${-r}h${w - 2 * r}q${r} 0 ${r} ${r}v${h - r}z`; };
+
+let paid = payments(LOAN.chosen), grown = still.matches ? 1 : 0, open = -1, frame;
+
+function draw() {
+  const { clientWidth: W, clientHeight: H } = $('.chart'), step = W / cols.length, phone = step < 100, size = phone ? 14 : 22;
+  const foot = phone ? 30 : 44, head = size * 2.8, wide = Math.min(phone ? 30 : 96, step * .7), base = H - foot;
+  const top = Math.max(...LOAN.sales, ...payments(Math.max(...LOAN.amounts))), up = (n) => n / top * (base - head) * grown;
+  const say = phone || top >= 1e5 ? brief : usd;
+  cols.forEach((c, i) => {
+    const sales = LOAN.sales[i], pay = paid[i], left = sales - pay, mid = step * (i + .5), x = mid - wide / 2;
+    // The payment is the top slice of the week. When the week cannot cover it, it stands on the ground and pokes out over the top.
+    const foot0 = Math.max(0, left), peak = Math.max(sales, foot0 + pay), short = left < 0;
+    c.sale.setAttribute('d', sales ? block(x, base - up(sales), wide, up(sales), 12) : '');
+    c.cut.setAttribute('d', block(x + 1, base - up(foot0 + pay) + 1, wide - 2, Math.max(0, up(pay) - 1), 11));
+    set(c.left, { x: mid, y: base - up(peak) - (short ? size * 1.25 : 0) - 12, 'font-size': size }); set(c.note, { x: mid, y: base - up(peak) - 12, 'font-size': phone ? 13 : 18 });
+    c.left.textContent = say(Math.abs(left)); c.note.textContent = short ? (sales ? 'short' : phone ? 'due' : 'still due') : '';
+    if (!i && !short) { c.note.textContent = 'left'; set(c.left, { y: base - up(peak) - size * 1.25 - 12 }); }      // the first bar says what the figures are
+    for (const t of [c.left, c.note]) t.classList.toggle('bad', short || pay > sales / 2);
+    set(c.week, { x: mid, y: H - (phone ? 6 : 8), 'font-size': phone ? 15 : 18 }); c.week.textContent = phone ? i + 1 : `Week ${i + 1}`;
+    set(c.hit, { x: step * i, y: 0, width: step, height: H }); set(c.ring, { x: x - 7, y: base - up(peak) - 7, width: wide + 14, height: up(peak) + 12, rx: 18 });
+    c.peak = base - up(peak); c.mid = mid; c.wide = wide;
+  });
+  if (open >= 0) place();
+}
+
+function place() {
+  const c = cols[open], sales = LOAN.sales[open], pay = paid[open], left = sales - pay;
+  tip.innerHTML = `<span>Sales</span><b>${usd(sales)}</b><span>Payment</span><b>${usd(pay)}</b><span>${left < 0 ? 'Short' : 'Left'}</span><b>${usd(Math.abs(left))}</b>`;
+  const w = tip.offsetWidth, room = $('.chart').clientWidth;
+  tip.style.transform = `translate(${Math.max(0, Math.min(room - w, c.mid - w / 2))}px, ${Math.max(0, c.peak - tip.offsetHeight - 3)}px)`;
+}
+function look(i) { open = i; tip.toggleAttribute('data-on', i >= 0); if (i >= 0) place(); }
+
+function moveTo(next, grow, ms) {
+  cancelAnimationFrame(frame);
+  const from = paid, g = grown, t0 = performance.now();
+  if (still.matches) ms = 0;
+  (function tick(now) {
+    const t = ms ? Math.min(1, Math.max(0, now - t0) / ms) : 1, e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+    paid = next.map((n, i) => from[i] + (n - from[i]) * e); grown = g + (grow - g) * e; draw();
+    if (t < 1) frame = requestAnimationFrame(tick);
+  })(t0);
+  cols.forEach((c, i) => c.g.setAttribute('aria-label', `Week ${i + 1}: sales ${usd(LOAN.sales[i])}, payment ${usd(next[i])}, ${LOAN.sales[i] < next[i] ? 'short' : 'left'} ${usd(Math.abs(LOAN.sales[i] - next[i]))}`));
+}
+
+for (const amount of LOAN.amounts) {
+  const label = document.createElement('label'), input = Object.assign(document.createElement('input'), { type: 'radio', name: 'loan', value: amount, checked: amount === LOAN.chosen });
+  input.onchange = () => moveTo(payments(amount), 1, 400);
+  label.append(input, Object.assign(document.createElement('b'), { textContent: usd(amount) }), 'First payment ', Object.assign(document.createElement('span'), { textContent: usd(payments(amount)[0]) }));
+  $('.loans').append(label);
+}
+$('.terms').textContent = `${LOAN.label}, ${LOAN.weeks}\u00a0weeks\u00a0at\u00a0${LOAN.apr}%\u00a0APR`;
+
+cols.forEach((c, i) => {
+  c.g.onpointerenter = () => look(i);
+  c.g.onpointerleave = (e) => e.pointerType === 'mouse' && look(-1);
+  c.g.onfocus = () => look(i); c.g.onblur = () => look(-1);
+  c.g.onkeydown = (e) => {
+    const to = cols[i + ({ ArrowRight: 1, ArrowLeft: -1 }[e.key] || NaN)]?.g;
+    if (to) { e.preventDefault(); c.g.setAttribute('tabindex', -1); to.setAttribute('tabindex', 0); to.focus(); }
+    if (e.key === 'Escape') look(-1);
+  };
+});
+addEventListener('pointerdown', (e) => { if (!svg.contains(e.target)) look(-1); });
+document.fonts.ready.then(() => { moveTo(paid, 1, 700); new ResizeObserver(draw).observe($('.chart')); });
+</script>

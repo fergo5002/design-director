@@ -1,0 +1,103 @@
+{
+ "id": "game-nier-automata",
+ "name": "NieR:Automata, capacity as one column",
+ "url": "https://interfaceingame.com/games/nierautomata/",
+ "made_by": "PlatinumGames (UI Hisayoshi Kijima)",
+ "kinds": [
+  "game-menu",
+  "menu",
+  "list-row",
+  "chart",
+  "explorer"
+ ],
+ "audiences": [
+  "operator",
+  "brand-founder",
+  "player"
+ ],
+ "gives": [
+  "data",
+  "colour",
+  "structure",
+  "motion",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Everything you have fitted is a block in one tall column, each as tall as the memory it uses. Choose a line in the list and its block steps out sideways, so you can see what it costs you and what you would get back.",
+ "steal": [
+  {
+   "move": "A budget drawn to scale",
+   "how": "128 units fill a 612px column, so 1 unit is 4.8px. The chip marked 14 measures 67px, which is right to the pixel. Blocks are grouped by kind in 5 close tints from #8d8368 to #fffcde with one dull pink, split by 1 to 2px lines"
+  },
+  {
+   "move": "Selected means it steps out",
+   "how": "The chosen block widens from 240px to 288px, 24px past the frame on each side, with the same pointer that sits beside the chosen row in the list. No colour change is needed"
+  },
+  {
+   "move": "A whole menu from one ink",
+   "how": "Ground #d6d1b1, panels #e0d9bc, ink #4a473e. Current tab and row are solid dark with light text; everything else is the same ink at lower strength. Rank comes from tone, and nothing else has a hue"
+  },
+  {
+   "move": "The interface gets hurt with you",
+   "how": "When the android is damaged the menu itself loses its colour, splits into red and cyan about 6px apart and scrambles its own words. State lives in the material of the screen"
+  },
+  {
+   "move": "Never make them wait for the animation",
+   "how": "1 press of any button skips the closing animation, so the show never costs a player time. From the designer's write-up"
+  }
+ ],
+ "better": "A storage plan or weekly timetable as one column drawn to scale: each item a block as tall as its size, the free part plain at the foot. Point at an item in the list and its block steps out. Same rule for a budget by category in an admin tool. On a cool ground, in one ink.",
+ "avoid": "The beige is a choice made for this world and lands close to an overused cream. The dotted borders and the curved-screen filter are costume.",
+ "basis": "Seen and measured: the block height was checked against the printed cost. Kijima's own write-up on the PlatinumGames blog gives the brief ('a nice, warm beige'), the aim of showing change by weight and darkness before colour, and the skippable close (read). Broken state is his published picture.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 74,
+  "score_why": "The column where a 14-unit chip is exactly 14 units tall is an outstanding data picture; the beige, the dotted trim and all that quiet grey text weaken it.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Picks a row in the list and its block slides out of the column, so cost and share are read in one look."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Drawn on white in one blue, a tower of bookings shows what is used and what is free with no legend."
+   },
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Feels the trade in every chip, and later sees the menu itself break when the android is hurt."
+   }
+  ],
+  "use_when": "A fixed amount is being used up by named things of different sizes: a disk by files, a week by appointments, a budget by team.",
+  "not_for": "A brand founder if taken whole. Pale beige on beige, seven tabs and dotted borders look like an old terminal, and the text barely clears the ground.",
+  "recreate": [
+   {
+    "asset": "A column drawn to scale, where the chosen block steps out",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Set one unit to a fixed height (612px for the full limit), blocks split by 1px lines, free space left plain at the foot. On hover or row focus the block widens 24px past the frame each side in 120 ms. Give tiny blocks a 3px minimum and say so.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A whole screen from one ink at four strengths",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "One dark ink at 100, 60, 30 and 10%, with the current row fully reversed. Use a navy on white, not the beige. One other hue allowed, for trouble only.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Broken state shown by the screen splitting into red and cyan",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Three stacked copies of the text, the red one 3px left and the cyan 3px right, set to multiply, with a few letters swapped. For a game's low health or a joke 404, never for a failed payment.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

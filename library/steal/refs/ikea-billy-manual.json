@@ -1,0 +1,106 @@
+{
+ "id": "ikea-billy-manual",
+ "name": "IKEA BILLY manual, 14 steps with no words",
+ "url": "https://www.ikea.com/gb/en/assembly_instructions/billy-bookcase-white__AA-1823127-9-100.pdf",
+ "made_by": "IKEA instruction designers (communicators)",
+ "kinds": [
+  "guide",
+  "explainer"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer",
+  "learner"
+ ],
+ "gives": [
+  "structure",
+  "imagery",
+  "density",
+  "idea"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "You are told what to fetch, how many hands you need, where it goes wrong and who to ring, by line drawings alone. The thing keeps the same angle from step to step, so the only news on each page is what changed.",
+ "steal": [
+  {
+   "move": "Wrong beside right, same drawing",
+   "how": "Two pictures in one box with a 1px rounded outline: the wrong one is a full drawing with two heavy hand-drawn strokes crossing it, about five times the line weight, and a sad face; the right one differs in a single fact. Four such boxes cover tools, two people, soft floor, and ring the shop",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Zoom circle with a tail to the exact spot",
+   "how": "The whole object stays in view. A circle about a third of the object's length shows the joint, its tail ends on the hole, and 12x sits beside it. When a mistake is likely the circle becomes a square split in two: right, and crossed out",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Constant viewpoint, one change a step",
+   "how": "Same parallel projection for the lying case across steps 2 to 11. Step number about 28px bold at the left margin, two steps a page. New action is a solid black arrow or a pointing hand; one grey fill marks the one surface that is different",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Count the parts before step 1",
+   "how": "Page 6, above step 1 and closed off by one heavy rule: 7 fixings drawn large in one row with the wall bracket above them, each with its count under it (12x, 16x, 18x) and its part number turned on its side, so you know you are ready before you start"
+  }
+ ],
+ "better": "Connect your shop and bank as a drawn sheet: what to have ready, one frame a step with the real screen in place of the board, the crossed-out case for the mistake people really make. Keep one short line a step, because some readers do find wordless drawings hard.",
+ "avoid": "Three pages of warnings in 30 languages before anything happens, and part numbers on everything. Do not copy the figure itself, it belongs to IKEA.",
+ "basis": "Seen: all 16 pages, of which pages 5, 7 and 11 are the main picture and page 6 is parts.jpg. Read: Fast Company and Mental Floss report that the communicators build the product themselves first and work to clarity and continuity on each page. Line weights are judged by eye.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 72,
+  "score_why": "Teaching fourteen steps with no words, and drawing the mistake beside the right way, is a lesson for every set-up screen; copied too closely it would look like a joke about flat packs.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "A founder connecting a shop sees what to fetch and the one mistake to avoid, with nothing to read."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Someone on the floor with a screwdriver only has to spot what changed since the last picture."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "The zoom circle with its tail is a neat answer to showing the whole and a detail together."
+   }
+  ],
+  "use_when": "People must do something in order with their hands or in another company's screen, and they keep going wrong at the same step.",
+  "not_for": "A decision or an argument, because wordless drawings can show how to connect a bank but never why it is safe.",
+  "recreate": [
+   {
+    "asset": "Wrong beside right: two near-identical drawings, one crossed out with two rough strokes",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "One box with a 1px outline and 12px corners, two equal halves. Cross is two hand-shaped paths about five times the line weight, drawn past the edges of the picture. Change a single fact between the halves.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Zoom bubble with a tail that lands on the exact spot",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Circle about a third of the object's length, 1.5px line, tail as two curves meeting at the point, the picture inside at 4x scale. On real screenshots clip a second copy of the image to the circle.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "What you need before you start: everything drawn in a row with its count below",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Seven or fewer line drawings at one weight on a shared baseline, a 20px count or name under each, closed off by one heavy rule. Show what this user will need, such as their email login and ID.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Line-drawn step sequence from one fixed viewpoint with a single grey fill for what is new",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Model the object once in Blender, parallel camera, Freestyle lines exported as SVG, and render each step with only one part moved. Solid black arrow for the action.",
+    "needs": "Your own objects; the helper figure belongs to IKEA.",
+    "value": 2
+   }
+  ]
+ }
+}

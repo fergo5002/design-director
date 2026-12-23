@@ -1,0 +1,93 @@
+{
+ "id": "motion-savor-pour",
+ "name": "Savor: the name swells like butter and the page rises in a dome",
+ "url": "https://savor.it/",
+ "made_by": "Resn",
+ "kinds": [
+  "hero-motion",
+  "scroll-story",
+  "transition",
+  "launch"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder",
+  "investor"
+ ],
+ "gives": [
+  "motion",
+  "type",
+  "colour",
+  "imagery"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A butter-yellow screen, one hairline stroke, then five letters fatten into the word savor. The yellow lifts off in a soft dome and hands are kneading dough underneath. You have felt fat before a word of the pitch.",
+ "steal": [
+  {
+   "move": "Letters grow from hairline to full weight",
+   "how": "Wordmark across about 92% of the width in #300708 on #f7df70. Each letter starts as its thinnest stroke and fills outward to full weight in about 1 s, letters about 150 ms apart left to right; whole word done at 2.0 s, held about 1.2 s. It leaves the same way backwards in about 600 ms. A variable font's weight or optical size axis does it, or an SVG stroke eaten inwards."
+  },
+  {
+   "move": "A dome opens on to real film",
+   "how": "The new screen comes up from the bottom centre as an ellipse, about half the width at 0 ms, full width at 400 ms, and the yellow is gone off the top by about 1200 ms, its lower edge curved the other way. The film underneath is already playing. The same curved edge is used again between sections on scroll."
+  },
+  {
+   "move": "One thin line joins the sentences as you scroll",
+   "how": "On full-bleed macro photographs (oil, garlic, tree bark) 14 to 18px white words sit far apart and a 1px white line draws from one to the next, about 200px straight and then a quarter circle, so the eye is led across the picture. At most two short lines of text per screen."
+  }
+ ],
+ "better": "A customer film can open this way: the brand's name in its own pack colour, swelling in 900 ms rather than 2 s, dome to the maker at work. Play it once per visit and skip it on return. Reduced motion: name at full weight, straight cut to the film.",
+ "avoid": "The 5 s before anyone can read the headline, and long bark screens with four words on them. No reduced-motion rule turned up in the files the home page links.",
+ "basis": "Seen: live page and frames from Resn's own recording. Measured: 200 ms sampling, colours read off the frame. Read: Awwwards Site of the Day, 10 September 2025.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 66,
+  "score_why": "The swelling butter letters are gorgeous and suit food brands, but five seconds pass before a headline and most of its beauty depends on film few projects have.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Feels something rich and soft before a word of the pitch."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Sees the level of care their own packaging gets, on macro shots of oil and butter."
+   },
+   {
+    "who": "investor",
+    "fit": 2,
+    "because": "Remembers the name, if they sit through the opening."
+   }
+  ],
+  "use_when": "You are opening a brand film or a launch page and the name itself can act like the product.",
+  "not_for": "A founder with a cost question: five seconds of yellow is where they close the tab.",
+  "recreate": [
+   {
+    "asset": "Name that swells from hairline to full weight",
+    "made_with": "type",
+    "effort": "hours",
+    "how": "Animate a variable font's weight or optical size from thinnest to fullest over 900ms, letters 100ms apart, across 92% of the width. Two colours: #300708 on #f7df70 here, your brand's own elsewhere. Skip it on a return visit.",
+    "needs": "A high-contrast variable serif with a wide weight range and a licence",
+    "value": 3
+   },
+   {
+    "asset": "Dome that lifts one screen off another",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "A clip shape with a quadratic edge rises from the bottom centre, half the width at 0ms, full at 400ms, gone by 1200ms, with the lower edge curving the other way. Reuse the same curve between sections on scroll.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Line that leads from phrase to phrase",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "1px white path, about 200px straight and then a quarter circle, drawn with stroke-dashoffset tied to scroll. A 16px phrase sits at each end. Two short phrases a screen at most.",
+    "needs": "Full-bleed macro photographs calm enough to carry small white text",
+    "value": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "id": "aw-stripe-press",
+ "name": "Stripe Press: the shelf is the menu",
+ "url": "https://press.stripe.com",
+ "made_by": "Stripe Press",
+ "kinds": [
+  "shop",
+  "landing",
+  "portfolio"
+ ],
+ "audiences": [
+  "public",
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "structure",
+  "interaction",
+  "imagery",
+  "type"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "One book stands above the others on a bare warm-grey page and its title sits over it in large type. You scroll and the next book rises while its title slides to the middle, so the list and the picture are one control.",
+ "steal": [
+  {
+   "move": "The titles are a sideways reel tied to the objects",
+   "how": "One line of titles at 53.4px in a condensed serif (Cardinal Fruit 500). The chosen one is upright in #191715; its neighbours are the italic at 78% ink and fade to nothing over about 120px at both page edges. A tiny (Hardcover) sits as a superscript at the end of each"
+  },
+  {
+   "move": "The chosen thing stands up from the row",
+   "how": "Spines about 75px wide in a row, spaced about 18px. The chosen one is lifted about 220px above its neighbours, and each step away sits 120 to 135px lower, so the row makes a hill. Every spine throws one soft grey shadow to the lower right on the same ground, #e8e7e0"
+  },
+  {
+   "move": "A quiet frame of labels, all in one mono",
+   "how": "Top: STRIPE PRESS at 18px, a 1px #191715 rule across the full width with 16px side margins, then [ FULL CATALOGUE ] at 11px. Bottom: the item name left, OPEN BOOK [+] and VIEW DETAILS [+] right, 11 to 12px. The frame never moves; only the object and the title change",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "New releases get a place, the rest get a shelf",
+   "how": "The first 4 titles each float at about 40 degrees over a wide 8px-radius landscape picture (1480px wide) tinted lilac and rust; after them the same header relabels itself and the shelf begins",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "Use brands' real packs in place of books: a row of a customer's own products, the chosen one lifted, its name in the reel, its one figure in the bottom bar. Make it plain photographs with transparent grounds and CSS transforms at 400ms so a phone holds 60 frames, and let left and right arrow keys step it.",
+ "avoid": "The page opens on an empty grey screen for several seconds while the 3D loads; show a flat picture of the first object at once. Leave the condensed italic serif with the books: on a finance page it reads editorial.",
+ "basis": "Seen and measured here (type, inks, grounds, radii). Read: a Framer University lesson rebuilds its book interaction and the open project mengto/complete-shelf names it as its influence, so practitioners copy it.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 86,
+  "score_why": "A shelf of real objects that rises to meet you holds up beside the S grade sites and suits a row of packs.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "The hill of spines with one raised makes them browse a catalogue for pleasure, title by title."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "They can see the actual cover, turn to the next and open it without leaving the shelf."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "A founder knows what a shelf is for, and seeing one product lifted with its name above reads as respect for the object."
+   }
+  ],
+  "use_when": "You have 8 to 30 real objects to show and a logo strip or card grid is about to flatten them.",
+  "not_for": "Someone comparing suppliers on price. They would have to step through objects to reach any fact, and nothing here can be scanned side by side.",
+  "recreate": [
+   {
+    "asset": "A pack shelf where the chosen product rises and its neighbours fall away into a hill",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Cut-out packs about 75 to 140px wide, 18px apart. The chosen one lifts 220px, and each step away sits 120 to 135px lower. Shadows to the lower right on one ground, transforms at 400ms, left and right arrow keys",
+    "needs": "Customers' real pack photographs on transparent, with their permission",
+    "value": 5
+   },
+   {
+    "asset": "A title reel locked to the object below it",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "One line at about 53px, the active name in full ink and neighbours at 78%, fading to nothing over 120px at both edges with a mask. Slide by the measured width of each name so it centres as the pack rises. Use your own sans",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A quiet catalogue frame: a rule and labels that never move",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "16px side margins, 1px rule under an 18px name, 12px labels at the foot with the item left and two actions right. Only the object and the title change inside it",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

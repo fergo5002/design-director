@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your paydays</title>
+<style>
+@font-face { font-family: Outfit; src: url(Outfit.woff2) format("woff2"); font-weight: 100 900; }
+:root { --navy: #0d1e35; --blue: #2f4fd6; --gold: #ffb627; --pale: #dce8f6; --good: #0c7a4d; --edge: clamp(20px, 5vw, 80px); --cell: clamp(44px, 6.6vh, 56px); }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; padding: 24px 0; overflow-x: hidden; background: #fff; color: var(--navy); font: 500 18px/1.3 Outfit, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+.ask { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 32px; padding: 0 var(--edge); }
+.amount { font-size: clamp(72px, 9vw, 132px); line-height: 1; font-weight: 700; letter-spacing: .015em; margin-left: -.03em; }
+.do { display: grid; grid-template-columns: 220px 110px; gap: 10px; justify-items: center; }
+.draw, .undo { position: relative; width: 100%; height: 64px; border-radius: 18px; font-size: 21px; font-weight: 600; overflow: hidden; transition: scale .2s, background .15s; }
+.draw { background: var(--gold); } .draw:hover { background: #ffd35c; }
+.draw:active, .undo:active { scale: .97; transition-duration: .08s; }
+.draw[aria-disabled=true] { background: var(--navy); color: #fff; cursor: default; scale: 1; }
+.undo { background: var(--pale); } .undo:disabled { color: #5a6b82; background: #f0f4f9; cursor: default; scale: 1; }
+.undo i { position: absolute; inset: auto 0 0; height: 6px; background: var(--blue); transform-origin: 0 0; scale: 0 1; }
+.reset { grid-column: 1 / -1; justify-self: end; height: 44px; padding: 0 4px; background: none; font-size: 18px; } .reset:hover { color: var(--blue); text-decoration: underline; }
+
+.slide { position: relative; height: 56px; margin: 12px var(--edge) 0; --thumb: 44px; --at: calc(var(--share) * (100% - var(--thumb))); }
+.slide::before { content: ""; position: absolute; inset: 14px 0; border-radius: 14px; background: linear-gradient(90deg, var(--blue) calc(var(--at) + 22px), var(--pale) 0); }
+.slide i { position: absolute; top: 6px; left: var(--at); width: var(--thumb); height: 44px; border-radius: 22px; background: #fff; border: 10px solid var(--navy); pointer-events: none; }
+.slide input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.slide input::-webkit-slider-thumb { width: 44px; height: 56px; }
+.slide input:focus-visible ~ i { outline: 3px solid var(--blue); outline-offset: 2px; }
+.slide input:disabled { cursor: default; }
+
+.tight { min-height: 1.35em; margin: 14px 0 22px; padding: 0 var(--edge); font-size: clamp(20px, 1.9vw, 26px); font-weight: 600; }
+.tight.none { color: var(--good); }
+.tight button { padding: 9px 0; margin: -9px 0; background: none; font-weight: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tight button:hover { color: var(--blue); }
+
+.months { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 5vw, 76px); padding: 0 var(--edge); }
+.month h2 { font-size: 24px; font-weight: 700; margin: 0 0 6px 4px; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+.days > span, .payday { height: var(--cell); display: grid; place-content: center; border-radius: 8px; }
+.days > .letter { height: 28px; font-weight: 600; font-size: 16px; color: var(--blue); }
+.payday { position: relative; padding: 0; background: var(--blue); color: #fff; font-size: 13px; line-height: 1.05; transition: background .25s; }
+.payday b { display: block; font-size: 18px; font-weight: 700; }
+.payday:hover { background: #084a93; }
+.payday:focus-visible { outline-offset: 2px; }
+.drawn .payday { background: var(--navy); }
+/* stripes mean a tight week and nothing else. The figure keeps a plain plate so it can always be read. */
+.payday.low, .drawn .payday.low { padding: 8px 5px; place-content: stretch; color: var(--navy); background: repeating-linear-gradient(45deg, #8a5a00 0 6px, #fdf1d5 6px 12px); }
+.payday.low span { display: grid; place-content: center; background: #fdf1d5; border-radius: 3px; font-size: 12px; }
+.payday.low b { font-size: 16px; }
+.names { display: none; }
+
+.tip { position: absolute; z-index: 2; width: 236px; padding: 14px 16px; border-radius: 14px; background: var(--navy); color: #fff; font-size: 17px; pointer-events: none; opacity: 0; transition: opacity .12s; }
+.tip.on { opacity: 1; }
+.tip strong { font-weight: 700; } .tip p { display: flex; justify-content: space-between; margin-top: 5px; }
+.tip .short { color: var(--gold); }
+.example { padding: 14px var(--edge) 0; }
+
+@media (max-width: 860px) {
+  .ask { grid-template-columns: 1fr; }
+  .amount { font-size: min(19vw, calc((100vw - 40px) / var(--length) / .58)); }
+  .do { grid-template-columns: 2fr 1fr; order: 9; padding: 16px var(--edge) 0; }
+  .slide { margin-top: 6px; }
+  .months { display: flex; gap: 0; padding: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .month { flex: 0 0 100%; padding: 0 20px; scroll-snap-align: center; }
+  .month h2 { display: none; }
+  .names { display: flex; gap: 22px; padding: 0 var(--edge); }
+  .names button { height: 44px; padding: 0; background: none; font-size: 21px; font-weight: 500; }
+  .names button[aria-current=true] { font-weight: 700; color: var(--blue); box-shadow: inset 0 -4px var(--blue); }
+  .tight { min-height: 2.7em; margin: 8px 0 2px; }
+  .payday b, .payday.low b { font-size: 15.5px; }
+  .payday.low, .drawn .payday.low { padding: 8px 0; }
+  .example { order: 10; padding-top: 0; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="ask"><output class="amount" id="amount" for="slider"></output></div>
+<div class="slide" id="slide"><input type="range" id="slider" aria-label="Amount to draw"><i></i></div>
+<p class="tight" id="tight" aria-live="polite"></p>
+<nav class="names" id="names" aria-label="Month"></nav>
+<div class="months" id="months"></div>
+<div class="do" id="do"><button class="draw" id="draw"></button><button class="undo" id="undo" disabled>Undo<i></i></button><button class="reset" id="reset">Reset</button></div>
+<p class="example" id="example"></p>
+
+<script>
+const plan = {
+  amount: 40000, least: 10000, most: 120000, step: 1000,
+  apr: 0.12, payments: 12, everyDays: 7, firstDay: '2026-12-30',
+  months: ['2027-01', '2027-02', '2027-03'],
+  cash: [31, 28, 19, 24, 33, 29, 16, 22, 30, 35, 27, 38].map(k => k * 1000),   // free cash each payday, before the payment
+  tightUnder: 15000, undoFor: 10000,
+};
+
+const $ = id => document.getElementById(id);
+const phone = matchMedia('(max-width: 860px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const dollars = n => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
+const thousands = n => n >= 99950 ? Math.round(n / 1000) + 'k' : (n / 1000).toFixed(1) + 'k';
+const say = (d, options) => d.toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
+const addDays = (d, n) => new Date(+d + n * 864e5);
+const key = d => d.toISOString().slice(0, 10);
+
+const paydays = plan.cash.map((cash, i) => ({ i, cash, date: addDays(new Date(plan.firstDay), i * plan.everyDays) }));
+let amount = plan.amount, drawn = false, undoTimer = 0, open = null;
+
+function build() {
+  const byDay = new Map(paydays.map(p => [key(p.date), p]));
+  $('months').innerHTML = plan.months.map(m => {
+    const first = new Date(m + '-01'), start = addDays(first, -first.getUTCDay());
+    let cells = [...'SMTWTFS'].map(l => `<span class="letter">${l}</span>`).join('');
+    for (let i = 0; i < 42; i++) {
+      const d = addDays(start, i), inMonth = key(d).startsWith(m), p = byDay.get(key(d));
+      if (i > 27 && !inMonth) break;
+      if (p && (inMonth || (m === plan.months[0] && d < first))) cells += `<button class="payday" data-i="${p.i}"><span>${inMonth ? d.getUTCDate() : say(d, { month: 'short', day: 'numeric' })}<b></b></span></button>`;
+      else cells += `<span>${inMonth ? d.getUTCDate() : ''}</span>`;
+    }
+    return `<section class="month"><h2>${say(first, { month: 'long' })}</h2><div class="days">${cells}</div></section>`;
+  }).join('') + '<div class="tip" id="tip"></div>';
+  for (const p of paydays) p.cell = $('months').querySelector(`[data-i="${p.i}"]`);
+}
+
+function work() {
+  const part = amount / plan.payments, week = plan.apr * plan.everyDays / 365;
+  for (const p of paydays) {
+    p.interest = (amount - part * p.i) * week;      // interest on what is still owed that week
+    p.payment = part + p.interest;
+    p.left = p.cash - p.payment;
+    p.low = p.left < plan.tightUnder;
+  }
+}
+function show() {
+  work();
+  $('amount').textContent = dollars(amount); $('amount').style.setProperty('--length', dollars(amount).length);
+  $('slider').value = amount; $('slider').ariaValueText = dollars(amount);
+  $('slide').style.setProperty('--share', (amount - plan.least) / (plan.most - plan.least));
+  for (const p of paydays) {
+    p.cell.querySelector('b').textContent = thousands(p.payment);
+    p.cell.classList.toggle('low', p.low);
+    p.cell.ariaLabel = `${say(p.date, { month: 'long', day: 'numeric' })}: payment ${dollars(p.payment)}, interest ${dollars(p.interest)}, cash left ${dollars(p.left)}${p.low ? ', tight' : ''}`;
+  }
+  const low = paydays.filter(p => p.low);
+  const dates = low.map((p, i) => {
+    const name = i && low[i - 1].date.getUTCMonth() === p.date.getUTCMonth() ? p.date.getUTCDate() : say(p.date, { month: 'long', day: 'numeric' });
+    const same = q => q && q.date.getUTCMonth() === p.date.getUTCMonth(), link = `<button data-go="${p.i}">${name}</button>`;
+    return !i ? link : (same(low[i - 1]) && !same(low[i + 1]) ? ' and ' : ', ') + link;
+  });
+  const line = !low.length ? 'No tight weeks' : low.length > 6 ? `${low.length} tight weeks, starting ${dates[0]}` : `${low.length} tight week${low.length > 1 ? 's' : ''}, ${dates.join('')}`;
+  if ($('tight').dataset.line !== line) { $('tight').innerHTML = line; $('tight').dataset.line = line; }
+  $('tight').classList.toggle('none', !low.length);
+  document.body.classList.toggle('drawn', drawn);
+  $('draw').textContent = drawn ? `Drawn ${dollars(amount)}` : `Draw ${dollars(amount)}`;
+  $('draw').setAttribute('aria-disabled', drawn); $('slider').disabled = drawn;
+  if (open) tip(open);
+}
+
+// ---- the detail beside a payday
+function tip(p) {
+  open = p; const box = $('tip');
+  if (!p) return box.classList.remove('on');
+  box.innerHTML = `<strong>${say(p.date, { weekday: 'long', month: 'long', day: 'numeric' })}</strong><p>Payment <b>${dollars(p.payment)}</b></p><p>Interest in it <b>${dollars(p.interest)}</b></p><p>Cash left <b>${dollars(p.left)}</b></p>${p.low ? `<p class="short">Tight: under ${dollars(plan.tightUnder)}</p>` : ''}`;
+  const outer = $('months').getBoundingClientRect(), c = p.cell.getBoundingClientRect(), slip = $('months').scrollLeft;
+  if (!phone.matches && c.right + 250 < innerWidth) {          // beside the day, so the other paydays stay in sight
+    box.style.left = c.right - outer.left + 10 + 'px'; box.style.top = c.top - outer.top + 'px';
+    return box.classList.add('on');
+  }
+  const x = Math.min(outer.width - 236 - 12, Math.max(12, c.left - outer.left + c.width / 2 - 118));
+  const under = c.bottom - outer.top + 8, above = c.top - outer.top - box.offsetHeight - 8;
+  box.style.left = x + slip + 'px'; box.style.top = (above >= 0 ? above : under) + 'px';
+  box.classList.add('on');
+}
+const at = e => { const c = e.target.closest?.('.payday'); return c ? paydays[c.dataset.i] : null; };
+$('months').addEventListener('pointerover', e => { if (e.pointerType === 'mouse') tip(at(e)); });
+$('months').addEventListener('pointerleave', () => tip(null));
+$('months').addEventListener('focusin', e => tip(at(e)));
+$('months').addEventListener('focusout', () => tip(null));
+$('months').addEventListener('click', e => { const p = at(e); p?.cell.focus(); tip(p); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') tip(null);
+  const p = at(e), to = p && paydays[p.i + ({ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key] || 0)];
+  if (to && to !== p) { e.preventDefault(); to.cell.focus(); }
+});
+$('tight').onclick = e => { const go = e.target.dataset.go; if (go) paydays[go].cell.focus(); };
+
+// ---- one month at a time on a phone
+function nameMonth() {
+  const now = Math.round($('months').scrollLeft / $('months').clientWidth);
+  [...$('names').children].forEach((b, i) => b.setAttribute('aria-current', i === now));
+}
+$('names').onclick = e => { const i = [...$('names').children].indexOf(e.target); if (i >= 0) $('months').scrollTo({ left: i * $('months').clientWidth, behavior: still.matches ? 'auto' : 'smooth' }); };
+$('months').addEventListener('scroll', nameMonth, { passive: true });
+
+// ---- the three buttons
+function setDrawn(on) {
+  drawn = on; clearTimeout(undoTimer); $('undo').disabled = !on;
+  const bar = $('undo').querySelector('i'); bar.getAnimations().forEach(a => a.cancel());
+  if (on) {
+    bar.animate({ scale: ['1 1', '0 1'] }, { duration: plan.undoFor });
+    undoTimer = setTimeout(() => { $('undo').disabled = true; }, plan.undoFor);
+  }
+  show();
+}
+$('draw').onclick = () => { if (!drawn) setDrawn(true); };
+$('undo').onclick = () => { setDrawn(false); $('draw').focus(); };
+$('reset').onclick = () => { amount = plan.amount; setDrawn(false); };
+$('slider').oninput = e => { amount = Number(e.target.value); show(); };
+
+Object.assign($('slider'), { min: plan.least, max: plan.most, step: plan.step });
+$('example').textContent = `Worked example: ${+(plan.apr * 100).toFixed(2)}% APR, ${plan.payments} weekly payments`;
+const place = () => phone.matches ? $('months').after($('do')) : document.querySelector('.ask').append($('do'));   // beside the sum on a desk, under the thumb on a phone
+phone.addEventListener('change', place); place();
+$('names').innerHTML = plan.months.map(m => `<button>${say(new Date(m + '-01'), { month: 'long' })}</button>`).join('');
+build(); show(); nameMonth();
+if (!still.matches) for (const p of paydays) p.cell.animate([{ opacity: 0, scale: .6 }, { opacity: 1, scale: 1 }], { duration: 160, delay: p.i * 26, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
+</script>
+</html>

@@ -1,0 +1,75 @@
+{
+ "id": "pc-base-select",
+ "name": "Base UI select: the list opens around your answer",
+ "url": "https://base-ui.com/react/components/select",
+ "made_by": "Base UI team (from the makers of Radix, Floating UI and Material UI)",
+ "kinds": [
+  "select",
+  "field"
+ ],
+ "audiences": [
+  "developer",
+  "operator"
+ ],
+ "gives": [
+  "interaction",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Open it and the chosen word does not move: the list appears around it, with your current answer sitting exactly where the closed control showed it. The pointer is already on it, so the neighbours are one small move away.",
+ "steal": [
+  {
+   "move": "Line up with the word, not the box",
+   "how": "The popup overlaps the 32px high trigger so the selected row's text lands on the trigger's text, to the pixel. Choose the fourth of 5 and the next opening shows 3 rows above and 1 below. In this mode the transition is none: it is simply there"
+  },
+  {
+   "move": "Room for the tick",
+   "how": "A 16px first column holds the check, 8px gap, then the word; the popup is 28px wider than the trigger so the words still line up once that column is added"
+  },
+  {
+   "move": "It knows when not to",
+   "how": "Opened by touch, or with the trigger within 20px of the screen edge, it falls back to a list below, which scales from .98 and fades over 100ms ease-out from the trigger's side"
+  },
+  {
+   "move": "Rows",
+   "how": "14px on 20px text, 6px above and below, so 32px rows; the row in hand is inverted, ink ground and white text, from mouse and arrow keys alike. List has 4px padding top and bottom"
+  },
+  {
+   "move": "Hold, slide, release",
+   "how": "Opens on press, so 1 gesture (press, drag to the row, let go) picks an answer, as Mac menus do"
+  }
+ ],
+ "better": "Status and owner cells in a team tool: the list opens on the word already in the table cell, so changing a state does not cover the row you were reading. Put the fact that helps the choice at the right of each row in grey ('4 open'). On a phone use the system picker.",
+ "avoid": "The demo's square black border and hard shadow are deliberately unstyled. Over about 12 options, or when people know the name, use a field you type into. With 2 or 3 options show them all as a switch.",
+ "basis": "Seen live in both positions and values read from the demo's own CSS and docs 2026-12-23; hold and release is how Mac pop-up menus work and was not tried here. Open source, MIT licence, 11.7k stars. Second reason: it is how macOS pop-up buttons have always behaved, so Mac users have it in the hand.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 37,
+  "score_why": "Opening the list over the current answer is a fine Mac habit to copy; the picture is a raw black demo box beside code, with nothing for the eye.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "Gets the hard positioning for free, with the fallback at screen edges already handled."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "Changes a row's owner without the list covering the row below."
+   }
+  ],
+  "use_when": "Building a small picker inside a table cell with three to twelve options.",
+  "not_for": "Two or three options, or a founder on a phone: show them all, or use the phone's own picker.",
+  "recreate": [
+   {
+    "asset": "Picker that opens on the current word",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Base UI Select with item alignment on. 32px rows, 14px text, 16px tick column and 8px gap, popup 28px wider than the cell so words line up. Restyle with a 10px radius and soft shadow, no opening animation.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

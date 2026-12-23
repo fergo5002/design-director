@@ -1,0 +1,129 @@
+{
+ "audiences": {
+  "brand-founder": "Runs a small consumer brand and might trust you with money or time. Phone in hand, knows good packaging, allergic to jargon and to tech-bro.",
+  "consumer": "Buys for themselves: a B2C app, a shop, a booking.",
+  "business-buyer": "Chooses software or a service for a company, and has to defend the choice to a boss.",
+  "investor": "Gives it minutes, has seen a thousand, wants the one number and why now.",
+  "partner": "A provider, supplier, lawyer or vendor who needs to check you are serious and find their own part.",
+  "operator": "Works in the tool all day: speed, density, no surprises, nothing to admire twice.",
+  "team": "Colleagues who need the state of a thing and what to do next.",
+  "learner": "Learning, deciding or keeping a record. Wants the picture first and depth one click down.",
+  "developer": "Reads code first, distrusts marketing, copies the snippet.",
+  "public": "Press, candidates, the curious: who are these people.",
+  "player": "Here to feel something. Feedback before information."
+ },
+ "kinds": {
+  "web": {
+   "landing": "the front page or a campaign's first page",
+   "product-page": "one product or feature sold",
+   "pricing": "plans and what they cost",
+   "about": "company, team, careers, manifesto",
+   "launch": "an announcement or an event",
+   "waitlist": "coming soon, one ask",
+   "docs-site": "documentation people search",
+   "article": "long reading, blog, editorial",
+   "shop": "a store, a product detail page, a basket",
+   "portfolio": "a person's or studio's own site"
+  },
+  "app": {
+   "onboarding": "sign-up to first value",
+   "application": "a long or regulated form",
+   "sign-in": "the door, codes and passkeys",
+   "home": "a customer's own dashboard",
+   "money": "balances, payments, drawing, invoices",
+   "settings": "preferences, team, billing",
+   "mobile": "a phone app's screens",
+   "assistant": "chat, voice and AI at work",
+   "consumer-app": "paywalls, habits, delight",
+   "empty-error": "nothing yet, waiting, broken, done"
+  },
+  "ops": {
+   "ops-home": "the state of the business for the people who run it",
+   "table": "the list people live in",
+   "record": "one customer, deal or case, whole",
+   "queue": "review, triage, inbox",
+   "pipeline": "stages and boards",
+   "analytics": "charts people question",
+   "explorer": "graphs, maps, lineage",
+   "command": "search, command menu, keyboard",
+   "timeline": "activity, audit, history",
+   "rules": "configuration, workflows, permissions"
+  },
+  "doc": {
+   "explainer": "teaches how something works",
+   "system-map": "the parts and how they join",
+   "one-pager": "one side, one point",
+   "partner-brief": "written for an outside party",
+   "report": "findings with numbers",
+   "comparison": "which one, and why",
+   "record-doc": "a decision, a log, something kept",
+   "proposal": "asks for a yes",
+   "memo": "an argument in prose",
+   "guide": "how to do it, step by step",
+   "statement": "invoice, statement, contract"
+  },
+  "deck": {
+   "pitch": "raising money",
+   "deck": "any other talk",
+   "demo": "a product shown live"
+  },
+  "brand": {
+   "identity": "the whole system",
+   "logo": "a mark or wordmark",
+   "mascot": "a character",
+   "packaging": "a thing on a shelf",
+   "type": "a face or its specimen"
+  },
+  "part": {
+   "button": "",
+   "field": "",
+   "select": "",
+   "data-table": "",
+   "dialog": "",
+   "toast": "",
+   "tabs": "",
+   "nav": "",
+   "card": "",
+   "stat": "",
+   "chart": "",
+   "date": "",
+   "loading": "",
+   "tooltip": "",
+   "upload": "",
+   "stepper": "",
+   "status": "",
+   "list-row": "",
+   "filter": "",
+   "menu": ""
+  },
+  "motion": {
+   "micro": "a control answering",
+   "transition": "one state to the next",
+   "hero-motion": "the moving first screen",
+   "scroll-story": "told by scrolling"
+  },
+  "game": {
+   "hud": "what you see while playing",
+   "game-menu": "title, pause, settings",
+   "game-onboarding": "teaching by playing",
+   "reward": "loot, levels, shops",
+   "game-feel": "juice, feedback, camera"
+  },
+  "mail": {
+   "email": "transactional or marketing",
+   "social": "cards, ads, share images"
+  }
+ },
+ "gives": [
+  "structure",
+  "type",
+  "colour",
+  "interaction",
+  "imagery",
+  "motion",
+  "copy",
+  "data",
+  "density",
+  "idea"
+ ]
+}

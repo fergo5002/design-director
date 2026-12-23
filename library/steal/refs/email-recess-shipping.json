@@ -1,0 +1,76 @@
+{
+ "id": "email-recess-shipping",
+ "name": "Recess, your order has shipped",
+ "url": "https://reallygoodemails.com/emails/a-recess-shipment-from-order-69550-is-on-the-way",
+ "made_by": "Recess",
+ "kinds": [
+  "email",
+  "status"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "copy",
+  "colour",
+  "idea"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "A shipping notice is the mail people actually open. Recess spends it on one joke, told by the headline, the feathers and the first paragraph together, then gives the address and the card details plainly.",
+ "steal": [
+  {
+   "move": "One joke carried through picture and words, then plain facts",
+   "how": "Headline \"we released the carrier pigeons\", 4 white feathers around the box, first paragraph answers whether a pigeon can carry a parcel. After that the joke stops: shipping address, method, billing address and payment, each a label over its value, all bold at about 18px, 1 blank line between groups"
+  },
+  {
+   "move": "One saturated ground from edge to edge",
+   "how": "Whole mail on peach #fec18e with ink #1f193d for all text. No white card. Only the parcel (pink #dfa3a6 to blue #b9b5cf) and the clouds have other colours"
+  },
+  {
+   "move": "A button with a solid offset block",
+   "how": "About 265 by 75px, 3px ink outline, peach fill, and an ink block set about 16px right and down with no blur"
+  }
+ ],
+ "better": "Routine mails (booking confirmed, payment taken) can have one dry line each in the reader's language, with the figure, date and account directly under it. The joke never touches the figure or a problem.",
+ "avoid": "Never joke on a failed payment, a refusal or anything late. The order lines are missing here; a receipt should show the amount above the fold.",
+ "basis": "1. Seen: headline, art and opening paragraph all tell the same joke, and the five other order mails I compared tell none. 2. Measured: two inks and one ground hold it together. Sizes are read off the 680px-wide archive picture, so treat them as within a few pixels.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 52,
+  "score_why": "A good joke in the headline and the feathers, then the facts. But it takes a full screen to say shipped and never shows a delivery date.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Gets a laugh about pigeons from a mail they were opening anyway."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Shows how much voice a routine notice can carry before the facts."
+   }
+  ],
+  "use_when": "A routine notice is flat and the news in it is good.",
+  "not_for": "A failed debit, a decline or anything late. A pigeon joke above a money problem would lose the customer.",
+  "recreate": [
+   {
+    "asset": "A button with a solid block offset behind it",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "265 by 75px, 3px ink line, fill the same as the page, box-shadow 16px 16px 0 in ink #1f193d. On press move it 8px and halve the shadow in 80ms.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A pastel box with feathers drifting round it",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Blender: cube with a pink #dfa3a6 to blue #b9b5cf gradient, 4 feather cards on curves, soft top light, transparent ground on peach #fec18e. Swap feathers for something from the customer's trade.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

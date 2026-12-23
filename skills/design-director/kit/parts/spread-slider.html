@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brands by monthly sales</title>
+<style>
+  :root { --ink:#0d1e35; --ink-2:#4b5a70; --rule:#e3e8ef; --pale:#f0f4f9; --blue:#2f4fd6; --off:#cfe0f3; --ease:cubic-bezier(.2,.8,.2,1); }
+  * { box-sizing:border-box; margin:0; }
+  body { font:16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; }
+  main { position:relative; max-width:1160px; margin:auto; padding:36px 40px 48px; }
+  button, input { font:inherit; color:inherit; background:none; border:0; }
+  button { cursor:pointer; touch-action:manipulation; }
+  :focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+  .roll { font-variant-numeric:tabular-nums; } .roll span { display:inline-block; }
+
+  .top { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:16px; }
+  .top h2 { font-variant-numeric:normal; font-size:clamp(34px,4vw,52px); line-height:1.1; font-weight:680; letter-spacing:-.035em; white-space:nowrap; }
+  .filter { display:flex; align-items:center; gap:10px; height:44px; padding:0 18px; border-radius:22px; background:var(--pale); font-weight:600; white-space:nowrap; transition:background .14s; }
+  .filter:hover { background:#e1eaf5; } .filter.set { background:var(--blue); color:#fff; }
+  .filter svg { transition:transform .16s var(--ease); } .filter[aria-expanded=true] svg { transform:rotate(180deg); }
+
+  /* a row folds to nothing when its brand falls outside the range */
+  .line { display:grid; grid-template-rows:1fr; transition:grid-template-rows .2s var(--ease), opacity .16s; }
+  .line > div { overflow:hidden; min-height:0; display:grid; grid-template-columns:36px 150px 72px minmax(0,1fr) 170px; gap:16px; align-items:center; border-top:1px solid var(--rule); }
+  .line > div > * { margin-block:14px; }
+  .line.gone { grid-template-rows:0fr; opacity:0; visibility:hidden; transition:grid-template-rows .2s var(--ease), opacity .12s, visibility .2s; }
+  .mark { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:17px; font-weight:700; line-height:1; box-shadow:inset 0 0 0 .5px rgb(13 30 53/.14); }
+  .line b { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .line .sales { height:20px; border-radius:4px; background:var(--blue); min-width:3px; }
+  .line .n { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .line .owed { text-align:right; font-variant-numeric:tabular-nums; transition:opacity .16s; } .sheet .owed { opacity:0; }
+  .rest { border-top:1px solid var(--rule); padding-top:16px; color:var(--blue); font-weight:600; }
+
+  .panel { position:absolute; z-index:2; right:40px; top:104px; width:380px; padding:20px 16px 12px; border-radius:18px; background:#fff; box-shadow:0 0 0 1px rgb(13 30 53/.08), 0 10px 28px rgb(13 30 53/.12), 0 32px 72px rgb(13 30 53/.18); transform-origin:85% 0; transform:scale(.97) translateY(-6px); opacity:0; visibility:hidden; transition:transform .16s var(--ease), opacity .16s, visibility .16s; }
+  .panel.on { transform:none; opacity:1; visibility:visible; transition:transform .16s var(--ease), opacity .12s; }   /* visible at once, or the focus has nowhere to land */
+  .panel h3 { font-size:16px; font-weight:700; }
+
+  .spread { position:relative; margin-top:44px; touch-action:pan-y; cursor:pointer; -webkit-user-select:none; user-select:none; }
+  .spread svg { display:block; width:100%; height:96px; overflow:visible; }
+  .off { fill:var(--off); } .on-bars { fill:var(--blue); } .hot { fill:#0d1e35; opacity:0; } .hot.show { opacity:.16; }
+  .track { position:relative; height:2px; background:var(--off); margin-bottom:22px; } .track i { position:absolute; inset:0 auto 0 0; background:var(--blue); }
+  .knob { position:absolute; top:-21px; width:44px; height:44px; margin-left:-22px; display:grid; place-items:center; cursor:grab; touch-action:none; outline:0; }
+  .knob::before { content:""; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 0 0 1px rgb(13 30 53/.1), 0 2px 8px rgb(13 30 53/.28); transition:transform .14s var(--ease), box-shadow .14s; }
+  .knob:hover::before { transform:scale(1.1); } .knob.held { cursor:grabbing; z-index:1; } .knob.held::before { transform:scale(1.12); box-shadow:0 0 0 1px rgb(13 30 53/.1), 0 5px 16px rgb(13 30 53/.34); }
+  .knob:focus-visible::before { box-shadow:0 0 0 2px #fff, 0 0 0 5px var(--blue); }
+  .tip { position:absolute; bottom:calc(100% + 4px); left:0; padding:5px 10px; border-radius:8px; background:var(--ink); color:#fff; font-size:13px; font-weight:550; white-space:nowrap; pointer-events:none; opacity:0; transition:opacity .1s; } .tip.show { opacity:1; }
+
+  .ends { display:flex; justify-content:space-between; gap:12px; margin-top:32px; }
+  .ends label { font-size:14px; } .ends label:last-child { text-align:right; }
+  .ends input { display:block; width:124px; height:44px; margin-top:6px; border:1px solid #b9c7d8; border-radius:22px; text-align:center; font-weight:600; font-variant-numeric:tabular-nums; transition:border-color .14s; }
+  .ends input:hover { border-color:var(--ink); } .ends input:focus { outline:2px solid var(--ink); outline-offset:-1px; } .ends input[aria-invalid=true] { outline:2px solid #d03b3b; outline-offset:-1px; }
+  .foot { display:flex; align-items:center; gap:8px; margin:20px -16px 0; padding:12px 16px 0; border-top:1px solid var(--rule); }
+  .foot button { height:44px; border-radius:12px; white-space:nowrap; font-weight:600; }
+  .clear { padding:0 12px; margin-left:-12px; } .widen { color:var(--blue); text-decoration:underline; text-underline-offset:3px; margin-left:auto; padding:0 6px; } .widen[hidden] { display:none; }
+  .apply { min-width:156px; padding:0 20px; background:var(--blue); color:#fff; margin-left:auto; transition:background .14s, transform .1s; } .widen:not([hidden]) + .apply { margin-left:0; min-width:0; }
+  .apply:hover { background:#084c96; } .apply:active { transform:scale(.97); } .apply:disabled { background:var(--pale); color:var(--ink-2); cursor:default; transform:none; }
+
+  @media (max-width:1000px) { .line > div { grid-template-columns:36px 130px 72px minmax(0,1fr); } .line .owed { display:none; } }
+  @media (max-width:600px) {
+    main { padding:18px 20px 28px; } .top { margin-bottom:10px; }
+    .line > div { grid-template-columns:36px minmax(0,1fr) auto; } .line .sales { display:none; } .line > div > * { margin-block:9px; }
+    main.sheet { padding-bottom:370px; }
+    .panel { position:fixed; inset:auto 0 0; width:auto; padding:18px 21px max(14px, env(safe-area-inset-bottom)); border-radius:22px 22px 0 0; transform:translateY(100%); opacity:1; box-shadow:0 -8px 40px rgb(13 30 53/.22); }
+    .foot { margin-inline:-21px; padding-inline:21px; } .ends input { font-size:16px; }
+  }
+  @media (prefers-reduced-motion:reduce) { *, *::before { transition:none !important; } }
+</style>
+
+<main id="page">
+  <div class="top"><h2 class="roll" id="total"></h2><button class="filter" id="filter" aria-expanded="false" aria-controls="panel"><span id="chip"></span><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button></div>
+  <div id="list"></div>
+  <div class="rest" id="rest"></div>
+
+  <section class="panel" id="panel" role="dialog" aria-labelledby="name">
+    <h3 id="name"></h3>
+    <div class="spread" id="spread">
+      <div class="tip" id="tip"></div>
+      <svg id="bars" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="inside"><rect id="cut" y="0" height="200"/></clipPath></defs><g class="off"></g><g class="on-bars" clip-path="url(#inside)"></g><rect class="hot" id="hot" rx="2"/></svg>
+      <div class="track"><i id="span"></i><button class="knob" id="lo" role="slider" aria-label="Minimum"></button><button class="knob" id="hi" role="slider" aria-label="Maximum"></button></div>
+    </div>
+    <div class="ends"><label>Minimum<input id="loText" inputmode="text" autocomplete="off" enterkeyhint="done"></label><label>Maximum<input id="hiText" inputmode="text" autocomplete="off" enterkeyhint="done"></label></div>
+    <div class="foot"><button class="clear" id="clear">Clear</button><button class="widen" id="widen" hidden></button><button class="apply roll" id="show"></button></div>
+  </section>
+</main>
+
+<script>
+const RANGE = {
+  name: 'Monthly sales', one: 'brand', many: 'brands',
+  from: 20000, to: 2000000, bins: 50,                      // log scale. The two ends are open: $2m means $2m and over
+  start: [84000, 900000],
+  rows: [
+    { name: 'Quillfin', value: 1240000, owed: 402750, colour: '#c2540a' },
+    { name: 'Hobbenly', value: 812000, owed: 275000, colour: '#2b43d6' },
+    { name: 'Pocket Dovra', value: 634000, owed: 212000, colour: '#8f5a2a' },
+    { name: 'Wimbrey', value: 486000, owed: 190400, colour: '#9a6200' },
+    { name: 'Brinmoor', value: 352000, owed: 88500, colour: '#c43c74' },
+    { name: 'Sunday Skarrow', value: 268000, owed: 40000, colour: '#7a1f1f' },
+    { name: 'Ona Velt', value: 214000, owed: 0, colour: '#c92a2a' },
+    { name: 'Loopwick', value: 156000, owed: 64000, colour: '#14532d' },
+    { name: 'Little Marrok', value: 91000, owed: 41200, colour: '#23803a' },
+    { name: 'Pellock', value: 43000, owed: 12000, colour: '#a2546a' },
+  ],
+  others: [...makeOthers(109), 4800000],                                 // sales of the brands not listed by name; put your own numbers here
+};
+function makeOthers(n) {                                   // a lopsided hump with a long tail, the same every time
+  let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  return Array.from({ length: n }, (_, i) => { const u = (i + r()) / n, z = Math.log(u / (1 - u)) / 3.4; return Math.max(21000, Math.round(10 ** (5.16 + z * (z > 0 ? .66 : .4)) / 1000) * 1000); });
+}
+
+const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const still = matchMedia('(prefers-reduced-motion: reduce)'), W = RANGE.bins * 7 - 2, H = 96;
+const all = [...RANGE.rows.map((r) => r.value), ...RANGE.others].sort((a, b) => a - b);
+
+// ---- dollars to a place on the track (0 to 1) and back
+const place = (v) => Math.log(clamp(v, RANGE.from, RANGE.to) / RANGE.from) / Math.log(RANGE.to / RANGE.from);
+const value = (p) => RANGE.from * (RANGE.to / RANGE.from) ** p;
+const tidy = (v, way = 'round') => { const step = v < 1e5 ? 1e3 : v < 1e6 ? 1e4 : 5e4; return clamp(Math[way](v / step) * step, RANGE.from, RANGE.to); };
+const short = (v) => v >= 999500 ? '$' + +(v / 1e6).toFixed(2) + 'm' : '$' + Math.round(v / 1000) + 'k';
+function read(text) {                                      // 250k, 1.2m, $250,000 and 1.2 million all work
+  const m = text.toLowerCase().replace(/[$,\s+]/g, '').match(/^(\d*\.?\d+)(k|thousand|m|mn|million)?$/);
+  return m ? +m[1] * (!m[2] ? 1 : m[2][0] === 'm' ? 1e6 : 1e3) : null;
+}
+
+// lo and hi are what you see; at is where each handle sits, which moves smoothly between tidy amounts
+const state = { lo: RANGE.start[0], hi: RANGE.start[1], at: { lo: place(RANGE.start[0]), hi: place(RANGE.start[1]) }, applied: [RANGE.from, RANGE.to], open: false };
+const inside = (v, lo = state.lo, hi = state.hi) => (lo <= RANGE.from || v >= lo) && (hi >= RANGE.to || v <= hi);
+const words = (lo, hi) => lo <= RANGE.from && hi >= RANGE.to ? RANGE.name : lo <= RANGE.from ? `Up to ${short(hi)}` : hi >= RANGE.to ? `${short(lo)} and over` : `${short(lo)} to ${short(hi)}`;
+const counted = (n) => `${n.toLocaleString('en-US')} ${n === 1 ? RANGE.one : RANGE.many}`;
+
+// only the digits that change move
+function roll(el, text) {
+  const was = el.dataset.now || ''; if (was === text) return;
+  el.dataset.now = text; el.setAttribute('aria-label', text);
+  const size = (t) => +t.replace(/\D/g, ''), a = size(was), b = size(text), up = !(a > b);
+  el.innerHTML = [...text].map((c) => /\d/.test(c) ? `<span>${c}</span>` : c).join('');
+  if (!was || still.matches) return;
+  const before = (was.match(/\d/g) || []).reverse();
+  [...el.querySelectorAll('span')].reverse().forEach((s, i) => { if (s.textContent !== before[i]) s.animate({ transform: [`translateY(${up ? '' : '-'}.4em)`, 'none'], opacity: [.2, 1] }, { duration: 160, easing: 'ease-out' }); });
+}
+
+// ---- the bars, counted from the brands themselves
+const bins = Array.from({ length: RANGE.bins }, (_, i) => ({ lo: value(i / RANGE.bins), hi: value((i + 1) / RANGE.bins), n: 0 }));
+for (const v of all) bins[Math.min(RANGE.bins - 1, Math.floor(place(v) * RANGE.bins + 1e-9))].n++;
+const tallest = Math.max(...bins.map((b) => b.n));
+$('bars').setAttribute('viewBox', `0 0 ${W} ${H}`);
+for (const g of document.querySelectorAll('.off, .on-bars')) g.innerHTML = bins.map((b, i) => { const h = b.n / tallest * H; return b.n ? `<path d="M${i * 7} ${H}v${-h + 2}q0 -2 2 -2h1q2 0 2 2v${h - 2}z"/>` : ''; }).join('');
+$('name').textContent = RANGE.name;
+
+const top1 = Math.max(...RANGE.rows.map((r) => r.value), 1);
+$('list').innerHTML = RANGE.rows.map((r) => {
+  return `<div class="line"><div><span class="mark" style="background:${r.colour}" aria-hidden="true">${r.name[0]}</span><b>${r.name}</b><span class="n">${short(r.value)}</span><span class="sales" style="width:${r.value / top1 * 100}%"></span><span class="owed">$${r.owed.toLocaleString('en-US')} drawn</span></div></div>`;
+}).join('');
+
+function render() {
+  const { lo, hi, at } = state, n = all.filter((v) => inside(v)).length, named = RANGE.rows.filter((r) => inside(r.value)).length;
+  $('cut').setAttribute('x', at.lo * W); $('cut').setAttribute('width', Math.max(0, (at.hi - at.lo) * W));
+  $('span').style.left = at.lo * 100 + '%'; $('span').style.width = (at.hi - at.lo) * 100 + '%';
+  for (const end of ['lo', 'hi']) {
+    const k = $(end), v = state[end]; k.style.left = at[end] * 100 + '%';
+    for (const [a, b] of [['min', RANGE.from], ['max', RANGE.to], ['now', v]]) k.setAttribute('aria-value' + a, b);
+    k.setAttribute('aria-valuetext', short(v)); if (document.activeElement !== $(end + 'Text')) { $(end + 'Text').value = short(v) + (end === 'hi' && v >= RANGE.to ? '+' : ''); $(end + 'Text').removeAttribute('aria-invalid'); }
+  }
+  roll($('total'), counted(n));
+  $('show').disabled = !n; roll($('show'), n ? `Show ${counted(n)}` : `No ${RANGE.many}`);
+  const near = n ? null : nearest(); $('widen').hidden = !near; if (near) $('widen').textContent = `Widen to ${short(near.to)}`;
+  document.querySelectorAll('.line').forEach((el, i) => el.classList.toggle('gone', !inside(RANGE.rows[i].value)));
+  $('rest').textContent = n > named ? (named ? `and ${n - named} more` : `${n} not listed by name`) : ''; $('rest').style.display = n > named ? '' : 'none';
+  $('chip').textContent = state.open ? words(...state.applied) : words(lo, hi); $('filter').classList.toggle('set', $('chip').textContent !== RANGE.name);
+}
+// the closest brand outside the range, and the tidy amount that takes it in
+function nearest() {
+  const below = all.filter((v) => v < state.lo).pop(), above = all.find((v) => v > state.hi);
+  const down = below === undefined ? 9 : place(state.lo) - place(below), up = above === undefined ? 9 : place(above) - place(state.hi);
+  return down <= up ? { end: 'lo', to: tidy(below, 'floor') } : { end: 'hi', to: tidy(above, 'ceil') };
+}
+
+// ---- moving an end. Dragged handles touch like beads and push each other; a typed amount can be as close as you like
+let queued = 0;
+const later = () => { queued ||= requestAnimationFrame(() => { queued = 0; render(); }); };
+function move(end, p, gap = 24 / $('spread').clientWidth) {
+  const low = end === 'lo'; p = clamp(p, low ? 0 : gap, low ? 1 - gap : 1);
+  state.at[end] = p; if (low) state.at.hi = Math.max(state.at.hi, p + gap); else state.at.lo = Math.min(state.at.lo, p - gap);
+  state.lo = tidy(value(state.at.lo)); state.hi = tidy(value(state.at.hi)); later();
+}
+function set(end, v) {
+  v = clamp(v, RANGE.from, RANGE.to); state[end] = v;
+  if (end === 'lo') state.hi = Math.max(state.hi, v); else state.lo = Math.min(state.lo, v);
+  state.at = { lo: place(state.lo), hi: place(state.hi) }; later();
+}
+const under = (e) => { const r = $('spread').getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
+
+let held = null;                                           // which end, and how far off its centre it was picked up
+$('spread').onpointerdown = (e) => {
+  if (e.button) return;
+  const knob = e.target.closest('.knob'), p = under(e);
+  if (!knob && e.pointerType === 'touch' && e.target.closest('.tip')) return;
+  const end = knob ? knob.id : Math.abs(p - state.at.lo) <= Math.abs(p - state.at.hi) ? 'lo' : 'hi';
+  held = { end, off: knob ? p - state.at[end] : 0 }; if (!knob) move(end, p);
+  $(end).focus({ preventScroll: true }); $(end).classList.add('held'); $('spread').setPointerCapture(e.pointerId); tip(null); e.preventDefault();
+};
+$('spread').onpointermove = (e) => { if (held) move(held.end, under(e) - held.off); else if (e.pointerType === 'mouse') tip(e.target.closest('.knob') ? null : Math.floor(under(e) * RANGE.bins)); };
+$('spread').onpointerup = $('spread').onpointercancel = () => { if (held) $(held.end).classList.remove('held'); held = null; };
+$('spread').onpointerleave = () => tip(null);
+function tip(i) {
+  const b = bins[i], t = $('tip'), hot = $('hot'); t.classList.toggle('show', !!b?.n); hot.classList.toggle('show', !!b?.n); if (!b?.n) return;
+  t.textContent = `${short(b.lo)} to ${short(b.hi)}, ${counted(b.n)}`;
+  const w = $('spread').clientWidth, h = b.n / tallest * H; t.style.left = clamp((i + .5) / RANGE.bins * w - t.offsetWidth / 2, 0, w - t.offsetWidth) + 'px';
+  for (const [k, v] of Object.entries({ x: i * 7 - 1, y: H - h - 1, width: 7, height: h + 1 })) hot.setAttribute(k, v);
+}
+
+for (const end of ['lo', 'hi']) {
+  $(end).onkeydown = (e) => {
+    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
+    if (step) { e.preventDefault(); move(end, state.at[end] + step / RANGE.bins); }
+    if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); move(end, e.key === 'Home' ? 0 : 1); }
+  };
+  const field = $(end + 'Text');
+  field.onfocus = () => field.select();
+  field.oninput = () => { const v = read(field.value); field.setAttribute('aria-invalid', v === null && field.value.trim() !== ''); };
+  field.onchange = () => { const v = read(field.value); if (v !== null) set(end, v); };       // on leaving or Enter, so $2 on the way to $250k moves nothing
+  field.onblur = later;
+  field.onkeydown = (e) => { if (e.key === 'Enter') field.blur(); };
+}
+
+// ---- opening, applying, giving up
+function open() { state.open = true; $('panel').classList.add('on'); $('page').classList.add('sheet'); $('filter').setAttribute('aria-expanded', true); render(); }
+function shut(keep, focus = true) {
+  if (!keep || !all.some((v) => inside(v))) { [state.lo, state.hi] = state.applied; state.at = { lo: place(state.lo), hi: place(state.hi) }; }
+  state.applied = [state.lo, state.hi]; state.open = false;
+  $('panel').classList.remove('on'); $('page').classList.remove('sheet'); $('filter').setAttribute('aria-expanded', false); render(); if (focus) $('filter').focus();
+}
+$('filter').onclick = () => { if (state.open) return shut(true); open(); $('lo').focus({ preventScroll: true }); };
+$('show').onclick = () => shut(true);
+$('clear').onclick = () => { state.lo = RANGE.from; state.hi = RANGE.to; state.at = { lo: 0, hi: 1 }; render(); };
+$('widen').onclick = () => { const n = nearest(); set(n.end, n.to); $('show').focus(); };
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.open) shut(false); });
+addEventListener('pointerdown', (e) => { if (state.open && !e.target.closest('.panel, .filter')) shut(true, false); });
+open();
+</script>
+</html>

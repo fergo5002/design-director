@@ -1,0 +1,106 @@
+{
+ "id": "aw-teenage-advent",
+ "name": "Teenage Engineering: the home page as a wall of white reliefs",
+ "url": "https://teenage.engineering",
+ "made_by": "Teenage Engineering",
+ "kinds": [
+  "landing",
+  "launch",
+  "shop"
+ ],
+ "audiences": [
+  "consumer",
+  "player",
+  "brand-founder"
+ ],
+ "gives": [
+  "imagery",
+  "structure",
+  "idea"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "For December the whole home page is 25 square doors cast in the same pale plastic: a hand, a screw, piano keys, an umbrella. Nothing is coloured or labelled but the day, and you want to press every one.",
+ "steal": [
+  {
+   "move": "One material for every picture",
+   "how": "Each object is a raised relief in the same matt light grey as its tile (#d3d4d7 to #dbdbdd), lit from the upper left with one soft shadow to the lower right. Shape alone tells them apart. About 10 motifs cover 24 doors, repeated in a broken order",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Tiles that nearly touch, on black",
+   "how": "4 columns at 1512px, each tile 375px square with a 9.1px radius and a 1px gap on pure black, so the black shows as a hairline and as a small diamond where 4 corners meet. The page has no other lines or boxes",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "The number is the only word",
+   "how": "Day number at 27.8px, weight 300, #272727, set 24px in from the top right corner of its tile. No title, no caption, no button",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "The last one is four times the size",
+   "how": "Doors 1 to 24 are single squares; 25 takes 2 by 2 and holds the company's own logo shapes (nut and hammer) in the same relief, so the end of the grid is the goal"
+  }
+ ],
+ "better": "Use it for a set of things a founder unlocks or a year in review: 12 months as 12 reliefs of what the brand sells (jar, bag, can, pallet), rendered in one Blender scene with one light so they match. Give each tile a real press: sink 2px and shorten the shadow over 120ms, then the door opens on that month's figure.",
+ "avoid": "The motifs say nothing about what is behind them, which suits a surprise and nothing else. On a page people work in, the tile must say what it opens.",
+ "basis": "Seen live on 23 December 2026 and measured from the page (tile, radius, gap, type, ground). The maker is among the most copied product design houses; this page is seasonal, so the pictures here are the record.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 80,
+  "score_why": "Lovely objects, but the whole sheet is pale grey, which tires the eye quickly.",
+  "use_when": "There is a set of twelve to thirty things to reveal over time and a list of cards would be dull.",
+  "not_for": "A shopper or desk worker looking for one item: every tile is the same pale grey, so finding anything means reading numbers.",
+  "recreate": [
+   {
+    "asset": "A set of objects cast as white reliefs under one light",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "One Blender scene: 10cm tile with a 2.4mm bevel, the object half sunk and joined by a small remesh fillet, one matt material around #dbdbdd at roughness .6, large area light upper left, weak fill. Orthographic camera from above. Swap the object, keep the light, render at 1000px. Icons for explainers can come from the same scene.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Tiles that almost touch, with black diamonds at the corners",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "4 columns, 1px gap on #000, 9px radius so the black shows as a small diamond where four corners meet. Number 27.8px weight 300, 24px in from the top right.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A door that presses in and swings open",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "On press scale .985 and swap to a second render with a shorter shadow over 120ms, then rotateY to 100 degrees on the left edge over 500ms to show the figure behind. Closed days give a 2px shake.",
+    "needs": "A soft plastic click would help and has to be recorded or licensed.",
+    "value": 3
+   },
+   {
+    "asset": "Last tile four times the size with your own mark in it",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "grid-column and grid-row span 2 on the final item, holding the brand's own mark in the same relief, so the eye runs to the end of the grid.",
+    "needs": null,
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Gets a present to open each day, and the texture alone makes the hand reach for it."
+   },
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Knows the rule at a glance: closed doors, a day on each, a big one at the end."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Would enjoy their own year cast this way, a relief of their jar or can for each month, more than another report."
+   }
+  ]
+ }
+}

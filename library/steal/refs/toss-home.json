@@ -1,0 +1,80 @@
+{
+ "id": "toss-home",
+ "name": "Toss, home where every line has its own next step",
+ "url": "https://toss.im",
+ "made_by": "Toss (Viva Republica), Korea",
+ "kinds": [
+  "home",
+  "money",
+  "mobile",
+  "status",
+  "list-row"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "structure",
+  "copy",
+  "interaction",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Each account shows the amount first and a Send button on the same line. When the card bill is 3 days away and the account is short, the warning appears inside that bill's own card with a Top up button. You never go looking for what to do.",
+ "steal": [
+  {
+   "move": "Amount first, name second, action on the row",
+   "how": "row: round 1-colour logo, amount in bold near-black, account name below in grey at about 80% of the size, and a small grey pill (Send) at the right, repeated on all 5 rows. No total and no headings; the logo and the number are enough"
+  },
+  {
+   "move": "A problem is attached to the thing it is about",
+   "how": "inside the October bill card, a second row on a very pale red wash, joined to the bill above by a thin dotted line: small line \"3 days until payment\", bold red \"Low account balance\", and a pill \"Top up\" in the same pale red. 1 cause, 1 deadline, 1 button"
+  },
+  {
+   "move": "Good news uses the same shape",
+   "how": "same row in pale blue: \"₩2,400\" and a pill \"Get interest now\". Only 2 tints exist, red for do this and blue for take this; every card is white, radius about 16pt, on a cool pale grey, about 8pt apart"
+  }
+ ],
+ "better": "For any bill or booking: the card carries 'Due Friday, your pay lands Thursday' in a calm tint, and only turns to a warning when the money will not cover it, with 'Move the date' as the button. Do the check before the user does.",
+ "avoid": "The glowing dots beside the notices: pulsing dots are a tired device, so use the bank or channel logo there. Their site's smiling commuter with a phone is also the picture not to make.",
+ "basis": "Seen in the product shown on Toss's own site. Read: Toss's published product principles ('Clear Action': without reading a word, users should know what to do next; 'One Thing'). Colours and sizes are judged from an angled picture, so treat them as close, not exact.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 57,
+  "score_why": "Fixing the problem on the bill that has it is the right idea for payments; the only evidence is a small tilted phone, and the site opens on a stock-style smiling commuter.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Finds 'Low account balance' and Top up on the card bill itself, three days early."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Would learn that Friday's payment is short while there's still time to move money."
+   }
+  ],
+  "use_when": "An alert is about to go in a banner or a bell when it belongs to one payment.",
+  "not_for": "A first website visit: five balances and won amounts at an angle explain nothing about the company.",
+  "recreate": [
+   {
+    "asset": "Warning joined to its own bill",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Second row inside the bill's card on a very pale red wash, a thin dotted line down from the bill's icon, small deadline over a bold cause, one pill in the same tint. Pale blue twin for good news. No glowing dot.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Balance rows with the action on the line",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "One-colour round logo, bold amount, account name beneath at 80% of the size in grey, small grey pill at the right, five rows and no headings.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "id": "cursor-agent-steps",
+ "name": "Cursor, the agent panel (live replicas on the product page)",
+ "url": "https://cursor.com/product",
+ "made_by": "Cursor (Anysphere)",
+ "kinds": [
+  "assistant",
+  "status",
+  "queue"
+ ],
+ "audiences": [
+  "operator",
+  "developer"
+ ],
+ "gives": [
+  "structure",
+  "density",
+  "interaction",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The agent's work reads as short past-tense lines, darker verb and paler object, with no boxes or icons. Only the thing you might open (a changed file) or must answer (a question) gets a card, so the eye lands there first.",
+ "steal": [
+  {
+   "move": "Work as two-tone lines, not cards",
+   "how": "each step is one 12 to 13px line on a 24px pitch: verb in rgba(38,37,30,.6), object in about .4 of the same ink, no icon, no border. 'Thought 4s', 'Read AppManager.tsx', 'Searched expose patterns'. While it runs the verb is present tense (Reading), then it settles to past (Read)"
+  },
+  {
+   "move": "Only an outcome earns a box",
+   "how": "the file it changed sits in a card with an 8px radius, a 1px ring at 10% ink and a lighter fill (#f7f7f4 on #f2f1ed), name in full ink and +68 in green #1f8a65. Three lines of process, then 1 box"
+  },
+  {
+   "move": "The agent asks with numbered choices, above the composer",
+   "how": "a 314px card docked straight above the input: 'Questions' label with < > to page through, the question in 13px medium, 3 options on a 28px pitch each with a 17px outlined number you can press, Skip as plain text and Continue as a small filled amber button (about #ba8636, 64 by 20px). The chosen number fills with the same amber"
+  },
+  {
+   "move": "Long work sorted by whether it needs you",
+   "how": "a 220px rail with 2 groups and counts, IN PROGRESS 1 and READY FOR REVIEW 4. Each row is 2 lines: title and age (now, 10m, 30m), then what it is doing or what changed (+20 -3). Spinner for running, ringed tick for ready"
+  },
+  {
+   "move": "Parallel workers as one collapsible line",
+   "how": "'Started 4 subagents' with a chevron, then 48px rows 10px apart: a 14px spinner, title, and a second line of current action and model. One not started yet drops to about 40% opacity"
+  }
+ ],
+ "better": "A back-office tool: 'Read 14 months of orders', 'Matched 212 payments', 'Checked supplier records', then one card, the report or figure that came out, with its amount. Group the rail as Needs you, Working, Done, and put Needs you first (Cursor puts In progress first). For customers drop the process lines to one.",
+ "avoid": "Do not copy the marketing page's oil-painting grounds or the code vocabulary. 11 to 13px grey text at 40% ink is too faint for anything the reader must act on; keep that for process only.",
+ "basis": "seen: the running replicas on cursor.com/product and cursor.com, 2026-12-23; the page now announces the product as Grok Build. measured: inks, grounds and radii from the page, pitches from the 1x capture. The signed-in app was not opened. Second reason: assistant-ui's independent set reaches the same verb-and-target pattern for its tool timeline.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 54,
+  "score_why": "Process in pale lines and a box only for the result is a good order of importance; the text is small, grey and in code words.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Sees which jobs are ready for review and what each one changed."
+   },
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "Follows what the agent read and searched, then opens the one file it wrote."
+   }
+  ],
+  "use_when": "An agent does many steps and only one result needs a person's eyes.",
+  "not_for": "Non-technical customers: file names, subagents and model labels would tell them the tool is for engineers.",
+  "recreate": [
+   {
+    "asset": "Two-tone step lines with one boxed result",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "13px lines on a 24px pitch, verb at 60% ink and object at 45%, present tense until done; the output gets an 8px-radius card with a 1px ring and its change in green.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Numbered question docked above the input",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "314px card, question in 13px medium, options on a 28px pitch with 17px outlined numbers that answer to the 1, 2, 3 keys, Skip as text and Continue filled.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Run list grouped by who must act",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "220px rail, small headings with counts, two lines a row: title and age, then the current act or the change. Put the group that needs a person first.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

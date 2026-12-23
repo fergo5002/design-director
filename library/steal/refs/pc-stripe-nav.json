@@ -1,0 +1,86 @@
+{
+ "id": "pc-stripe-nav",
+ "name": "Stripe: the header itself opens",
+ "url": "https://stripe.com",
+ "made_by": "Stripe",
+ "kinds": [
+  "nav",
+  "menu",
+  "button"
+ ],
+ "audiences": [
+  "business-buyer",
+  "public"
+ ],
+ "gives": [
+  "structure",
+  "interaction",
+  "density",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Press Products and no box drops down. The header becomes the top of one white sheet the width of the page column, with everything Stripe sells on it, and the page behind goes out of focus. It feels like opening a drawer in the desk, not like a pop-up.",
+ "steal": [
+  {
+   "move": "Header and menu are one surface",
+   "how": "Bar 64px high on a sheet about 1262px wide, 6px radius, a 1px #e5edf5 rule where the bar ends, shadow 0 16px 32px rgba(50,50,93,.12). The page behind is blurred and whitened. Logo, tabs and both buttons stay exactly where they were"
+  },
+  {
+   "move": "Only the open tab stays dark",
+   "how": "Open tab #061b31 with its chevron turned up; the other 4 drop to a mid blue-grey, so the bar tells you where you are with no underline or pill"
+  },
+  {
+   "move": "Two lines per product",
+   "how": "Name 14px in #533afd, under it 2 to 4 plain words in #50617a ('Online payments', 'Recurring revenue'), 54px from one to the next, 4 columns with a ruled heading each. About 30 links scan quickly because the second line is what it does, not a slogan"
+  },
+  {
+   "move": "The sheet is as tall as it needs",
+   "how": "Products is about 797px high, Developers about 380px with 3 ruled columns and no second lines. Same frame, same top edge, different depth"
+  },
+  {
+   "move": "Arrow grows its tail",
+   "how": "On the solid button hover turns the small chevron into a full arrow and the fill goes #533afd to #4032c8 in .24s; focus is a 3px ring in rgba(84,82,251,.75) that sits flush. Buttons 40px high, 4px radius, 14px, padding 11.5px above and 12.5px below to centre the letters by eye"
+  }
+ ],
+ "better": "A small site with 4 things to say and not 30 can let the same sheet carry pictures: each entry a real product on a shelf with one plain line, and the right column a live figure or the next step. Build it on Base UI's navigation menu (MIT): position and size move over .35s cubic-bezier(.22,1,.36,1), content fades in half that and slides 50% from the side you came from.",
+ "avoid": "Stripe's purple and the ribbon. A mega menu for five pages is showing off. The blur is costly on a weak laptop: a 60% white wash does nearly the same.",
+ "basis": "Seen with two menus open and buttons measured live 2026-12-23; sheet sizes read off the picture; the opening motion was not watched. Read: Base UI's demo CSS for the build. Second reason: Radix and Base UI both ship a component that moves one panel between tabs, the pattern Stripe's nav is known for.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 54,
+  "score_why": "The header opening into one sheet is beautifully handled, and the second line says what each product does; it carries thirty links, far more than a small site has.",
+  "for": [
+   {
+    "who": "business-buyer",
+    "fit": 5,
+    "because": "Finds Billing by reading 'Recurring revenue' under it, not by knowing Stripe's names."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "The width of the sheet tells a newcomer how much the company does."
+   }
+  ],
+  "use_when": "A site has fifteen or more real destinations and visitors do not know your product names.",
+  "not_for": "A visitor on a small site: a big menu over four pages is showing off and slows them down.",
+  "recreate": [
+   {
+    "asset": "Header that opens into one sheet",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "64px bar on a 1262px sheet, 6px radius, 1px rule under the bar, shadow 0 16px 32px at 12%. Page behind gets a 60% white wash. Height and content slide between tabs over 350ms cubic-bezier(.22,1,.36,1). Other tabs go to mid grey.",
+    "needs": null,
+    "value": 2
+   },
+   {
+    "asset": "Name with a plain second line",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "14px name in the accent and two to four plain words in grey under it, 54px pitch. Say what it does, never a slogan.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

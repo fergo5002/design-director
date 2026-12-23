@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money in, money out</title>
+<style>
+  @font-face { font-family: Outfit; src: url(Outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { --ink: #0d1e35; --ink-2: #4b5a70; --lend: #2f4fd6; --lend-pale: #cfe2fa; --in: #1baf7a; --in-pale: #e3f4ec; --in-text: #0c7a4d; --short: #b8291f; --short-pale: #fbdcd8; --line: #e6ecf4; --out: cubic-bezier(.2, .8, .2, 1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 500 17px/1.3 Outfit, system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  main { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 26px; height: 100dvh; min-height: 600px; max-width: 1760px; margin: auto; padding: 32px 56px 34px; }
+
+  #chart { position: relative; min-width: 0; padding-right: 60px; } #roll { position: relative; height: 100%; border-radius: 10px; } #roll:focus-visible, input:focus-visible { outline: 3px solid var(--lend); outline-offset: 4px; }
+  svg { display: block; overflow: visible; } text { fill: var(--ink-2); font-size: 16px; }
+  .grid { stroke: var(--line); } .in { stroke: var(--in); } .out { stroke: var(--ink); } .drawn { stroke: var(--lend); } .repay { stroke: var(--ink); stroke-dasharray: 2 7; }
+  .in, .out, .drawn, .repay { fill: none; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; } .in.under { stroke-width: 2; }
+  .name { font-size: 19px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; } .name.i { fill: var(--in-text); } .name.o { fill: var(--ink); }
+  .leader { stroke: var(--short); stroke-width: 1.5; } #scale { position: absolute; top: 0; right: 0; width: 52px; } #scale text { text-anchor: end; }
+  #verdict { position: absolute; left: 0; top: 0; text-align: center; white-space: nowrap; pointer-events: none; color: var(--short); font-size: 20px; font-weight: 500; line-height: 1.2; } #verdict b { display: block; font-size: clamp(25px, 2.7vw, 44px); font-weight: 650; letter-spacing: -.025em; line-height: 1.08; } #verdict.covered { color: var(--lend); } #verdict.fine { color: var(--in-text); }
+  #week { position: absolute; top: 0; left: 0; width: 176px; padding: 12px 16px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #0d1e3514, 0 10px 30px #0d1e3524; pointer-events: none; opacity: 0; transition: opacity .12s; } #week.on { opacity: 1; }
+  #week b { display: block; font-weight: 650; margin-bottom: 4px; } #week p { display: flex; justify-content: space-between; margin: 0; font-size: 16px; line-height: 1.5; } .marker { stroke: var(--ink); stroke-width: 1.5; }
+
+  #draw { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px clamp(28px, 3.4vw, 60px); }
+  #draw label { font-size: 20px; font-weight: 550; } #amount { display: block; min-width: 4.3em; color: var(--lend); font-size: clamp(44px, 4vw, 64px); font-weight: 650; letter-spacing: -.025em; line-height: 1; }
+  #cost { margin: 0; min-width: 324px; font-size: 18px; line-height: 1.45; } #cost b { font-weight: 650; }
+  #slide { position: relative; } input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 56px; margin: 0; background: none; border-radius: 28px; cursor: grab; touch-action: pan-y; } input:active { cursor: grabbing; }
+  input::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--lend) var(--at), #dfe9f6 var(--at)); } input::-moz-range-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--lend) var(--at), #dfe9f6 var(--at)); }
+  input::-webkit-slider-thumb { -webkit-appearance: none; width: 46px; height: 46px; margin-top: -16px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--lend) 0 6px, #fff 6.8px); box-shadow: 0 0 0 1px #0d1e351f, 0 5px 16px #0d1e3538; transition: transform .24s var(--out); } input:hover::-webkit-slider-thumb { transform: scale(1.06); } input:active::-webkit-slider-thumb { transform: scale(.94); transition-duration: .08s; }
+  input::-moz-range-thumb { width: 46px; height: 46px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--lend) 0 6px, #fff 6.8px); box-shadow: 0 0 0 1px #0d1e351f, 0 5px 16px #0d1e3538; }
+  #enough { position: absolute; top: 24px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #ffb627; pointer-events: none; }
+
+  @media (max-width: 899px) {
+    main { padding: 16px 0 20px; gap: 14px; min-height: 620px; } #chart { padding: 0; } #roll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; border-radius: 0; }
+    #scale { background: linear-gradient(90deg, #fff0, #fff 24%); width: 58px; pointer-events: none; } #scale text { font-size: 16px; } .name { font-size: 17px; } #verdict { font-size: 17px; }
+    #draw { grid-template-columns: 1fr; gap: 6px; padding: 0 20px; } #draw label { display: flex; align-items: baseline; justify-content: space-between; } #amount { min-width: 0; font-size: 46px; } #cost { min-width: 0; font-size: 17px; }
+  }
+</style>
+
+<main>
+  <div id="chart">
+    <div id="roll" tabindex="0" role="group" aria-label="Money in and money out by week. Arrow keys read each week."></div>
+    <svg id="scale" aria-hidden="true"></svg>
+  </div>
+  <div id="draw">
+    <label for="slider">Draw <output id="amount"></output></label>
+    <div id="slide"><input id="slider" type="range"><i id="enough"></i></div>
+    <p id="cost" aria-live="polite"></p>
+  </div>
+</main>
+
+<script>
+const S = {
+  in: [42, 40, 31, 24, 22, 28, 39, 52, 58, 55, 50, 48, 49, 51, 50, 52],          // thousands of dollars a week
+  out: [30, 33, 38, 43, 41, 36, 34, 33, 35, 38, 36, 35, 34, 36, 35, 37],
+  draw: { most: 90000, step: 1000, start: 0 }, apr: 12, payments: 12,           // the first payment is one week after the money lands
+  words: { in: 'Money in', out: 'Money out', covered: 'Covered', never: 'Never short' },
+  nameAt: { wide: [9, 8.2], phone: [2.45, 7.45] }, phoneWeeks: 8, phoneFrom: 1.6,
+};
+
+const $ = (q) => document.querySelector(q), N = S.in.length, FINE = 24;         // points drawn for each week
+const still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 899px)');
+const dollars = (n, to = 1) => '$' + (Math.round(n / to) * to).toLocaleString('en-US'), short = (n) => n >= 1e6 ? `$${+(n / 1e6).toFixed(1)}M` : n ? `$${Math.round(n / 1e3)}k` : '$0';
+const cashIn = S.in.map((n) => n * 1000), cashOut = S.out.map((n) => n * 1000), firstShort = Math.max(cashIn.findIndex((n, i) => n < cashOut[i]), 0);
+
+// What a draw does: it lands in the first short week, pays the short weeks in order, and is paid back every week after that.
+function plan(amount) {
+  const rate = S.apr / 100 * 7 / 365, slice = amount / S.payments, due = (k) => slice + (amount - slice * k) * rate;   // equal parts of the draw, plus a week's interest on what is still owed
+  const out = cashOut.map((n, i) => n + (i > firstShort && i <= firstShort + S.payments ? due(i - firstShort - 1) : 0)), gap = out.map((n, i) => Math.max(0, n - cashIn[i]));
+  const need = gap.reduce((a, b) => a + b, 0), weeks = gap.map((g, i) => g && i).filter((i) => i !== 0 || gap[0]);
+  let left = amount; const drawn = gap.map((g) => { const use = Math.min(left, g); left -= use; return use; });
+  return { first: due(0), interest: amount * rate * (S.payments + 1) / 2, out, need, weeks, drawn, left, missing: Math.max(0, need - amount), open: weeks.filter((i) => gap[i] - drawn[i] > 50) };
+}
+let enough = 0; while (enough < S.draw.most * 4 && plan(enough).missing > 0) enough += S.draw.step;
+
+// A smooth line that never overshoots the weekly figures it passes through (monotone cubic).
+function smooth(v) {
+  const d = v.slice(1).map((n, i) => n - v[i]), m = v.map((_, i) => i === 0 ? d[0] : i === N - 1 ? d[N - 2] : d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]));
+  return Array.from({ length: (N - 1) * FINE + 1 }, (_, k) => { const i = Math.min(Math.floor(k / FINE), N - 2), t = k / FINE - i, u = 1 - t; return v[i] * u * u * (1 + 2 * t) + m[i] * u * u * t + v[i + 1] * t * t * (3 - 2 * t) - m[i + 1] * t * t * u; });
+}
+
+let W, H, X, Y, box, week = -1, words = 'measure';
+const inLine = smooth(cashIn);
+function build() {
+  const phone = narrow.matches, r = $('#roll').getBoundingClientRect(), pad = phone ? 24 : 6, was = $('#roll').scrollLeft;
+  H = r.height; W = phone ? r.width / S.phoneWeeks * (N - 1) + pad + 70 : r.width; box = { x: pad, w: W - pad - (phone ? 70 : 6), top: 34, foot: 40 };
+  const all = [...cashIn, ...cashOut], hi = Math.max(...all), lo = Math.min(...all), room = (hi - lo) * .12 || hi || 1, top = hi + room, low = Math.max(0, lo - room);
+  X = (k) => box.x + k / FINE / (N - 1) * box.w; Y = (n) => box.top + (top - n) / (top - low) * (H - box.top - box.foot);
+  const size = 10 ** Math.floor(Math.log10((top - low) / 3)), step = [1, 2, 5, 10].map((k) => k * size).find((s) => (top - low) / s <= 5), ticks = []; for (let n = Math.ceil(low / step) * step; n <= top; n += step) ticks.push(n);
+  const [nameIn, nameOut] = S.nameAt[phone ? 'phone' : 'wide'].map((w) => Math.round((w - 1) * FINE)), outLine = smooth(cashOut), crest = (k) => Math.max(...inLine.slice(Math.max(k - FINE * .7 | 0, 0), k + FINE * .7 | 0));
+  $('#roll').innerHTML = `<svg width="${W}" height="${H}" aria-hidden="true"><defs><clipPath id="open"><rect x="-10" y="-10" width="${W + 20}" height="${H + 20}"/></clipPath></defs>
+    <g id="fills"><path class="f" fill="var(--in-pale)"/><path class="f" fill="var(--short-pale)"/><path class="f" fill="var(--lend-pale)"/><path class="f" fill="var(--lend-pale)"/></g>
+    ${ticks.map((n) => `<line class="grid" x2="${W}" y1="${Y(n)}" y2="${Y(n)}"/>`).join('')}${cashIn.map((_, i) => `<text x="${X(i * FINE)}" y="${H - 6}" text-anchor="${i ? i === N - 1 && !phone ? 'end' : 'middle' : 'start'}">${i ? i + 1 : phone ? '1' : 'Week 1'}</text>`).join('')}
+    <g clip-path="url(#open)"><path class="in"/><path class="repay"/><path class="out"/><path class="drawn"/></g>
+    <text class="name i" x="${X(nameIn)}" y="${Y(crest(nameIn)) - 16}" text-anchor="middle">${S.words.in}</text><text class="name o" x="${X(nameOut)}" y="${Y(outLine[nameOut]) + 34}" text-anchor="middle">${S.words.out}</text>
+    <line class="leader"/><circle class="leader" r="4" fill="var(--short)"/><g id="mark"></g></svg><div id="verdict"></div><div id="week"></div>`;
+  $('#scale').setAttribute('height', H); $('#scale').innerHTML = ticks.map((n) => `<text x="52" y="${Y(n) + (phone ? -6 : 5)}">${short(n)}</text>`).join('');
+  $('#roll').scrollLeft = phone ? was || X((S.phoneFrom - 1) * FINE) - 8 : 0; words = '';
+}
+
+const line = (v, a = 0, b = v.length - 1) => { let d = ''; for (let k = a; k <= b; k++) d += `${d ? 'L' : 'M'}${X(k).toFixed(1)} ${Y(v[k]).toFixed(1)}`; return d; };
+// The space between two lines, only where the upper one leads. Taking the greater of the two closes the shape at every crossing by itself.
+function between(low, high, a = 0, b = low.length - 1) {
+  if (b <= a) return ''; let top = '', foot = '';
+  for (let k = a; k <= b; k++) { const x = X(k).toFixed(1); top += `${top ? 'L' : 'M'}${x} ${Y(Math.max(low[k], high[k])).toFixed(1)}`; foot = `L${x} ${Y(low[k]).toFixed(1)}` + foot; }
+  return top + foot + 'Z';
+}
+
+function paint(amount, open, spot) {
+  const p = plan(amount), base = smooth(cashOut), out = smooth(p.out), gap = out.map((n, k) => Math.max(0, n - inLine[k])), total = gap.reduce((a, b) => a + b, 0);
+  let edge = 0, sum = 0; const share = p.need ? Math.min(1, amount / p.need) : 0, first = gap.findIndex((g) => g > 0), last = gap.findLastIndex((g) => g > 0);
+  if (share >= 1) edge = last + 1; else if (share > 0) for (edge = 0; sum < total * share; edge++) sum += gap[edge]; else edge = Math.max(first, 0);
+  const span = last - first || 1, lift = p.left / Math.max(p.weeks.length, 1) * Math.PI / 2, spare = out.map((n, k) => k >= first && k <= last ? n + lift * Math.sin(Math.PI * (k - first) / span) : n);
+  const [good, bad, drawn, back] = document.querySelectorAll('.f');
+  good.setAttribute('d', between(out, inLine)); bad.setAttribute('d', first < 0 ? '' : between(inLine, out, edge, last + 1)); back.setAttribute('d', amount ? between(base, out) : '');
+  drawn.setAttribute('d', amount && first >= 0 ? between(inLine, spare, first, Math.min(edge, last)) : '');
+  $('.in').setAttribute('d', line(inLine)); $('.out').setAttribute('d', line(base)); $('.repay').setAttribute('d', amount ? line(out, firstShort * FINE, Math.min((firstShort + S.payments + 1) * FINE, out.length - 1)) : '');
+  $('.drawn').setAttribute('d', amount && first >= 0 ? line(spare, first, Math.min(edge, last)) + (edge <= last ? `L${X(edge).toFixed(1)} ${Y(inLine[edge]).toFixed(1)}` : '') : '');
+  $('#open rect').setAttribute('width', (W + 20) * open); $('#fills').style.opacity = Math.max(0, open * 4 - 3) || (open === 1 ? 1 : 0);
+  document.querySelectorAll('.name,#verdict').forEach((el) => el.style.opacity = open === 1 ? 1 : 0);
+
+  // The verdict sits in the middle of what is left, or above it with a leader once there's no room inside.
+  const v = $('#verdict'), covered = p.missing < 50, never = first < 0, from = covered ? first : edge, to = covered ? last : last;
+  const w1 = p.open[0] + 1, w2 = p.open.at(-1) + 1, say = never ? `<b>${S.words.never}</b>` : covered ? `<b>${S.words.covered}</b>${p.left >= 1000 ? dollars(p.left, 100) + ' spare' : 'every week'}` : `<b>${dollars(p.missing, 100)} short</b>${w1 === w2 ? `week ${w1}` : `weeks ${w1} ${w2 - w1 === 1 ? 'and' : 'to'} ${w2}`}`;
+  if (say !== words) { v.innerHTML = words = say; v.className = never ? 'fine' : covered ? 'covered' : ''; }
+  let mass = 0, mid = 0; for (let k = Math.max(from, 0); k <= to; k++) { const g = gap[k] + 1; mass += g; mid += k * g; } mid = never ? (N - 1) * FINE / 2 : mid / (mass || 1);
+  const half = v.offsetWidth / 2, tall = v.offsetHeight, ceil = covered ? base : out, room = (k) => ceil[k] === undefined ? 0 : Y(inLine[k]) - Y(ceil[k]), reach = Math.round(half / box.w * (N - 1) * FINE);
+  const fits = (k) => !never && k - reach >= from + 2 && Math.min(room(k - reach), room(k + reach)) > tall * .66 && room(k) > tall + 8;
+  let c = Math.round(mid); for (let off = 0; off < FINE * 2; off++) { if (fits(mid + off | 0)) { c = mid + off | 0; break; } if (fits(mid - off | 0)) { c = mid - off | 0; break; } }
+  const inside = fits(c);
+  const x = Math.min(Math.max(X(c), half + 4), W - half - 4), y = never ? box.top : inside ? (Y(inLine[c]) + Y(ceil[c])) / 2 - tall / 2 : Math.max(0, Y(Math.max(...ceil.slice(Math.max(c - reach, 0), c + reach))) - tall - 30);
+  const k = spot.x === undefined ? 1 : .24; spot.x = (spot.x ?? x) + (x - (spot.x ?? x)) * k; spot.y = (spot.y ?? y) + (y - (spot.y ?? y)) * k; if (still.matches) Object.assign(spot, { x, y });
+  v.style.transform = `translate(${spot.x - half}px,${spot.y}px)`;
+  const [l, end] = document.querySelectorAll('.leader'); l.style.display = end.style.display = inside || never || covered || open < 1 ? 'none' : ''; end.setAttribute('cx', X(c)); end.setAttribute('cy', (Y(inLine[c]) + Y(out[c])) / 2); l.setAttribute('x1', spot.x); l.setAttribute('x2', X(c)); l.setAttribute('y1', spot.y + tall + 5); l.setAttribute('y2', (Y(inLine[c]) + Y(out[c])) / 2);
+  return Math.abs(spot.x - x) + Math.abs(spot.y - y) > .5;
+}
+
+function read() {                                                               // one week's figures beside a marker
+  const card = $('#week'); card.classList.toggle('on', week >= 0); if (week < 0) return void ($('#mark').innerHTML = '');
+  const p = plan(+$('#slider').value), i = week, x = X(i * FINE), hundred = (n) => Math.round(n / 100) * 100, net = hundred(cashIn[i]) + hundred(p.drawn[i]) - hundred(p.out[i]), row = (a, n, c) => `<p style="color:var(--${c})"><span>${a}</span><span>${dollars(n, 100)}</span></p>`;
+  $('#mark').innerHTML = `<line class="marker" x1="${x}" x2="${x}" y1="${box.top - 20}" y2="${H - box.foot + 8}"/><circle cx="${x}" cy="${Y(cashIn[i])}" r="6" fill="var(--in)" stroke="#fff" stroke-width="2.5"/><circle cx="${x}" cy="${Y(p.out[i])}" r="6" fill="var(--ink)" stroke="#fff" stroke-width="2.5"/>`;
+  card.innerHTML = `<b>Week ${i + 1}</b>${row('In', cashIn[i], 'in-text')}${p.drawn[i] > 0 ? row('Drawn', p.drawn[i], 'lend') : ''}${row('Out', p.out[i], 'ink')}${row(net < -50 ? 'Short' : 'Left', Math.abs(net) < 50 ? 0 : Math.abs(net), net < -50 ? 'short' : 'in-text')}`;
+  const seen = $('#roll').scrollLeft + $('#roll').clientWidth - (narrow.matches ? 56 : 0); card.style.transform = `translate(${Math.max($('#roll').scrollLeft + 8, x + 200 > Math.min(seen, W) ? x - 192 : x + 16)}px,${box.top - 20}px)`;
+}
+
+let shown = S.draw.start, began = 0, last = 0, spot = {}, running = false;
+function tick(t) {
+  began ||= t; const goal = +$('#slider').value, dt = Math.min(t - (last || t), 50); last = t;
+  shown = still.matches || Math.abs(goal - shown) < 20 ? goal : shown + (goal - shown) * (1 - Math.exp(-dt / 55));
+  const open = still.matches ? 1 : Math.min(1, (t - began) / 900), moving = paint(shown, open, spot);
+  running = moving || shown !== goal || open < 1; if (running) requestAnimationFrame(tick); else last = 0;
+}
+const wake = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+
+const slider = $('#slider'); Object.assign(slider, { min: 0, max: S.draw.most, step: S.draw.step, value: S.draw.start });
+const place = (n) => { const f = n / S.draw.most; return `calc(${f * 100}% + ${(0.5 - f) * 46}px)`; };           // where the thumb's middle is, 46px wide
+$('#enough').style.left = place(enough); $('#enough').hidden = !enough || enough > S.draw.most;
+function change() {
+  const n = +slider.value, p = plan(n); $('#amount').textContent = dollars(n); slider.style.setProperty('--at', place(n));
+  slider.setAttribute('aria-valuetext', `${dollars(n)}, ${p.missing < 50 ? 'covered' : dollars(p.missing, 100) + ' short'}`); $('#enough').style.opacity = n >= enough ? 0 : 1;
+  $('#cost').innerHTML = n ? `Example: ${S.payments} payments, the first <b>${dollars(p.first)}</b><br><b>${dollars(p.interest)}</b> interest at ${S.apr}% APR` : `Example at ${S.apr}% APR<br>Paid back weekly over ${S.payments} weeks`;
+  if (week >= 0) read(); wake();
+}
+slider.addEventListener('input', change);
+const roll = $('#roll'), nearest = (e) => Math.max(0, Math.min(N - 1, Math.round((e.clientX - roll.getBoundingClientRect().x + roll.scrollLeft - box.x) / box.w * (N - 1))));
+roll.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { const i = nearest(e); if (i !== week) { week = i; read(); } } });
+roll.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { week = -1; read(); } });
+roll.addEventListener('click', (e) => { if (e.pointerType !== 'mouse') { const i = nearest(e); week = i === week ? -1 : i; read(); } });
+roll.addEventListener('blur', () => { week = -1; read(); });
+roll.addEventListener('keydown', (e) => {
+  const to = { ArrowRight: week + 1, ArrowLeft: week < 0 ? N - 1 : week - 1, Home: 0, End: N - 1, Escape: -1 }[e.key]; if (to === undefined) return;
+  week = e.key === 'Escape' ? -1 : (to + N) % N; read(); e.preventDefault(); if (week >= 0 && narrow.matches) roll.scrollTo({ left: X(week * FINE) - roll.clientWidth / 2 });
+});
+document.fonts.ready.then(() => { let w = 0, h = 0; new ResizeObserver(([r]) => { const c = r.contentRect; if (c.width === w && c.height === h) return; w = c.width; h = c.height; build(); spot = {}; change(); read(); }).observe($('#chart')); });
+</script>
+</html>

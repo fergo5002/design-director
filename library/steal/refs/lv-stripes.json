@@ -1,0 +1,98 @@
+{
+ "id": "lv-stripes",
+ "name": "Stripes: a sentence that ends in a different brand each time",
+ "url": "https://www.stripes.co",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "brand-founder",
+  "investor",
+  "public"
+ ],
+ "gives": [
+  "structure",
+  "type",
+  "imagery",
+  "motion"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The first screen is one sentence read across the middle: STRIPES, WE INVEST IN AMAZING, EREWHON. The last word is a wheel of company names, and the full-screen photograph changes to match it: a produce aisle, runners on a road. Four white marks hold the reading line still.",
+ "steal": [
+  {
+   "move": "Logo, claim and proof as one line of type",
+   "how": "All in one condensed capital face (Lutz) on one baseline: logo about 410px wide, claim in two lines at about 30px, company name at 74px in #fffaee, then a 16px line of what they do and a View Investment link",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Other names wait above and below on the wheel",
+   "how": "Same 74px size, same left edge, 104px apart, at roughly 20% white, running off the top and bottom; the current one is full strength",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Four crop marks instead of a box",
+   "how": "White bars about 10 x 45px at the left and right edges, just above and below the reading line; they come back in the footer and around two blocks lower down",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Photograph under an even dark layer",
+   "how": "Full-bleed photo of the company's own shop or product with rgba(0,0,0,.5) over all of it, so type stays legible on any picture",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "For a case-study opener: \"We built for [customer]\" with a real photo of their place behind it and a third slot saying what was done and the result. Let the reader spin the wheel by drag or arrow keys, not only by timer.",
+ "avoid": "The nav sits on top of the photo sign and the first wheel name (desktop.jpg). The video block showed a connection error in one capture. After the hero the cream page is plain.",
+ "basis": "Seen and measured 2026-12-23; the live capture showed Erewhon and the November one showed On, which confirms the picture follows the name. Built on Swiper, read in the source.",
+ "made_by": "Grand Army (their project page lists Stripes; site credit not confirmed)",
+ "added": "2026-12-23",
+ "place": {
+  "score": 92,
+  "score_why": "One of the best first sentences on the web, saying what the firm does and proving it with a name and a matching photograph, though the page after it is plain.",
+  "use_when": "You have a handful of customers who agreed to be named and need a first screen that says what you do and proves it in the same breath.",
+  "not_for": "A studio with no named customers yet: the wheel is only as good as the names on it, and an invented brand in that slot would be caught by the first visitor who looks it up.",
+  "recreate": [
+   {
+    "asset": "A sentence whose last word is a wheel of brand names you can spin",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Names at 74px, 104px apart on one left edge, current one at 100% and the rest at 20% white. CSS scroll-snap or pointer drag with arrow keys, 500ms ease out to settle, 4s on a timer that stops on touch. Fixed logo and two-line claim sit left on the same baseline.",
+    "needs": "Permission from each brand to use its name. Lutz, the condensed capital face, is licensed; Barlow Condensed or your own bold will hold the line.",
+    "value": 5
+   },
+   {
+    "asset": "Full-screen photo that swaps to match the chosen name",
+    "made_with": "photo",
+    "effort": "hours",
+    "how": "Stack one image per brand, crossfade opacity over 400ms when the name lands, preload the next and the last. A flat rgba(0,0,0,.5) layer over every photo keeps the type legible without retouching each one.",
+    "needs": "Real photographs of each brand's shelf or product. A render or a stock aisle kills it.",
+    "value": 5
+   },
+   {
+    "asset": "Four white crop marks that hold a reading line",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Four 10 by 45px white bars at the left and right edges, just above and below the sentence. Reuse them in ink around later blocks, as Stripes does round Our Team and Our Resources.",
+    "needs": null,
+    "value": 3
+   }
+  ],
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Sees a produce aisle and names like Erewhon, On and Vuori, so they know in one line that this money goes to companies like theirs."
+   },
+   {
+    "who": "investor",
+    "fit": 4,
+    "because": "Gets the portfolio as a list the eye can run down, with the best names at full strength and the rest waiting above and below."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "Can repeat what the firm does after one read, because the logo, the claim and the proof are a single sentence."
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "id": "linear-customer-page",
+ "name": "Linear customer page and customer-weighted issue list",
+ "url": "https://linear.app/docs/customer-requests",
+ "made_by": "Linear",
+ "kinds": [
+  "record",
+  "queue",
+  "status",
+  "list-row"
+ ],
+ "audiences": [
+  "operator",
+  "team"
+ ],
+ "gives": [
+  "structure",
+  "density",
+  "type",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A whole customer is a name, one line of six facts and then the work, on one flat sheet. The eye reads who they are in a second and spends the rest on what they are waiting for.",
+ "steal": [
+  {
+   "move": "One strip of facts instead of a card grid",
+   "how": "Logo about 28px round, name beside it. Below, one row of label over value: Status, Tier, Revenue, Size, Slack channel at the left, 'Managed by' alone at the right edge. Label about 13px grey, value about 14px near-black #2f2f31 with a 14px glyph in front, about 20px between the two lines, about 40px between facts. Then a 1px rule across the sheet. Ground #fcfcfc, no boxes. (Sizes read from the 2x docs picture.)"
+  },
+  {
+   "move": "Group headings that are a word and a line",
+   "how": "'Triage', 'Started': small grey word with a hairline running from its end to the right margin. Rows about 36px apart with a coloured state glyph at the left (orange #ff7236 triage, yellow #f0c000 started), title, then only the priority mark and the age ('3mo', '7w') at the right."
+  },
+  {
+   "move": "Put the customers behind a piece of work on its row, and the money one hover away",
+   "how": "A pill at the right of each row holds a customer count and an orange #e95d22 triangle with the number marked important. Hover opens a small panel: Customers 1, Total revenue $45.0K/yr, then the names. The list is grouped by state in full-width bands (#ededed) the same height as a row, each with its count."
+  },
+  {
+   "move": "Machine guesses look unfinished until a person accepts them",
+   "how": "Suggested assignee, project and label sit in one inset panel, on one line labelled 'Suggestions', as 3 chips with a 1px dashed outline. Accepted values elsewhere are solid. Linear's post says hovering a suggestion gives the model's reasoning in plain language and other options."
+  }
+ ],
+ "better": "A gym member or client page: the same strip carries plan, visits used, next payment and last visit, with use over the allowance shown as a filled bar behind the value. Use the dashed treatment for every figure an agent worked out and a person has not checked. Add one real photo at the top so the record looks like that customer.",
+ "avoid": "The dark docs version loses the hairlines. Six facts is the ceiling; a seventh turns it back into a stats row.",
+ "basis": "Seen in Linear's own documentation. Linear's write-up 'How we built Triage Intelligence' states that the interface makes clear what came from the system and what came from the team (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 78,
+  "score_why": "One strip of facts and then the work is a very calm record page, and the dashed look for machine guesses is worth having everywhere; it is grey and holds no picture of the customer.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Status, tier, revenue and size take one line, and the rest of the sheet is what this customer is waiting for."
+   },
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "The pill on each job shows how many customers want it, and hovering gives their revenue."
+   }
+  ],
+  "use_when": "A record page has turned into a grid of cards and nobody can find the work under it.",
+  "not_for": "A brand founder looking at their own account: Tier and Managed by are words a company uses about you, not to you.",
+  "recreate": [
+   {
+    "asset": "Strip of facts",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "28px logo and name, then one row of label over value: 13px grey label, 14px value with a 14px icon, 40px between facts, owner alone at the right edge, 1px rule under it. Five facts at most.",
+    "needs": "The brand's own logo or pack shot.",
+    "value": 5
+   },
+   {
+    "asset": "Dashed outline for a machine's guess",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "1px dashed border and no fill while it is a guess, solid the moment a person accepts it. Hover gives the reason in one plain sentence and other options. Show it on white; their picture is on black.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Group heading that is a word and a line",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "13px grey word, then a hairline from its end to the right margin. Rows 36px apart with a coloured state mark at the left and only priority and age at the right.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

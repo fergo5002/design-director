@@ -1,0 +1,96 @@
+{
+ "id": "deck-nihilo-open",
+ "name": "NIHILO's open process deck, 189 slides on one canvas",
+ "url": "https://docs.google.com/presentation/d/1cbST8FOuG4IRWDNfDLD4HnbKdpWTDUOD8V7UvSB9wa0/htmlpresent",
+ "made_by": "NIHILO (Emunah Winer and Margaret Kerr-Jarrett)",
+ "kinds": [
+  "pitch",
+  "deck",
+  "proposal"
+ ],
+ "audiences": [
+  "partner",
+  "investor",
+  "brand-founder"
+ ],
+ "gives": [
+  "structure",
+  "idea",
+  "imagery",
+  "motion"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "For about 130 slides nothing is replaced. One pale canvas with two crossing lines and a red dot fills up from the left as each piece of work lands on it, so the viewer always knows how far through the process they are. When the finished bottle and shop bags arrive on the right, everything that led to them is still sitting there, faded.",
+ "steal": [
+  {
+   "move": "The process is one picture that fills up",
+   "how": "Ground #EEEDE9. Two 1px grey diagonals run corner to corner and cross at a red #EF000C dot in the exact centre. INPUT is the left half, OUTPUT the right. Each click adds one white label (Inter, about 9pt on a 720 by 405pt slide, red text, soft red shadow) in its final position; nothing already placed moves."
+  },
+  {
+   "move": "Open the real document, then file it",
+   "how": "A step first appears as a label, then the actual document opens over about 75% of the slide, its pages stacked 8 to 10px apart so you see how many there are. On the next click it shrinks to a thumbnail about 10% wide beside its label and stays."
+  },
+  {
+   "move": "Fade the past so the result has the stage",
+   "how": "Once the story passes the red dot, everything on the left drops to about 30% opacity and the product photograph takes the right 43% of the slide at full strength, bleeding close to the edge."
+  },
+  {
+   "move": "Two rooms, two grounds",
+   "how": "Talking slides are #250208 with red Inter, one sentence of 5 to 40 words, centred. Showing slides are #EEEDE9. The ground change tells you whether to listen or look. The cover sets the name in red at about 95% of the slide width."
+  }
+ ],
+ "better": "One canvas for how an order gets made: the customer's brief, measurements and photos land on the left as real extracts, narrow to one design in the centre, and open out on the right into the finished pieces, photographed. Keep it to about 25 clicks.",
+ "avoid": "189 clicks is a lot, the smallest labels are unreadable from the back of a room, and dark red on near black at body size is hard to read.",
+ "basis": "Seen: every one of the 189 slides, rendered from the studio's own public file. Measured: page size, type and grounds. Read: Brand New Conference lists both founders as speakers, and Semplice featured the studio's site.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 75,
+  "score_why": "One canvas that keeps every step and ends on a real bottle is a brilliant way to show work; 189 clicks, tiny labels and red on near black cost it a top place.",
+  "for": [
+   {
+    "who": "partner",
+    "fit": 5,
+    "because": "Sees exactly which documents go in, where they land and what comes out, with nothing hidden."
+   },
+   {
+    "who": "investor",
+    "fit": 4,
+    "because": "Watches scattered sales, bookings and stock data narrow to one decision."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Sees that the finished bottle came from a process, if it is cut to a couple of dozen clicks."
+   }
+  ],
+  "use_when": "You are walking someone through a process with many inputs and one result, live, on a call.",
+  "not_for": "A deck sent by email: 130 nearly identical slides look broken when flicked through alone.",
+  "recreate": [
+   {
+    "asset": "One canvas that fills from left to right",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "Ground #EEEDE9 or your own. Two 1px diagonals cross at a dot in the exact centre. Inputs land on the left, results on the right, one label a click, and nothing placed ever moves. Stop at about 25 clicks and keep labels at 18px or more.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Document that opens, then files itself",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "The real document opens at 75% of the slide with its pages stacked 8 to 10px apart. Next click it shrinks to 10% width beside its label in 350ms and stays there.",
+    "needs": "Real records with a brand's private details removed",
+    "value": 4
+   },
+   {
+    "asset": "Faded past, full-strength result",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "When the last part arrives, drop everything earlier to 30% opacity and give the product picture the right 43% of the frame, almost touching the edges.",
+    "needs": "One well-lit photograph of a real product",
+    "value": 4
+   }
+  ]
+ }
+}

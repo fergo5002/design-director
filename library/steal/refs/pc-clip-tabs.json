@@ -1,0 +1,86 @@
+{
+ "id": "pc-clip-tabs",
+ "name": "Tabs where the colour change is a window, not a swap",
+ "url": "https://emilkowal.ski/ui/the-magic-of-clip-path",
+ "made_by": "Emil Kowalski, after Paco Coursey; second version by Rauno Freiberg",
+ "kinds": [
+  "tabs",
+  "micro"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder",
+  "developer"
+ ],
+ "gives": [
+  "interaction",
+  "motion",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The blue pill slides from Payments to Billing and each letter turns white exactly as the edge crosses it, even halfway through a letter. Nothing fades at its own pace, so it looks like one real thing moving over another.",
+ "steal": [
+  {
+   "move": "Two lists, one window",
+   "how": "Draw the row twice: dark text on nothing, and the same row in white on blue #2090ff laid exactly on top. Clip the top one to the active tab: clip-path inset(0 R% 0 L% round 17px), from the tab's offsetLeft and offsetWidth, and transition only the clip-path. Copy is aria-hidden and out of the tab order. The first picture shows the hidden row with the window off"
+  },
+  {
+   "move": "Tab sizes",
+   "how": "34px high, 16px side padding, 14px weight 500, 16px icon with 8px gap, fully round. No track behind the row: the pill is the only shape"
+  },
+  {
+   "move": "Or let the pill invert what is under it",
+   "how": "Rauno Freiberg's version: a 32px white pill in mix-blend-mode exclusion over near-black 14px text, so ground and letters flip by themselves with 1 list. Moves on a spring of stiffness 150, damping 20"
+  },
+  {
+   "move": "Pick the pill up",
+   "how": "In that version you can drag the pill along the row; it changes width to fit whichever of the 5 tabs is nearest and settles there on release. Arrow keys work too"
+  }
+ ],
+ "better": "For a switch such as Sent, Paid and Upcoming, tie the figure below to the pill, so dragging the pill rolls the number at the same time. Use the clip version in the product's own colours; time it at 200ms with a strong ease-out (the article's demo leaves you to pick).",
+ "avoid": "The exclusion trick only behaves on black, white and grey: on a tinted ground the colours go wrong. Icons in every tab only if each one helps. A page with 6 or more tabs needs a list and not this.",
+ "basis": "Seen live at rest in several tabs, both versions, 2026-12-23; the slide was not watched. Read: Kowalski's article with code; the class list for sizes; Rauno's values from his page's own script (rauno.me/craft/exclusion-tabs, March 2023). Neither states a licence, so write your own from the values. Two well known makers solving the same half-second separately is the second reason.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 70,
+  "score_why": "The letters change colour exactly where the pill's edge crosses them, a tiny thing that makes a whole app feel made; it is one control and one trick.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Moving from Payments to Billing looks like one solid object sliding, not two colours fading."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Gives a money screen polish they will feel without ever naming it."
+   },
+   {
+    "who": "developer",
+    "fit": 3,
+    "because": "Two copies of a list and one clip-path is a trick they can lift in ten lines."
+   }
+  ],
+  "use_when": "Two to five views of the same thing share a screen and people flick between them.",
+  "not_for": "Menus with six or more places: the pill crosses the whole row and the doubled markup gets heavy.",
+  "recreate": [
+   {
+    "asset": "Tab pill that recolours letters as it crosses",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Draw the row twice, the top copy white on the accent blue and aria-hidden. Clip it with inset(0 R% 0 L% round 17px) from the active tab's offset and width. Transition only clip-path, 200ms strong ease-out. Tabs 34px high, 16px side padding, 14px medium.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Pill you can pick up and drag",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Drag moves the clip window, width eases to the nearest tab, release springs into place at stiffness 150, damping 20. Tie the figure below to the position so it rolls as you drag.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

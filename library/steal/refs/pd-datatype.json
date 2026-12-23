@@ -1,0 +1,84 @@
+{
+ "id": "pd-datatype",
+ "name": "Datatype: charts typed as text",
+ "url": "https://franktisellano.github.io/datatype/",
+ "made_by": "Frank Tisellano",
+ "kinds": [
+  "chart",
+  "data-table",
+  "stat",
+  "report"
+ ],
+ "audiences": [
+  "partner",
+  "team"
+ ],
+ "gives": [
+  "data",
+  "type",
+  "density",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A small line or set of bars sits in the sentence at the height of the words, so the trend is read in the same breath as the claim. In the table the trend takes one column and the row stays 47px high.",
+ "steal": [
+  {
+   "move": "Put the chart in the line of text",
+   "how": "Load the font and type {l:10,50,30,80,20} for a line, {b:30,70,50,90} for bars, {p:65} for a share. Values run 0 to 100. In prose at 16.8px with line-height 2 the marks take the ink of the text"
+  },
+  {
+   "move": "A five-column fact row with the picture in the middle",
+   "how": "Ticker 14.4px 600, name 12.8px in #6b6b6b 8px after it, line at 22.4px in Datatype, price 500 with tabular-nums right-aligned, change 12.8px 500 right-aligned. Row padding 10.4px 0, 1px #e0ddd8 rule, no vertical lines"
+  },
+  {
+   "move": "Two axes tune it to the text beside it",
+   "how": "font-variation-settings wdth and wght: the hero uses wdth 60; the demo runs from 14px to 64px. Match wght to the neighbouring words so the line is as heavy as the letters",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Give every one a spoken version",
+   "how": "role=img with an aria-label such as: Sparkline, 5 points, values from left to right: 10, 50, 30, 80, 20"
+  }
+ ],
+ "better": "In a project update or memo: Repeat bookings rose {l:...} to 41% since May. Mark the last point and print its value, colour the line only when it broke a rule, and scale all rows in a column to the same range so they can be compared.",
+ "avoid": "The site around it is cream with an italic slab serif, a much-copied look: take the font, not the page. Copying the text yields the raw braces, and an unloaded font shows them too, so preload it and hide until ready. Red and green for every small move is noise. In the stock table each trend line takes the day's change as its colour, so Apple's rising line is red.",
+ "basis": "Seen and measured. Read: it is on Google Fonts and its repo has about 1,500 stars; it carries out Edward Tufte's word-sized graphics idea. OFL-1.1, free to ship.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 44,
+  "score_why": "Charts typed as letters are clever and handy inside a sentence; the cream page with slab italics adds nothing, and many charts need more than five points.",
+  "for": [
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "A small line inside the sentence backs the claim without sending them to a chart."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "A weekly note can carry its trend in the text and still be typed by hand."
+   }
+  ],
+  "use_when": "Writing a memo or brief where a claim needs a small trend beside it, not a chart of its own.",
+  "not_for": "Email and chat: without the font loaded the reader sees raw braces and numbers.",
+  "recreate": [
+   {
+    "asset": "Trend set inside a sentence",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Load the open font, write {l:10,50,30,80,20} with values scaled 0 to 100, match weight to the text, 1.7 line height. Preload it, hide until ready, add a spoken label and print the last value after it.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Five-column row with the line in the middle",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "47px rows, 1px rules, name and short name, 90px line, right-aligned figure and change. Colour the line by its own trend; the demo colours it by the day's change, so Apple rises in red.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

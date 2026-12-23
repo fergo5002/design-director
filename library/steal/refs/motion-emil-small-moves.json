@@ -1,0 +1,97 @@
+{
+ "id": "motion-emil-small-moves",
+ "name": "Emil Kowalski: four small moves, right beside wrong",
+ "url": "https://emilkowal.ski/ui/7-practical-animation-tips",
+ "made_by": "Emil Kowalski",
+ "kinds": [
+  "micro",
+  "button",
+  "tooltip",
+  "menu",
+  "status"
+ ],
+ "audiences": [
+  "operator",
+  "developer",
+  "consumer"
+ ],
+ "gives": [
+  "motion",
+  "interaction"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Each move is shown next to the version without it. The button that gives by 3% feels like it heard you. The copy icon melts into a tick where the other one blinks. The second tooltip is there the moment you point at it.",
+ "steal": [
+  {
+   "move": "The press gives",
+   "how": "transform: scale(0.97) on :active, transition: transform 160ms ease-out, is his written rule for full-size buttons. The live 32px icon button in the article goes further: scale 0.94 over 150ms cubic-bezier(0.4, 0, 0.2, 1), with a 4% black ground on hover and a 4px radius. Smaller control, bigger give. It starts on pointer down, before any work begins."
+  },
+  {
+   "move": "One icon melts into the next",
+   "how": "Cross-fade the two icons on the same spot with filter: blur(2px) at the midpoint and the button at scale 0.97. In the film the swap is over in about 100 to 130 ms. The blur makes one object change instead of two objects overlapping."
+  },
+  {
+   "move": "The first tooltip waits, the next ones do not",
+   "how": "The first appears after a pause (about 400 to 600 ms in the film), 125 ms ease-out from scale 0.97 and opacity 0, growing from its trigger. While one is open, moving to a neighbour shows it at once: transition-duration 0ms."
+  },
+  {
+   "move": "Menus open fast, from their button, and never from nothing",
+   "how": "Start at scale 0.93 or more, never 0. transform-origin at the trigger's corner. Under 300 ms, 180 ms for a select, ease-out in both directions, never ease-in.",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Make these the defaults in the shared Button, Tooltip and Menu so no page has to remember them. For staff tools add his own rule: anything opened by a key or used a hundred times a day gets no motion at all. Reduced motion: drop the scale and blur, keep a 100 ms fade.",
+ "avoid": "Adding all four to one control. Scaling big cards or full-width bars by 0.97, where 3% is a lurch; use 0.99 there.",
+ "basis": "Read: his article, with the code and the figures quoted. Seen: his side by side films, cut into frames, and the live buttons captured in 4 states. Second source: Jakub Krehel gives the same recipe for icons (opacity, scale and blur) in 'Details that make interfaces feel better'. A 0.99 press scale comes from the transitions.dev scale.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 72,
+  "score_why": "Four small habits every button and menu should have, with exact values and the wrong version beside them; useful daily, but nobody will ever point at it.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Runs along a toolbar and only the first tooltip makes them wait."
+   },
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "Gets the value, the reason and a live right and wrong for each move."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "Feels a button hear the press before anything has loaded."
+   }
+  ],
+  "use_when": "You are setting how the shared button, tooltip, menu and copy icon behave, once, for every screen.",
+  "not_for": "Anyone looking for a page to copy: it is a plain article with tiny demos and no layout to take.",
+  "recreate": [
+   {
+    "asset": "Copy icon that melts into a tick",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Stack both icons on one spot. Cross-fade over 130ms with blur(2px) at the midpoint and the button at scale 0.97. Hold the tick 1.5s, then melt back. Announce 'Copied' to screen readers.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Button that gives when pressed",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": ":active scale(0.97), transform 160ms ease-out. A 32px icon button goes to 0.94, a full-width bar only to 0.99. It starts on pointer down.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Tooltip group that only waits once",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "First one after 400 to 600ms, then 125ms ease-out from scale 0.97 out of its trigger. While any is open, a neighbour appears at once with 0ms. Reset 300ms after the last one closes.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

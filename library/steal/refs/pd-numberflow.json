@@ -1,0 +1,88 @@
+{
+ "id": "pd-numberflow",
+ "name": "NumberFlow: only the digits that changed move",
+ "url": "https://number-flow.barvian.me/",
+ "made_by": "Maxwell Barvian",
+ "kinds": [
+  "stat",
+  "micro",
+  "money"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer",
+  "developer"
+ ],
+ "gives": [
+  "motion",
+  "interaction",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The figure rolls to its new value digit by digit while the currency sign, commas and brackets slide to make room, so you can tell whether it went up or down without comparing two numbers from memory.",
+ "steal": [
+  {
+   "move": "Roll the digits on a long settling curve",
+   "how": "transform 900ms on a sampled spring, linear(0, .005, .019, .039, .066, .096, .129, ... .5 near a sixth of the way, 1) with no overshoot; characters that enter or leave fade over 450ms ease-out"
+  },
+  {
+   "move": "Direction carries meaning",
+   "how": "trend +1 always rolls up, -1 always rolls down, 0 lets each digit go its own way. Set it from what happened to the money, not from the raw difference"
+  },
+  {
+   "move": "Soft edges, no window",
+   "how": "The digits pass behind a mask fading 0.25em at top and bottom and 0.5em at the sides, so there is no visible box and no clipped line",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The button beside it answers too",
+   "how": "44px pill, #18181b, 14px 500; hover brightness 1.25; press scale 0.98; colour change 0.16s"
+  }
+ ],
+ "better": "On a checkout or quote screen, roll the total as the person drags the quantity, with tabular figures so the line never shifts, and group amount, fee and date so they land together. In the first paint show the real figure: roll only when it changes.",
+ "avoid": "No counting up from zero on load. Do not roll figures that refresh by themselves in a table; staff will watch the motion instead of the number. The docs show 750ms and 350ms as an example, the source defaults are 900 and 450.",
+ "basis": "Seen in rest and settled states and read in the source (lite.ts, styles.ts); the roll itself was not filmed here. The repo has about 7,900 stars and bklit's gauge depends on it for its centre figure. MIT; honours reduced motion.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 83,
+  "score_why": "A large dollar figure that rolls only its changed digits makes money feel live, and it is free, small and ready to use; the page round it is an ordinary docs page.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "When they change the quantity, the cost visibly goes up or down instead of swapping."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "The direction of the roll says more or less before the number is read."
+   },
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "One tag with a value, a format and no other packages to add."
+   }
+  ],
+  "use_when": "A figure changes because of something the reader just did, and the direction matters.",
+  "not_for": "Tables that refresh by themselves: twenty rolling cells pull the eye off the one row that needs work.",
+  "recreate": [
+   {
+    "asset": "Rolling money figure",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Use the MIT package with trend set by the change in cost, 700 to 900ms settling curve, 0.25em fade top and bottom, tabular figures. First paint shows the real number with no count-up from zero.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Amount, cost and date that land together",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Wrap the three in NumberFlowGroup so they share one clock, and reserve the widest width so the line does not shift.",
+    "needs": null,
+    "value": 5
+   }
+  ]
+ }
+}

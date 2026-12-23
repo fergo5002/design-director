@@ -1,0 +1,102 @@
+{
+ "id": "lf-pleo",
+ "name": "Pleo: the bill lands on the dinner table",
+ "url": "https://www.pleo.io",
+ "made_by": "Pleo brand team with Porto Rocha (identity)",
+ "kinds": [
+  "landing",
+  "product-page"
+ ],
+ "audiences": [
+  "brand-founder",
+  "business-buyer"
+ ],
+ "gives": [
+  "imagery",
+  "colour",
+  "structure",
+  "data"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "An expense for 356.50 at Brasserie Olivier appears on a photograph of that dinner, shot from above, with the plates still on the cloth. You see what the money was for and how it was recorded in the same look, so nobody has to explain expense software.",
+ "steal": [
+  {
+   "move": "The record sits on the thing it paid for",
+   "how": "Overhead photo 1480px wide, square corners, deep red floor (about #7d1804) round a white cloth. Flat receipt 428px wide in the exact middle, #f0f4f5, no shadow, no radius: amount at 30px, 'EUR' at 14px beside it, place name at 30px, then category and person at 16px, then a black Submit bar about 70px high with round ends, its arrow at the far right"
+  },
+  {
+   "move": "Photographs carry the colour, panels stay pale",
+   "how": "Page #fafcfc, panels #eef4f4, ink #131414, one accent pink #feb6fe. Panels and photos are square-cornered, 16px apart and 16px from the screen edge; only buttons are round"
+  },
+  {
+   "move": "One amount taken apart into its three pieces",
+   "how": "A flag in a 58px circle, 8,560.00 in a white rectangle, EUR in a white pill, touching each other on an otherwise empty panel 732px wide. The product idea (hold several currencies) with 2 words"
+  },
+  {
+   "move": "You say how big you are before the page starts",
+   "how": "3-way switch under the menu: Small 1-49, Medium 50-1000, Enterprise 1000+, one pill about 430 x 54px in #eef4f4, chosen part in #feb6fe. The page is then for that size",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Integrations as a list of names, big",
+   "how": "No logo wall: on a full-width #feb6fe band the names roll past at 78px in black, one a line"
+  }
+ ],
+ "better": "Do this with the invoice for flowers lying on a real table of the flowers, or a purchase order on the shop shelf it filled. The money figure must be the real one for that customer, and pressing the bar should play what happens next (sent, paid, due).",
+ "avoid": "The first screen is a man with a suitcase and says nothing about the product. The laptop and corduroy photo is stock-like. Skip 'Automated by AI'.",
+ "basis": "Seen on desktop (7 frames) and phone, measured 2026-12-23. Pleo's own post credits Porto Rocha. The cover is two neighbouring scroll frames of the same page joined at the overlap, because no single frame held the whole receipt.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 88,
+  "score_why": "A money slip on a photo of the meal it paid for joins product and finance better than anything else on the web shelves.",
+  "use_when": "A product screen needs showing on a marketing page and a laptop mock-up would send people to sleep.",
+  "not_for": "A team without its own photographs: put that receipt on a stock dinner and the claim that this money bought this thing falls apart.",
+  "recreate": [
+   {
+    "asset": "A flat money slip on an overhead photo of what it paid for",
+    "made_with": "photo",
+    "effort": "hours",
+    "how": "Photo full width with square corners, shot straight down, 1480 by 560. Slip 428px wide in the exact centre, #f0f4f5, no shadow, no radius: amount 30px with the currency at 14px beside it, name 30px, two 16px rows with small icons. A 70px black bar with round ends sits 4px below with its arrow far right.",
+    "needs": "An overhead photograph of a customer's stock or product. Pleo's band is the photo; without a good one, skip it.",
+    "value": 5
+   },
+   {
+    "asset": "An amount split into three touching shapes: flag, figure, currency",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "58px circle, white square-cornered rectangle and white pill, all 58px high with no gap, on an empty #eef4f4 panel. For example: brand mark, $400, date due.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Integrations as a rolling list of huge names on one colour",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Full-width band in one flat colour, names 78px in black, one a line, moving up slowly and stopping under the pointer. List only sources you connect today, such as calendars, shops and ad accounts.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Three-way size switch that changes the page",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "430 by 54px pill, three equal parts with a name and a range at 12px, chosen part filled. It could switch by where the visitor sells and swap the example order below.",
+    "needs": null,
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Sees the money and what it bought in one look, which for them is an invoice lying on the jars it paid for."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 4,
+    "because": "Understands that a spend gets its place, category and person recorded, without a screenshot of accounting software."
+   }
+  ]
+ }
+}

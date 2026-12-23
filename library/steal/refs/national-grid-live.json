@@ -1,0 +1,115 @@
+{
+ "id": "national-grid-live",
+ "name": "National Grid: Live",
+ "url": "https://grid.iamkate.com/",
+ "made_by": "Kate Morley",
+ "kinds": [
+  "ops-home",
+  "stat",
+  "chart",
+  "explorer"
+ ],
+ "audiences": [
+  "public",
+  "operator",
+  "investor"
+ ],
+ "gives": [
+  "idea",
+  "colour",
+  "data",
+  "structure",
+  "type"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "One ring in the middle says what Britain is running on right now, and the coloured heading bars on the left run straight up to it, so the ring's key and the table are the same object (the headings on the right are grey and have no slice in the ring). The three totals above are written as a sum (demand = generation + transfers), so you see how the figures make each other before you read any of them.",
+ "steal": [
+  {
+   "move": "Write the headline figures as an equation",
+   "how": "White card 90px high, 4px radius, on #eee. Three stats at 18 to 22px weight 300, label above figure, with a plain = and + set between them at the same size: Demand 37.6GW = Generation 35.2GW + Transfers 2.4GW. No tiles, no deltas.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The table is the legend",
+   "how": "A two-ring chart, 442px across (radius 221px, inner hole about 110px), sits in a middle column 2 x radius + 4rem wide. Inner ring is the 3 groups, outer ring the 6 sources. Group headings are 50px full-bleed bars in the group colour (#c45 fossil, #5b5 renewable, #27c other) and the panels are bitten by a circle about 40px bigger than the ring, so the colour runs into the chart. Rows below are 40px.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The swatch is a sparkline",
+   "how": "Each row starts with a 30px square filled in the source colour (#e94 gas, #ed0 solar, #9d5 wind, #2cb hydro, #09c nuclear, #36b biomass) with the past day drawn over it in a 2px white line. SVG viewBox 15 x 28, vector-effect non-scaling-stroke, round caps.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Units step back",
+   "how": "The unit is the same size as the number at 0.4 opacity (0.6 on coloured bars): 6.30GW, 16.8%, GBP 140.52/MWh. font-feature-settings tnum on html, figures right-aligned.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Time range as sticky tabs over the same layout",
+   "how": "Four equal tabs 52px high stick to the top of the panel. Unselected #aaa with white text; selected rgba(255,255,255,.8) with backdrop-filter saturate(180%) blur(20px), so the data slides under it.",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "On a budget home screen: write the total as a sum (budget = spent + left) with each team's share as the ring and its row's sparkline in the team's own colour. Make ring and row one hover: point at either and the rest drops to 25% opacity. Rows open the team.",
+ "avoid": "The grey ? discs on every label (put the meaning in a hover on the label itself), rotated axis times, and grey #aaa bars with white text, which fail contrast.",
+ "basis": "Seen and measured: the values above are from its stylesheet and the capture. Read: Boing Boing ran a piece in April 2025 on its palette being built from rules about how people see colour; the page says it had 22.8 million visits in the past year; it reached 415 points on Hacker News.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 76,
+  "score_why": "Clever and complete, but every inch is filled with figures, so it is too busy to rank with the calm ones.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "Someone with no idea how a power grid works sees green filling most of the ring and gets it."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "One screen says what is running now, and the past day sits in each row's little square."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "The shape of 'demand = generation + transfers' would explain a stock count in a single line."
+   }
+  ],
+  "use_when": "A total is made of parts, and people should see both the sum and the shares at once.",
+  "not_for": "A page about change over time: the ring is one moment, and the history is pushed below the fold into rotated axis labels.",
+  "recreate": [
+   {
+    "asset": "Headline figures as an equation",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "White strip 90px high, three stats at 22px weight 300 with labels above, and = and + between them at the same size. The figures must add up after rounding, so round the parts and derive the total.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Ring with the table running into it",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Two rings, 221px outer radius, groups inside and items outside. 50px heading bars in the group colour on both sides, bitten by a circle 40px bigger than the ring using a radial mask. Only bar a heading that has a slice in the ring.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Swatch that is also a sparkline",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "30px square in the item's colour with the past day drawn over it in a 2px white line, vector-effect non-scaling-stroke, round caps. Darken yellows until the white line shows.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Units that step back",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Unit at the same size as the number and 0.4 opacity, 0.6 on a coloured bar, tabular numerals on.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

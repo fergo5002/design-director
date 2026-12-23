@@ -1,0 +1,85 @@
+{
+ "id": "pc-comeau-3d-button",
+ "name": "Josh Comeau's push button",
+ "url": "https://www.joshwcomeau.com/animation/3d-button/",
+ "made_by": "Josh W. Comeau",
+ "kinds": [
+  "button",
+  "micro",
+  "game-menu"
+ ],
+ "audiences": [
+  "player",
+  "developer"
+ ],
+ "gives": [
+  "interaction",
+  "motion",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The button has a side you can see. Point and it rises to meet you with a small overshoot; press and it slams down almost at once; let go and it climbs back slowly. The three speeds are what make people press it again.",
+ "steal": [
+  {
+   "move": "Three speeds, one curve",
+   "how": "Press in 34ms (two frames). Rise on hover in 250ms cubic-bezier(.3,.7,.4,1.5), which overshoots. Return to rest in 600ms cubic-bezier(.3,.7,.4,1). Most buttons use one duration for all three and feel dead"
+  },
+  {
+   "move": "Three layers, only two move",
+   "how": "Front face: translateY -4px at rest, -6px on hover, -2px pressed (never 0, so an edge always shows). Shadow moves the other way: 2px, 4px, 1px, black at 25%, blur 4px. The edge between them never moves"
+  },
+  {
+   "move": "The edge is lit like a real side",
+   "how": "linear-gradient to left, hsl(340 100% 16%) 0%, hsl(340 100% 32%) 8%, the same to 92%, back to 16% at 100%: the rounded corners go dark, so the slab looks turned"
+  },
+  {
+   "move": "Whole thing brightens on hover",
+   "how": "filter brightness(110%), 250ms in and 600ms out. Front hsl(345 100% 47%), 12px radius, 12px by 42px padding, 20px text, focus outline 4px off"
+  },
+  {
+   "move": "A heart that reacts before you click",
+   "how": "The like button scales to 1.1 on hover and 1.2 while held, and its face changes when focused: a control with a character, 48px wide"
+  }
+ ],
+ "better": "In a drawing tool or a game menu, tie the travel to a sound: click at the bottom of the press (34ms), softer one on return. For everyday product buttons keep the three speeds and cut the depth to a third, as PostHog's app does (3px side, 0.5px up on hover, 0.5px down on press).",
+ "avoid": "The pink and burgundy, which people copy whole. Never two on one screen, and not on a payment page: a Pay button should not bounce. Turn the travel off for reduced motion and keep the brightness.",
+ "basis": "Seen and measured live 2026-12-23. Read: full source and the reasoning for each number in the author's own article (last updated May 2026). PostHog's LemonButton source shows the same three part build running in a daily tool. The page's code has no stated licence, so write your own from the values.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 47,
+  "score_why": "Press in 34ms, rise in 250 and return in 600 is a great lesson in feel; the red slab is a well-worn look and wrong for serious work.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "It slams down and climbs back slowly, so you press it again for nothing."
+   },
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "The article gives every layer and curve, with a slider to pull them apart."
+   }
+  ],
+  "use_when": "A game, a toy or a celebration needs a button that is fun to hit.",
+  "not_for": "Founders on a money screen: a bouncing slab makes signing for $40,000 feel like a game.",
+  "recreate": [
+   {
+    "asset": "Slab button with three speeds",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Shadow, edge and face as three layers. Face sits at -4px, -6px on hover, -2px pressed. Press 34ms, hover 250ms cubic-bezier(.3,.7,.4,1.5), return 600ms cubic-bezier(.3,.7,.4,1). Edge gradient darkens at both ends.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Small face that reacts to the pointer",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "A 48px drawn character with eyes and mouth as paths: scale 1.1 on hover, 1.2 while held, mouth bends when focus arrives. Draw your own creature, not his heart.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

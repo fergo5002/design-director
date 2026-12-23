@@ -1,0 +1,100 @@
+{
+ "id": "ls-amp",
+ "name": "Amp: a year of work drawn as built above the line, removed below",
+ "url": "https://ampcode.com",
+ "made_by": "Amp (the team that began at Sourcegraph)",
+ "kinds": [
+  "landing",
+  "launch",
+  "analytics"
+ ],
+ "audiences": [
+  "investor",
+  "developer",
+  "brand-founder"
+ ],
+ "gives": [
+  "data",
+  "idea",
+  "copy",
+  "structure"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Under the line 'You're Buying a Ride', every day of 2026 is one bar up for what was built and one bar down for what was deleted, with the names of launches above and the names of killed features below. The claim that they ship fast becomes something the reader can count, and showing the deletions makes the rest believable.",
+ "steal": [
+  {
+   "move": "Daily bars, mirrored round one baseline",
+   "how": "Full width 1512px, chart about 590px tall. One bar a day at 62% of its slot, about 2.5px wide on a 4px pitch. Added is near-black #0b0d0b going up, removed is about 20% grey going down, 1px baseline. A thin green-grey 1px trend line runs over the added bars. Ground #eef0ea"
+  },
+  {
+   "move": "Annotate with names, not a legend",
+   "how": "Launch names about 12px sit in the empty air above the bar they belong to, stepped over four rows so none collide; killed features sit below in the same way ('Tab, Tab, Dead', 'So Long, TUI Sidebar'). No boxes and no leader lines"
+  },
+  {
+   "move": "Today is an edge, and the line goes past it",
+   "how": "A 1px dark vertical rule labelled TODAY in tiny mono capitals, the two newest launches as links beside it, then the trend continues dotted off the right side"
+  },
+  {
+   "move": "Three captions divide the year",
+   "how": "Early, Mid and Late 2026 at about 21px light, each with one 14.6px sentence, starting on dotted column lines; the source note sits under the last one at about 11px"
+  },
+  {
+   "move": "Weekly on a phone",
+   "how": "The page also carries a second set of the same bars grouped by 7 days, each bar 4.34 of 7 units wide, so narrow screens get fewer, fatter bars instead of a squashed chart"
+  }
+ ],
+ "better": "Draw a shop's year this way: money in above the line, money out below, each big order named over the week it landed, and the week that ran short marked. Let the pointer read one week. On a company site, draw what customers got, never effort.",
+ "avoid": "The hero above it is a dark page with a glowing ring, a very worn look. Bars have no y axis or unit, which is fine for a boast and wrong for money.",
+ "basis": "Seen: looked at the section whole and at 2.5x. Measured: bar proportions come from the SVG path (0.62 of a unit per day, 4.34 of 7 for the weekly set). I searched for outside praise of the page and found none, so the second reason is the evidence on the page: its hidden description states exactly what the bars count.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 73,
+  "score_why": "The year of thin bars is clever, but the small scattered labels are busy and hard to read at a glance.",
+  "use_when": "You need to show a year of steady work or cash with a few moments worth naming.",
+  "not_for": "An analyst reading amounts: the bars carry no axis, unit or value, which is fine for a boast and useless for a decision.",
+  "recreate": [
+   {
+    "asset": "A year of days as thin bars mirrored round one line",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "One path per side. Bars 62% of a 4px slot, up in #0b0d0b, down at 20% grey, 1px baseline, ground #eef0ea. Under 700px wide redraw as weekly bars 4.34 of 7 units wide. For money use green up, red down and a dollar axis.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Event names stepped in the air above their bars",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "12px labels centred on their day, placed greedily into four rows 20px apart so none collide, no boxes and no leader lines. Things that ended go under the baseline the same way. Point at a name to light its bar.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A TODAY edge with the trend dotted on past it",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "1px dark vertical rule, tiny mono label at the top, newest two items right-aligned against it, trend line solid before and dotted after. Good for any forecast in a work tool.",
+    "needs": null,
+    "value": 4
+   }
+  ],
+  "for": [
+   {
+    "who": "investor",
+    "fit": 5,
+    "because": "Counts a year of shipping day by day and sees what was killed too, which makes the pace believable."
+   },
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "Recognises additions and deletions at a glance and enjoys the obituaries for dead features."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Could read money in above the line and money out below it, with their own launches named over the weeks they landed."
+   }
+  ]
+ }
+}

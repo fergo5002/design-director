@@ -1,0 +1,105 @@
+{
+ "id": "starface",
+ "name": "Starface home, the shop as a wall of colour tiles",
+ "url": "https://starface.world",
+ "made_by": "Starface; site credited to Someone & Others (Webby entry 2021)",
+ "kinds": [
+  "shop",
+  "landing",
+  "card"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "structure",
+  "colour",
+  "interaction",
+  "copy"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The first screen has no headline: a wall of tiles, each flooded in its product's own colour with the pack thrown across it, so the shopper is choosing before they have read anything. The name runs sideways down a yellow rail that never leaves, and the bag is a smiling face.",
+ "steal": [
+  {
+   "move": "Every product owns a flat field, and the text sits in that same field",
+   "how": "3 equal columns, tiles 24 to 26px radius, 3px black gaps on a black page. Top about 70% is a studio shot, the rest is one flat colour (#ff3cb9, #dcf8ff, #80de37, #fdff00) carrying black type: name in ABC Diatype Rounded Heavy 28px, one line of GT Pressura Mono 18 to 20px",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "A brand rail replaces the header",
+   "how": "about 107px wide, full height, #fdff00, fixed; menu at the top, the wordmark turned 90 degrees in the middle about 400px tall, the bag at the foot. On a phone it turns into a 90px yellow bar",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "The price is inside the button",
+   "how": "one 42px white box, square corners, 1px black border, split by a 1px rule: 'add to bag' in the heavy face at 18px, '$10.99' in mono beside it. One glance answers what it does and what it costs"
+  },
+  {
+   "move": "The bag icon is the mascot",
+   "how": "70 by 44px: two black stars for eyes and a curved mouth, no basket drawn anywhere"
+  },
+  {
+   "move": "Awards and hellos are tiles too",
+   "how": "an award is a flat #fe00d2 or red tile with the badge at 72px and 4 words; the mascot gets a tile that opens 'omg hi :)'. Nothing breaks the 3 column rhythm",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "Use it where an owner sees their own range: each product or sales channel is a tile in its pack's sampled colour with its photo and one figure, and a split button says the action and the amount ('reorder' | '$200'). Add what theirs lacks: a real hover (the pack tilts 3 degrees in 200ms) and a pressed state.",
+ "avoid": "The black page, baby talk ('ur a star') and stars on everything; their control has no hover or press at all (measured).",
+ "basis": "Seen and measured 2026-12-23. Named a 2021 Webby honouree for Best Visual Design, Aesthetic (read, winners.webbyawards.com); Some Odd Pilot's own case study describes throwing out the ecommerce tropes (read). Which studio did today's version is not settled.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 93,
+  "score_why": "The colour tile with its picture, one line and a split price button is a finished system ready to use at once, and it is exactly the loud, clear world of consumer packaging.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Sees a shop that treats every product as its own bright poster, which is how they think about their own range."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Can choose from the packs before reading a word, and the price is already inside the button."
+   }
+  ],
+  "use_when": "You have six or more things of equal rank (products, channels, brands) and a grid of white cards is about to happen.",
+  "not_for": "An analyst comparing forty brands: pink, lime and yellow at full strength leave no colour free to mean good or bad.",
+  "recreate": [
+   {
+    "asset": "Split button with the action on the left and the amount on the right",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "One 42px box, square corners, 1px black border and a 1px rule between the halves. Heavy 18px label, monospaced figure beside it. Add what theirs lacks: the amount half inverts on hover, the whole box drops 1px in 80ms on press.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Product tile flooded in its pack's own colour",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Radius 24px, 3px gaps, picture in the top 70%, flat colour below sampled from the pack. Name 28px heavy, one 18px line. Test black and white text on the sampled colour and keep the one that passes 4.5 to 1.",
+    "needs": "A studio picture of the real product; a cut-out on white falls flat here",
+    "value": 5
+   },
+   {
+    "asset": "Vertical brand rail that replaces the header",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Fixed column 107px wide and full height in one flat colour: menu at the top, wordmark turned 90 degrees about 400px tall, basket at the foot. Becomes a 90px bar on a phone.",
+    "needs": null,
+    "value": 2
+   },
+   {
+    "asset": "Basket icon drawn as a face",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "70 by 44px, two solid shapes for eyes and one 5px curved stroke for a mouth. Or swap the face for your own mark filling one step per completed task.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

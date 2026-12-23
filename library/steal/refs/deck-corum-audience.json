@@ -1,0 +1,97 @@
+{
+ "id": "deck-corum-audience",
+ "name": "Design for an Audience: tables turned into pictures, side by side",
+ "url": "https://style.org/ku/",
+ "made_by": "Jonathan Corum, The New York Times, at the University of Copenhagen",
+ "kinds": [
+  "deck",
+  "explainer",
+  "chart",
+  "report"
+ ],
+ "audiences": [
+  "learner",
+  "operator",
+  "investor"
+ ],
+ "gives": [
+  "data",
+  "idea",
+  "structure",
+  "copy"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "He shows the published table full screen, then the graphic he made from it. Eighteen rows of pay figures become eighteen pairs of dots you compare in a glance, and a table of calories becomes four drawn bodies with the number beside each part.",
+ "steal": [
+  {
+   "move": "Replace a comparison table with pairs of dots",
+   "how": "Drop the 7 columns to 2 values a row. One line per row: name right-aligned on the left, two 8px dots (red and pale blue) joined by a thick pale bar whose length is the gap. Sort by value, never by alphabet. Four or five axis labels at the bottom, faint vertical lines, colour key once above the chart."
+  },
+  {
+   "move": "Put the figures on a drawing of the thing",
+   "how": "18 table rows become 4 outlined bodies, one tint for each system, with bold part name and plain number beside the part and a short leader line only where it is crowded. The table's subtotals and units are dropped."
+  },
+  {
+   "move": "Show the before, then the after, at the same size",
+   "how": "Source page, then the table alone, then the graphic, 3 slides, each filling the slide height on black. No caption: the change is the argument."
+  },
+  {
+   "move": "Count the key against the marks",
+   "how": "He writes '25 items in diagram, 16 items in key' in red on the offending figure. If the key has more than a third as many entries as the chart has marks, label the marks directly and delete it."
+  }
+ ],
+ "better": "Do it to your own tables: the cost of one plan against two others as paired dots, and a production cycle written on a drawing of the real product moving from factory to shelf.",
+ "avoid": "The academic pages he shows as 'before' are the thing to run from. Do not lift the body drawing as a style.",
+ "basis": "Seen: about 190 slides, with the before and after pairs opened large. Read: his transcript explains why the table goes and why the order changes. The after versions ran in The New York Times.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 81,
+  "score_why": "Shows the same data as a table and then as a picture, which answers the oldest complaint about staff tools in one slide; the academic befores are ugly and the dots need care with grey.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "Sees a wall of pay figures become eighteen gaps to compare at a glance."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Reads this month against last for twenty brands down one axis, longest gap first."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "Compares one cost with two others row by row without reading a table."
+   }
+  ],
+  "use_when": "You are about to ship a table with two numbers a row and the difference is the point.",
+  "not_for": "An analyst who has to copy exact figures out: dots give the gap and lose the digits.",
+  "recreate": [
+   {
+    "asset": "Paired-dot comparison chart",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "One line a row, name right-aligned at the left. Two 8px dots joined by a thick pale bar. Sort by value, never by name. Four or five axis labels at the bottom, faint vertical lines, one colour key above. Two real hues, not grey.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Figures written on a drawing of the thing",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Draw the outline once with a heavy 3px line and tint one part per system. Bold part name, plain number under it, beside the part. A short leader only where it is crowded. Say, one jar with ingredients, freight, shop share and margin on it.",
+    "needs": "A brand's true cost breakdown",
+    "value": 4
+   },
+   {
+    "asset": "Before and after slide pair",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Same height, same place, 3 clicks: the source page, the table alone, then the picture. No caption on any of them. Use an old screen of your own as the before.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

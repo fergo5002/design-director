@@ -1,0 +1,110 @@
+{
+ "id": "game-golden-idol",
+ "name": "The Rise of the Golden Idol, a form that is a sentence",
+ "url": "https://store.steampowered.com/app/2716400/",
+ "made_by": "Color Gray Games (Andrejs and Ernests Klavins)",
+ "kinds": [
+  "game-menu",
+  "game-onboarding",
+  "field",
+  "application",
+  "upload"
+ ],
+ "audiences": [
+  "brand-founder",
+  "player",
+  "operator"
+ ],
+ "gives": [
+  "interaction",
+  "copy",
+  "idea",
+  "structure"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "You solve a murder by filling in one sentence. The words around each gap tell you what kind of answer goes there, the colour of the gap says the same thing again, and you drag in a word you have already found. It feels like finishing a thought. It is a form with ten fields.",
+ "steal": [
+  {
+   "move": "Fields inside a sentence",
+   "how": "1 sentence over 5 lines on a 65px pitch at 1080p, 40px serif, with 10 gaps of 172x54 and full round ends. The fixed words (killed, with a, from a, in the) do the job of labels, so there is not a single label"
+  },
+  {
+   "move": "The gap wears the colour of its answer",
+   "how": "People red #b33d31, things olive #6a602b, places grey, actions blue #0967a4. An empty gap is flat colour with no edge; a filled one gains a 4px cream outline and its word"
+  },
+  {
+   "move": "Answers are a tray you can see",
+   "how": "35 words sit in one panel grouped by colour, 5 across on a 145px pitch, each a 137x34 chip. You choose from what you collected and never type. Two bars at the foot count words 35/35 and spots 37/39"
+  },
+  {
+   "move": "Tell them how close they are",
+   "how": "The panel's title bar (455x95, navy #222035) is its state: Not filled in, then, once full, right, wrong, or 2 or fewer slots wrong. It gives the number and never says which one"
+  },
+  {
+   "move": "The same gap works under a face, a print or on a timeline",
+   "how": "Red name gaps under 6 portraits, under 6 fingerprints and along an arrow from Oldest to Newest. One control, 4 layouts"
+  }
+ ],
+ "better": "A catering enquiry as three sentences: We are planning [what] mostly for [who], we expect about [number] guests and we need it by [date]. Gaps coloured by kind and mostly filled already from what is known, so the person checks a sentence about their own event and corrects a word. Unlike the game, always say which gap is wrong.",
+ "avoid": "Withholding which answer is wrong is right for a puzzle and unkind in a form. Drag needs a tap version on a phone. Skip the parchment and the bronze frames.",
+ "basis": "Seen and measured. The makers told Game Developer that asking people to build sentences from loose phrases failed in tests, and 'where do you think they fit?' worked much better; the two-or-fewer hint was added because an all-or-nothing check was frustrating (read). They name Return of the Obra Dinn as the main influence.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 83,
+  "score_why": "The sentence form is excellent, but the picture round it is a murder scene and only the form travels.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Reads a sentence about their own booking and corrects one word, where a form would hand them ten labelled boxes."
+   },
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Drags Oriel into a red gap and feels the crime come together, because the words killed and with a already did the asking."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "Rules and filters can be read aloud as a line, with people, things and actions told apart by colour."
+   }
+  ],
+  "use_when": "A form has more than five fields and most of the answers are already known, or a filter needs to make sense to someone who never built it.",
+  "not_for": "A lawyer or partner filling in exact legal details. An address or a registration number has a format, and a sentence hides where to look when one is wrong.",
+  "recreate": [
+   {
+    "asset": "A form written as one sentence, with gaps you tap",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "36 to 40px type on a 65px line, gaps as full pills 54px high. An empty gap is flat colour, a filled one gains an outline and its word. Tap opens a short list below on a phone. Real labels stay in the code for screen readers.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Gaps coloured by the kind of answer they take",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Three tints only: who, what, how much. The picker chips wear the same tint, so the match is made before reading. Add a small mark to each kind so colour is never alone.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A title bar that is the form's status",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "One 95px dark strip whose words change: Three left, Check the amount, Ready to send. Unlike the game's hint of two or fewer wrong, name the gap and outline it.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A tray of found answers grouped by colour",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "Chips 137 x 34 on a 145px pitch, one block per kind, with a count such as 35/35 below. In a shop tool these could be channels, suppliers and products already read from the catalogue.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

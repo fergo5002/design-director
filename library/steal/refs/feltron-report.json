@@ -1,0 +1,106 @@
+{
+ "id": "feltron-report",
+ "name": "Feltron Annual Report 2014, a year set as a statement",
+ "url": "http://feltron.com/FAR14.html",
+ "made_by": "Nicholas Felton",
+ "kinds": [
+  "statement",
+  "report",
+  "stat",
+  "chart"
+ ],
+ "audiences": [
+  "learner",
+  "brand-founder",
+  "investor"
+ ],
+ "gives": [
+  "type",
+  "data",
+  "structure",
+  "colour",
+  "density"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A quarter of someone's life on one sheet: a huge Q1, then columns that all read the same way, from the shape of the days down to one big number and a few odd facts. It holds over a hundred figures and you still know where to look first.",
+ "steal": [
+  {
+   "move": "Every column is the same ladder",
+   "how": "4 equal columns on a 1280 x 1600 page. Top to bottom: heading in a fat serif about 40px over a 1px rule; daily bars 60 to 90px high; a small line of capitals; one figure about 70px high; one comparison (\"76 fewer locations than previous quarter\"); a dotted rule; then 2 small columns of facts. The first section on the page may span 3 columns (Travel); the rest keep the ladder"
+  },
+  {
+   "move": "Average written on the chart itself",
+   "how": "hairline daily bars in taupe #a5968c with a short red #fd6569 line across each month at its average and the value sitting on that line. No axis, only month names above and the maximum at the right"
+  },
+  {
+   "move": "Facts beside figures",
+   "how": "mix numbers with words in the same size: \"Jan. 16\", \"Japanese\", \"Sixty-Seven\", \"Fridays\", each under a label of tiny capitals with a line of context below. 4 of these per column turn data into a person"
+  },
+  {
+   "move": "Three inks and one flooded page",
+   "how": "cover is a full field of #fd6569 with circles in taupe, slate #37465a and white, sized by time spent; inside pages are white with the same 3 inks"
+  }
+ ],
+ "better": "A member's year in review, or a monthly statement worth opening: columns are categories, the big figure is the total, the odd facts are theirs ('Best day: 14 March, after the podcast'). On screen, make each daily bar answer to a finger.",
+ "avoid": "The 7px capitals: beautiful in print, unreadable on a phone. Keep the smallest text at 12px and show 1 column at a time there.",
+ "basis": "Seen: four pages at full size. Independent: the reports are in MoMA's collection, and TechCrunch reported that they led to Felton's work on Facebook's Timeline. Sizes measured from the 1280px pages, colours sampled.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 66,
+  "score_why": "A whole quarter on one sheet that still tells you where to look, with odd facts that make it human; the taupe numbers and 7px capitals would read as grey and busy on screen.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "Shows how over a hundred figures stay calm because every column goes down the same ladder."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Facts like Jan. 16 and Japanese beside the numbers hint at a statement about them and not about an account."
+   },
+   {
+    "who": "investor",
+    "fit": 2,
+    "because": "The coral cover of circles by month is a striking way to show a whole year, though it needs time they won't give it."
+   }
+  ],
+  "use_when": "You are designing a yearly or quarterly summary that someone should want to keep, with several measures side by side.",
+  "not_for": "A founder checking what is due this week on a phone, who would meet tiny capitals and four columns.",
+  "recreate": [
+   {
+    "asset": "The column ladder: heading, daily bars, one big figure, one comparison, then small facts in pairs",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Fixed heights for each rung so columns line up: heading 28px over a 1px rule, bars 72px, figure 64px, comparison 14px, dotted rule, then pairs. One column at a time on a phone, nothing below 12px.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Monthly average written straight on the daily bars as a short coloured line",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Hairline daily bars, a 1.5px line across each month at its mean with the value sitting on it, month names above and only the maximum at the right. Drop the taupe for a clear mid blue.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Fact pairs that mix words and numbers at one size",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Write a rule for each fact from the sales data: best day, busiest hour, biggest shop, longest quiet spell. Set answers as words where possible, such as Sixty-Seven or Fridays, with one line of context.",
+    "needs": "The brand's own connected sales data.",
+    "value": 4
+   },
+   {
+    "asset": "Year as packed circles in six monthly columns on one flooded colour",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Circle area is the amount, d3 force packing inside each month's column, largest named inside the circle, three inks on a full coral or cobalt field.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

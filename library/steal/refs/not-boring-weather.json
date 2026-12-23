@@ -1,0 +1,101 @@
+{
+ "id": "not-boring-weather",
+ "name": "(Not Boring) Weather",
+ "url": "https://apps.apple.com/us/app/not-boring-weather/id1531063436",
+ "made_by": "Andy Allen and Mark Dawson, Not Boring Software",
+ "kinds": [
+  "mobile",
+  "consumer-app",
+  "stat",
+  "chart"
+ ],
+ "audiences": [
+  "consumer",
+  "player",
+  "learner"
+ ],
+ "gives": [
+  "type",
+  "colour",
+  "data",
+  "idea"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "One flat orange field, a white ball for the sun and the temperature as a slab of carved type a third of the screen high. You know the weather from across the room, and rain is actual blocks of water falling into a tank.",
+ "steal": [
+  {
+   "move": "One figure cast as an object",
+   "how": "\"58\" takes 34% of the screen height and 47% of its width in a condensed bold face, modelled with a lit bevel and grain in near-black on flat #ffab00; under it one 2-word label and nothing else at size"
+  },
+  {
+   "move": "A day in one bar",
+   "how": "a single full pill 56% of the screen wide and about 7% as tall as it is wide, cut into blocks: #b76000 for the ordinary hours, #00baff for the hours it rains, high and low temperatures printed in the block where they occur; tiny hour marks below. No axes, no icons row"
+  },
+  {
+   "move": "The quantity is an object, the chart is its control",
+   "how": "Top half: the 3D slab (black faceted rock, sky blue water #74d7fe, falling pills #00bdfd). Bottom half: an area chart in the same #00bdfd with a scrubber directly under it, dark knob #282828 on a dotted track. The chosen hour (3A) is a black pill on the time axis with a hairline down through the chart"
+  },
+  {
+   "move": "Three facts as a leader-line list",
+   "how": "RATE 0.09 IN, CHANCE 78%, TYPE RAIN: mono caps about 12pt, label left, value right, a thin rule filling the gap between them. The selected row is a full-width black pill #282828 with white text and decides what the chart below draws"
+  },
+  {
+   "move": "An alert is a label stuck on the scene",
+   "how": "Black cloud, white lightning, 8 or so blue rain strokes at one angle, and one amber #ffad00 pill across the cloud: ! THUNDERSTORM ! in mono caps. No red banner, no paragraph"
+  }
+ ],
+ "better": "A month in one bar, pay-in days, bill days and the tight week as blocks, with the lowest balance printed in the block where it happens. For an explainer, cast the one number as an object made from the subject's own material (oats, glass, card) and light it. On a shop's home screen: stock as a physical level (boxes on a pallet) that falls as orders ship and fills on delivery, with one scrubber for the next 12 weeks under it in the same colour.",
+ "avoid": "A black glowing screen with mono captions tips into developer look: use the flat orange or white versions. One modelled object per screen. The extruded floating word above the slab is hard to read.",
+ "basis": "seen: the maker's App Store screenshots looked at full size on 2026-12-23; measured: sizes and colours read off those pixels, scaled to a 393pt wide phone. read: Apple Design Award winner (the studio's own listing, and Apple \"Behind the Design\" on the same studio's Habits app, where the checkbox took \"thousands of iterations\"); RevenueCat interview describes low-poly SceneKit models inspired by the PS1.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 84,
+  "score_why": "One slab of carved type on flat orange is about as simple and full as a screen gets, and the day-in-one-bar move is ready to use; the black and mono screens beside it pull it down a little.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Knows it's 58 and mostly clear from across a room, with rain hours as blue blocks in one bar."
+   },
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Rain falls as real blocks into a tank and the slider under it changes the storm."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "Shows how to teach one quantity by building it as a thing you can fill and drain."
+   }
+  ],
+  "use_when": "One number is the whole message and a normal big figure feels flat, or a day needs to fit in a single bar.",
+  "not_for": "Investors or lawyers checking a figure: carved numerals and falling blocks make a serious sum look like a toy.",
+  "recreate": [
+   {
+    "asset": "A period in one bar with the figures printed inside",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "One pill about 14 times as wide as it is tall, cut into blocks sized by days: quiet tone for ordinary days, strong colour for the event, the high and low printed in the block where they fall, tiny marks beneath. For cash flow: payday, bill days and the tight week.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "The number as a lit, bevelled slab",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Condensed bold numerals extruded in Blender with a deep bevel, grainy near-black material, one warm key light from the left, rendered on transparent and laid over flat #ffab00 or a colour of your own.",
+    "needs": "A condensed bold face; an open one such as Anton works.",
+    "value": 4
+   },
+   {
+    "asset": "A tank that fills with falling blocks, driven by a slider",
+    "made_with": "webgl",
+    "effort": "days",
+    "how": "Low-poly rock slab, water plane at the value's height, rounded blocks spawned at a rate set by the chosen hour, area chart in the same #00bdfd below with a dark round knob as the control.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

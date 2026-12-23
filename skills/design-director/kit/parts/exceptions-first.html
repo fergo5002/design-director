@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio today</title>
+<style>
+  :root { --ink:#0d1e35; --ink-2:#4b5a70; --rule:#e3e8ef; --pale:#f0f4f9; --blue:#2f4fd6; --bad:#c0301c; --warn:#8a5a00; --good:#0c7a4d; --ease:cubic-bezier(.2,.8,.2,1); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font:16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--pale); -webkit-font-smoothing:antialiased; }
+  main { display:grid; grid-template-columns:minmax(0,680px) minmax(0,460px); justify-content:center; gap:32px 40px; align-items:start; padding:40px 40px 32px; }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; touch-action:manipulation; }
+  :focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .mark { flex:none; display:grid; place-items:center; width:var(--d,32px); height:var(--d,32px); border-radius:50%; color:#fff; font-size:calc(var(--d,32px)*.46); font-weight:700; line-height:1; box-shadow:inset 0 0 0 .5px rgb(13 30 53/.14); }
+
+  /* rows and the block share one height: what a row gives up, the block takes */
+  .board { display:flex; flex-direction:column; min-height:640px; border-radius:16px; overflow:hidden; background:#fff; }
+  .row { flex:none; height:80px; overflow:hidden; position:relative; border-bottom:1px solid var(--rule); background:#fff; --s:var(--bad); }
+  .row.warn { --s:var(--warn); } .row.fixed { --s:var(--good); }
+  .row > div { height:80px; display:flex; align-items:center; gap:16px; padding:0 20px 0 28px; }
+  .row > div::before { content:""; position:absolute; inset:0 auto 0 0; width:8px; background:var(--s); transition:background .2s; }
+  .row .mark { --d:40px; }
+  .row p { flex:1; min-width:0; } .row p > * { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row b { font-size:17px; font-weight:680; } .row em { font-style:normal; font-weight:650; color:var(--s); transition:color .2s; margin-right:10px; } .row p span { font-size:15px; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .fix { position:relative; flex:none; height:44px; padding:0 18px; border-radius:12px; background:#e4effb; color:var(--blue); font-weight:650; font-size:15px; white-space:nowrap; transition:background .14s, transform .1s; }
+  .fix:hover { background:#d3e4f8; } .fix:active { transform:scale(.97); }
+  .fix i { position:absolute; inset:0; margin:auto; width:20px; height:20px; border-radius:50%; border:2.5px solid #b7cde6; border-top-color:var(--blue); animation:spin .7s linear infinite; }
+  .busy .fix, .fixed .fix { color:transparent; pointer-events:none; } .fixed .fix { background:none; }
+  .fix svg { position:absolute; inset:0; margin:auto; } @keyframes spin { to { transform:rotate(1turn); } }
+  .more { flex:none; height:52px; text-align:left; padding:0 28px; color:var(--blue); font-weight:600; border-bottom:1px solid var(--rule); } .more:hover { background:#f7fafd; } .more:focus-visible, .calm:focus-visible { outline-offset:-5px; }
+
+  .calm { flex:1 0 210px; display:flex; flex-direction:column; justify-content:space-between; gap:28px; text-align:left; padding:30px 32px 30px; background:var(--blue); color:#fff; transition:background .2s; }
+  .calm:hover { background:#0a55a8; } .calm:focus-visible { outline-color:#fff; }
+  .calm strong { font-size:clamp(36px,4.2vw,62px); line-height:1.02; font-weight:650; letter-spacing:-.035em; text-wrap:balance; font-variant-numeric:tabular-nums; } .calm strong span { display:inline-block; }
+  .crowd { display:flex; align-items:center; } .crowd .mark { --d:44px; margin-right:-8px; box-shadow:0 0 0 3px var(--blue); } .crowd u { text-decoration:none; font-weight:600; font-size:17px; margin-left:20px; } .crowd u:first-child { margin-left:0; } .crowd svg { margin-left:auto; transition:transform .24s var(--ease); } [aria-expanded=true] .crowd svg { transform:rotate(180deg); }
+  .names { display:grid; grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows .24s var(--ease), visibility .24s; } .names.on { grid-template-rows:1fr; visibility:visible; }
+  .names ul { overflow:hidden; min-height:0; list-style:none; } .names li { display:flex; align-items:center; gap:12px; height:36px; padding:0 28px 0 32px; --d:22px; font-size:15px; } .names li:first-child { margin-top:10px; } .names li:last-child { margin-bottom:12px; }
+  .names b { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .names span:last-child { margin-left:auto; white-space:nowrap; font-variant-numeric:tabular-nums; }
+
+  /* a plate for each brand paying that day, so a heavy day is taller */
+  .week { min-height:640px; display:flex; flex-direction:column; background:#fff; border-radius:16px; padding:0 24px; }
+  .week h2 { font-size:22px; font-weight:680; letter-spacing:-.015em; padding:22px 0 18px; }
+  .day { flex:1 0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:52px; padding:11px 0; border-top:1px solid var(--rule); }
+  .day b { font-weight:600; white-space:nowrap; } .day div { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px; max-width:236px; }
+  .plate { width:44px; height:24px; border-radius:5px; display:grid; place-items:center; background:var(--c); color:#fff; font-size:12px; font-weight:750; letter-spacing:.02em; } .plate.plus { background:none; color:var(--blue); font-size:14px; }
+
+  .demo { grid-column:1/-1; display:flex; justify-content:center; gap:8px; } .demo button { height:44px; padding:0 18px; border-radius:22px; font-weight:600; font-size:15px; background:#fff; } .demo button:hover { background:#dfe9f5; } .demo button:disabled { opacity:.5; cursor:default; background:#fff; }
+
+  @media (max-width:1020px) { main { grid-template-columns:minmax(0,600px); } .board { min-height:560px; } .week { min-height:0; } }
+  @media (max-width:600px) {
+    main { padding:12px 12px 24px; gap:12px; } .board { min-height:600px; }
+    .row, .row > div { height:128px; } .row > div { flex-wrap:wrap; align-content:center; gap:10px 12px; padding:0 12px 0 22px; } .row p span { font-size:14px; } .row em { margin-right:7px; } .row p { flex:1 0 calc(100% - 60px); } .fix { margin-left:52px; }
+    .calm { padding:24px; } .crowd .mark { --d:28px; margin-right:-4px; box-shadow:0 0 0 2px var(--blue); } .crowd u { margin-left:20px; } .names li { padding:0 20px 0 24px; } .week { padding:0 20px; } .day { gap:6px; } .day div { gap:3px; } .plate { width:41px; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+
+<main>
+  <section class="board" id="board" aria-label="What needs someone">
+    <button class="more" id="more" hidden></button>
+    <button class="calm" id="calm" aria-expanded="false" aria-controls="names"><strong id="count"></strong><span class="crowd" id="crowd"></span></button>
+    <div class="names" id="names"><ul></ul></div>
+  </section>
+  <section class="week" id="week"><h2>The week ahead</h2></section>
+  <div class="demo"><button id="add">Add a problem</button><button id="clear">Clear all</button></div>
+</main>
+<div class="sr" role="status" id="say"></div>
+
+<script>
+const BOARD = {
+  show: 6,                                                 // the worst this many get a row, the rest wait behind "Show 3 more"
+  // worst first: this order is the order of the rows
+  problems: {
+    payment: { state: 'Payment failed', tone: 'bad', button: 'Retry', done: 'Payment made' },
+    bank: { state: 'Bank disconnected', tone: 'warn', button: 'Ask to reconnect', done: 'Bank reconnected' },
+    shop: { state: 'Shop disconnected', tone: 'warn', button: 'Ask to reconnect', done: 'Shop reconnected' },
+  },
+  // each payment is worked out from what the brand has drawn: equal weekly slices, plus a week's interest on the whole of it
+  loan: { payments: 12, apr: 12, everyDays: 7 },
+  brands: [
+    { id: 'SKA', name: 'Sunday Skarrow', colour: '#7a1f1f', drawn: 40000, day: 'Wednesday' },
+    { id: 'BRI', name: 'Brinmoor', colour: '#c43c74', drawn: 88500, day: 'Thursday' },
+    { id: 'DOV', name: 'Pocket Dovra', colour: '#8f5a2a', drawn: 212000, day: 'Monday' },
+    { id: 'QUI', name: 'Quillfin', colour: '#c2540a', drawn: 402750, day: 'Monday' },
+    { id: 'HOB', name: 'Hobbenly', colour: '#2b43d6', drawn: 275000, day: 'Wednesday' },
+    { id: 'ONA', name: 'Ona Velt', colour: '#c92a2a', drawn: 0, day: 'Monday' },
+    { id: 'MAR', name: 'Little Marrok', colour: '#23803a', drawn: 41200, day: 'Monday' },
+    { id: 'LOO', name: 'Loopwick', colour: '#14532d', drawn: 64000, day: 'Thursday' },
+    { id: 'WIM', name: 'Wimbrey', colour: '#9a6200', drawn: 190400, day: 'Monday' },
+    { id: 'PEL', name: 'Pellock', colour: '#a2546a', drawn: 12000, day: 'Monday' },
+  ],
+  others: 34,                                              // brands counted but not listed by name; 0 once every brand is above
+  wrong: [['SKA', 'payment', 'due 16 December'], ['DOV', 'bank', 'since 21 December'], ['PEL', 'shop', 'since yesterday']],
+  next: [['QUI', 'payment', 'due 22 December'], ['HOB', 'bank', 'since this morning'], ['BRI', 'payment', 'due 17 December'], ['WIM', 'shop', 'since 20 December'], ['LOO', 'bank', 'since 19 December'], ['MAR', 'payment', 'due 21 December'], ['ONA', 'shop', 'since 18 December']],
+  week: [
+    ['Wed 23 December', ['SKA', 'HOB'], 0], ['Thu 24 December', ['BRI', 'LOO'], 1], ['Fri 25 December', [], 0], ['Sat 26 December', [], 0], ['Sun 27 December', [], 0],
+    ['Mon 28 December', ['DOV', 'MAR', 'BRI', 'LOO', 'WIM', 'QUI', 'HOB', 'PEL'], 5], ['Tue 29 December', ['QUI', 'WIM', 'PEL'], 2], ['Wed 30 December', ['SKA', 'HOB', 'DOV', 'LOO', 'BRI'], 0],
+  ],
+};
+
+const $ = (id) => document.getElementById(id), brand = (id) => BOARD.brands.find((b) => b.id === id), wait = (ms) => new Promise((r) => setTimeout(r, still.matches ? 0 : ms));
+const still = matchMedia('(prefers-reduced-motion: reduce)'), EASE = 'cubic-bezier(.2,.8,.2,1)', total = BOARD.brands.length + BOARD.others;
+const rank = Object.keys(BOARD.problems), rows = new Map();
+const money = (n) => '$' + n.toLocaleString('en-US');
+for (const b of BOARD.brands) b.pays = Math.round(b.drawn / BOARD.loan.payments + b.drawn * BOARD.loan.apr / 100 * BOARD.loan.everyDays / 365);
+for (const p of [...BOARD.wrong, ...BOARD.next]) if (p[1] === 'payment') p[2] = `${money(brand(p[0]).pays)} ${p[2]}`;
+let wrong = BOARD.wrong.map(([id, kind, detail]) => ({ id, kind, detail })), all = false;
+
+function mark(b) {
+  return `<span class="mark" data-b="${b.id}" style="background:${b.colour}" aria-hidden="true">${b.name[0]}</span>`;
+}
+const animate = (el, frames, ms) => still.matches ? Promise.resolve() : el.animate(frames, { duration: ms, easing: EASE }).finished.catch(() => {});
+
+// ---- the block: its sentence, its crowd of marks and the list behind it all come from the same count
+function calm() {
+  const n = total - wrong.length, many = n.toLocaleString('en-US'), text = !wrong.length ? `All ${many} brands are on track` : n === 1 ? '1 other brand is on track' : `${many} other brands are on track`;
+  const el = $('count'), was = el.dataset.now; if (was === text) return;
+  el.dataset.now = text; el.innerHTML = text.replace(/[\d,]+/, (d) => `<span>${d}</span>`);
+  if (was) animate(el.querySelector('span'), { transform: [`translateY(${n >= +was.replace(/\D/g, '') ? '' : '-'}.4em)`, 'none'], opacity: [0, 1] }, 260);
+  const fine = BOARD.brands.filter((b) => !wrong.some((w) => w.id === b.id));
+  $('crowd').innerHTML = fine.map(mark).join('') + (BOARD.others ? `<u>+${BOARD.others.toLocaleString('en-US')}</u>` : '') + '<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>';
+  document.querySelector('.names ul').innerHTML = fine.map((b) => `<li>${mark(b)}<b>${b.name}</b><span>${b.pays ? `${money(b.pays)} on ${b.day}` : 'Nothing due'}</span></li>`).join('') + (BOARD.others ? `<li><b>and ${BOARD.others} more</b></li>` : '');
+}
+
+// ---- the rows
+function render(quiet) {
+  wrong.sort((a, b) => rank.indexOf(a.kind) - rank.indexOf(b.kind));
+  const shown = all ? wrong : wrong.slice(0, BOARD.show), hidden = wrong.length - shown.length;
+  for (const [id, el] of rows) if (!shown.some((w) => w.id === id) && !el.dataset.going) { rows.delete(id); el.remove(); }
+  let after = null;
+  for (const w of shown) {
+    let el = rows.get(w.id);
+    if (!el) {
+      const b = brand(w.id), p = BOARD.problems[w.kind]; el = document.createElement('div'); el.className = `row ${p.tone}`;
+      el.innerHTML = `<div>${mark(b)}<p><b></b><span><em>${p.state}</em>${w.detail}</span></p><button class="fix">${p.button}</button></div>`;
+      el.querySelector('b').textContent = b.name; el.querySelector('.fix').setAttribute('aria-label', `${p.button}, ${b.name}`); el.querySelector('.fix').onclick = () => fix(w);
+      rows.set(w.id, el);
+      after ? after.after(el) : $('board').prepend(el);
+      if (!quiet) { animate(el, { height: ['0px', el.offsetHeight + 'px'] }, 240); animate(el.firstElementChild, { transform: ['translateY(-100%)', 'none'] }, 240); }
+    }
+    after = el;
+  }
+  $('more').hidden = !hidden && !(all && wrong.length > BOARD.show); $('more').textContent = hidden ? `Show ${hidden} more` : `Show the worst ${BOARD.show}`;
+  if (after) after.after($('more')); $('add').disabled = !BOARD.next.length; $('clear').disabled = !wrong.length;
+  calm();
+}
+
+// Put your own request where the first wait is. Ring, green, a breath, then the row folds and the block takes its height
+async function fix(w, pace = 900) {
+  const el = rows.get(w.id); if (!el || el.dataset.going) return;
+  const b = brand(w.id), p = BOARD.problems[w.kind], button = el.querySelector('.fix'), here = el.contains(document.activeElement);
+  el.dataset.going = 1; el.classList.add('busy'); button.insertAdjacentHTML('beforeend', '<i></i>'); button.setAttribute('aria-busy', true);
+  await wait(pace);
+  el.classList.replace('busy', 'fixed'); el.querySelector('em').textContent = p.done; el.querySelector('span:last-child').lastChild.textContent = w.kind === 'payment' ? w.detail.split(' ')[0] : '';
+  button.innerHTML = '<svg width="24" height="24" fill="none" stroke="#0c7a4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
+  await wait(600);
+  const from = el.querySelector('.mark').getBoundingClientRect();
+  wrong = wrong.filter((x) => x !== w); BOARD.next.push([w.id, w.kind, w.detail]);
+  if (here) (el.nextElementSibling.querySelector?.('.fix') || $('calm')).focus({ preventScroll: true });
+  rows.delete(w.id); render(); $('say').textContent = `${b.name}: ${p.done}. ${$('count').textContent}`;
+  land(w.id, from);
+  await animate(el, { height: [el.offsetHeight + 'px', '0px'] }, 240); el.remove();
+}
+// the brand's own mark drops from its row into the crowd
+async function land(id, from) {
+  const to = $('crowd').querySelector(`[data-b=${id}]`); if (!to || still.matches) return;
+  await new Promise(requestAnimationFrame);
+  const r = to.getBoundingClientRect();
+  to.animate({ transform: [`translate(${from.x - r.x}px,${from.y - r.y}px) scale(${from.width / r.width})`, 'none'], transformOrigin: ['0 0', '0 0'] }, { duration: 420, easing: 'cubic-bezier(.3,.9,.3,1)' });
+}
+
+function add() {
+  const [id, kind, detail] = BOARD.next.shift() || []; if (!id) return;
+  wrong.push({ id, kind, detail }); render(); $('say').textContent = `${brand(id).name}: ${BOARD.problems[kind].state}, ${detail}`;
+}
+async function clear() { all = true; render(); $('clear').disabled = $('add').disabled = true; await Promise.all([...wrong].map(async (w, i) => { await wait(i * 110); await fix(w, 350); })); all = false; render(); }
+
+$('add').onclick = add; $('clear').onclick = clear; $('more').onclick = () => { all = !all; render(); };
+$('calm').onclick = () => $('calm').setAttribute('aria-expanded', $('names').classList.toggle('on'));
+$('week').insertAdjacentHTML('beforeend', BOARD.week.map(([day, ids, more]) => {
+  const n = ids.length + more, over = more + Math.max(0, ids.length - 8);
+  return `<div class="day"><b>${day}</b><div role="img" aria-label="${n ? `${n} paying` : 'Nobody paying'}">${ids.slice(0, 8).map((id) => `<span class="plate" title="${brand(id).name}" style="--c:${brand(id).colour}">${id}</span>`).join('')}${over ? `<span class="plate plus">+${over}</span>` : ''}</div></div>`;
+}).join(''));
+render(true);
+</script>
+</html>

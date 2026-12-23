@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A jump that forgives you</title>
+<style>
+@font-face { font-family: Schibsted; src: url(Schibsted.woff2) format("woff2"); font-weight: 400 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { display: flex; flex-direction: column; background: #253fae; color: #fff; font: 700 20px/1.2 Schibsted, system-ui, sans-serif; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+canvas { flex: 1; min-height: 0; width: 100%; display: block; touch-action: none; outline: none; }
+canvas:focus-visible { box-shadow: inset 0 0 0 4px #ffb627; }
+
+/* the switches float in the same water she falls into */
+.kind { display: flex; justify-content: center; align-items: center; gap: 12px clamp(20px, 3.4vw, 52px); min-height: 92px; padding: 12px 20px; }
+.kind label { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; white-space: nowrap; }
+.kind input { appearance: none; flex: none; position: relative; width: 60px; height: 36px; border-radius: 18px; background: #06305f; cursor: pointer; transition: background .15s; }
+.kind input::after { content: ""; position: absolute; left: 5px; top: 5px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: left .18s cubic-bezier(.2, .8, .2, 1); }
+.kind input:checked { background: #ff8a2b; } .kind input:checked::after { left: 29px; }
+.kind input:focus-visible { outline: 3px solid #ffb627; outline-offset: 3px; }
+.kind output { min-width: 4.6em; font-size: 26px; color: #ffb627; font-variant-numeric: tabular-nums; }
+.saved { animation: saved .5s; } @keyframes saved { 20% { scale: 1.25; } }
+
+.pads { display: none; grid-template-columns: 1fr 1fr 1.6fr; gap: 10px; padding: 0 14px max(14px, env(safe-area-inset-bottom)); }
+.pads button { height: 116px; border: 0; border-radius: 24px; background: #1766bf; color: #fff; touch-action: none; }
+.pads button.down { background: #ffb627; color: #0d1e35; }
+.pads svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+@media (pointer: coarse) { .pads { display: grid; } }
+@media (max-width: 760px) { .kind { flex-wrap: wrap; justify-content: space-between; gap: 10px 12px; font-size: 18px; } .kind label { flex: 0 0 calc(50% - 8px); } .kind output { position: absolute; left: 20px; top: 16px; color: #0d1e35; } }
+@media (max-height: 520px) { .kind { min-height: 60px; padding: 4px 20px; } .pads { position: fixed; inset: auto 0 64px; opacity: .75; grid-template-columns: 90px 90px 1fr 130px; } .pads button { height: 84px; } .pads button:last-child { grid-column: 4; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<canvas id="stage" tabindex="0" role="application" aria-label="A small jumping game. Arrow keys to run, space to jump."></canvas>
+<div class="kind" id="kind">
+  <label><input type="checkbox" checked data-k="late" aria-label="Late jump: a press just after leaving a ledge still counts">Late jump</label>
+  <label><input type="checkbox" checked data-k="early" aria-label="Early jump: a press just before landing is kept">Early jump</label>
+  <label><input type="checkbox" checked data-k="corner" aria-label="Corner nudge: a clipped head is moved round the corner">Corner</label>
+  <label><input type="checkbox" checked id="all" aria-label="All three">All</label>
+  <output id="helped"></output>
+</div>
+<div class="pads">
+  <button data-pad="left" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button data-pad="right" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button data-pad="jump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+</div>
+
+<script>
+const game = {
+  // pixels and seconds, on a stage 320 by 180
+  run: 90, quicken: 1000, slow: 700, inAir: .65,
+  gravity: 900, fastestFall: 160, jump: 105, holdFor: .2, float: 40,      // held and slower than `float`: half gravity, so she hangs at the top
+  late: .1, early: .1, corner: 4,                                         // the three kindnesses
+  stretch: [.7, 1.3], squash: [1.4, .6], springBack: .23, ghost: .6, back: .3,
+  start: [14, 156], flag: [34, 76], water: 171,
+  ledges: [      // x, y, width, height
+    [-200, 156, 258, 60], [118, 156, 54, 60], [130, 92, 30, 38], [206, 132, 46, 60], [276, 108, 300, 90],
+    [225, 82, 24, 7], [20, 76, 59, 9],
+  ],
+  helped: n => n ? `Helped ${n}` : '',
+};
+const C = { sky: ['#5fc0f0', '#7fd0f5', '#a3dff8', '#c9eefb'], far: '#8ad3c0', near: '#5dbd97', grass: '#2f9e5b', blade: '#54c777', earth: '#8f4a34', dark: '#6f3429', stone: '#b5653f', water: '#253fae', foam: '#7fc4ff', blue: '#2f4fd6', gold: '#ffb627' };
+const RABBIT = { o: '#aeb6c6', p: '#f5a3b5', k: '#3b1726', w: '#fff3df', b: '#2f4fd6', n: '#3b1726' };
+const HEAD = ['..........k..k..', '.........kokkok.', '.........kpkkpk.', '.........kpkkpk.', '.........koooook', '.........konoonk', '....kkkkkowwnwok', '...koooookwwwwk.', '.wwoooooookkkk..'], BODY = ['.wwoooobbbbok...', '...koooowwok....'];
+const LEGS = { still: ['...kokkkkkkok...', '...kk......kk...'], runA: ['..kokkkkkkkok...', '..kk........kk..'], runB: ['....kokkkok.....', '.....kk.kk......'], air: ['..kokkkkkkokk...', '..k........kk...'] };
+
+const $ = id => document.getElementById(id), canvas = $('stage'), screen2d = canvas.getContext('2d'), small = document.createElement('canvas'), g = small.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const on = { late: true, early: true, corner: true }, held = { left: false, right: false, jump: false };
+const HALF = 4, TALL = 11, STEP = 1 / 60;
+let rabbit, ghosts = [], bits = [], helped = 0, clock = 0, left = 0, before = 0, running = false, view = { w: 320, h: 180, x: 0 }, raised = 0;
+
+function place(x, y) { rabbit = { x, y, vx: 0, vy: 0, face: 1, ground: true, last: [x, y], ago: 0, asked: -9, askedAt: null, rise: 0, sx: 1, sy: 1, away: 0, air: 0 }; }
+const hits = (x, y) => game.ledges.find(([a, b, w, h]) => x + HALF > a && x - HALF < a + w && y > b && y - TALL < b + h);
+function ghost(x, y, kind) {
+  ghosts.push({ x, y, t: clock, face: rabbit.face, pose: 'air' }); helped++; $('helped').textContent = game.helped(helped);
+  $('helped').classList.remove('saved'); $('helped').offsetWidth; $('helped').classList.add('saved');
+}
+function leap() {
+  rabbit.vy = -game.jump; rabbit.rise = game.holdFor; rabbit.ground = false; rabbit.ago = 9; rabbit.asked = -9;
+  if (!still.matches) [rabbit.sx, rabbit.sy] = game.stretch;
+  for (let i = 0; i < 7; i++) bits.push({ x: rabbit.x + (i - 3) * 2, y: rabbit.y - 1, vx: (i - 3) * 9 - rabbit.vx * .1, vy: -6 - (i % 3) * 6, t: clock, life: .32, size: 3 - i % 2, c: '#fff' });
+}
+function press() { rabbit.asked = clock; rabbit.askedAt = rabbit.ground ? null : [rabbit.x, rabbit.y]; held.jump = true; wake(); }
+
+function tick() {      // always a sixtieth of a second, whatever the screen does
+  clock += STEP;
+  if (rabbit.away) { if (clock - rabbit.away >= game.back) { const l = rabbit.last; place(...l); } return; }
+  const want = held.right - held.left;
+  const change = (want ? game.quicken : game.slow) * (rabbit.ground ? 1 : game.inAir) * STEP;
+  rabbit.vx += Math.max(-change, Math.min(change, want * game.run - rabbit.vx)); if (want) rabbit.face = want;
+  rabbit.ago += STEP;
+
+  const asked = clock - rabbit.asked;
+  if (asked < STEP * 1.5 && rabbit.ground) leap();                                                                        // on time
+  else if (asked < STEP * 1.5 && on.late && rabbit.ago <= game.late) { ghost(rabbit.x, rabbit.y); leap(); }                      // too late, forgiven
+  if (!rabbit.ground) {
+    rabbit.rise -= STEP;
+    if (rabbit.rise > 0 && held.jump) rabbit.vy = -game.jump; else { rabbit.rise = 0; rabbit.vy = Math.min(game.fastestFall, rabbit.vy + game.gravity * (held.jump && Math.abs(rabbit.vy) < game.float ? .5 : 1) * STEP); }
+  }
+
+  const nx = Math.max(HALF, Math.min(320 - HALF, rabbit.x + rabbit.vx * STEP));
+  const wall = hits(nx, rabbit.y);
+  if (wall) { rabbit.x = rabbit.vx > 0 ? wall[0] - HALF : wall[0] + wall[2] + HALF; rabbit.vx = 0; } else rabbit.x = nx;
+
+  let ny = rabbit.y + rabbit.vy * STEP, hit = hits(rabbit.x, ny);
+  if (hit && rabbit.vy < 0 && on.corner) for (let i = 1; i <= game.corner; i++) {                                        // clipped her head: is there room just to one side?
+    const side = [1, -1].find(s => !hits(rabbit.x + i * s, ny));
+    if (side) { ghost(rabbit.x, rabbit.y); rabbit.x += i * side; hit = null; break; }
+  }
+  if (hit && rabbit.vy < 0) { ny = hit[1] + hit[3] + TALL; rabbit.vy = 0; rabbit.rise = 0; }
+  else if (hit) {
+    const speed = rabbit.vy; ny = hit[1]; rabbit.vy = 0;
+    if (!rabbit.ground) {
+      rabbit.ground = true; const hard = speed / game.fastestFall;
+      if (!still.matches) { rabbit.sx = 1 + (game.squash[0] - 1) * hard; rabbit.sy = 1 + (game.squash[1] - 1) * hard; }
+      if (rabbit.askedAt && asked < game.early && on.early) { ghost(...rabbit.askedAt); rabbit.y = ny; leap(); }                  // too early, kept
+    }
+  }
+  rabbit.y = ny;
+  if (rabbit.ground && !hits(rabbit.x, rabbit.y + 1)) { rabbit.ground = false; rabbit.ago = 0; }
+  if (rabbit.ground) { const [a, b, w] = hits(rabbit.x, rabbit.y + 1); rabbit.last = [Math.max(a + 10, Math.min(a + w - 10, rabbit.x)), b]; rabbit.last[0] = Math.max(8, Math.min(312, rabbit.last[0])); }
+  const back = STEP / game.springBack * .4; rabbit.sx += Math.max(-back, Math.min(back, 1 - rabbit.sx)); rabbit.sy += Math.max(-back, Math.min(back, 1 - rabbit.sy));
+
+  if (rabbit.y > game.water + 12) { splash(); rabbit.away = clock; }
+  if (!raised && rabbit.ground && Math.abs(rabbit.x - game.flag[0]) < 7 && rabbit.y === game.flag[1]) { raised = clock; cheer(); }
+  if (raised && rabbit.ground && rabbit.y === game.start[1] && clock - raised > 1) raised = 0;      // home again, flag down, off you go
+}
+const splash = () => { for (let i = 0; i < 12; i++) bits.push({ x: rabbit.x + (i - 6), y: game.water, vx: (i - 5.5) * 9, vy: -60 - (i * 37) % 50, t: clock, life: .5, size: 2, c: i % 2 ? C.foam : '#fff', g: 400 }); };
+const cheer = () => { if (!still.matches) for (let i = 0; i < 40; i++) bits.push({ x: game.flag[0] + 4, y: game.flag[1] - 30, vx: ((i * 53) % 100 - 50) * 1.6, vy: -30 - (i * 31) % 90, t: clock, life: 1.3, size: 2, c: ['#fff', C.gold, '#f5791f', '#d03b3b'][i % 4], g: 160 }); };
+
+// ---- drawing, everything a rectangle
+const box = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+function paint(pose, one) {
+  const c = document.createElement('canvas'); c.width = 18; c.height = 15; const p = c.getContext('2d');
+  const rows = [...HEAD, ...BODY, ...LEGS[pose]], solid = (x, y) => (rows[y]?.[x] ?? '.') !== '.';
+  if (one) { p.fillStyle = '#ffffff99'; for (let y = 0; y < rows.length; y++) for (let x = 0; x < 16; x++) if (solid(x, y)) p.fillRect(x + 1, y + 1, 1, 1); p.fillStyle = one; for (let y = -1; y <= rows.length; y++) for (let x = -1; x <= 16; x++) if (!solid(x, y) && (solid(x - 1, y) || solid(x + 1, y) || solid(x, y - 1) || solid(x, y + 1))) p.fillRect(x + 1, y + 1, 1, 1); }
+  else rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') { p.fillStyle = RABBIT[ch]; p.fillRect(x + 1, y + 1, 1, 1); } }));
+  return c;
+}
+const poses = {}, outline = {}; for (const p in LEGS) { poses[p] = paint(p); outline[p] = paint(p, '#0d1e35'); }
+function figure(img, x, y, face, sx = 1, sy = 1) { g.save(); g.translate(Math.round(x), Math.round(y)); g.scale(face, 1); const w = Math.round(18 * sx), h = Math.round(15 * sy); g.drawImage(img, -Math.round(w * .56), -h + 1, w, h); g.restore(); }
+
+let scenery;
+function scene() {      // painted once for each size of window
+  scenery = document.createElement('canvas'); scenery.width = view.all; scenery.height = view.h; const keep = g; const s = scenery.getContext('2d'), put = (c, x, y, w, h) => { s.fillStyle = c; s.fillRect(Math.round(x), Math.round(y), Math.ceil(w), Math.ceil(h)); };
+  s.translate(view.left, view.top);
+  const from = -view.left, to = view.all - view.left, high = -view.top;
+  put(C.sky[0], from, high, view.all, view.h);
+  [[40, 1], [84, 2], [120, 3]].forEach(([y, i]) => { put(C.sky[i], from, y, view.all, 180 - y); });
+  for (const [x, y, k] of [[-70, 18, 1], [96, 24, 1.2], [186, 44, .8], [292, 14, 1.1], [380, 50, 1], [40, -40, 1.3], [230, -58, 1], [140, -90, .9]]) { put('#fff', x, y, 34 * k, 6); put('#fff', x + 6, y - 5, 18 * k, 6); put('#fff', x - 7, y + 3, 50 * k, 5); put('#e3f5fd', x - 7, y + 8, 50 * k, 2); }
+  const hill = (c, base, tall, wide, off) => { for (let x = from; x < to; x += 2) { const h = tall * (.55 + .3 * Math.sin((x + off) / wide) + .15 * Math.sin((x + off) / wide * 2.7)); put(c, x, Math.round((base - h) / 2) * 2, 2, h + 40); } };
+  hill(C.far, 172, 66, 34, 20); hill(C.near, 176, 36, 23, 90);
+  put(C.water, from, game.water, view.all, 200);
+  for (const [x, y, w, h] of game.ledges) {
+    const floating = y + h < 170;
+    put(C.dark, x, y, w, h); put(C.earth, x + (w > 299 || x < 0 ? 0 : 2), y, w - (w > 200 ? 2 : 4), h - (floating ? 2 : 0));
+    for (let i = 0; i < w * h / 130; i++) { const roll = n => Math.abs(Math.sin(i * n + x)) * 997 % 1, a = x + 4 + roll(12.9) * (w - 12), b = y + 8 + roll(78.2) * (h - 13); if (h > 12) { put(C.stone, a, b, 4, 2); put(C.dark, a + 1, b + 2, 4, 1); } }
+    put(C.grass, x - 1, y, w + 2, 4); put(C.blade, x - 1, y, w + 2, 2);
+    for (let i = x; i < x + w; i += 6) put(C.grass, i, y + 4, 3, 1 + (i * 13 & 3) % 3);
+    for (let i = x + 5; i < x + w - 6; i += 23) { put(C.blade, i, y - 2, 1, 2); put(C.blade, i + 2, y - 3, 1, 3); }
+  }
+  put(C.water, from, game.water, view.all, 200); for (let x = from - from % 16 - 16; x < to; x += 16) { if (!game.ledges.some(([a, b, w, h]) => b + h > 180 && x + 9 > a && x < a + w)) put(C.foam, x, game.water, 9, 1); put('#1b68c4', x + 6, game.water + 5, 7, 1); }
+}
+function draw() {
+  const cam = Math.max(0, Math.min(view.all - view.w, Math.round(rabbit.x + view.left - view.w / 2)));
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(scenery, -cam, 0); g.translate(view.left - cam, view.top);
+  const [fx, fy] = game.flag, up = raised ? Math.min(1, (clock - raised) / .35) : 0, cloth = fy - 14 - 18 * (still.matches && raised ? 1 : up);
+  box('#3b1726', fx - 1, fy - 36, 3, 36); box('#fff', fx, fy - 35, 1, 35); box(C.gold, fx - 2, fy - 38, 5, 3);
+  box(C.gold, fx + 2, cloth, 14, 9); box('#e0a200', fx + 2, cloth + 7, 14, 2); box(C.sky[1], fx + 13, cloth + 3, 3, 3);
+  for (const h of ghosts) { g.globalAlpha = Math.min(1, (game.ghost - (clock - h.t)) / .25); figure(outline[h.pose], h.x, h.y, h.face); g.globalAlpha = 1; }
+  if (!rabbit.away) {
+    const moving = Math.abs(rabbit.vx) > 8, pose = !rabbit.ground ? 'air' : moving ? Math.floor(clock * 11) % 2 ? 'runA' : 'runB' : 'still';
+    const tail = Math.round(rabbit.vx / 26), drop = rabbit.ground ? 0 : Math.round(rabbit.vy / 60), neck = rabbit.y - 6 * rabbit.sy;      // the loose end of her scarf
+    figure(poses[pose], rabbit.x, rabbit.y, rabbit.face, rabbit.sx, rabbit.sy);
+    if (rabbit.y < game.water + 8) { for (let i = 1; i < 5; i++) box(i > 3 ? '#4d9be8' : C.blue, rabbit.x + rabbit.face - Math.sign(tail || rabbit.face) * i * 1.9, neck - drop * i * .4 - (moving && !still.matches ? Math.round(Math.sin(clock * 18 + i)) : 0), 2, i > 1 ? 1 : 2); }
+    if (rabbit.y > game.water) box(C.water, rabbit.x - 12, game.water + 2, 24, 20);
+  }
+  for (const b of bits) { const t = clock - b.t, k = 1 - t / b.life; box(b.c, b.x + b.vx * t, b.y + b.vy * t + (b.g || 0) * t * t / 2, b.size, b.size * (b.g ? 1 : Math.max(.4, k))); }
+  screen2d.imageSmoothingEnabled = false; screen2d.drawImage(small, 0, 0, view.w * view.k, view.h * view.k);      // painted small, then blown up without smoothing
+}
+const resting = () => rabbit.ground && !rabbit.away && !held.left && !held.right && Math.abs(rabbit.vx) < .5 && rabbit.sx === 1 && rabbit.sy === 1 && !ghosts.length && !bits.length && (!raised || clock - raised > .5) && clock - rabbit.asked > .1;
+function frame(now) {
+  left += Math.min(.1, (now - before) / 1000); before = now;
+  while (left >= STEP) { tick(); left -= STEP; }
+  ghosts = ghosts.filter(h => clock - h.t < game.ghost); bits = bits.filter(b => clock - b.t < b.life);
+  draw();
+  if (resting() || document.hidden) running = false; else requestAnimationFrame(frame);
+}
+function wake() { if (!running && !document.hidden) { running = true; before = performance.now(); left = STEP; requestAnimationFrame(frame); } }
+function size() {      // whole steps only, so every square of paint is the same size
+  const d = devicePixelRatio || 1, W = canvas.clientWidth * d, H = canvas.clientHeight * d;
+  const k = Math.max(1, Math.min(Math.floor(H / 176), Math.floor(W / 180)));
+  view = { w: Math.ceil(W / k), h: Math.ceil(H / k) }; small.width = view.w; small.height = view.h; canvas.width = Math.round(W); canvas.height = Math.round(H); view.k = k;
+  view.all = Math.max(320, view.w); view.left = Math.floor((view.all - 320) / 2); view.top = view.h - 178;
+  scene(); draw();
+}
+
+// ---- hands
+const keys = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'jump', ArrowUp: 'jump', KeyW: 'jump' };
+addEventListener('keydown', e => {
+  const k = keys[e.code]; if (!k || (e.target.matches('input') && e.code === 'Space')) return;
+  e.preventDefault(); if (e.repeat) return; k === 'jump' ? press() : (held[k] = true, wake());
+});
+addEventListener('keyup', e => { const k = keys[e.code]; if (k) held[k] = false; });
+const letGo = () => { held.left = held.right = held.jump = false; document.querySelectorAll('.down').forEach(b => b.classList.remove('down')); };
+addEventListener('blur', letGo); document.addEventListener('visibilitychange', () => { letGo(); if (!document.hidden) wake(); });
+for (const b of document.querySelectorAll('[data-pad]')) {
+  const k = b.dataset.pad, up = () => { held[k] = false; b.classList.remove('down'); };
+  b.onpointerdown = e => { b.setPointerCapture(e.pointerId); b.classList.add('down'); k === 'jump' ? press() : (held[k] = true, wake()); };
+  b.onpointerup = b.onpointercancel = up; b.oncontextmenu = e => e.preventDefault();
+  b.onclick = e => { if (e.detail === 0) { k === 'jump' ? press() : (held[k] = true, wake()); setTimeout(up, 180); } };      // from a keyboard or a screen reader
+}
+canvas.onpointerdown = e => { const side = e.offsetX / canvas.clientWidth; if (e.pointerType === 'mouse') { canvas.setPointerCapture(e.pointerId); press(); } else if (side > .5) press(); };      // a click jumps too
+canvas.onpointerup = canvas.onpointercancel = () => held.jump = false;
+$('kind').onchange = e => {
+  const boxes = [...document.querySelectorAll('[data-k]')];
+  if (e.target === $('all')) boxes.forEach(b => b.checked = $('all').checked);
+  boxes.forEach(b => on[b.dataset.k] = b.checked); $('all').checked = boxes.every(b => b.checked);
+  if (!e.target.matches(':focus-visible')) e.target.blur();      // after a click, space jumps again
+};
+
+place(...game.start); size(); addEventListener('resize', size);
+</script>
+</html>

@@ -679,5 +679,14 @@ class Runner(unittest.TestCase):
         self.assertIn("landing", out.getvalue())
 
 
+class DeniedServers(unittest.TestCase):
+    def test_every_server_on_the_machine_is_denied_by_name(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d) / "c.json"
+            f.write_text(json.dumps({"mcpServers": {"my mail": {}}, "projects": {"/x": {"mcpServers": {"db": {}}}, "/y": None}}))
+            self.assertEqual(evals.servers(f), ["mcp__db", "mcp__my_mail"])
+            self.assertEqual(evals.servers(pathlib.Path(d) / "none.json"), [])
+
+
 if __name__ == "__main__":
     unittest.main()

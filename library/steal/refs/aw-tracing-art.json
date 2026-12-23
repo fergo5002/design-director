@@ -1,0 +1,98 @@
+{
+ "id": "aw-tracing-art",
+ "name": "Getty, Tracing Art: a painting's life told by scroll",
+ "url": "https://www.getty.edu/tracingart/",
+ "made_by": "Resn with Getty",
+ "kinds": [
+  "scroll-story",
+  "explainer",
+  "timeline"
+ ],
+ "audiences": [
+  "public",
+  "learner",
+  "team"
+ ],
+ "gives": [
+  "structure",
+  "motion",
+  "data",
+  "imagery",
+  "copy"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "One painting stays in the middle of a white page while a year counts along a line under it and a sentence changes. Twelve million sale records become one object and where it went next.",
+ "steal": [
+  {
+   "move": "Hold the subject, change the sentence",
+   "how": "The picture is pinned at about 345 by 410px, centre, with its title underlined at 13px below. Under it one sentence at about 27px, centred, about 485px wide, at most 3 lines. Scrolling swaps the sentence; the picture does not move"
+  },
+  {
+   "move": "The date is the progress bar",
+   "how": "A hairline about 430px wide under the sentence; the part passed is 2px black, and the year in 13px bold sits at the join and counts (1669, 1700). It tells you when and how far along in one mark"
+  },
+  {
+   "move": "The rest of the world waits as grey blanks",
+   "how": "Around the subject 8 to 12 other works drift. Most are empty rectangles at about 3% grey; the ones the sentence names (goblet, jar, rug) fill in with their cut-out photograph. Nothing is outlined or captioned until it matters"
+  },
+  {
+   "move": "Open on the quantity, made of the things",
+   "how": "The title at 75.6px was still arriving, at about 3% ink, when pictured, with a ribbon of about 80 overlapping artworks, each 60 to 90px, sweeping through the gap between its two words",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Tell one delivery this way: the jar pinned in the middle, the date line counting from order to kitchen to shelf, shops filling in round it as they are named. Keep it to 6 to 8 sentences, not 90 screens, and end on a control where you try your own number.",
+ "avoid": "90 screens of scroll is too long for anyone but a museum visitor. Do not leave the blanks grey for lack of a picture: they must fill.",
+ "basis": "Seen and measured here. Read: the makers' write-up on Awwwards explains the choice of a few paintings over the full archive and the progress bar; Site of the Month, July 2025, and a 2026 Webby nominee.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 65,
+  "score_why": "Holding one object still while time and a sentence change is a frame that carries any process; ninety screens and a page of pale blanks weaken it.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "Follows one still life from 1669 onwards without needing to know any art history."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "The reader always knows when they are and how far through, from one line under the picture."
+   },
+   {
+    "who": "team",
+    "fit": 2,
+    "because": "Could follow one project from first call to final invoice in the same frame."
+   }
+  ],
+  "use_when": "One thing passes through many hands or dates and the reader must not lose it.",
+  "not_for": "Someone who wants the outcome: the story has no shortcut and scrolls for ninety screens.",
+  "recreate": [
+   {
+    "asset": "Pinned object with a counting date line",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "Object at about 345 by 410px in the centre, sticky. One 27px sentence under it, 485px wide, three lines at most. Hairline 430px wide below, passed part 2px black, the date 13px bold at the join and counting with scroll. Six to eight sentences.",
+    "needs": "A real object photographed well",
+    "value": 4
+   },
+   {
+    "asset": "Surroundings that fill in when named",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Eight to twelve blanks at about 3% grey drift round the object. When the sentence names one, its cut-out fades in over 400ms in the same box. Every blank must fill by the end.",
+    "needs": "Cut-out photographs of each thing named",
+    "value": 3
+   },
+   {
+    "asset": "Ribbon made of the whole collection",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "About 80 thumbnails, 60 to 90px, overlapping along one curved path that sweeps between the two words of the title. Each follows the one ahead by about 30ms.",
+    "needs": "Eighty real pictures, such as customers' packs",
+    "value": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "id": "pc-gumroad",
+ "name": "Gumroad: the button lifts off two sheets of coloured paper",
+ "url": "https://gumroad.com",
+ "made_by": "Gumroad (antiwork)",
+ "kinds": [
+  "button",
+  "micro",
+  "field"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "interaction",
+  "colour",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A plain black block sits on the page until you point at it. Then it jumps up and left and shows a yellow sheet and a red sheet stacked underneath, so a flat page turns out to have been a pile of printed card.",
+ "steal": [
+  {
+   "move": "The hidden stack",
+   "how": "Three layers of the same 186 x 64px, 4px radius: black on top, yellow #f4f334, then red #dc3223, each with a 1px black outline. At rest all three sit exactly on top of each other. On hover the black one goes 8px up and 8px left, the yellow stays, the red goes 8px down and 8px right, so 8px steps show; transform .15s cubic-bezier(.4,0,.2,1). Label 20px weight 400 in white, 40px side padding"
+  },
+  {
+   "move": "In the app: one layer, and the press lands",
+   "how": "The product's own Button uses the calm version: hover moves it up and left by one offset variable and adds a hard shadow of the same offset in black with 0 blur; :active sets translate 0 and shadow none, so it drops flat onto the page under the finger. Keep the offset at 4px for controls used all day"
+  },
+  {
+   "move": "The hit area grows with the lift",
+   "how": "Their code adds 1 invisible halo exactly as big as the hover offset (8px here) on the trailing side. Without it, a pointer at the bottom right edge loses the button as it lifts, and it flickers up and down"
+  },
+  {
+   "move": "Colour waits for the hand",
+   "how": "Page is #f4f4f0, black and 1px lines. The search field (64px high, 4px radius, 1px #242423) only gets a 2px ring in pink #ff90e8 when you click into it, the same pink as the coins around it"
+  }
+ ],
+ "better": "For a page aimed at a food or drink brand, make the two hidden sheets the brand's own pack colours, or two real pack labels cropped to the button, so pointing at Apply fans out their product. Add the press the marketing page forgets: on :active bring all three layers back to 0 in 60ms. Use it on one button per page.",
+ "avoid": "The marketing button does not react to being pressed and falls back to the browser's blue focus outline: fix both. A thick black outline plus a hard shadow on every card is a tired look; the move is the hidden stack, not the outlines. Not for a pay or sign button.",
+ "basis": "Seen and measured: rest, hover, pressed and focus strips taken from the live page 2026-12-23, offsets read off the strip. Read: Button.tsx in antiwork/gumroad on GitHub, MIT licence (10.3k stars), with the maker's own comments on the pinned black shadow and the halo. The app itself was not opened.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 68,
+  "score_why": "A flat black button that lifts to show yellow and red sheets is joyful and close to packaging; it suits one marketing button and nothing else.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Two hidden sheets in their pack colours would make them point at the button twice."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "The page looks printed until you touch it, and then it answers."
+   }
+  ],
+  "use_when": "One marketing page needs one button people will remember, for a brand with strong flat colours.",
+  "not_for": "Signing or paying: a button that jumps away from the pointer feels flippant with money on it.",
+  "recreate": [
+   {
+    "asset": "Button that lifts off two coloured sheets",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Three stacked layers, 186 by 64px, 4px radius, 1px outline. Hover: top moves 8px up and left, middle stays, bottom 8px down and right, 150ms cubic-bezier(.4,0,.2,1). Press returns all to 0 in 60ms. Pad the hit area by 8px so it does not flicker.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Floating coins with a drawn edge",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Short cylinder in Blender with your mark cut into the face, flat pink-style shading in your own colour, black outline by inverted hull, 6 angles rendered and placed half off the page.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

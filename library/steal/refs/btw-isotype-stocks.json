@@ -1,0 +1,101 @@
+{
+ "id": "btw-isotype-stocks",
+ "name": "Isotype, stock on hand against a year's production",
+ "url": "https://archive.org/details/otto-neurath-modern-man-in-the-making-1939",
+ "made_by": "Otto Neurath, Marie Neurath, Gerd Arntz and the Isotype team, Modern Man in the Making, 1939",
+ "kinds": [
+  "chart",
+  "explainer",
+  "report",
+  "stat"
+ ],
+ "audiences": [
+  "brand-founder",
+  "learner",
+  "investor"
+ ],
+ "gives": [
+  "data",
+  "idea",
+  "imagery",
+  "structure"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Ten outlined coffee beans are a year's crop. The black ones in a box above them are what is sitting in the warehouse: nine and a half. You see too much coffee and almost no wheat before you know what the units are.",
+ "steal": [
+  {
+   "move": "Count things, do not scale them",
+   "how": "Every symbol is the same size and stands for 10% of a year. More means more symbols on a fixed pitch (about 37px for 32px symbols on the 1443px page). A part is a symbol cut off cleanly: coffee ends in half a bean"
+  },
+  {
+   "move": "The reference row is always full and always hollow",
+   "how": "10 outlined symbols, identical across all seven goods, directly under the solid ones, so the two rows compare by their ends. Solid = you have it, outline = the yardstick"
+  },
+  {
+   "move": "A box means in the warehouse",
+   "how": "A 2 to 3px black frame drawn tight round the solid symbols, about 6px clear. It is the only frame on the page, so it can mean one thing"
+  },
+  {
+   "move": "One line of key, in units people hold",
+   "how": "Each symbol represents 10% of annual production, in bold Futura under the last row, then two lines on black and white. No axis, no figures"
+  },
+  {
+   "move": "A second fact inside the symbol",
+   "how": "Political Organization: ten men a row, blue #426ab1 filled or outlined, each holding a ballot paper or not, red for the other system. Seven rows read as a film"
+  }
+ ],
+ "better": "Show a founder their stock like this: ten of their own packs is a month's sales, solid packs in a box are what is in the warehouse, so 'you run out on the 19th' can be seen. Use a cut-out of the real product and not an icon. The packs leave the box one at a time as days pass, and a purchase order drops new ones in.",
+ "avoid": "No generic icon set. Ten or fewer to a row, and never grow a symbol to mean more. One kind of thing a row.",
+ "basis": "Seen: I looked at about 50 pages of two scans of the book and measured page 107. The count-don't-scale rule can be checked on every chart in it. Reading University and the Wienbibliothek keep the Isotype work (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 85,
+  "score_why": "Counting in packs is instantly clear, but the page is a grey book scan and the idea needs colour.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Their own packs in a box over a hollow month of sales shows how soon they run out, with no chart to read."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "Nine and a half black coffee beans over ten hollow ones teaches the ratio before the key is read."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "Turns 'the money goes into inventory' into something counted on one slide."
+   }
+  ],
+  "use_when": "You must show an amount against a yardstick to someone who does not read charts: stock, runway, share of a limit used.",
+  "not_for": "An analyst checking figures: one symbol is 10%, so anything finer than half a symbol is lost.",
+  "recreate": [
+   {
+    "asset": "Counted packs in a box over a hollow row",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Ten outlines on a 37px pitch for 32px symbols, always full. Solid ones above on the same pitch, last one cut with a clip rectangle for the part. A 2.5px frame 6px clear of the solid ones, used nowhere else on the page.",
+    "needs": "A clean cut-out of a real brand's pack with their permission; a plain drawn case works without it.",
+    "value": 5
+   },
+   {
+    "asset": "Packs leaving the box day by day",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "One pack lifts 24px and fades every 300ms while the date counts on; the frame shrinks to fit. A purchase order drops new packs in from above, 60ms apart. Drag the date to scrub it.",
+    "needs": "The same pack cut-out.",
+    "value": 4
+   },
+   {
+    "asset": "Row of ten people for a share",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Ten identical figures on a fixed pitch, filled for yes and outlined for no, one accent and one second colour. Year at the left, no axis.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "id": "shop-app",
+ "name": "Shop by Shopify, brand card and order tracking",
+ "url": "https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316",
+ "made_by": "Shopify, Shop team",
+ "kinds": [
+  "mobile",
+  "consumer-app",
+  "shop",
+  "status",
+  "list-row",
+  "card"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder",
+  "operator"
+ ],
+ "gives": [
+  "imagery",
+  "structure",
+  "data"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Each brand gets a full screen of its own photography with its own wordmark, and the app all but disappears. In orders, each row pairs the actual product with one bar, so you find the parcel by looking, not reading.",
+ "steal": [
+  {
+   "move": "Hand the screen to the brand",
+   "how": "card about 354 x 572pt, one photograph edge to edge; the brand's real wordmark top left in white at about 180pt wide, small rating beside it; 3 product tiles of 131pt overlap the lower part and run off the right edge; one 3-word offer at the foot. The app adds no colour of its own"
+  },
+  {
+   "move": "Status as a sentence, a bar and the thing itself",
+   "how": "row about 100pt high: small logo and grey brand name, then the answer in bold (\"Arrives today, 3-4PM\"), then a 4pt bar in #5533ec ending in a dot with a faint dot at the destination; on the right a 73pt photo of the ordered product. 15pt between cards. An action appears only on the row that needs one"
+  },
+  {
+   "move": "Brands as a row of real marks",
+   "how": "6 circles about 58pt wide, each filled edge to edge with the brand's own colour and mark (GRAZA on its green, Away on black), no names under them"
+  }
+ ],
+ "better": "If your customers are brands or shops, head each one's dashboard with their photograph and wordmark, not yours. In a list of them, lead each row with a product shot and give the state as a dated sentence (\"Parcel lands Thursday\") plus the bar.",
+ "avoid": "The glass magnifier panels are poster effects, not interface. Skip the crowded pill row at the top of the feed.",
+ "basis": "seen: the maker's App Store screenshots looked at full size on 2026-12-23; measured: sizes and colours read off those pixels, scaled to a 393pt wide phone. seen: well-known consumer brands (Graza, Flamingo Estate, Glow Recipe) appear in it, so their owners know it from their own side. read: only a trade report of the 2026 home feed redesign; no design award or team write-up was found, hence A.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 87,
+  "score_why": "It puts the real brands' packs in front of everything and turns status into a sentence with a product beside it; without good brand photographs the full-screen half falls apart, so it stays below Cash App.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Finds the parcel by its picture and reads 'Arrives today, 3-4PM' without opening anything."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Sees a brand like theirs given the whole screen, with its own wordmark and candle, and the app stepping back."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "A product thumbnail and one dated sentence tells forty rows apart faster than forty names."
+   }
+  ],
+  "use_when": "A list of things in progress, or a page about a brand, that currently reads as names and status pills.",
+  "not_for": "A dense work table: rows of 100pt with one bar each would show seven orders where a desk worker needs thirty.",
+  "recreate": [
+   {
+    "asset": "Status row: dated sentence, thin bar, the product itself",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "White card about 100pt high, small logo and grey name, then the answer in bold at 17pt, a 4pt bar ending in a dot with a faint dot at the finish, and a 73pt product picture at the right. Add a button only on the row that needs one.",
+    "needs": "A real product cut-out for each brand.",
+    "value": 5
+   },
+   {
+    "asset": "Full-bleed brand card with product tiles overlapping the foot",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "354 by 572pt, one photograph edge to edge, white wordmark 180pt wide top left, 131pt product tiles running off the right side, one three-word line at the bottom. Add no colour of your own.",
+    "needs": "A brand's own hero photograph and its wordmark, with permission.",
+    "value": 4
+   },
+   {
+    "asset": "Row of brand marks in their own colours",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Six 58pt circles filled edge to edge with each brand's ground colour and mark, no names, 12pt apart.",
+    "needs": "Permission to show each brand's mark.",
+    "value": 3
+   }
+  ]
+ }
+}

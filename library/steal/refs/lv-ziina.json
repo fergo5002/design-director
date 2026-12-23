@@ -1,0 +1,82 @@
+{
+ "id": "lv-ziina",
+ "name": "Ziina: money as carved, patterned coins tumbling past",
+ "url": "https://ziina.com",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "consumer",
+  "business-buyer"
+ ],
+ "gives": [
+  "imagery",
+  "colour",
+  "type",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A column of copper tokens cut with square Kufic-like mazes and arabesque patterns falls through a charcoal page. It could only belong to a payments company in the Gulf, so the object tells you where and what before the headline does.",
+ "steal": [
+  {
+   "move": "Make the money from the customer's own culture",
+   "how": "Render of 20 or so copper pieces, square and round, inlaid with cream, violet and blue patterns, running off the top and bottom edges on the right 55% of the screen; ground #212122 to #181818 with no glow",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Wide bold type against a detailed object",
+   "how": "Extended bold 64px/64px, tracking -0.64px, white, two lines, 555px wide; body 22px/26px; the text column never touches the coins",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One button colour that nothing else uses",
+   "how": "56px high pill, radius 50px, #ce54ff with black 20px type weight 500; the same violet then names the premium card further down"
+  },
+  {
+   "move": "Proof of licence in the corner of the first screen",
+   "how": "UAE emblem about 28px with two lines of 13px text at 50% white, bottom left",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "For a grocer: make the tokens from foil pouches, can lids, caps and cartons, lit the same way on a pale steel ground, and let the pointer nudge them. Put the licence line and the price next to each other.",
+ "avoid": "Below the hero it turns into black sections with ordinary rounded cards and stock scenes. The primary button does not change at all on hover (measured).",
+ "basis": "Seen and measured 2026-12-23; an LBB article on a Ziina campaign describes the arabesque motif (read in search results).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 53,
+  "score_why": "Money made from the customer's own patterns is a rich idea, but it sits on charcoal and everything below the first screen is plain black sections.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Someone in the UAE recognises the square maze pattern and knows this money app is from home."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "Licensed by the Central Bank of the UAE in the first screen settles whether it is allowed to hold their takings."
+   }
+  ],
+  "use_when": "You're showing money itself and every coin you draw looks like a stock coin.",
+  "not_for": "A US consumer brand founder. The patterns carry no meaning for them, and the charcoal page feels like a crypto app.",
+  "recreate": [
+   {
+    "asset": "A tumbling column of tokens made from can lids, bottle caps and foil seals",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Model 4 token shapes in Blender, inlay simple patterns, drop 20 with rigid bodies and render on transparent for a pale ground. Fill the right 55%, running off top and bottom, with text kept clear of it",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A licence line in the corner of the first screen",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Two lines at 13px beside a small mark, bottom left, full contrast and not their 50% white. State exactly who is behind the money and link to it",
+    "needs": "The exact legal wording for who lends",
+    "value": 4
+   }
+  ]
+ }
+}

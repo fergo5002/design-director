@@ -1,0 +1,107 @@
+{
+ "id": "flighty-flight-record",
+ "name": "Flighty flight list and flight detail",
+ "url": "https://flighty.com",
+ "made_by": "Ryan Jones and the Flighty team",
+ "kinds": [
+  "record",
+  "status",
+  "list-row",
+  "mobile",
+  "timeline"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer",
+  "operator"
+ ],
+ "gives": [
+  "data",
+  "type",
+  "colour",
+  "structure",
+  "copy"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The first thing you read is the problem and its reason in two lines, and under it only the two times and two gates you will act on. Someone running through an airport needs one glance.",
+ "steal": [
+  {
+   "move": "Verdict first, then its cause, as one tappable band",
+   "how": "Directly under the title, a full-width dark red band: '30m Delay Predicted' in bold, then 'Due to late aircraft, which is in-air from New York' with a chevron at a lighter weight. When nothing is wrong the band is not there."
+  },
+  {
+   "move": "New value large, old value small and struck through beside it",
+   "how": "11:40AM in green (#11b973) at roughly twice the size of the text around it, 11:30AM in grey with a strike at about 45% of that size on the same baseline, and the prediction on the line below. Changed, promised and expected are told apart by size and strike, with no labels."
+  },
+  {
+   "move": "Borrow the sign from the real place",
+   "how": "Gate and baggage are yellow blocks (#fcbb1d) with black bold type and an arrow, like the airport's own signs, about 8px corners, right-aligned. They are the only solid blocks on the screen, so the place to go is found first."
+  },
+  {
+   "move": "In a list, lead with time left in the largest type",
+   "how": "Each row has a left column about 20% wide with '1h' big and bold and '38 MINUTES' in tiny capitals below. Then carrier code in grey, route in bold, both ends with times. Green or red is applied to the status words and times only, never to the row."
+  }
+ ],
+ "better": "Order or appointment pages: 'Collection due in 6 days' as the big left figure, a red band only when something is off with its cause ('Delayed 2 days since the supplier moved'), and original against new date struck through. Borrow the sign from the product's world, such as the shelf ticket or the shipping label.",
+ "avoid": "The purple gradient and glow in the detail view, and orange-to-pink text for predictions: a plain marker does the job on a money screen. The sample figures do not add up (12:10AM predicted for an 11:40AM departure), so do not copy them.",
+ "basis": "Apple Design Award winner 2023 (shown on Flighty's site). Apple's 'Behind the Design' piece says the look mirrors long-standing airport design conventions and quotes Jones wanting it to be 'almost boringly obvious' (read). Values read from Flighty's own pictures.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 86,
+  "score_why": "The clearest example here of trouble first, reason second, and a new time beside the struck-out old one; the purple glow and pink prediction text are the only things to leave behind.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "A payment date that moved could be read as fast as a gate change: new one large, old one crossed out, reason on the line above."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "The big '1h 38 minutes' at the left of each trip answers the only question a traveller has."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "The red band exists only when something is wrong, which is the habit a monitoring page needs."
+   }
+  ],
+  "use_when": "A date, amount or status has changed and a person on a phone must know what it is now and why.",
+  "not_for": "Someone comparing forty accounts at a desk: each trip takes three lines and only three fit in the list.",
+  "recreate": [
+   {
+    "asset": "Verdict band with its cause",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Full-width band under the title: verdict in bold, cause on the next line at regular weight with a chevron to the evidence. On a light ground use #FCEEEC with red ink. No band at all when nothing is wrong.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "New value large, old value struck through",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "New figure about 28px semibold, old one at 45% of that size in grey with a strike on the same baseline 6px away, the forecast on the line below at 14px. Works for dates, limits and payment amounts.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Countdown column in a list",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Left column 20% wide: '6d' at about 26px bold, 'UNTIL PAYMENT' beneath in 10px capitals. Colour goes on the status words only.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Yellow sign block borrowed from the real place",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Solid #fcbb1d block, black bold figure, 8px corners, at the right edge. For a shop or warehouse tool, draw a shipping label or shelf ticket holding one fact, such as the PO number. One per screen.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

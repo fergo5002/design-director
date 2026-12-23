@@ -1,0 +1,109 @@
+{
+ "id": "lf-shopifysupply",
+ "name": "Shopify Supply: one real object lying on a word",
+ "url": "https://shopify.supply",
+ "made_by": "Shopify (no individual credit found)",
+ "kinds": [
+  "shop",
+  "landing",
+  "product-page"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer",
+  "investor"
+ ],
+ "gives": [
+  "structure",
+  "type",
+  "colour",
+  "imagery",
+  "interaction"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A calendar still in its shrink wrap lies across the words Black Friday, which are nearly as wide as the screen. The field is one flat periwinkle and only two short lines sit under the word; the filters are kept to a small panel in the corner. You know what it is and that it is a thing you can hold before you have read the menu.",
+ "steal": [
+  {
+   "move": "The object lies on top of the headline, so type and thing are one picture",
+   "how": "Headline 247.5px/218px, weight 400, tracking -11.1px, #121212, one line 1183px wide on a 1512px screen. Cut-out photo about 440px wide, tilted, covers the tops of the middle letters. Shadow follows the cut-out: drop-shadow(0 14px 12px #00000021), doubled to 0 28px 24px when larger. Headline scale rule in the CSS: clamp(56px, 10.5vw, 176px), 12vw on phones",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The whole page takes the colour of what is on it",
+   "how": "Body background is one variable, set per collection: lilac #e7cdff, brown #875329 mixed 50% into paper #fbfbf9, green #02a867 mixed 40%, sky #c6dcf9. It fades over .5s cubic-bezier(.2,.7,.2,1). A dot grid sits on it at the same hue mixed to 82% with black, dots about 0.7px, 36px apart. In the picture the field is #9ca7d4",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Filters as a small instrument, not a sidebar",
+   "how": "One 340px panel, 12px radius, page colour at 86% opacity, 20px from the bottom left. 11px capital mono labels on a 24px pitch, an 8px ring that fills #96dd2c when chosen, the count right-aligned in the same mono, price range as a 1px line with two 12px rings. 12 choices in 213px of height",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One sticker says what is new",
+   "how": "84px circle in #3cd36e, two words in 11px capitals, turned off the horizontal, placed over the last letter of the headline",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Put a customer's actual pack on the word that matters to them (the jar lying across 'Sold out' or across the amount) and take the page colour from that pack. Your version can change object with who is looking; Shopify's shows its own merch.",
+ "avoid": "The filter panel and cookie bar cover the lower left of the picture on arrival. The word alone does not say what you can do here, which is fine for merch and not for a booking or billing service.",
+ "basis": "Seen on desktop and phone, twice; values read from the page's own stylesheet and measured 2026-12-23. The blue moved between the two captures (about #8db9ec, then #9ca7d4), so the field is not fixed; why was not established. No outside write-up found.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 91,
+  "score_why": "One product across one huge word is the quickest possible way to put product on the front page.",
+  "use_when": "You have one good cut-out of a real product and need a first screen or a cover by tonight.",
+  "not_for": "A visitor who has never heard of you and lands with no context: Black Friday needs no explaining to a shopper, but a jar on a word does not say what you offer.",
+  "recreate": [
+   {
+    "asset": "A product cut-out lying across a word as wide as the page",
+    "made_with": "type",
+    "effort": "hours",
+    "how": "One line at about 16vw, weight 400, tracking -4.5% of the size, #121212. Cut-out about 440px wide, tilted 12 degrees, set over the tops of the middle letters so the word can still be read. filter: drop-shadow(0 14px 12px #00000021), doubled when it lifts on hover.",
+    "needs": "A sharp photograph of a customer's real pack, cut out. Shopify's display face Monoform is its own; any tight grotesk does the job.",
+    "value": 5
+   },
+   {
+    "asset": "Page colour that follows the product on it",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "One CSS variable on body, set per product, fading over .5s cubic-bezier(.2,.7,.2,1). Take the pack's main hue and mix it 40 to 50% into paper #fbfbf9. Dots of .7px every 36px in the same hue mixed 82% with black.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Filter panel the size of a playing card",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "340px panel, 12px radius, page colour at 86%, 20px off the bottom left. 11px mono capitals on a 24px pitch, 8px rings that fill when chosen, counts right-aligned, one 1px price line with two 12px rings. In a work tool raise the text to 13px.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Round sticker stuck over the last letter",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "84px circle in #3cd36e, two words in 11px capitals, turned about 110 degrees, overlapping the final letter by half. Use it for one new thing at a time.",
+    "needs": null,
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Meets one real product at the size and care they give their own, and the page takes its colour from that product."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Knows what the thing is, that it is new and that it can be held, before reading the two small lines."
+   },
+   {
+    "who": "investor",
+    "fit": 2,
+    "because": "Would see one customer's pack across the number that matters, which works as a deck cover but not as an argument."
+   }
+  ]
+ }
+}

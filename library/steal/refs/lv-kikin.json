@@ -1,0 +1,109 @@
+{
+ "id": "lv-kikin",
+ "name": "Kikin: a national-park woodcut for a lender to good brands",
+ "url": "https://www.kikin.io/",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "brand-founder",
+  "business-buyer",
+  "public"
+ ],
+ "gives": [
+  "imagery",
+  "type",
+  "colour",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Finance for sustainable consumer brands drawn as a camping trip: canoe, pines, sun going down, thick ink lines. The headline is as heavy as a trail sign. It feels like it belongs to the customer, not to a bank, and the funding calculator is on the same page with real sliders.",
+ "steal": [
+  {
+   "move": "One authored scene across the full width, not spot drawings",
+   "how": "Woodcut on #122315 with five flat inks (orange, sky blue, peach, green, cobalt), filling the lower 45% of the first screen and bleeding off three edges; type sits in the empty sky above",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Headline like a park sign",
+   "how": "Deacon 900 capitals 143.6px/115px, tracking -1.5px, two centred lines, cream #f3ede4 then green #55dd4a",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Let them work out the money before they sign up",
+   "how": "Three sliders (invoice £50k, months 4, credit rating Good) with 24px green knobs on grey tracks, value at the right end of each row, discount badges to claim, and the monthly repayment at about 80px in green"
+  },
+  {
+   "move": "Button that presses",
+   "how": "57px high, radius 10px, 16px weight 500: #55dd4a, lighter #77e46e on hover, #3b9b34 with a 3px #abe59e edge on press, .2s"
+  },
+  {
+   "move": "Values as embroidered patches",
+   "how": "Round badges about 160px, drawn in the same ink, scattered at the edges of a cream section",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "Keep the calculator but show the total cost in dollars and the yearly rate beside the repayment, and start it filled in with a typical order. If you commission drawing, ask for one scene of a real working day, not an outdoors cliché.",
+ "avoid": "Cream and money green take over lower down, and the hero already carries them. The floating calculator tab covers the figure it advertises (scroll-5.jpg).",
+ "basis": "Koto's work, with a Cannes Lions entry in the illustration craft category and write-ups at BP&O and Creative Boom (read in search results). Seen and measured 2026-12-23.",
+ "made_by": "Koto",
+ "added": "2026-12-23",
+ "place": {
+  "score": 78,
+  "score_why": "It lends to consumer brands and puts a working repayment calculator on the page; the camping scene is an outdoor metaphor and the lower half goes cream.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Moves an invoice slider and gets a monthly repayment before giving an email, on a page that looks like their packaging."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "Can test £50k over four months and take the figure to whoever signs."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Remembers the lender with the canoe and the orange sun."
+   }
+  ],
+  "use_when": "You're designing the sum on a pricing page, or need proof that money can be drawn and taken seriously.",
+  "not_for": "A bank or lawyer: 'Financing the future' over pine trees and a credit rating slider called 'Good' won't answer their questions.",
+  "recreate": [
+   {
+    "asset": "Repayment calculator with the answer as the biggest thing",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Rows of label, slider with a 24px knob and value at the right; answer at about 80px below a rule. Add total cost, first weekly payment and the end date, and recalculate on every pixel of drag.",
+    "needs": "The real terms from the app, and counsel's eye on any price shown",
+    "value": 5
+   },
+   {
+    "asset": "One wide ink scene that fills the foot of the hero",
+    "made_with": "svg",
+    "effort": "days",
+    "how": "Five flat inks on one dark ground, thick uneven outlines, lower 45% of the screen and bleeding off three edges, text in the empty sky. Draw the customer's workplace at dawn, such as a bakery, not a camp.",
+    "needs": "An illustrator's hand for the figures; an agent can do the shapes but not this line quality",
+    "value": 3
+   },
+   {
+    "asset": "Embroidered-style round badges",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "160px discs, 6px coloured rim, text on a path, one small scene in the same five inks. Good for project milestones in an app.",
+    "needs": null,
+    "value": 2
+   },
+   {
+    "asset": "Button with a lit edge when pressed",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "57px high, 10px radius, #55dd4a, lighter on hover, dark #3b9b34 with a 3px pale edge on press, .2s. Swap in your own accent.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

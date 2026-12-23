@@ -1,0 +1,96 @@
+{
+ "id": "lv-maveron",
+ "name": "Maveron: two words as wide as the screen, half on black, half on film",
+ "url": "https://www.maveron.com",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "brand-founder",
+  "investor",
+  "public"
+ ],
+ "gives": [
+  "type",
+  "colour",
+  "imagery",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The words \"be bold\" run from one edge to the other. \"be\" is blue on black, \"bold\" is white over a film of a portfolio brand, with the brand's logo under it. The name of the firm is a small word in the menu; the attitude takes the screen.",
+ "steal": [
+  {
+   "move": "Split the screen under one line of type",
+   "how": "Black panel on the left 38.3%, video on the right 61.7%, full height with a blue strip above and below. The word changes colour exactly on the join: #0064ff to white",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Type sized to the window, not to a scale",
+   "how": "Söhne Breit bold, about 23 to 25vw wide letters so 6 letters fill 1512px, lower case, x-height about a fifth of the screen, letters allowed to touch both edges",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The film is a customer, and says so",
+   "how": "Brand logo in white about 130px wide, low on the film, changing with the clip",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "History as stacked cards beside a year rail",
+   "how": "White text column at left, black column at right; #423f40 cards with a 32px year, two lines and the company mark, stacking as you scroll past a rail of years at the right edge"
+  }
+ ],
+ "better": "Use the split for before and after, \"ordered\" on the left and \"stocked\" over film of a real shelf on the right, with the customer named and one real figure beside its logo.",
+ "avoid": "Justified body copy at 16px leaves rivers. The sections after the hero drop to plain blocks. The announcement strip steals the top.",
+ "basis": "Measured 2026-12-23, video width 61.7333% read from the CSS.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 82,
+  "score_why": "Two words from edge to edge over a portfolio brand's film is a very bold type move, but the page goes flat after the first screen and depends on good footage.",
+  "use_when": "You have a two-word thought worth shouting and one clip of a customer's product in use.",
+  "not_for": "Someone comparing suppliers: be bold fills the screen and leaves no room for an amount, a price or what happens next.",
+  "recreate": [
+   {
+    "asset": "Two words filling the window, changing colour exactly at a split",
+    "made_with": "type",
+    "effort": "hours",
+    "how": "Panel 38.3% flat, 61.7% film. Fit the line to 100vw with a measured font size, about 24vw a letter for six letters, letting both ends touch the edge. Draw the text twice and clip each copy at the join so the colour changes on the seam at every width.",
+    "needs": "A wide bold face. Söhne Breit is licensed; Archivo at width 125, weight 800, is free and close.",
+    "value": 4
+   },
+   {
+    "asset": "Customer film with their logo low on it",
+    "made_with": "film",
+    "effort": "hours",
+    "how": "Six to eight seconds, one move, muted, looped, object-fit cover, white logo about 130px wide near the foot that changes with the clip. Poster frame for phones on low power.",
+    "needs": "Real footage from a customer. Library clips won't do.",
+    "value": 3
+   },
+   {
+    "asset": "Company history as cards that stack past a year rail",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "position: sticky cards in #423f40 with a 32px year, two lines and a mark; a rail of years at the right edge lights the current one. Would suit a build diary or a company history.",
+    "needs": null,
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Sees a real consumer brand, Allbirds when captured, moving behind the words, so the firm's taste is proved by whose shoes are in shot."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "Remembers a firm by an attitude in two words, then meets 25 years of it on the year rail."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Learns the company's character before its name, which sits small in the menu."
+   }
+  ]
+ }
+}

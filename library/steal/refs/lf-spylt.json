@@ -1,0 +1,98 @@
+{
+ "id": "lf-spylt",
+ "name": "SPYLT: every flavour gets its own colour, down to the button",
+ "url": "https://www.spylt.com",
+ "made_by": "Not confirmed for this version; an earlier Awwwards-winning one is described in a Tubik Studio write-up",
+ "kinds": [
+  "shop",
+  "product-page",
+  "landing"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "colour",
+  "imagery",
+  "interaction",
+  "copy",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A can sits in a swirl of mint ice cream that fills the screen, so you taste the flavour before you read it. Lower down each can stands taller than the coloured block behind it, and its button is the same colour, so eight products can be told apart without reading.",
+ "steal": [
+  {
+   "move": "The pack is bigger than its tile",
+   "how": "Flat block about 300 x 172px, 19px radius; the can is about 245px high and centred, so it stands about 45px above the block and 28px below it. Name top left in Anton 36px, 2 lines, #402020; 12-pack badge top right",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Button and block share the flavour's colour",
+   "how": "Blocks and buttons in pairs: #00b9e6, #d7272e, #ffcd00. Button 200 x 49px, full pill, Anton 20px; text goes dark or white to suit. Price sits between them at 15px, centred"
+  },
+  {
+   "move": "The button lifts and brightens, nothing else",
+   "how": "hover: translateY(-2px) and brightness(1.08), both .2s ease; focus: 3px dark outline plus a 3px white ring. Nothing changes further on press, which is the gap to fill"
+  },
+  {
+   "move": "The background is the ingredient",
+   "how": "Overhead photograph of ice cream swirled round the can, edge to edge; headline Anton 177px/159px in white at the left, 13 words on the first screen",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The section above drips into the next",
+   "how": "One flat-colour drip shape, about 180px deep, hangs from the green band onto the white at a third of the width. Used once",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "For a grid of brands or product lines: each on a block sampled from its own pack, pack standing out of the top and bottom, one live figure under it. Add the missing pressed state: translateY(0) and scale(.98) in 80ms.",
+ "avoid": "The shouting capitals and the 'mildly illegal' voice belong to a drink, not a bank or clinic. The hand cursor sticker and the diagonal tape are noise.",
+ "basis": "Seen on desktop (7 frames) and phone, controls photographed at rest, hover, press and focus 2026-12-23. An earlier version won Awwwards Site of the Day, with a Tubik Studio write-up (read as a search result; today's page may not be that version).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 83,
+  "score_why": "The can fills the screen and the colour comes from the flavour, so it belongs with the best product pages.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Wants their pack to stand up like these cans do, taller than the tile and with its own colour of button."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Tells eight flavours apart at a glance and always sees $39.99 between the can and the button."
+   }
+  ],
+  "use_when": "You're laying out a grid of packs and they look trapped inside their cards.",
+  "not_for": "A serious service's own voice: huge Anton capitals and 'mildly illegal' jokes would make a fee sound like a dare.",
+  "recreate": [
+   {
+    "asset": "Pack taller than its colour block",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Block 300 by 172px with a 19px radius; pack 245px high, 45px out of the top and 28px out of the bottom. Name top left over two lines. On hover the pack rises 6px and its shadow softens.",
+    "needs": "Cut-out pack photographs on transparent ground from each brand",
+    "value": 5
+   },
+   {
+    "asset": "Overhead swirl of the ingredient behind the product",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Displaced plane with a spiral height map, soft subsurface material in the flavour's colour, chunks scattered round the edge, can laid in at 15 degrees, light from the top left.",
+    "needs": "Photographs beat this for real food; only creams and liquids are believable in 3D",
+    "value": 3
+   },
+   {
+    "asset": "One colour dripping into the next section",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "A single path 180px deep in the upper section's exact colour, at a third of the width. Ease the drips down 20px on scroll. Once a page.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

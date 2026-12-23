@@ -1,0 +1,100 @@
+{
+ "id": "mercury-agent-controls",
+ "name": "Mercury, agent controls and company settings (public demo)",
+ "url": "https://demo.mercury.com/settings/agent-controls",
+ "made_by": "Mercury",
+ "kinds": [
+  "settings",
+  "table",
+  "rules"
+ ],
+ "audiences": [
+  "brand-founder",
+  "operator",
+  "business-buyer"
+ ],
+ "gives": [
+  "structure",
+  "data",
+  "copy",
+  "density"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Every robot that can touch the bank account is a row: who let it in, which one it is, what it may do, and the last thing it did with the money. The owner can tell in one scan whether anything is wrong.",
+ "steal": [
+  {
+   "move": "Permission and last act in the same cell",
+   "how": "Permissions column has 2 lines: 'Read & write' at 15 to 16px in #1e1e2a, under it at 12 to 13px in #535461 the most recent real event with amount and date, '$1,309.77 payment to Figma failed on Dec 16'. Not 'active', not a status pill"
+  },
+  {
+   "move": "Person first, agent second",
+   "how": "3 columns only: Connected by, Agent (28px round logo plus name), Permissions. 67px rows with 1px rules at rgba(112,115,147,.1). A second agent owned by the same person leaves the name blank, so ownership groups without a header"
+  },
+  {
+   "move": "Hover widens past the grid",
+   "how": "the hovered row takes a #f7f7f9 tint with an 8px radius and a hairline, and extends about 16px beyond the text column each side, so text never sits against the edge of the highlight"
+  },
+  {
+   "move": "Settings as a ruled sheet: read first, edit second",
+   "how": "company profile is label left (about 375px column), value right, 1px rules, 24px of air above and below, no input boxes at all. Each value that can change has a small 'Edit >' in #5266eb under it; those that cannot have nothing; the tax number shows as 9 dots"
+  },
+  {
+   "move": "Settings takes over the sidebar",
+   "how": "the app nav is replaced by '< Settings' and 4 small groups (Company, Payroll, Team, Security & Controls), 30px rows, 8px radius, selected fill rgba(112,115,147,.1), no icons. Pressing a pill control shrinks it to .99"
+  }
+ ],
+ "better": "A 'Who can see your data' page: connected apps, automated agents and staff as rows, each with the last thing it read and when, and a one-tap Remove on the row. In an admin tool, use the same table for agents with the last record each touched. Lead with the unusual row (a failure, a first use) instead of listing by name.",
+ "avoid": "The 4 stat boxes on top carry little (7, 6, 50+) and are the usual dashboard filler: skip them. The demo banner and floating map button are not the product. The demo contradicts itself: agents marked 'Read only' are shown moving $3,000 and creating a token. Permission and last act must agree, and a mismatch is an alarm.",
+ "basis": "Seen and measured: Mercury's own public demo, 2026-12-23, at 1512px. It also answers the exact worry of someone giving software access to money, with facts and no reassurance copy. No outside praise was looked up.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 74,
+  "score_why": "Showing the last thing each agent did under what it's allowed to do is a sharp answer to a founder's worry; the four filler tiles and demo sample data showing 'Read only' agents moving $3,000 cost it.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Finds out in one look who can touch the money and what they last did with it."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Scans for the odd row, such as the $1,309.77 Figma payment that failed on 16 December."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 4,
+    "because": "Has a screen to show a finance boss who asks what the AI can do in the bank."
+   }
+  ],
+  "use_when": "People have given software or staff access to something sensitive and want to see it's behaving.",
+  "not_for": "A shopper or casual user: seven connections, permissions and a token log is admin they never asked for.",
+  "recreate": [
+   {
+    "asset": "Permission row with the last real act under it",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "67px rows with 1px rules at 10% ink, three columns: person, 28px mark plus agent, then permission at 15px over a 13px line with the act, amount and date. Raise a red flag when the act breaks the permission.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Settings as a ruled sheet you read first",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Label column 375px, value column right, 24px of air above and below, no input boxes, a small Edit link only under what can change; the field opens in place.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Blank name for a second agent of the same owner",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Sort by person, print the name once and leave the cell empty on the next rows so ownership groups with no header.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

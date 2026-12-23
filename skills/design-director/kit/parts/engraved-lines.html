@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engraved</title>
+<style>
+@font-face { font-family: Outfit; src: url(Outfit.woff2) format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { --ink: #d6e6fb; --ground: #253fae; background: var(--ground); color: var(--ink); font: 600 18px/1.2 Outfit, system-ui, sans-serif; transition: background-color .7s, color .7s; }
+#plate { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; height: 108px; padding: 0 clamp(8px, 2.6vw, 40px) 20px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.bar > div { display: flex; }
+.bar > :last-child { justify-self: end; }
+button { width: 56px; height: 64px; padding: 0; border: 0; border-radius: 14px; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; opacity: .62; transition: opacity .15s, scale .15s; -webkit-tap-highlight-color: transparent; }
+button:hover, button[aria-checked=true] { opacity: 1; }
+button:active { scale: .92; }
+button:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; opacity: 1; }
+button svg { width: 34px; height: 44px; display: block; overflow: visible; }
+.shapes button { width: 72px; }
+.shapes button[aria-checked=true] svg { scale: 1.22; }
+.shapes svg { transition: scale .3s cubic-bezier(.2, 1.6, .4, 1); }
+.grounds button { opacity: 1; width: 48px; }
+.grounds i { width: 28px; height: 28px; border-radius: 50%; box-shadow: 0 0 0 2px var(--ink); transition: scale .2s; }
+.grounds [aria-checked=true] i { scale: 1.3; }
+.drop { outline: 6px solid var(--ink); outline-offset: -18px; }
+@media (max-width: 760px) {
+  .bar { grid-template-columns: 1fr auto; height: 156px; padding-bottom: 14px; row-gap: 10px; }
+  .shapes { grid-area: 1 / 1 / 2 / 3; justify-self: center; }
+  .grounds { grid-area: 2 / 1; } .bar > :last-child { grid-area: 2 / 2; }
+  .bar button { height: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { *, body { transition: none !important; } }
+</style>
+
+<canvas id="plate" role="img"></canvas>
+<div class="bar">
+  <div class="grounds" id="grounds" role="radiogroup" aria-label="Ground"></div>
+  <div class="shapes" id="shapes" role="radiogroup" aria-label="Shape"></div>
+  <div>
+    <button id="photo" aria-label="Engrave a photograph" title="Engrave a photograph"><svg viewBox="0 0 34 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h7l3-5h8l3 5h7v22H3z"/><circle cx="17" cy="22.500" r="6.500"/></svg></button>
+    <button id="save" aria-label="Save as SVG" title="Save as SVG"><svg viewBox="0 0 34 44" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"><path d="M17 6v20M9 18.500l8 8 8-8M4 35h26"/></svg></button>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+</div>
+
+<script>
+const engraving = {
+  start: 'letter',
+  grounds: [                                     // dark ink prints the shadows, light ink prints the lights
+    { name: 'Blue', ground: '#253fae', ink: '#d6e6fb' },
+    { name: 'Pale', ground: '#f0f4f9', ink: '#2f4fd6', dark: true },
+    { name: 'Gold', ground: '#e8b931', ink: '#0d1e35', dark: true },
+  ],
+  pitch: innerWidth < 760 ? 4.4 : 5.5,           // pixels between lines
+  thin: .06, thick: .86,                         // the thinnest and thickest line, as a share of the pitch
+  bow: 14, beyond: 80,                           // how far a line lifts over the shape, and how far it carries on past it
+  drawIn: 1100, morph: 700,                      // milliseconds
+  reach: 170, swell: .6, lean: .35, ease: .08,   // the pointer
+};
+
+// ---- the shapes, 600 wide and 720 high. Paint in greys: white is a full line, black a hair.
+const grey = v => `rgb(${[v, v, v].map(n => Math.round(n * 255))})`;
+function round(pen, x0, x1, tones) {             // light falling across something round, left to right
+  const g = pen.createLinearGradient(x0, 0, x1, 0); tones.forEach(([at, v]) => g.addColorStop(at, grey(v))); return g;
+}
+const METAL = [[0, .12], [.1, .5], [.22, 1], [.34, .62], [.62, .4], [.86, .1], [.95, .3], [1, .18]];
+const LABEL = [[0, .3], [.2, .74], [.3, .8], [.6, .56], [.9, .2], [1, .3]];
+const GLASS = [[0, .5], [.07, .16], [.16, .2], [.2, .95], [.27, .95], [.31, .2], [.7, .12], [.9, .2], [1, .6]];
+const shapes = {
+  letter: { name: 'The H', lit: false, grow: 1.2, draw(pen) {      // two round posts and the beam between them
+    pen.fillStyle = round(pen, 200, 400, [[0, .4], [.5, .62], [1, .5]]); pen.fillRect(200, 300, 200, 116);
+    for (const x of [60, 372]) { pen.fillStyle = round(pen, x, x + 168, [[0, .5], [.3, 1], [.65, .7], [1, .32]]); pen.fillRect(x, 96, 168, 528); }
+  } },
+  can: { name: 'A drinks can', lit: true, draw(pen) {
+    pen.fillStyle = round(pen, 120, 480, METAL);
+    pen.fill(new Path2D('M184 46H416L422 60C458 82 480 106 480 140V612C480 650 452 676 440 688C420 706 180 706 160 688C148 676 120 650 120 612V140C120 106 142 82 178 60Z'));
+    pen.fillStyle = round(pen, 162, 438, [[0, .5], [.25, 1], [.6, .8], [1, .45]]); pen.beginPath(); pen.roundRect(162, 18, 276, 26, 6); pen.fill();      // the rim
+    pen.save(); pen.clip(new Path2D('M120 134C200 152 400 152 480 134V608C400 628 200 628 120 608Z'));
+    pen.fillStyle = round(pen, 120, 480, LABEL); pen.fillRect(120, 100, 360, 560);
+    pen.fillStyle = round(pen, 120, 480, [[0, .7], [.25, 1], [.6, .95], [1, .6]]); pen.beginPath(); pen.arc(300, 286, 92, 0, 7); pen.fill();
+    pen.strokeStyle = grey(.24); pen.lineWidth = 9;                                                     // a slice of grapefruit
+    pen.beginPath(); pen.arc(300, 286, 74, 0, 7); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + .2; pen.moveTo(300, 286); pen.lineTo(300 + 74 * Math.cos(a), 286 + 74 * Math.sin(a)); } pen.stroke();
+    pen.fillStyle = round(pen, 120, 480, [[0, .1], [.25, .22], [.6, .08], [1, .1]]); pen.fill(new Path2D('M120 470C190 410 250 430 310 466S430 500 480 440V660H120Z'));
+    pen.fillStyle = round(pen, 120, 480, [[0, .6], [.25, 1], [.6, .85], [1, .4]]); pen.fill(new Path2D('M120 536C190 476 250 500 310 532S430 560 480 510V660H120Z'));
+    pen.restore();
+  } },
+  pouch: { name: 'A stand-up pouch', lit: true, draw(pen) {
+    const body = new Path2D('M92 24H508L502 120C494 260 520 480 528 640C530 676 512 694 480 698C370 712 230 712 120 698C88 694 70 676 72 640C80 480 106 260 98 120Z');
+    pen.fillStyle = round(pen, 72, 528, [[0, .2], [.09, .55], [.17, .9], [.27, .62], [.7, .46], [.88, .3], [.94, .55], [1, .16]]); pen.fill(body);
+    pen.save(); pen.clip(body);
+    pen.fillStyle = grey(.95); pen.fillRect(60, 24, 480, 44); pen.fillStyle = grey(.1); pen.fillRect(60, 68, 480, 7);      // the seal
+    pen.fillStyle = grey(.12); pen.fillRect(60, 104, 480, 5);
+    pen.fillStyle = grey(.2); pen.fill(new Path2D('M60 628C200 590 400 590 540 628L540 636C400 600 200 600 60 636Z'));       // the fold it stands on
+    pen.restore();
+    pen.fillStyle = round(pen, 150, 450, [[0, .9], [.3, 1], [1, .84]]); pen.beginPath(); pen.roundRect(158, 172, 284, 372, 142); pen.fill();
+    pen.fillStyle = grey(.14); for (const [x, y, turn, l] of [[300, 262, 0, 74], [252, 330, -.7, 62], [348, 330, .7, 62], [256, 414, -.7, 58], [344, 414, .7, 58]]) {   // a sprig
+      pen.save(); pen.translate(x, y); pen.rotate(turn); pen.beginPath(); pen.ellipse(0, 0, l * .36, l * .62, 0, 0, 7); pen.fill(); pen.restore();
+    }
+    pen.fillRect(295, 300, 10, 200);
+  } },
+  bottle: { name: 'A dropper bottle', lit: true, draw(pen) {
+    pen.fillStyle = round(pen, 246, 354, [[0, .3], [.22, .95], [.4, .6], [.85, .16], [1, .4]]); pen.fill(new Path2D('M252 150V66C252 30 270 10 300 10S348 30 348 66V150Z'));
+    for (let i = 0; i < 16; i++) { pen.fillStyle = grey((i % 2 ? .25 : .75) * (1.15 - Math.abs(i - 4) / 14)); pen.fillRect(220 + i * 10, 150, 10.500, 86); }         // the ribbed collar
+    pen.fillStyle = round(pen, 130, 470, GLASS); const glass = new Path2D('M238 236H362V262C362 286 470 292 470 356V664C470 694 452 708 424 708H176C148 708 130 694 130 664V356C130 292 238 286 238 262Z'); pen.fill(glass);
+    pen.save(); pen.clip(glass);
+    pen.fillStyle = round(pen, 130, 470, [[0, .5], [.2, .95], [.35, .9], [.75, .7], [1, .36]]); pen.fillRect(130, 392, 340, 244);
+    pen.fillStyle = grey(.1); pen.fill(new Path2D('M300 424C340 482 356 506 356 536A56 56 0 0 1 244 536C244 506 260 482 300 424Z'));
+    pen.fillStyle = grey(.95); pen.beginPath(); pen.ellipse(279, 540, 10, 24, .3, 0, 7); pen.fill();
+    pen.restore();
+  } },
+};
+
+const canvas = document.getElementById('plate'), pen = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), soft = x => x * x * (3 - 2 * x);
+let ground = engraving.grounds[0], chosen = engraving.start;
+let sharp, left, top_, cols, rows, scale;        // the plate: where it sits, and its size in pixels across and lines down
+let shown, from, to, began = 0, length = 0;      // each is { thick, lift, hair }, one number per pixel along every line
+let frame = 0, ahead = 0;
+const hand = { x: 0, y: 0, tx: 0, ty: 0, power: 0, wanted: 0 };
+
+// ---- from a painted shape to line widths
+const blank = () => ({ thick: new Float32Array(cols * rows), lift: new Float32Array(cols * rows), hair: new Float32Array(cols * rows) });
+const made = new Map();                          // each shape is worked out once a ground, ahead of time where it can be
+function engrave(shape) {
+  const key = shape.name + (ground.dark && shape.lit); if (made.has(key)) return made.get(key);
+  const h = Math.ceil(rows * engraving.pitch), art = new OffscreenCanvas(cols, h), a = art.getContext('2d', { willReadFrequently: true });
+  const size = scale * Math.min(shape.grow || 1, (innerWidth - 36) / 600 / scale);
+  a.translate((cols - 600 * size) / 2, (h - 720 * size) / 2); a.scale(size, size); shape.draw(a);
+  const px = a.getImageData(0, 0, cols, h).data;
+  const blurred = radius => {                    // how solid it is around each pixel: small gives the light, large the bow and the fade
+    const b = new OffscreenCanvas(cols, h), c = b.getContext('2d', { willReadFrequently: true }); c.filter = `blur(${radius}px)`; c.drawImage(art, 0, 0);
+    if (c.filter === 'none') blurByHand(c, art, radius);
+    return c.getImageData(0, 0, cols, h).data;
+  };
+  const near = blurred(9), wide = blurred(engraving.beyond * .38);
+  const flip = ground.dark && shape.lit, field = blank();
+  for (let r = 0; r < rows; r++) {
+    const y = Math.min(h - 1, Math.round((r + .5) * engraving.pitch));
+    for (let x = 0; x < cols; x++) {
+      const i = (y * cols + x) * 4 + 3, solid = px[i] / 255, around = wide[i] / 255;
+      const slope = x > 2 && x < cols - 3 && y > 2 && y < h - 3 ? (near[i + 12] - near[i - 12] + (near[i + 12 * cols] - near[i - 12 * cols]) * .8) / 255 : 0;
+      let tone = clamp(px[i - 3] / 255 + slope * .55);                        // edges facing the top left catch the light
+      if (flip) tone = 1 - tone * .94;
+      const edge = Math.min(1, x / 60, (cols - 1 - x) / 60);
+      field.hair[r * cols + x] = clamp(around * 2.6) * edge;                  // the fine line that carries on past the shape and fades
+      field.thick[r * cols + x] = solid * engraving.pitch * (engraving.thin + (engraving.thick - engraving.thin) * tone);
+      field.lift[r * cols + x] = engraving.bow * scale * soft(clamp(around * 1.05)) * 1.1;
+    }
+  }
+  for (let i = cols; i < cols * (rows - 1); i++) {                           // where the bow squeezes lines together, thin them so they never touch
+    field.thick[i] = Math.min(field.thick[i], (engraving.pitch - Math.abs(field.lift[i + cols] - field.lift[i - cols]) / 2) * engraving.thick);
+  }
+  made.set(key, field);
+  return field;
+}
+function blurByHand(c, art, radius) {            // Safari has no canvas blur: shrink and grow twice instead
+  const s = 1 / (radius * .9), small = new OffscreenCanvas(Math.ceil(art.width * s), Math.ceil(art.height * s)), k = small.getContext('2d');
+  k.imageSmoothingQuality = c.imageSmoothingQuality = 'high'; k.drawImage(art, 0, 0, small.width, small.height); c.clearRect(0, 0, art.width, art.height); c.drawImage(small, 0, 0, art.width, art.height);
+}
+
+// ---- the fine lines, sorted into seven strengths so each is one stroke
+function hairs(first, last) {
+  const levels = Array.from({ length: 8 }, () => new Path2D());
+  for (let r = first; r <= last; r++) for (let x = 0, at = r * cols; x < cols - 8; x += 8) {
+    const strength = Math.round(shown.hair[at + x + 4] * 7); if (!strength || shown.thick[at + x] > .7 && shown.thick[at + x + 8] > .7) continue;
+    const a = bend(r, x), b = bend(r, x + 8); levels[strength].moveTo(left + x, a[1]); levels[strength].lineTo(left + x + 8, b[1]);
+  }
+  pen.strokeStyle = ground.ink; pen.lineWidth = .7;
+  levels.forEach((path, n) => { pen.globalAlpha = .26 * n / 7; pen.stroke(path); }); pen.globalAlpha = 1;
+}
+// Thickness and height of line r at pixel x, with the pointer's pull
+function bend(r, x) {
+  const { pitch, reach, swell, lean } = engraving, base = top_ + (r + .5) * pitch, at = r * cols + x;
+  let t = shown.thick[at], y = base - shown.lift[at];
+  if (hand.power > .004) {
+    const dx = left + x - hand.x, dy = base - hand.y, d2 = (dx * dx + dy * dy) / (reach * reach);
+    if (d2 < 1) { const f = (1 - d2) ** 2 * hand.power; if (t > .3) t = Math.min(t + swell * pitch * f, pitch * (1 - lean * f) * .9); y += (hand.y - y) * lean * f; }
+  }
+  return [t, y];
+}
+
+// ---- one line as a closed ribbon, fewer points where nothing changes
+function ribbon(r, out) {
+  const at = r * cols, upper = [], lower = [];
+  let begun = false, x = 0;
+  const point = x => { const [t, y] = bend(r, x); upper.push(left + x, y - t / 2); lower.push(left + x, y + t / 2); };
+  while (x < cols) {
+    const t = shown.thick[at + x];
+    if (t > .04) { if (!begun) begun = true; point(x); } else if (begun) { point(x); out(upper, lower); upper.length = lower.length = 0; begun = false; }
+    let step = 6; for (let n = 1; n <= 6; n++) if (Math.abs((shown.thick[at + x + n] ?? 0) - t) > .16) { step = Math.max(1, n - 1); break; }     // never step over an edge
+    x += step;
+  }
+  if (begun) out(upper, lower);
+}
+const fill = (upper, lower) => {
+  pen.beginPath(); for (let i = 0; i < upper.length; i += 2) pen.lineTo(upper[i], upper[i + 1]);
+  for (let i = lower.length - 2; i >= 0; i -= 2) pen.lineTo(lower[i], lower[i + 1]); pen.fill();
+};
+function draw(y0 = 0, y1 = innerHeight) {        // only the band that changed
+  const reachUp = engraving.bow + 4, stretch = engraving.reach * engraving.lean * .5;
+  y0 = Math.max(0, Math.floor(y0)); y1 = Math.min(innerHeight, Math.ceil(y1));
+  pen.save(); pen.beginPath(); pen.rect(0, y0, innerWidth, y1 - y0); pen.clip(); pen.clearRect(0, y0, innerWidth, y1 - y0);
+  pen.fillStyle = ground.ink;
+  const first = Math.max(0, Math.floor((y0 - stretch - top_) / engraving.pitch)), last = Math.min(rows - 1, Math.ceil((y1 + reachUp + stretch - top_) / engraving.pitch));
+  hairs(first, last);
+  for (let r = first; r <= last; r++) ribbon(r, fill);
+  pen.restore();
+}
+
+// ---- the loop, which only runs while something moves
+const wake = () => { frame ||= requestAnimationFrame(step); };
+function step(now) {
+  frame = 0;
+  const changing = to && now - began < length + 40;
+  if (to) {
+    const p = clamp((now - began) / length), wave = .45;                      // the change crosses from left to right
+    for (let x = 0; x < cols; x++) {
+      const k = soft(clamp((p * (1 + wave) - x / cols * wave)));
+      for (let i = x; i < cols * rows; i += cols) { shown.thick[i] = from.thick[i] + (to.thick[i] - from.thick[i]) * k; for (const part of ['lift', 'hair']) shown[part][i] = from[part][i] + (to[part][i] - from[part][i]) * k; }
+    }
+    if (p >= 1) to = null;
+  }
+  const { ease, reach } = engraving, was = hand.y;
+  hand.power += (hand.wanted - hand.power) * ease; hand.x += (hand.tx - hand.x) * ease * 2.2; hand.y += (hand.ty - hand.y) * ease * 2.2;
+  if (hand.power < .004 && !hand.wanted) hand.power = 0;
+  const moving = Math.abs(hand.wanted - hand.power) > .004 || hand.power && Math.hypot(hand.tx - hand.x, hand.ty - hand.y) > .2;
+  if (changing) draw(); else draw(Math.min(was, hand.y) - reach - 20, Math.max(was, hand.y) + reach + 20);
+  if (changing || moving) wake();
+}
+
+function change(shape, time) {
+  const next = engrave(shape);
+  from = shown ? { thick: shown.thick.slice(), lift: shown.lift.slice(), hair: shown.hair.slice() } : { ...blank(), lift: next.lift };
+  shown ||= { ...blank(), lift: next.lift.slice() };
+  to = next; began = performance.now(); length = still.matches || !time ? 1 : time;
+  canvas.setAttribute('aria-label', shape.name + ', drawn in engraved lines');
+  if (length === 1) { shown = { thick: next.thick.slice(), lift: next.lift.slice(), hair: next.hair.slice() }; to = null; draw(); } else wake();
+}
+function measure(time) {
+  sharp = Math.min(devicePixelRatio || 1, 2); canvas.width = innerWidth * sharp; canvas.height = innerHeight * sharp; pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+  const bar = document.querySelector('.bar').offsetHeight, room = innerHeight - bar - 24;
+  scale = Math.min(room / 740, (innerWidth - 36) / 600);
+  cols = Math.round(Math.min(innerWidth, 750 * scale + engraving.beyond * 2)); rows = Math.floor((720 * scale + Math.min(engraving.beyond, 60)) / engraving.pitch);
+  left = Math.round((innerWidth - cols) / 2); top_ = 24 + (room - rows * engraving.pitch) / 2 + 6;
+  shown = to = null; made.clear(); change(shapes[chosen], time);
+  clearTimeout(ahead); ahead = setTimeout(() => Object.values(shapes).forEach((s, n) => setTimeout(() => engrave(s), n * 120)), engraving.drawIn + 100);
+}
+
+// ---- a photograph on a plain ground: take the ground away from the edges in, then read lightness as tone
+async function engravePhoto(file) {
+  let picture; try { picture = await createImageBitmap(file); } catch { return; }
+  const k = Math.min(600 / picture.width, 720 / picture.height), w = Math.round(picture.width * k), h = Math.round(picture.height * k);
+  const cut = new OffscreenCanvas(w, h), c = cut.getContext('2d', { willReadFrequently: true }); c.drawImage(picture, 0, 0, w, h);
+  const image = c.getImageData(0, 0, w, h), d = image.data, corner = [0, 1, 2].map(i => d[i]), gone = new Uint8Array(w * h), edge = [];
+  for (let x = 0; x < w; x++) edge.push(x, (h - 1) * w + x); for (let y = 0; y < h; y++) edge.push(y * w, y * w + w - 1);
+  while (edge.length) {
+    const p = edge.pop(), i = p * 4; if (gone[p] || d[i + 3] > 20 && Math.hypot(d[i] - corner[0], d[i + 1] - corner[1], d[i + 2] - corner[2]) > 42) continue;
+    gone[p] = 1; const x = p % w; if (x) edge.push(p - 1); if (x < w - 1) edge.push(p + 1); if (p >= w) edge.push(p - w); if (p < w * (h - 1)) edge.push(p + w);
+  }
+  const light = p => .3 * d[p * 4] + .59 * d[p * 4 + 1] + .11 * d[p * 4 + 2], sorted = []; for (let p = 0; p < w * h; p += 7) if (!gone[p]) sorted.push(light(p));
+  if (sorted.length < 400) return;                // nothing but ground
+  sorted.sort((a, b) => a - b); const low = sorted[sorted.length * .02 | 0], high = Math.max(low + 30, sorted[sorted.length * .98 | 0]);
+  for (let p = 0; p < w * h; p++) { d[p * 4] = d[p * 4 + 1] = d[p * 4 + 2] = clamp((light(p) - low) / (high - low), .04) * 255; if (gone[p]) d[p * 4 + 3] = 0; }
+  c.putImageData(image, 0, 0);
+  for (const key of made.keys()) if (key.startsWith('Your')) made.delete(key);
+  shapes.photo = { name: 'Your photograph', lit: true, draw: pen => pen.drawImage(cut, (600 - w) / 2, (720 - h) / 2) };
+  chosen = 'photo'; mark(); change(shapes.photo, engraving.morph);
+}
+
+function saveSvg() {
+  const number = n => +n.toFixed(2), paths = [], power = hand.power; hand.power = 0;
+  for (let r = 0; r < rows; r++) ribbon(r, (upper, lower) => {
+    const points = []; for (let i = 0; i < upper.length; i += 2) points.push(number(upper[i] - left) + ' ' + number(upper[i + 1] - top_)); for (let i = lower.length - 2; i >= 0; i -= 2) points.push(number(lower[i] - left) + ' ' + number(lower[i + 1] - top_));
+    paths.push(`<path d="M${points.join('L')}Z"/>`);
+  });
+  const fine = [];
+  for (let r = 0; r < rows; r++) for (let x = 0, run = null; x < cols; x += 8) {      // the fine lines, as real strokes
+    const n = shown.thick[r * cols + x] > .7 ? 0 : Math.round(shown.hair[r * cols + x] * 4), at = `${x} ${number(bend(r, x)[1] - top_)}`;
+    if (run?.n !== n) { if (run) { run.d += 'L' + at; if (run.n) fine.push(`<path stroke-opacity="${run.n * .065}" d="M${run.d}"/>`); } run = { n, d: at }; } else run.d += 'L' + at;
+  }
+  hand.power = power;
+  const h = Math.ceil(rows * engraving.pitch), svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 ${cols} ${h + 30}"><rect y="-20" width="${cols}" height="${h + 30}" fill="${ground.ground}"/><g fill="${ground.ink}">${paths.join('')}</g><g fill="none" stroke="${ground.ink}" stroke-width=".7">${fine.join('')}</g></svg>`;
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })), download: `engraved-${chosen}.svg` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// ---- the controls
+const ICON = {
+  letter: '<path d="M3 7h9v30H3zM22 7h9v30h-9z"/><path opacity=".6" d="M12 19h10v7H12z"/>',
+  can: '<path d="M9 3h16l3 6v29l-3 4H9l-3-4V9z"/>', pouch: '<path d="M4 3h26l-1 8c0 9 2 18 2 27 0 3-2 4-4 4H7c-2 0-4-1-4-4 0-9 2-18 2-27z"/>',
+  bottle: '<path d="M14 9V4c0-4 6-4 6 0v5h3v6c0 3 6 3 6 8v16c0 2-1 3-3 3H8c-2 0-3-1-3-3V23c0-5 6-5 6-8V9z"/>',
+};
+function choices(box, items, isOn, choose) {
+  box.innerHTML = items.map(i => `<button role="radio" aria-label="${i.name}" title="${i.name}">${i.icon}</button>`).join('');
+  const all = [...box.children]; all.forEach((b, n) => b.onclick = () => choose(items[n]));
+  box.onkeydown = e => { const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (by) { e.preventDefault(); const n = (all.indexOf(document.activeElement) + by + all.length) % all.length; all[n].focus(); choose(items[n]); } };
+  return () => { const on = items.findIndex(isOn); all.forEach((b, n) => { b.setAttribute('aria-checked', n === on); b.tabIndex = n === Math.max(0, on) ? 0 : -1; }); };
+}
+const markShapes = choices(document.getElementById('shapes'), Object.keys(ICON).map(id => ({ id, name: shapes[id].name, icon: `<svg viewBox="0 0 34 44" fill="currentColor">${ICON[id]}</svg>` })), i => i.id === chosen, i => { if (i.id !== chosen) { chosen = i.id; mark(); change(shapes[chosen], engraving.morph); } });
+const markGrounds = choices(document.getElementById('grounds'), engraving.grounds.map(g => ({ ...g, g, icon: `<i style="background:${g.ground}"></i>` })), i => i.g === ground, i => { ground = i.g; mark(); change(shapes[chosen], engraving.morph); });
+function mark() { markShapes(); markGrounds(); document.body.style.setProperty('--ink', ground.ink); document.body.style.setProperty('--ground', ground.ground); }
+
+const file = document.getElementById('file');
+document.getElementById('photo').onclick = () => file.click(); document.getElementById('save').onclick = saveSvg;
+file.onchange = () => { if (file.files[0]) engravePhoto(file.files[0]); file.value = ''; };
+addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drop'); }); addEventListener('dragleave', () => document.body.classList.remove('drop'));
+addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drop'); if (e.dataTransfer.files[0]) engravePhoto(e.dataTransfer.files[0]); });
+
+if (!still.matches) {
+  canvas.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;       // touch screens stay still
+    if (!hand.power) { hand.x = e.clientX; hand.y = e.clientY; }
+    hand.tx = e.clientX; hand.ty = e.clientY; hand.wanted = 1; wake();
+  });
+  canvas.addEventListener('pointerleave', () => { hand.wanted = 0; wake(); });
+}
+let width = 0; addEventListener('resize', () => { if (innerWidth !== width || !('ontouchstart' in window)) { width = innerWidth; measure(0); } });
+width = innerWidth; mark(); measure(engraving.drawIn);
+</script>
+</html>

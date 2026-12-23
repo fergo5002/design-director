@@ -1,0 +1,98 @@
+{
+ "id": "glossier",
+ "name": "Glossier, half-drawn buttons and a name wider than the page",
+ "url": "https://www.glossier.com",
+ "made_by": "Barkas",
+ "kinds": [
+  "shop",
+  "landing",
+  "button"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "interaction",
+  "type",
+  "imagery",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "One photograph fills the screen and the name lies across the bottom of it, white, cut off by the window, like a cover someone has cropped. Everything else is small, plain and one size, and the buttons have only two sides until you touch them.",
+ "steal": [
+  {
+   "move": "A button with two sides that swap",
+   "how": "40px high, 8px 16px padding, 14px Apercu, square. At rest only the right and bottom edges are drawn in 1px black, like a paper corner; on hover they go and 1px dashes run along the top, left and bottom, with the right side left open (as photographed; drawn as four background gradients). It swaps at once, with no fill change"
+  },
+  {
+   "move": "The wordmark as a horizon",
+   "how": "heavy italic white wordmark at the full 1512px, sitting on the bottom of the photo and running under the fold, so the first scroll finishes the word",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Two sizes for the whole page",
+   "how": "14px and 12px carry 91% of the characters measured and 20px does the rest, all regular weight. The pictures supply every bit of scale",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Sizes chosen on the card",
+   "how": "4 cards 358px wide on #f7f7f7 with the bottle standing on the same baseline, then name, type in #666, price, 3 size blocks, and a full-width 'Add to bag'. The shopper never opens a page to buy",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Tags in another voice",
+   "how": "best seller and offer tags in Apercu Mono capitals on pale pink or strong blue (about #0600ff), square, touching the top left corner of the picture",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "The two-sided button gives a quiet page a signature with no colour spent. A copy should add what theirs skips: keep the corner but draw it in over 160ms, press moves 1px down and right into the corner, and focus gets a full ring (their focus state looks identical to rest).",
+ "avoid": "12px text for things people must read, the white card laid over the model's face, and relying on a photo budget: with weak pictures this page is empty.",
+ "basis": "Seen and measured 2026-12-23, control states photographed. Creative Review covers Barkas's rebuild (read); Future Commerce argues the choice of editorial pictures over direct-response selling was deliberate, against criticism (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 67,
+  "score_why": "A real product in use with one huge word is stronger than its neighbours, though it is a seasonal shop page.",
+  "use_when": "A quiet white page needs one small detail people remember, and there is no colour to spare.",
+  "not_for": "Anyone reading terms or figures: 12 and 14px carry nearly all the text here, too small for a number someone has to agree to.",
+  "recreate": [
+   {
+    "asset": "A button drawn with two sides that swap on hover",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "40px high, square, 14px label. Four background gradients: at rest 1px solid on the right and bottom, on hover 1px dashes on the top, left and bottom with the right open. Improve on it by drawing the lines in over 160ms and giving focus a full ring, which Glossier's lacks.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A wordmark as wide as the page, cut by the fold",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Heavy italic white word at 100vw, bottom edge about 70px under the fold on an 820px window, laid on the foot of a full photo so the first scroll finishes it.",
+    "needs": "A photograph good enough to fill the screen. The lettering is their logo, so use your own.",
+    "value": 3
+   },
+   {
+    "asset": "Product strip with bottles standing on one line",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Four 358px cards on #f7f7f7, packs scaled to true size against each other and sharing a baseline, each with one soft shadow to the right. Name, type, price and three size blocks underneath.",
+    "needs": "Consistent cut-out photographs of real packs.",
+    "value": 3
+   }
+  ],
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Picks a size and adds to the bag from the card itself without opening a product page."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Recognises a beauty brand they measure themselves against, and notices that the tags and the button corners were thought about."
+   }
+  ]
+ }
+}
