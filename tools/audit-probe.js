@@ -16,7 +16,9 @@
   const touch = !!opts.touch;
   const out = { 'clip.text': [], 'clip.box': [], offscreen: [], overlap: [], 'tap.small': [], 'tap.close': [],
     'line.length': [], 'text.small': [] };
+  const under = [];  // lines standing under a floating thing at this stop: audit.mjs names the ones never seen clear of it
   const runs = [];   // text runs for the pixel contrast pass in audit.mjs
+  const passes = new Set([...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).pointerEvents === 'none'));
   // what lets clicks through is still painted: without this, elementsFromPoint cannot see it
   const seeAll = document.createElement('style');
   seeAll.textContent = '*{pointer-events:auto!important}';
@@ -113,6 +115,7 @@
     for (const e of document.elementsFromPoint(x, y)) {
       if (e === el || el.contains(e)) return null;    // el is the first thing there: it shows
       if (e.contains(el)) continue;                    // an ancestor's background sits behind it
+      if (passes.has(e)) continue;                     // a film of grain or a glow laid over everything covers nothing
       if (opaque(e)) return e;
     }
     return null;
@@ -120,8 +123,9 @@
   const covered = (el, x, y) => !!coveredBy(el, x, y);
   // Something small that floats over the page (a mascot, a chat button), whatever it is drawn with: a line passing under
   // it moves clear with the scroll, so its pixels are not that line's ground. A patch behind the words is their ground.
+  const painted = (s) => rgba(s.backgroundColor)[3] > 0.05 || s.backgroundImage !== 'none' || parseFloat(s.borderTopWidth) > 0 || s.boxShadow !== 'none';
   const floats = [...document.querySelectorAll('body *')].filter((e) => cs(e).position === 'fixed' && shown(e)).flatMap((e) =>
-    [e, ...e.querySelectorAll('img, canvas, svg, video')].map((p) => ({ e, r: p.getBoundingClientRect() })))
+    [...(painted(cs(e)) ? [e] : []), ...(/^(img|canvas|svg|video)$/i.test(e.tagName) ? [e] : e.querySelectorAll('img, canvas, svg, video'))].map((p) => ({ e, r: p.getBoundingClientRect() })))
     .filter(({ r }) => r.width > 2 && r.height > 2 && r.width * r.height < vw * vh * 0.25);
   const underFloat = (el, r) => floats.some(({ e, r: f }) => {
     if (e.contains(el)) return false;
@@ -197,20 +201,26 @@
   const blockOf = (el) => { for (let n = el; n; n = n.parentElement) { const d = cs(n).display; if (!/^inline/.test(d) && d !== 'contents') return n; } return document.body; };
   // Is what the edge cuts a whole thing passing under it (a card in a rail, a moving strip, a cropped picture of a product), or
   // words that did not fit? Only the second is a fault nobody can have meant. The first is said, and a person looks.
-  const painted = (s) => rgba(s.backgroundColor)[3] > 0.05 || s.backgroundImage !== 'none' || parseFloat(s.borderTopWidth) > 0 || s.boxShadow !== 'none';
-  const beside = (n) => { const t = n.getBoundingClientRect(); return [...(n.parentElement || n).children].filter((x) => { const q = x.getBoundingClientRect(); return q.width > 0 && Math.abs(q.top - t.top) < 4; }).length; };
+  const moved = (s) => s.transform !== 'none' && s.transform !== 'matrix(1, 0, 0, 1, 0, 0)';
+  const railOf = (n) => {      // three or more things of about one width, side by side: cards. A table's cells and a row of links are not
+    if (/^(TD|TH|TR)$/.test(n.tagName)) return false;
+    const t = n.getBoundingClientRect();
+    return [...(n.parentElement || n).children].filter((x) => { const q = x.getBoundingClientRect(); return Math.abs(q.top - t.top) < 4 && q.width > 40 && Math.abs(q.width - t.width) < t.width * 0.25; }).length >= 3;
+  };
   const croppedBy = (el, clip, sides) => {
     if (el.closest('[aria-hidden="true"], [inert], [role="img"]')) return true;
-    const box = clip.box, across = sides.some((k) => k === 'left' || k === 'right');
-    const own = blockOf(el);
+    const box = clip.box, across = sides.some((k) => k === 'left' || k === 'right'), own = blockOf(el);
+    if (!across && (own.innerText || '').length > 120) return false;      // running prose: somebody wrote it to be read to the end
     for (let n = el; n && n !== clip.el; n = n.parentElement) {
       const q = n.getBoundingClientRect(), s = cs(n);
       const crosses = sides.some((k) => (k === 'left' ? q.left < box.left - 1 : k === 'right' ? q.right > box.right + 1 : k === 'top' ? q.top < box.top - 1 : q.bottom > box.bottom + 1));
       if (!crosses) continue;
-      if (across ? s.transform !== 'none' || s.position === 'absolute' || beside(n) >= 3 : n !== own && painted(s)) return true;
+      if (across ? moved(s) || s.position === 'absolute' || railOf(n) : n !== own && painted(s)) return true;
     }
     return false;
   };
+  const windowed = { el: document.body, box: { left: 0, right: vw, top: 0, bottom: vh } };
+  const offBy = (el, right) => (croppedBy(el, windowed, [right ? 'right' : 'left']) ? { cropped: true } : {});
   for (const [el, nodes] of texts) {
     if (!nodes || !nodes.length) continue;
     const s = cs(el);
@@ -264,7 +274,7 @@
           const r0 = cutWords[0].r;
           const px = Math.round(Math.max(...past.map(({ v }) => Math.max(v.right - vw, -v.left))));
           const gone = past.length - cutWords.length;
-          out.offscreen.push({ _el: el, selector: sel(el), text: snip(el.innerText || node.nodeValue), rect: page(r0), px, score: px,
+          out.offscreen.push({ _el: el, selector: sel(el), text: snip(el.innerText || node.nodeValue), rect: page(r0), px, score: px, ...offBy(el, r0.right > vw),
             detail: `"${cutWords.map((w) => w.word).join(' ')}" cut at the ${r0.right > vw ? 'right' : 'left'} edge${gone ? `, ${gone} more words past it` : ''}; runs ${px}px off` });
         }
       }
@@ -305,7 +315,9 @@
     const fill = s.webkitTextFillColor;
     let opacity = 1;
     for (let n = el; n && n !== doc; n = n.parentElement) opacity *= parseFloat(cs(n).opacity);
-    const shows = visibleLines.filter((r) => inView(r) && !underFloat(el, r)).slice(0, 6).map((r) => showing(el, r)).filter(Boolean);
+    const seen = visibleLines.filter(inView), clear = seen.filter((r) => !underFloat(el, r));
+    if (seen.length && !clear.length) under.push({ selector: sel(el), text: snip(el.innerText || '', 60), rect: page(seen[0]) });
+    const shows = clear.slice(0, 6).map((r) => showing(el, r)).filter(Boolean);
     if (shows.length) {   // wholly under a header or a bar: hidden, so there is no contrast to read
       runs.push({ selector: sel(el), text: snip(el.innerText || nodes.map((n) => n.nodeValue).join(' '), 60), fg: rgba(fill || s.color),
         clipText: s.backgroundClip === 'text' || s.webkitBackgroundClip === 'text', opacity, px: fontPx, weight: parseInt(s.fontWeight, 10) || 400,
@@ -347,7 +359,7 @@
     if (!v || !inView(v) || !(v.right > vw + 1 || v.left < -1)) continue;
     if (out.offscreen.some((i) => i._el === el || el.contains(i._el || null))) continue;
     const px = Math.round(Math.max(v.right - vw, -v.left));
-    out.offscreen.push({ _el: el, selector: sel(el), text: snip(el.innerText || el.getAttribute('aria-label') || el.getAttribute('alt') || ''), rect: page(r), px, score: px,
+    out.offscreen.push({ _el: el, selector: sel(el), text: snip(el.innerText || el.getAttribute('aria-label') || el.getAttribute('alt') || ''), rect: page(r), px, score: px, ...offBy(el, v.right > vw),
       detail: `${el.tagName.toLowerCase()} runs ${px}px off the ${v.right > vw ? 'right' : 'left'} edge` });
   }
   const sideways = doc.scrollWidth > vw + 1 ? doc.scrollWidth - vw : 0;
@@ -360,13 +372,13 @@
       const A = lines[i], B = lines[j];
       if (A.el === B.el || A.block === B.block || A.el.contains(B.el) || B.el.contains(A.el)) continue;
       if (A.el.closest('[aria-hidden="true"]') || B.el.closest('[aria-hidden="true"]')) continue;                 // a picture made of words
-      const ta = snip(A.el.innerText, 200), tb = snip(B.el.innerText, 200);
-      if (ta && tb && (ta.includes(tb) || tb.includes(ta))) continue;                                             // the same words twice, for a sheen or a shadow
       const a = core(A.r), b = core(B.r);
       const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
       if (w <= 2 || h <= 2) continue;
       const cx = Math.max(a.left, b.left) + w / 2, cy = Math.max(a.top, b.top) + h / 2;
       if (covered(A.el, cx, cy) || covered(B.el, cx, cy)) continue;
+      const ta = snip(A.el.innerText, 200), tb = snip(B.el.innerText, 200), [few, many] = ta.length < tb.length ? [ta, tb] : [tb, ta];
+      if (few && many.includes(few) && few.length > many.length * 0.7) continue;                                  // the same words twice, for a sheen or a shadow
       const key = sel(A.el) + '|' + sel(B.el);
       if (seenPair.has(key)) continue;
       seenPair.add(key);
@@ -466,5 +478,5 @@
 
   for (const k of Object.keys(out)) for (const it of out[k]) delete it._el;
   seeAll.remove();
-  return { vw, vh, scrollY: Math.round(sy), scrollHeight: doc.scrollHeight, sideways, fold, checks: out, runs };
+  return { vw, vh, scrollY: Math.round(sy), scrollHeight: doc.scrollHeight, sideways, fold, checks: out, runs, under };
 }

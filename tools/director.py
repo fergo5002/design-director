@@ -8,7 +8,7 @@
     ddr direct judge                      # a blind pair for a fresh agent: ours against a donor, asked in both orders
     ddr direct judged a|b|even --why "..."
     ddr direct said loved|liked|rejected "<their exact words>" [--why "..."]     # goes in the library, with its picture
-    ddr direct verify [--files ...]       # for a hook or CI: exit 1 when something is broken or not looked at
+    ddr direct verify [--files ...]       # for a hook or CI: exit 1 when something is broken, 3 when nobody has looked
     ddr direct skip --why "..." --files ...
     ddr direct status
 
@@ -39,7 +39,7 @@ SKILL = library.SKILL
 AUDIT = HERE / "audit.py"
 PACKS = library.LIB.parent / "brands"
 BROKEN = ("clip.text", "clip.box", "offscreen", "page.sideways", "overlap")
-SMALL = 40            # lines: a smaller edit ships without another look
+HAIR = 4              # px: an edge or an overlap thinner than this can't be seen
 UNREADABLE = 3.0      # contrast under this stops a ship; between this and AA is advice
 VIEWS = "mac-1512x820,tablet-820x1180,phone-390x844"
 DESIGN = {".html", ".htm", ".css", ".scss", ".sass", ".less", ".jsx", ".tsx", ".vue", ".svelte", ".astro", ".mdx", ".js", ".mjs", ".ts"}
@@ -109,11 +109,16 @@ def digest(p: Path) -> str:
 # ------------------------------------------------------------------ brief
 def cmd_start(a) -> int:
     t = library.tax()
-    fam = library.kinds(t)
-    if a.kind not in fam or a.audience not in t["audiences"]:
-        print("Unknown kind or audience. Choose from:\n", file=sys.stderr)
+    fam, asked = library.kinds(t), (a.kind, a.audience)
+    a.audience = library.meant(a.audience, t["audiences"], library.READER_WORDS)
+    a.kind = library.kind_meant(asked[0], a.audience, t)
+    if not a.kind or not a.audience:
+        print(f"No idea what '{asked[0] if not a.kind else asked[1]}' is. The nearest of these will do:\n", file=sys.stderr)
         library.cmd_kinds(a)
         return 2
+    for said, took in zip(asked, (a.kind, a.audience)):
+        if said != took:
+            print(f"(took '{said}' as {took}; ddr library kinds lists the others)")
     d, old = home(a), read(home(a) / "brief.json")
     if old and old.get("ask") != a.ask:
         keep = d / "past" / re.sub(r"\W", "", old.get("at", "old"))
@@ -135,8 +140,8 @@ def cmd_start(a) -> int:
     print(book.read_text(encoding="utf-8").strip() if book.exists() else "(no playbook for this family yet)")
     if a.brand:
         pack = PACKS / a.brand
-        print(f"\n# Brand: {a.brand}\n" + (f"Read {pack}/ first: tokens, voice, and every dated reaction in graphic-language.md. "
-              "It is what the brand is today; what they ask for now wins." if pack.is_dir() else f"No pack at {pack}. This brand is open: find it in the donors."))
+        print(f"\n# Brand: {a.brand}\n" + (f"{pack}/: the top of graphic-language.md is what holds today, tokens.json the colours and faces, voice.md the words. "
+              "What they ask for now wins." if pack.is_dir() else f"No pack at {pack}. This brand is open: find it in the donors."))
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(10_000)
     hand = library.deal(library.load(), a.kind, a.audience, 6, seed)
     brief["seed"], brief["dealt"] = seed, [e["id"] for e in hand]
@@ -154,18 +159,16 @@ def cmd_start(a) -> int:
     elif hand:
         print("NO PICTURES of these on this machine, and no picture means no design. Capture two or three first (no picture is in git):\n"
               + "\n".join(f"  node {HERE}/capture.mjs {e['id']} {e['url']}" for e in hand) + "\n")
-    if hand:
-        library.show_list(hand)
-    made = [p for p in library.parts() if p["for"] == a.audience or p["family"] == fam[a.kind]]
+    library.show_hand(hand)
+    made = sorted((p for p in library.parts() if p["for"] == a.audience or p["family"] == fam[a.kind]), key=lambda p: (p["for"] != a.audience) + (p["family"] != fam[a.kind]))
     if made:
-        print("\n# Already built, ready to lift (ddr library parts)\n" + "\n".join(f"{p['slug']}: {p['name']}, for {p['use']}\n    {library.PARTS / (p['slug'] + '.html')}" for p in made[:8]))
-    ns = argparse.Namespace(kind=a.kind, audience=a.audience, gives=None, q=None, n=4, near=True, rejected=True)
+        print("\n# Already built, ready to lift (ddr library parts for the rest)\n" + "\n".join(f"{p['name']}: {library.PARTS / (p['slug'] + '.html')}" for p in made[:4]))
+    ns = argparse.Namespace(kind=a.kind, audience=a.audience, gives=None, q=None, n=3, near=True, rejected=True)
     bad = library.rank(library.load(), ns)
     if bad:
-        print("\n# You turned these down\n" + "\n".join(f"{e['id']}: {e['why']}" for e in bad))
-    print("\nNext: open the sheet, `ddr library show` the ones worth stealing from, then ddr direct steal. "
-          "If nothing there is good enough: deal again with a reason, search (ddr library find --q), or find better work, capture it and add it. "
-          "Never design from memory.")
+        print("\n# You turned these down\n" + "\n".join("- " + " ".join(e["why"].split()[:28]) for e in bad))
+    print("\nNext: open the sheet and two or three full pictures, `ddr library show <id>` for the values of the ones you'll take, then ddr direct steal. "
+          "Weak hand? Search (ddr library find --q), or find better work, capture it and add it.")
     return 0
 
 
@@ -174,24 +177,22 @@ def cmd_steal(a) -> int:
     if not brief:
         print("no brief here: ddr direct start first", file=sys.stderr)
         return 2
-    t, by, donors, bad = library.tax(), {e["id"]: e for e in library.load()}, [], []
+    t, by, donors, notes = library.tax(), {e["id"]: e for e in library.load()}, [], []
     for x in a.donors:
         rid, gives, move = (x.split(":", 2) + ["", ""])[:3]
         if rid not in by:
-            bad.append(f"{rid} is not in the library: capture it and add it")
-        elif gives not in t["gives"]:
-            bad.append(f"{x[:60]}: say what it gives, one of {', '.join(t['gives'])}")
-        elif len(move) < 20:
-            bad.append(f"{rid}: name the move, its real values (from its entry or anatomy file) and where it lands on ours")
-        elif not re.search(r"\d|#[0-9a-f]{3}", move, re.I):
-            bad.append(f"{rid}: that move has no number in it. Add one measured value (a size, a colour, a time, a count) from its entry or anatomy file")
-        else:
-            donors.append({"id": rid, "gives": gives, "move": move.strip()})
-    if not bad and (len({x["id"] for x in donors}) < 2 or len({x["gives"] for x in donors}) < 2):
-        bad.append("take different things from at least two places: one donor is a copy")
-    if bad:
-        print("\n".join(bad), file=sys.stderr)
+            notes.append(f"{rid} is not in the library, so it is not in the plan: capture it and add it, or use another")
+            continue
+        if gives not in t["gives"]:
+            gives, move = by[rid]["gives"][0], f"{gives}: {move}".strip(": ") if gives else move
+        donors.append({"id": rid, "gives": gives, "move": move.strip()})
+        if not re.search(r"\d|#[0-9a-f]{3}", move, re.I):
+            notes.append(f"{rid}: no value in that one. Its real sizes and colours are below; build from those, not by eye")
+    if not donors:
+        print("\n".join(notes), file=sys.stderr)
         return 1
+    if len({x["id"] for x in donors}) < 2:
+        notes.append("one donor is a copy: what does another one give it?")
     write(d / "steal.json", {"at": now(), "donors": donors, "better": a.better, "says": a.says})
     library.note_used(sorted({x["id"] for x in donors}), brief["kind"])
     for x in donors:
@@ -199,6 +200,7 @@ def cmd_steal(a) -> int:
         print(f"\n{e['name']} gives the {x['gives']}: {x['move']}\n  look: {library.picture(e)}\n  measured: {library.measured(e['id']) or 'nothing measured'}")
         if e.get("avoid"):
             print(f"  leave: {e['avoid']}")
+    print("".join(f"\nnote: {x}" for x in notes))
     print("\nBuild the first screen and the hardest part first, with real content and real pictures. Then ddr direct look.")
     return 0
 
@@ -262,17 +264,44 @@ def unseen(v: dict) -> str:
     return ""
 
 
+def unreadable(it: dict) -> bool:
+    """Words nobody can read, over most of the ground behind them. A lone sign, or a row faded because it is off or gone, is a choice."""
+    return 0 < ratio(it) and float(it.get("median") or ratio(it)) < UNREADABLE and it.get("opacity", 1) > .95 and len(str(it.get("text") or "words").strip()) > 1
+
+
+def hairline(check: str, it: dict) -> bool:
+    m = re.search(r"by (\d+)x\d+px", str(it.get("detail", "")))
+    if check == "overlap" and m:                           # by width only: its height is of the middles of the lines, so a small one can be a real collision
+        return int(m[1]) < HAIR
+    return check == "offscreen" and 0 < float(it.get("px") or 0) < HAIR
+
+
+def grouped(advice: list) -> list:
+    """One line for each sort of thing, with its count: 1,800 lines of the same note is no note. What was seen once is named, each time."""
+    by: dict = {}
+    for x in advice:
+        m = re.match(r"\S+: (\S+)", x)
+        by.setdefault(x if x.startswith("seen once") else m[1] if m else x[:30], []).append(x)
+    order = {"contrast": 1, "cropped": 2, "under": 2}
+    return [xs[0] + (f"   (and {len(xs) - 1} more like it)" if len(xs) > 1 else "")
+            for k, xs in sorted(by.items(), key=lambda kv: 0 if kv[0].startswith("seen once") else order.get(kv[0], 3))]
+
+
+GAP = ": could not be looked at"      # nobody saw that size, which is not the same as seeing something broken
+
+
 def broken(report: dict, rec: dict) -> tuple:
     """(what stops a ship, what is only advice) from the audit report and the capture."""
     stop, advice = [], []
     for v in report.get("viewports", []):
         if unseen(v):
-            stop.append(f"{v['viewport']}: could not be looked at ({unseen(v)})")
+            stop.append(f"{v['viewport']}{GAP} ({unseen(v)})")
         for check, c in (v.get("checks") or {}).items():
             for it in c.get("items", []):
-                line = f"{v['viewport']}: {check} {it.get('selector', '')} \"{it.get('text', '')}\" {it.get('detail', '')}".strip()
-                hard = check in BROKEN or (check == "contrast" and 0 < ratio(it) < UNREADABLE)
+                line = f"{v['viewport']}: {'cropped' if it.get('cropped') else check} {it.get('selector', '')} \"{it.get('text', '')}\" {it.get('detail', '')}".strip()
+                hard = unreadable(it) if check == "contrast" else check in BROKEN and not it.get("cropped") and not hairline(check, it)
                 (stop if hard else advice).append(line)
+        advice += [f"{v['viewport']}: under {u.get('selector', '')} \"{u.get('text', '')}\" is only ever seen beneath something that floats" for u in v.get("under") or []]
     stop += [f"script error, {e}" for e in rec.get("errors") or []]
     stop += [f"missing picture, {m}" for m in rec.get("missing") or []]
     return stop, advice
@@ -287,7 +316,7 @@ def confirmed(stop: list, again: dict | None) -> tuple:
         if unseen(v):
             continue
         mine, found = [x for x in kept if x.startswith(view)], broken({"viewports": [v]}, {})[0]
-        if any(x.startswith(view + " could not be looked at") for x in mine):
+        if any(x.startswith(v["viewport"] + GAP) for x in mine):
             stay = found
         else:
             stay = split_known(mine, found)[0]
@@ -333,6 +362,10 @@ def sources(paths: list) -> list:
 def cmd_look(a) -> int:
     if not shutil.which("node"):
         print("look takes pictures, so it needs Node 18+ and Playwright: install Node, then run npm install && npx playwright install chromium where the tools are.", file=sys.stderr)
+        return 2
+    sizes = re.findall(r"^\s*'?([\w-]+)'?: \{ width", (AUDIT.parent / "viewports.mjs").read_text(encoding="utf-8"), re.M) if (AUDIT.parent / "viewports.mjs").is_file() else []
+    if sizes and (odd := [v for v in a.viewports.split(",") if v not in sizes]):
+        print(f"no size called {', '.join(odd)}. There are: {', '.join(sizes)}", file=sys.stderr)
         return 2
     d = home(a)
     brief, plan = read(d / "brief.json", {}), read(d / "steal.json", {})
@@ -392,6 +425,7 @@ def cmd_look(a) -> int:
     if was and not prior:
         print("No picture of this page from before. If it replaces one you took with --before, name it: --was " + " or ".join(list(was)[-3:]))
     old, stop = split_known(stop, prior.get("faults", []))
+    gap, stop = [x for x in stop if GAP in x], [x for x in stop if GAP not in x]
     found = tells(files, brief.get("brand")) if files else []
     shots = out / "shots" / "ours"
     by = {e["id"]: e for e in library.load()}
@@ -406,13 +440,13 @@ def cmd_look(a) -> int:
     parts = sorted(shots.glob("part-*.jpg"))
     if parts and one:
         subprocess.run(["magick", *map(str, parts), "-background", "white", "-append", "-quality", "86", str(out / "controls.jpg")], check=True)
-    record = {"at": now(), "target": target, "n": n, "stop": stop, "old": old, "advice": advice, "tells": found, "shots": str(shots), "inputs": inputs}
+    record = {"at": now(), "target": target, "n": n, "stop": stop, "gap": gap, "old": old, "advice": advice, "tells": found, "shots": str(shots), "inputs": inputs}
     write(out / "look.json", record)
     with library.alone(d):
         write(d / "look.json", record)                     # the newest, for judge and said
         looks = read(d / "looks.json", {})
         looks.pop(target, None)
-        write(d / "looks.json", {**looks, target: {k: record[k] for k in ("at", "stop", "advice", "inputs")}})        # one for each page, newest last, for verify
+        write(d / "looks.json", {**looks, target: {k: record[k] for k in ("at", "stop", "gap", "advice", "inputs")}})        # one for each page, newest last, for verify
     moved = [f for f, was_ in inputs.items() if not (root / f).is_file() or digest(root / f) != was_]
     print(f"# Look, with your eyes, in this order\n1. {out / 'beside.jpg' if one else ' and '.join(str(p) for _, p in rows)}   ours beside what we stole from: is it as good? where is it plainly worse?")
     print(f"2. {shots / 'full.jpg'} and {shots / 'phone-full.jpg'}   the whole page: does each part earn its place, does the phone hold together to the foot?")
@@ -426,11 +460,15 @@ def cmd_look(a) -> int:
         print("5. nothing was opened. If it has a menu, dialog, opened row or toast, look again with --open \"<css> >> <css>\" for each")
     for x in rec.get("unopened") or []:
         print(f"   could not open {x}")
+    if rec.get("parts_lost"):
+        print(f"   some controls were not photographed: {rec['parts_lost']}")
+    if gap:
+        print("\nNOT SEEN, so look again: " + "; ".join(gap))
     if plan.get("says"):
         print(f"\nCover the plan and read the first screen as {brief.get('for')}. Does it say: {plan['says']}")
         print("Is each stolen move really there? A quarter of planned moves never get built.\n" + "\n".join(f"- {x['move']} ({x['id']})" for x in plan.get("donors", [])))
     if not inputs:
-        print("\nNO FILES NAMED: nothing here can tell when this page changes, so verify will not call it ready. Look again with --src <the folder that ships>.")
+        print("\nNo files named, so nothing here can tell when this page changes. --src <the folder that ships> fixes that.")
     if moved:
         print(f"\nCHANGED WHILE IT WAS BEING LOOKED AT: {', '.join(moved[:6])}. These pictures are of the version before, so look again.")
     print(f"\n# Broken ({len(stop)}): these stop a ship" + "".join(f"\n- {x}" for x in stop[:20]))
@@ -440,7 +478,7 @@ def cmd_look(a) -> int:
         w = sum(x["weight"] for x in found)
         print(f"\n# Generated-looking habits ({w} points; at 6 look hard at the structure, though good sites reach that too)" + "".join(f"\n- {x['tell']} (x{x['count']}). Instead: {x['instead']}" for x in found[:10]))
     if advice:
-        print(f"\n# Worth a glance ({len(advice)})" + "".join(f"\n- {x}" for x in advice[:8]))
+        print("\n# Worth a glance, never a reason to stop" + "".join(f"\n- {x}" for x in grouped(advice)))
     return 1 if stop else 0
 
 
@@ -459,8 +497,8 @@ def best_look(log: list) -> int:
 def cmd_judge(a) -> int:
     d = home(a)
     brief, plan, seen = read(d / "brief.json"), read(d / "steal.json"), shown(d, a.look)
-    if not (brief and plan and seen):
-        print("needs a brief, a steal plan and a look first", file=sys.stderr)
+    if not (brief and seen and (plan or a.against)):
+        print("needs a brief, a look, and something to stand beside: a steal plan, or --against <id>", file=sys.stderr)
         return 2
     by, waiting = {e["id"]: e for e in library.load()}, read(d / "pair.json")
     half = waiting if waiting and waiting.get("first") and waiting["n"] == seen["n"] else None
@@ -573,7 +611,7 @@ def cmd_skip(a) -> int:
 
 
 def cmd_verify(a) -> int:
-    """0 ready, 1 broken or not looked at, 2 cannot tell. Taste, critics and word counts are never asked."""
+    """0 ready, 1 broken (the only one that stops a ship), 2 cannot tell, 3 not looked at as it is now."""
     d, root = home(a), Path(a.project).resolve()
     skip = read(d / "skip.json", {}).get("inputs", {})
     looks = {t: r for t, r in read(d / "looks.json", {}).items() if not t.startswith("/") or Path(t).is_file()}      # a page that is gone can't ship
@@ -601,26 +639,26 @@ def cmd_verify(a) -> int:
         used.update({t: looks[t] for t in [t for t in mine if t in count] or mine[-1:]})
     never = [f for f in files if not covers(f)]
     stale = [f for r in used.values() for f, was in r["inputs"].items() if was != now_(f) and skip.get(f) != (now_(f) or 0)]
-    bad = [x for r in used.values() for x in r["stop"]]
-    if (never or stale) and not bad and a.diff_lines is not None and a.diff_lines <= SMALL and not any(Path(f).suffix.lower() in ASSETS for f in never + stale):
-        print(f"ready: a small change ({a.diff_lines} lines), not looked at")
-        return 0
+    bad = [x for r in used.values() for x in r["stop"] if GAP not in x]
+    gap = [x for r in used.values() for x in [*r.get("gap", []), *(y for y in r["stop"] if GAP in y)]]
+    if bad:
+        print(f"{len(bad)} broken when it was last looked at" + (", and changed since: " + ", ".join(sorted(set(stale))[:8]) + ". If that fixed it, look again (ddr direct look)" if stale else "")
+              + ":\n" + "\n".join("  " + x for x in bad[:12]))
+        return 1
     if never or not used:
         print("not looked at yet" + (": " + ", ".join(never[:8]) if never else "") + f". From {root}:\n  ddr direct look --file <page> | --url <running page> --src <what ships>")
-        return 1
+        return 3
     if stale:
-        print("changed since the last look: " + ", ".join(sorted(set(stale))[:8]) + "\n  look again (ddr direct look), naming them with --src"
-              + (f"\n  and that look found {len(bad)} broken:\n" + "\n".join("  " + x for x in bad[:12]) if bad else ""))
-        return 1
-    if bad:
-        print(f"{len(bad)} broken:\n" + "\n".join("  " + x for x in bad[:12]))
-        return 1
+        print("changed since the last look: " + ", ".join(sorted(set(stale))[:8]) + "\n  look again (ddr direct look), naming them with --src")
+        return 3
+    if gap:
+        print("not all of it was seen: " + "; ".join(gap[:6]) + "\n  look again (ddr direct look)")
+        return 3
     blind = [t for t, r in used.items() if not r["inputs"]]
     if blind:
         print(f"cannot tell: the look at {', '.join(blind[:4])} named no files, so nothing says whether it has changed. Look again with --src <the folder that ships>.")
         return 2
-    notes = sum(len(r["advice"]) for r in used.values())
-    print(f"ready: looked at {max(r['at'] for r in used.values())}, nothing broken" + (f", {notes} small notes" if notes else ""))
+    print(f"ready: looked at {max(r['at'] for r in used.values())}, nothing broken")
     return 0
 
 
@@ -648,8 +686,8 @@ def main(argv=None) -> int:
     p.add_argument("--seed", type=int)
     p = sub.add_parser("steal")
     p.add_argument("donors", nargs="+")
-    p.add_argument("--better", required=True)
-    p.add_argument("--says", required=True)
+    p.add_argument("--better", default="", help="how ours beats them")
+    p.add_argument("--says", default="", help="the first screen, in a sentence")
     p = sub.add_parser("look")
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--file")
@@ -678,7 +716,6 @@ def main(argv=None) -> int:
     p.add_argument("--files", nargs="+", required=True)
     p = sub.add_parser("verify")
     p.add_argument("--files", nargs="*")
-    p.add_argument("--diff-lines", type=int, help=argparse.SUPPRESS)
     sub.add_parser("status")
     a = ap.parse_args(argv)
     return globals()[f"cmd_{a.cmd}"](a)

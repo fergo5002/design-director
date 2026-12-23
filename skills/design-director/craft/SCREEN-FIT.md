@@ -1,47 +1,20 @@
-# Phone, tablet and big-screen fit (every web surface)
+# Phone, tablet and big screen
 
-A page is done when it reads well on a phone with Reduce Motion on, on a 1512 by 820 laptop and on
-a big monitor, not merely when it fits.
+`ddr direct look` already photographs a laptop, a tablet and a phone and finds what is cut, crowded or off the side. This is for what it can't judge.
 
 ## What goes wrong
 
-- **A big screen left small.** A narrow strip of small text in the middle of a monitor, hard to
-  read and mostly blank. A dashboard should fill the page and adapt to the screen.
-- **Having to scroll one step.** An onboarding step or a login should sit whole in one frame.
-- **A squeezed desktop on a phone.** One text size, plus a live caption, a 3D ornament, a drawn map
-  and two screens of badges. The fix is a phone edition.
-- **Heavy 3D on a phone.** If it looks poor there or muddles the page, take it off phones.
-- **A heavy or jumpy page.** It eats memory, lags while loading, and weaker computers can't run it.
+- **A big screen left small.** A narrow strip of small text in the middle of a monitor. Give it more columns or larger type.
+- **Having to scroll one step.** An onboarding step or a login should sit whole in one frame. Use `svh`, not `vh`.
+- **A squeezed desktop on a phone.** One text size, a live caption, an ornament, a map and two screens of badges. Decide what a phone reader needs and cut the rest.
+- **Heavy 3D on a phone.** A still, something lighter, or nothing.
+- **A heavy or jumpy page.** It eats memory, and weaker computers can't run it.
 
-## Before you build
+## Look at more sizes only when the page needs them
 
-1. Write the phone edition down, block by block: what a phone reader needs, and what is cut.
-2. Every 3D model, canvas, video and blur gets a phone decision: a still, a lighter one, nothing.
-3. Say which steps must fit one frame with no scroll (an onboarding step, a login, a hero).
-4. Say what a monitor gets: more columns or larger type, never a narrow strip in blank space.
-
-## Measure
-
-- **Every page that ships, at every format:** phones 320x568, 390x844, 430x932, 844x390, 932x430;
-  tablets 744x1133, 820x1180, 1024x768, 1366x1024; laptops 1280x720, 1440x780, 1512x820; monitors
-  1920x1080, 2560x1440, 3440x1440, 3840x2160. `ddr gate` renders 1920x1080 by default, and
-  `ddr shots --viewports` also knows `monitor-2560x1440` and `tablet-820x1180`. Do the rest by
-  resizing a real browser, checking `clientWidth` really changed.
-- **Fields and targets:** no field shorter than its button, no touch target under 44 px.
-- **No sideways scroll:** `documentElement.scrollWidth <= clientWidth`.
-- **One-frame steps:** container and document `scrollHeight <= clientHeight` at 320x568, 390x844,
-  844x390, 1280x720 and 1440x780. Use `svh`, not `vh`.
-- **Phone type:** more than one size shows; reading text at least 16 px. Where the project's own
-  design system names a size, it wins.
-- **Weight:** a page with no canvas or blur costs what a blank one does. Each canvas gets a pixel
-  budget, and anything sized from the window is checked at 2560 and 3840 wide. Read the memory in
-  the browser's own task manager.
-- **Load and resize:** record a real load and a live window drag. Nothing jumps, flashes or
-  vanishes for a frame. Stills can't show it.
-- **Walk the phone as a reader,** a screenful at a time, with motion and with Reduce Motion. No
-  scene holds the scroll on touch.
-- **A phone-only change leaves the desktop pixel-identical** at 1512x820.
-- Open it in Safari's Responsive Design Mode, then on a real phone. Give the person you're working
-  for the live link and name the screens to check. Say what was not run.
-
-More on weight and speed: CRAFT.md, "Performance".
+| It is | Add |
+|--|--|
+| A tool people use at a desk | `ddr direct look --viewports monitor-1920x1080,mac-1512x820`, and `monitor-2560x1440` if it holds a canvas |
+| A step that must fit without scrolling | `small-320x568` and `phone-landscape-844x390` |
+| A page with a canvas, video or blur | one real load and one window drag in a real browser: nothing jumps or vanishes |
+| Something that will be opened on a phone | Reduce Motion, so the finished state has to be good by itself |

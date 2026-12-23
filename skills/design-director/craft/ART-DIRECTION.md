@@ -5,7 +5,7 @@ director. Flat vector concepts, blank packs, invented brands and stock montages 
 generated. The tool is rarely the problem on its own. The direction is. To find a tool for the
 job: `ddr sources search "<what you need>"`.
 
-## The order of preference
+## What to reach for first
 
 1. **Real photographs of the real thing**: the customer's own products, phone photos of real
    packaging, a physical shoot. Get permission for anything that isn't yours.
@@ -74,7 +74,7 @@ Run it at a 100 per cent crop, beside a real photograph of the same kind of thin
 8. **Consistency**: an inserted element matches the scene's focus, grain, tone and gamut.
 9. **No fake analogue**: no printed film-stock names, rebates or borders from a model.
 10. **Restraint**: one subject.
-11. **Batch and pick**: four seeds or more, a contact sheet, never seed one.
+11. **Pick from several**: four seeds and a contact sheet beat perfecting the first.
 12. **Check the back and the edges**: orphaned parts, hands, text, the underside of 3D objects.
 
 ## Image treatments that read as made

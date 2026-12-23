@@ -231,6 +231,35 @@ class AuditReview(unittest.TestCase):
         for vp in VPS.split(","):
             self.assertEqual([i["text"] for i in items(rep, vp, "contrast")], ["Really too dark to read"], vp)
 
+    # from the full review of 23 December: what a looser check must still catch
+    def test_a_film_of_grain_or_an_empty_box_on_top_hides_nothing_from_the_check(self):
+        p, rep = report("overlay.html")
+        for vp in VPS.split(","):
+            self.assertTrue(any("Pale words" in i["text"] for i in items(rep, vp, "contrast")), vp)
+
+    def test_a_cut_table_a_finished_entrance_and_a_short_card_are_still_faults(self):
+        p, rep = report("not-crops-2.html")
+        hits = [i for i in items(rep, "mac-1512x820", "clip.text") + items(rep, "mac-1512x820", "clip.box") if not i.get("cropped")]
+        for want in ("td", "p.done", "div.short"):
+            self.assertTrue(any(want in i["selector"] for i in hits), (want, hits))
+        self.assertEqual(len(items(rep, "mac-1512x820", "overlap")), 1)            # "Order" sits on "Order 1234", and is no sheen
+
+    def test_a_rail_that_runs_off_the_window_is_a_crop(self):
+        p, rep = report("rail-off-window.html")
+        for vp in VPS.split(","):
+            hits = items(rep, vp, "offscreen") + items(rep, vp, "clip.text")
+            self.assertEqual([i["text"] for i in hits if not i.get("cropped")], [], vp)
+
+    def test_something_moving_behind_the_words_is_not_their_ink(self):
+        p, rep = report("moving-ground.html")
+        self.assertTrue(any("Pale words" in i["text"] for i in items(rep, "mac-1512x820", "contrast")))
+
+    def test_words_only_ever_seen_under_a_floating_thing_are_named(self):
+        p, rep = report("floating.html")
+        self.assertTrue(any("1 Dec 2026" in u["text"] for u in vp_of(rep, "mac-1512x820")["under"]))
+        p, rep = report("sticky-header.html")
+        self.assertEqual(vp_of(rep, "mac-1512x820")["under"], [])
+
     def test_the_same_words_laid_over_themselves_are_an_effect(self):
         p, rep = report("double.html")
         for vp in VPS.split(","):

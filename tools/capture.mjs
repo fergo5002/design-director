@@ -113,7 +113,7 @@ const FACE = (el) => { const s = getComputedStyle(el); return { bg: s.background
 
 // Each control's states, as a strip and as the properties that changed. The press is the :active state set by the browser's own
 // inspector, so no handler on the page runs.
-async function parts(page, dir) {
+async function parts(page, dir, mine = () => true) {
   const out = [];
   const found = await page.evaluateHandle(() => {
     const seen = new Set(), keep = [];
@@ -125,11 +125,11 @@ async function parts(page, dir) {
     }
     return keep;
   });
-  const els = (await found.getProperties()); let n = 0;
+  const els = (await found.getProperties()); let n = -1;
   const cdp = await page.context().newCDPSession(page); await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
   const press = async (el, on) => { await el.evaluate((e) => e.setAttribute('data-dd-press', '')); const { root } = await cdp.send('DOM.getDocument', { depth: 0 }), { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: '[data-dd-press]' }); await el.evaluate((e) => e.removeAttribute('data-dd-press')); await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: on ? ['hover', 'active'] : [] }); };
   for (const h of els.values()) {
-    const el = h.asElement(); if (!el) continue;
+    const el = h.asElement(); if (!el || !mine(++n)) continue;
     try {
       await el.scrollIntoViewIfNeeded({ timeout: 1500 });
       const b = await el.boundingBox(); if (!b) continue;
@@ -152,11 +152,19 @@ async function parts(page, dir) {
       const strip = path.join(dir, `part-${n}.jpg`);
       try { execFileSync('magick', [...files, '-background', '#ffffff', '-gravity', 'center', b.width > 420 ? '-append' : '+append', '-quality', '86', strip], { stdio: 'ignore' }); } catch { fs.copyFileSync(files[1], strip); /* no ImageMagick: the hover state on its own */ }
       files.forEach((f) => fs.rmSync(f, { force: true }));
-      out.push({ shot: path.basename(strip), ...box, rest: states.rest, changes: diff }); n++;
+      out.push({ shot: path.basename(strip), ...box, rest: states.rest, changes: diff });
     } catch { /* a control that moves or vanishes is skipped */ }
   }
-  for (const f of fs.readdirSync(dir)) if (f.startsWith('.p')) fs.rmSync(path.join(dir, f), { force: true });
   return out;
+}
+
+// Everything the page asked for has come, or ms ran out. A stream or a socket never ends, so neither is waited for (networkidle would).
+const WAITS = new Set(['document', 'stylesheet', 'script', 'image', 'font', 'xhr', 'fetch']);
+function pending(page) {
+  const open = new Set();
+  page.on('request', (q) => { if (WAITS.has(q.resourceType())) open.add(q); });
+  for (const e of ['requestfinished', 'requestfailed']) page.on(e, (q) => open.delete(q));
+  return async (ms) => { const until = Date.now() + ms; for (let calm = 0; Date.now() < until && calm < 5;) { calm = open.size ? 0 : calm + 1; await page.waitForTimeout(100); } };
 }
 
 async function settle(page) {
@@ -174,27 +182,43 @@ const keep = path.join(LIB, 'shots', id), dir = `${keep}.new-${process.pid}`, re
 fs.mkdirSync(dir, { recursive: true }); fs.mkdirSync(path.join(LIB, 'anatomy'), { recursive: true });
 let code = 0;
 const loaded = new Set(), unopened = new Map();
+const took = [];                                              // what each size got, kept even when another size fails
 let browser;
 try {
   browser = await chromium.launch({ args: ['--disable-gpu-sandbox'] });
-  for (const name of opts.viewports.split(',').filter((v) => VIEW[v])) {
+  // The phone beside the laptop, and the controls in two halves, each on its own page: nearly all of this is waiting for a page
+  // to settle. Two big sizes share file names, so they take turns. One that fails never costs the others their pictures.
+  const names = opts.viewports.split(',').filter((v) => VIEW[v]);
+  const size = async (name) => {
+    const k = names.indexOf(name);
+    const got = took[k] = [];
     const { width, height, ...rest } = VIEW[name];
     const ctx = await browser.newContext({ viewport: { width, height }, ...rest, locale: 'en-US', ...(opts['storage-state'] ? { storageState: opts['storage-state'] } : {}) });
     ctx.on('request', (q) => { try { if (q.url().startsWith('file:')) loaded.add(fileURLToPath(q.url().split(/[?#]/)[0])); } catch { /* '//cdn...' in a local file: an address, not a file */ } });
-    const page = await ctx.newPage();
+    const page = await ctx.newPage(), quiet = pending(page);
     const listen = (p, label) => p.on('pageerror', (e) => (rec.errors ||= []).push(`${label}: ${String(e.message).split('\n')[0].slice(0, 160)}`));
     const lost = async (p, label) => { for (const g of await p.evaluate(() => [...document.images].filter((i) => i.complete && i.currentSrc && !i.naturalWidth && i.getBoundingClientRect().width > 1).map((i) => i.currentSrc.slice(0, 200)))) { const m = `${label}: ${g}`; if (!(rec.missing ||= []).includes(m)) rec.missing.push(m); } if (!rec.missing?.length) delete rec.missing; };
-    const walk = async () => { const h = await page.evaluate(() => document.documentElement.scrollHeight); for (let y = 0; y < Math.min(h, 14000); y += height * 0.9) { await page.evaluate((v) => window.scrollTo({ top: v, behavior: 'instant' }), y); await page.waitForTimeout(150); } await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {}); await lost(page, name); await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(250); };
+    const walk = async () => { const h = await page.evaluate(() => document.documentElement.scrollHeight); for (let y = 0; y < Math.min(h, 14000); y += height * 0.9) { await page.evaluate((v) => window.scrollTo({ top: v, behavior: 'instant' }), y); await page.waitForTimeout(150); } await quiet(3000); await lost(page, name); await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(250); };
     listen(page, name);
-    const shot = async (f, o = {}) => { await page.screenshot({ path: path.join(dir, f), type: 'jpeg', quality: 80, timeout: 20000, ...o }); rec.shots.push(f); };
+    const shot = async (f, o = {}) => { await page.screenshot({ path: path.join(dir, f), type: 'jpeg', quality: 80, timeout: 20000, ...o }); got.push(f); };
     const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 40000 });
     const status = res ? res.status() : 200;
-    await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
+    await quiet(8000);
     await settle(page); await page.waitForTimeout(parseInt(opts.wait || '900', 10));
     const txt = await page.evaluate(() => (document.title + ' ' + (document.body.innerText || '')).slice(0, 600));
-    if (status >= 400 || id !== 'ours' && /just a moment|verify you are human|attention required|access denied|are you a robot/i.test(txt)) { rec.blocked = `${status} ${txt.slice(0, 80)}`; code = 5; await ctx.close(); break; }
+    if (status >= 400 || id !== 'ours' && /just a moment|verify you are human|attention required|access denied|are you a robot/i.test(txt)) { rec.blocked = `${status} ${txt.slice(0, 80)}`; code = 5; await ctx.close(); return; }
     rec.landed ||= page.url();
     await shot(`${name}.jpg`);
+    const half = async (which, again = true) => {
+      let p3;
+      try {
+        p3 = await ctx.newPage(); const calm = pending(p3), res3 = await p3.goto(url, { waitUntil: 'domcontentloaded', timeout: 40000 });
+        if (res3 && res3.status() >= 400) throw new Error(`the page answered ${res3.status()}`);
+        await calm(8000); await settle(p3); await p3.waitForTimeout(parseInt(opts.wait || '900', 10));
+        return await parts(p3, dir, (n) => n % 2 === which);
+      } catch (e) { if (again) { await p3?.close().catch(() => {}); p3 = null; return half(which, false); } rec.parts_lost = e.message.split('\n')[0]; return []; } finally { await p3?.close().catch(() => {}); }
+    };
+    const controls = opts.parts && name !== 'phone' ? Promise.all([half(0), half(1)]) : null;
     const a = await page.evaluate(anatomy);
     await lost(page, name);
     if (name === 'phone') rec.phone = { words: a.words, screens: a.screens, sizes: a.sizes, roles: a.roles }; else rec[name === 'desktop' ? 'page' : name] = a;
@@ -204,8 +228,8 @@ try {
       for (let i = 1; i <= Math.min(12, +opts.scroll) && i * height < h; i++) { await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), i * height * 0.92); await page.waitForTimeout(650); await shot(`scroll-${i}.jpg`); }
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       if (opts.full) { await walk(); await shot('full.jpg', { fullPage: true, clip: { x: 0, y: 0, width, height: Math.min(h, 7000) } }); }
-      for (const [i, s] of sels.entries()) { const l = page.locator(s).first(); try { await l.scrollIntoViewIfNeeded({ timeout: 2500 }); await page.waitForTimeout(300); await l.screenshot({ path: path.join(dir, `sel-${i}.jpg`), type: 'jpeg', quality: 84, timeout: 8000 }); rec.shots.push(`sel-${i}.jpg`); } catch { console.error(`selector found nothing: ${s}`); } }
-      if (opts.parts) { rec.parts = await parts(page, dir); rec.shots.push(...rec.parts.map((p) => p.shot)); }
+      for (const [i, s] of sels.entries()) { const l = page.locator(s).first(); try { await l.scrollIntoViewIfNeeded({ timeout: 2500 }); await page.waitForTimeout(300); await l.screenshot({ path: path.join(dir, `sel-${i}.jpg`), type: 'jpeg', quality: 84, timeout: 8000 }); got.push(`sel-${i}.jpg`); } catch { console.error(`selector found nothing: ${s}`); } }
+      if (controls) { rec.parts = (await controls).flat().sort((x, y) => parseInt(x.shot.slice(5), 10) - parseInt(y.shot.slice(5), 10)); got.push(...rec.parts.map((x) => x.shot)); }
     }
     // what only shows once you use it, at this size: each --open is a path of clicks, "row >> .chase", or "key:c", from a fresh page
     for (const [i, o] of opens.entries()) {
@@ -213,18 +237,22 @@ try {
       try {
         await p2.goto(url, { waitUntil: 'domcontentloaded', timeout: 40000 }); await settle(p2); await p2.waitForTimeout(parseInt(opts.wait || '900', 10));
         for (const step of o.split('>>').map((x) => x.trim()).filter(Boolean)) { if (step.startsWith('key:')) await p2.keyboard.press(step.slice(4)); else await p2.locator(step).first().click({ timeout: 4000 }); await p2.waitForTimeout(500); }
-        await p2.screenshot({ path: path.join(dir, f), type: 'jpeg', quality: 84 }); rec.shots.push(f); await lost(p2, `after ${o}`); unopened.set(o, null);
+        await p2.screenshot({ path: path.join(dir, f), type: 'jpeg', quality: 84 }); got.push(f); await lost(p2, `after ${o}`); unopened.set(o, null);
       } catch (e) { if (!unopened.has(o)) unopened.set(o, e.message.split('\n')[0]); }      // a menu may live at one size only: it counts as unopened when no size could open it
       await p2.close();
     }
     await ctx.close();
-  }
-} catch (e) { rec.error = /Executable doesn't exist/.test(e.message) ? 'Chromium is not installed: npx playwright install chromium' : /missing dependencies/i.test(e.message) ? 'Chromium needs system libraries: npx playwright install --with-deps chromium' : e.message.trim().split('\n')[0]; code = 1; } finally { await browser?.close().catch(() => {}); clearTimeout(kill); release(); }
+  };
+  const turns = [names.filter((n) => n !== 'phone'), names.filter((n) => n === 'phone')].map(async (group) => { for (const n of group) await size(n); });
+  const failed = (await Promise.allSettled(turns)).find((x) => x.status === 'rejected');
+  if (failed) throw failed.reason;
+} catch (e) { rec.error = /Executable doesn't exist/.test(e.message) ? 'Chromium is not installed: npx playwright install chromium' : /missing dependencies/i.test(e.message) ? 'Chromium needs system libraries: npx playwright install --with-deps chromium' : e.message.trim().split('\n')[0]; code = 1; } finally { await browser?.close().catch(() => {}); clearTimeout(kill); release(); rec.shots.push(...took.flat()); }
 // New pictures go over the old ones only when there are some: a site that now blocks us must not cost us what we had.
 for (const k of ['errors', 'missing']) if (rec[k]) rec[k] = [...new Set(rec[k])];
 rec.loaded = [...loaded]; if ([...unopened.values()].some(Boolean)) rec.unopened = [...unopened].filter(([, why]) => why).map(([o, why]) => `${o}: ${why}`);
 if (id !== 'ours') { delete rec.loaded; delete rec.landed; }
-if (rec.shots.length) { fs.mkdirSync(keep, { recursive: true }); for (const f of fs.readdirSync(dir)) fs.copyFileSync(path.join(dir, f), path.join(keep, f)); fs.writeFileSync(path.join(LIB, 'anatomy', `${id}.json`), JSON.stringify(rec, null, 1) + '\n'); }
+const old = path.join(LIB, 'anatomy', `${id}.json`), had = id !== 'ours' && (rec.blocked || rec.error) && fs.existsSync(old) ? JSON.parse(fs.readFileSync(old, 'utf8')) : {};      // half an answer adds to what we had
+if (rec.shots.length) { fs.mkdirSync(keep, { recursive: true }); for (const f of fs.readdirSync(dir)) if (!f.startsWith('.p')) fs.copyFileSync(path.join(dir, f), path.join(keep, f)); fs.writeFileSync(path.join(LIB, 'anatomy', `${id}.json`), JSON.stringify({ ...had, ...rec, shots: [...new Set([...(had.shots || []), ...rec.shots])] }, null, 1) + '\n'); }
 fs.rmSync(dir, { recursive: true, force: true });
 const p = rec.page || rec.wide;
 console.log(JSON.stringify({ id, url, ok: code === 0, error: rec.error, blocked: rec.blocked, errors: rec.errors, missing: rec.missing, dir: keep, shots: rec.shots, summary: p && { foldWords: p.foldWords, families: p.families, sizes: p.sizes.slice(0, 6), grounds: p.grounds.slice(0, 4), radii: p.radii, h1: p.roles.h1, table: p.tables[0], transitions: p.transitions.slice(0, 3) }, parts: (rec.parts || []).map((x) => ({ shot: x.shot, text: x.text, h: x.height, hover: Object.keys(x.changes.hover), pressed: Object.keys(x.changes.pressed) })) }, null, 1));
