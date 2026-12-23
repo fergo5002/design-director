@@ -33,7 +33,7 @@ ddr library pictures --for brand-founder --kind landing
 
 Then open two or three at full size with your image tool. This is the step that makes the difference: design from pictures you've opened, with their real numbers, not from a description. If the hand is weak, deal again, search the library, or find better work and add it.
 
-**3. The idea.** One line, yours, from the subject itself: what could only this company, this number or this story say, show or let you do? Donors give you the how, never the what, so if the line is only a list of their moves you don't have it yet. Test: swap in another company's name, and if the page still works, think again. The kit's ready-made pieces are for an idea that needs them. They aren't one.
+**3. The idea.** One line, yours, from the subject itself: what could only this company, this number or this story say, show or let you do? Donors give you the how, never the what, so if the line is only a list of their moves you don't have it yet. Test: swap in another company's name, and if the page still works, think again. Then carry it, don't repeat it: every screen down the page tells them something new, and a picture that has made its point stops. The kit's ready-made pieces are for an idea that needs them. They aren't one.
 
 **4. Steal.** Only what serves the idea: one or two moves taken properly beat four that each add a gadget. Look outside the category as well as in it.
 
