@@ -1,0 +1,94 @@
+{
+ "id": "lifelines-customer-history",
+ "name": "LifeLines: a whole customer or patient history on one screen",
+ "url": "https://www.cs.umd.edu/projects/hcil/lifelines/",
+ "made_by": "Catherine Plaisant, Ben Shneiderman and colleagues, University of Maryland HCIL",
+ "kinds": [
+  "timeline",
+  "record",
+  "explorer"
+ ],
+ "audiences": [
+  "operator",
+  "team"
+ ],
+ "gives": [
+  "idea",
+  "data",
+  "structure",
+  "density"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Three years of one mail-order customer: catalogues sent, visits, purchases, a return, a refused credit, all against the same time axis. You see that the web visits follow the catalogues and that the red marks cluster, which no list of events would show.",
+ "steal": [
+  {
+   "move": "Rows are kinds of thing, across is time",
+   "how": "Seven to ten named bands down the left (Catalogs, Store, WWW, Purchases, Return, Credit), each folding with a triangle. Alternate groups sit on white and pale yellow #fff5c8 so the bands separate without lines. One date scale along the top, repeated at the bottom."
+  },
+  {
+   "move": "States are lines, events are ticks",
+   "how": "A condition that lasts is a horizontal bar from its start to its end (4 to 8px thick); something that happened is a tick about 5px wide. Repeats hang as ticks from one thin line, so the 18 or so migraine visits read as a rhythm. The label sits directly on top of its own mark, never in a legend."
+  },
+  {
+   "move": "Two inks, and size carries the amount",
+   "how": "Black for normal, red (#da0000 in the patient picture) for what is serious. In the customer version taller ticks are bigger purchases, with the amount printed above ($101, $194, $160)."
+  },
+  {
+   "move": "A vertical line for now, and the future left blank and tinted",
+   "how": "A 1px grey line at today, the area beyond it slightly greyer (#f8f8f8), with booked items such as the next appointment already sitting in it."
+  },
+  {
+   "move": "Point at a mark, read the document beside it",
+   "how": "The timeline takes about 60% of the width and is the menu; the right 40% shows the order, the scan or the product photograph for whatever is selected."
+  }
+ ],
+ "better": "A customer page worth building: bands for orders by channel, account balance, invoices and payments, documents, emails and calls, with a subscription as a bar that shortens as it is used up. Draw it in today's type at 13px, real product and document thumbnails on the right, and pinch to zoom from three years to one week.",
+ "avoid": "The 1990s green and yellow, Times labels and Java buttons. Labels collide when events bunch up: group them and show a count.",
+ "basis": "Read: the HCIL experiment (36 people, against a table) reported answers up to 50% faster on interval and cross-category questions and significantly better recall. Seen: the HCIL project page shows several later hospital systems using the same layout.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 70,
+  "score_why": "The bands on one clock are a great structure, but the 1990s screen gives a designer nothing to copy by eye.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Credit refused, a return and a back order all show on one page as red marks with their dates, instead of living in three tabs."
+   },
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "A new colleague can see the whole relationship, from first catalogue to last order, before a call."
+   }
+  ],
+  "use_when": "One customer has emails, money, orders and decisions in different places and you need the story in order.",
+  "not_for": "A buyer or anyone judging by looks: shown raw, this is plainly legacy software. Steal the plan, never show the picture.",
+  "recreate": [
+   {
+    "asset": "One brand's history in bands on one clock",
+    "made_with": "svg",
+    "effort": "days",
+    "how": "Named bands down the left that fold, one date scale on top. Things that last are 6px bars, things that happened are 5px ticks, amounts make ticks taller. Labels sit on their marks at 13px; when two collide, merge them into a count. Scroll to zoom from three years to one week.",
+    "needs": "Real dated records for a brand; an empty band has to say what is missing.",
+    "value": 5
+   },
+   {
+    "asset": "Now line with a tinted future",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "1px line at today, everything after it on #f8f8f8, with booked payments already sitting there as outlines.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Timeline as the menu for the document",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Timeline 60% of the width, the right 40% shows the email, contract or product for the chosen mark. Arrow keys move from mark to mark.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

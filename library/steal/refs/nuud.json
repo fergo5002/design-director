@@ -1,0 +1,106 @@
+{
+ "id": "nuud",
+ "name": "Nuud gum, the site as a board of odd-cornered cards",
+ "url": "https://nuudgum.com",
+ "made_by": "Identity by Mother Design with Broody; mascot by Daye Kim; site studio not found",
+ "kinds": [
+  "shop",
+  "landing",
+  "card"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "structure",
+  "colour",
+  "type",
+  "data"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "The founder is on the left the whole time, in a hairnet, showing what gum is made of, while you buy on the right. Every card is one loud colour with one thing on it, and the corners change from card to card so the wall feels cut by hand.",
+ "steal": [
+  {
+   "move": "The founder's film stays put while the shop scrolls",
+   "how": "a fixed pink #ee78d1 column, about 23% of the width and 740px tall, holding a 9:16 clip with progress bar, captions and mute; the cards scroll beside it. It can be closed",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Same grid, different corners",
+   "how": "21px gaps and a base radius of 21px, but some cards take 42px, some a full pill, some round only the top or the bottom two corners at well over 100px. Colours are flat: #ffdd00, #41b6e6, #3bd4ae, #2c69f5, #ee78d1",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Ink is a dark version of the card, never black",
+   "how": "plum #401231 on pink and yellow, navy #1d3158 on blue, bottle green on mint; the button takes the same dark with white lettering",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The number gets a whole card",
+   "how": "51,234,240 in BubbleGum at about 126px over 2 lines, a 24px line under it saying what it counts (straws' worth of plastic), and the buy button directly beneath"
+  },
+  {
+   "move": "A petition drawn as one thick bar",
+   "how": "300 by 70px pill, orange fill on pale grey, '27,388 nuudists have signed' above, sign button below",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "Use the dark-of-the-same-hue ink rule in any coloured tile, and the pinned film for a maker's story beside the prices: they talk, the numbers scroll. Vary corners by meaning (money cards square, people cards round), where theirs vary at random.",
+ "avoid": "The white page behind so many colours, emoji in body copy, and a promo strip covering the bottom of the first screen.",
+ "basis": "Seen and measured 2026-12-23. The identity took a DBA Design Effectiveness silver, whose case study reports 900% yearly sales growth and a Waitrose listing agreed partly on the branding (read). The site itself has no award I could find: the grade rests on looking.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 73,
+  "score_why": "Three flooded product tiles with one button each are close to Starface.",
+  "use_when": "You are making something for a bright food or drink brand, or need coloured tiles that do not look like a children's app.",
+  "not_for": "A serious decision: a wall of pink, yellow and blue with a promo strip across the foot makes an important number look like an offer.",
+  "recreate": [
+   {
+    "asset": "Ink mixed from the card's own colour",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "For each tile take its hue, drop lightness to about 20% and use that for text and button fill: plum #401231 on pink and yellow, navy #1d3158 on blue, bottle green on mint. White lettering on the button. Check contrast at 14px.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Founder's vertical film pinned beside the page",
+    "made_with": "film",
+    "effort": "hours",
+    "how": "Sticky column 23% wide, 9:16 clip with captions, a progress bar and a mute button, closable. On a phone it becomes a small round player at the lower left.",
+    "needs": "A customer willing to talk to their phone for thirty seconds.",
+    "value": 4
+   },
+   {
+    "asset": "Tiles on one grid with corners cut differently",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "21px gap and base radius, some tiles at 42px, some a full pill, some with only two corners over 100px. Tie the shape to the job: figures square, people round.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "One huge count with the action right under it",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Number at 126px over two lines filling its own card, a 24px line saying what it counts, button beneath. Take the count from live data.",
+    "needs": "The rounded BubbleGum lettering is theirs; use your own bold face.",
+    "value": 3
+   }
+  ],
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Sees three flavours, three colours and three buy buttons without reading a line about plastic."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Watches a founder in a hairnet explain his product, which feels closer to everyday working life than a polished film."
+   }
+  ]
+ }
+}

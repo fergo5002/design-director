@@ -1,0 +1,109 @@
+{
+ "id": "mercury-transactions",
+ "name": "Mercury transactions table (live demo)",
+ "url": "https://demo.mercury.com/transactions",
+ "made_by": "Mercury dashboard team",
+ "kinds": [
+  "table",
+  "data-table",
+  "list-row",
+  "filter",
+  "money"
+ ],
+ "audiences": [
+  "operator",
+  "brand-founder"
+ ],
+ "gives": [
+  "data",
+  "type",
+  "structure",
+  "density",
+  "colour"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "You read date, who, how much as one short line, because the amount sits straight after the name. The whole dollars line up down the column and the cents step back, so a big payment shows before you read any digits.",
+ "steal": [
+  {
+   "move": "Amount next to the name, not at the far edge",
+   "how": "Column order: 18px checkbox, date, 28px round logo plus name, amount right-aligned and ending about 32px before the next column, then account, method, category, budget. Row pitch 50px (51 measured with its line), 1px rule between rows, no vertical rules, no zebra. Header row about 40px, 13px weight 400 in #70707d, header aligned with its data.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Cents set small and raised",
+   "how": "Whole amount 15 to 16px at weight 360 to 400, then the point and two cents at about 11px, top-aligned with the figures. Real minus sign before the currency. Every row keeps both cents, so the whole dollars still line up on the right.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Colour only the direction that matters, and strike what never happened",
+   "how": "Money in is green #036e43. Money out is plain ink #1e1e2a, never red. A failed payment keeps its row, has its amount struck through, and gets one small outlined label (Failed, magenta, 4px corners) right beside the name. Settled rows carry no status at all.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Group headers that already hold the answer",
+   "how": "Group by category: a full-width pale grey bar 49px high (at the 1600px press picture) with chevron and name at the left, \"5 transactions\" in the middle and the subtotal -$1,288.70 at the right edge. A closed group is still a useful line. Groups sort by their own total, separately from the rows inside."
+  },
+  {
+   "move": "Totals above the table move with the filter",
+   "how": "Three figures in one strip 75px high between the filters and the header: label 14px grey over value about 19px. Mercury says the cashflow graph updates with any filter applied to the table, so the strip is the sum of what you are looking at.",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "For any ledger, use the same order and small cents, fill the space right of the amount with the running balance, and make the sum strip follow ticked rows as well as filters. On the phone drop the checkbox and date column, put the date under the name and keep the amount on screen.",
+ "avoid": "The phone view just clips the desktop table: the amount is off the right edge at 390px. An empty bordered 40px category box in every row draws a wall of boxes; show the control on hover and plain text at rest. Dashes repeated down an empty Budget column.",
+ "basis": "Seen and measured on the public demo at 1512 and 390px (raised cents size read from the picture). Mercury write that they moved the amount column next to the merchant name to make activity easier to scan (mercury.com/blog/inside-mercury/new-transactions), and that the graph follows the table filters (mercury.com/blog/updated-transactions-page, July 2025).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 95,
+  "score_why": "Very clean and very clear, and every value in it can be measured and reused on a money list; only the clipped phone view and the empty category boxes keep it off full marks.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Date, name and amount read as one short line, so a run of bank lines can be checked without the eye crossing the page."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "It is their own bank account in a form they already know, with money in green and a failed payment crossed out in place."
+   }
+  ],
+  "use_when": "You have a list of money moving in and out and someone has to find the odd line in it.",
+  "not_for": "A founder on a phone: at 390px the amount column is off the right edge, which leaves a list of names with no money.",
+  "recreate": [
+   {
+    "asset": "Money figure with small raised cents",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Dollars 16px weight 400 in #1e1e2a, point and cents 11px aligned to the top of the figures, tabular numerals, a true minus sign before the $, money in #036e43. Always print both cents digits so the dollars line up.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Ledger row: date, round logo and name, amount, then everything else",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "51px pitch with a 1px rule and no vertical lines; 28px logo circle, amount column right-aligned and ending 32px before the next column, 13px #70707d headers. Under 600px drop the tick box and put the date below the name so the amount stays.",
+    "needs": "Real merchant or brand logos; use pale initials discs where there is none.",
+    "value": 5
+   },
+   {
+    "asset": "Failed payment row",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Keep the row, strike through the amount in its own colour, and put one outlined magenta label with 4px corners straight after the name. Rows that settled carry no label.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Group bar that totals when closed",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "49px pale grey bar with chevron and category, the count in the middle, the subtotal at the right edge in the row's own amount style. Sort groups by subtotal, separately from the rows inside.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

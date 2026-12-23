@@ -1,0 +1,86 @@
+{
+ "id": "game-baba",
+ "name": "Baba Is You, the rules are lying on the floor",
+ "url": "https://store.steampowered.com/app/736260/",
+ "made_by": "Hempuli (Arvi Teikari)",
+ "kinds": [
+  "game-onboarding",
+  "rules"
+ ],
+ "audiences": [
+  "player",
+  "operator",
+  "team"
+ ],
+ "gives": [
+  "idea",
+  "interaction",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The first level is a short corridor with four sentences at its corners: Baba is you, flag is win, wall is stop, rock is push. You are the white animal, so you walk. The instructions are objects you can later shove, and the day you break one the whole game opens.",
+ "steal": [
+  {
+   "move": "4 sentences, each beside the thing it names",
+   "how": "A corridor 11 squares by 3, with one rule outside each corner: who you are and what winning is along the top, what stops you and what moves along the bottom. No overlay, no arrow and nothing to dismiss"
+  },
+  {
+   "move": "A grammar you can see",
+   "how": "Nouns are plain coloured letters in the colour of the thing they name; IS is white; the property is a filled tile with dark letters (YOU on #d33a69, WIN on #e7dd7e). 3 looks for 3 parts of speech, one 24px square each at 850 wide"
+  },
+  {
+   "move": "The rule on screen is the rule running",
+   "how": "1 thing is both the text and the setting. A complete 3-tile line is at full strength; a loose word (ROCK, alone in its room) drops to about a third of its brightness, so a glance shows what is in force"
+  },
+  {
+   "move": "Safe first try",
+   "how": "The first room holds 1 obstacle, 3 rocks, and walking straight at them solves it. The first thing anyone does by instinct is right"
+  }
+ ],
+ "better": "Automation rules in a team tool written as sentences of tiles: [Any ticket] with [no reply in 3 days] is [urgent]. Each kind of word has its own look, the line is lit while it is in force and dims when a piece is taken out, and the tickets it catches are lit in the list beside it.",
+ "avoid": "Stacked two-by-two letters are hard to read; keep words whole. Teikari himself hides the odd corners of the system, so do not expose every rule to a new person.",
+ "basis": "Seen and measured on an 850px store screenshot, enlarged twice without smoothing. Teikari says many early levels are only hard because you do not yet understand, and that levels were built so the player need not grasp the underlying system (MCV, read). Won Excellence in Design and Best Student Game at the 2018 Independent Games Festival (IGF's own news piece, read as a search extract). That loose words dim was seen in doors.jpg.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 56,
+  "score_why": "Rules you can read as three tiles, lit when they hold and dim when broken, is a clever model for a rules screen; the stacked letters are hard to read and it takes thought to see the point.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Walks right by instinct, pushes a rock, and has learnt the game from four signs at the corners."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Could read a policy as a line of tiles and tell from brightness alone whether it is running."
+   },
+   {
+    "who": "team",
+    "fit": 2,
+    "because": "Can see what a rule says without asking the engineer who wrote it, since the sentence is the setting."
+   }
+  ],
+  "use_when": "You are designing a screen where staff write conditions, and the current version is a stack of dropdowns.",
+  "not_for": "A customer or anyone in a hurry. BA over BA in pink pixels is a puzzle, and most people will not stop to decode one.",
+  "recreate": [
+   {
+    "asset": "Rules as a line of word tiles, lit when in force",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Three looks: subject as plain coloured text, joining word in ink, outcome as a filled tile. A full line is at 100%, one with a piece missing drops to 35%. Drag to swap, or tap for a list, and light the caught rows beside it.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Instructions placed beside the thing they name",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Four labels of three words at the corners of the scene, no overlay and nothing to close. Keep the word the same colour as its object.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

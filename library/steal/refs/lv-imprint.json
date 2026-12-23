@@ -1,0 +1,96 @@
+{
+ "id": "lv-imprint",
+ "name": "Imprint: the page is a frosted card over a slow film of the product",
+ "url": "https://imprint.co/",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "partner",
+  "business-buyer",
+  "investor"
+ ],
+ "gives": [
+  "idea",
+  "structure",
+  "imagery",
+  "colour"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The whole first screen is a close, slow film of a credit card being taken apart into layers, and the only thing on top is one small frosted panel shaped like a card, holding the logo, the menu and 17 words of copy. You read the panel in two seconds and then watch the object.",
+ "steal": [
+  {
+   "move": "Put the brand, the menu and the promise on one frosted card and let the film have everything else",
+   "how": "Panel about 385px wide on a 1512px screen, radius 15px, padding about 24px, background rgba(255,255,255,0.6) with backdrop-filter blur(30px) (75px on the heavier panels lower down). Inside: logo 125px wide, four white menu chips 41px high, radius 5px, 14px type, then 32px regular headline and 18px copy, all black. 24 words on the first screen.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The hero card collapses into the navigation as you scroll",
+   "how": "Same 385px card sticks to the top centre, loses the headline and copy, and keeps only the logo row and the four chips at about 145px high; still blurred, so section colour shows through it",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Statistic cards that read like a receipt line",
+   "how": "White cards radius 15px on #efefef; optional 18px note on top, figure at 125px regular, a 1px black rule the full card width, then a 14px label under it. Three across, gaps about 24px"
+  },
+  {
+   "move": "Sections fade from white to soft grey instead of using borders",
+   "how": "Each section is a vertical gradient from #ffffff to #efefef, so the join with the next white section is the only divider; headings 58 to 76px regular, letter-spacing -3px, line-height 1.0 to 1.1",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "For a product company: film a real carton coming apart into the layers that make up its price or quality (ingredients, packing, delivery), and put the live figure and the main button on the frosted card instead of a slogan. Unlike Imprint, make the collapsed bar 56px high so it never sits on top of a heading.",
+ "avoid": "The collapsed card covers section headings while you scroll (scroll-2.jpg). The partner carousel falls back to smiling stock people. Chip labels at 14px have small targets on touch.",
+ "basis": "Seen and measured on 2026-12-23: panel blur and colour read from the page source, sizes from the anatomy file. No designer credit found.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 77,
+  "score_why": "One frosted card holding logo, menu and promise over a close film of the product is calm and quick to read; the card later blocks headings and the page slips into stock couples.",
+  "for": [
+   {
+    "who": "partner",
+    "fit": 5,
+    "because": "A brand weighing a shared card reads 17 words on the panel and sees the card itself taken apart behind it."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 4,
+    "because": "The 10s decision time in huge figures is a claim they can repeat to a boss."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "Three figures on ruled white cards give a track record at a glance."
+   }
+  ],
+  "use_when": "You have one good film or macro shot and the words keep fighting it for space.",
+  "not_for": "A founder on a phone in a hurry. The film is too blurred to say what is being sold, and no cost or limit appears.",
+  "recreate": [
+   {
+    "asset": "A frosted card that holds logo, menu and promise, then folds into the nav",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "385px card, 15px radius, 24px padding, white at 60% with a 30px backdrop blur. On scroll it sticks to the top and drops to 56px, not their 145px, so it never covers a heading",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A slow macro film of a carton opening into its layers",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Blender: long lens, shallow focus, 8s loop. Carton panels lift apart to show units, a retailer order sheet and a payment. Render at 1512 wide, serve a still first",
+    "needs": "A real customer's carton artwork",
+    "value": 4
+   },
+   {
+    "asset": "Figure cards with a rule between number and label",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "White card, 15px radius, figure at 125px regular, a 1px rule the full inner width, then a 14px label. Three across with 24px gaps, one short comparison above where it's true",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

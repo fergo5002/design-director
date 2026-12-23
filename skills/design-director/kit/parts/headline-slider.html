@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What it costs</title>
+<style>
+@font-face { font-family: Outfit; src: url(Outfit.woff2); font-weight: 100 900; font-display: block }
+:root { --navy: #0d1e35; --blue: #2f4fd6; --gold: #ffb627; --pale: #f0f4f9; --ease: cubic-bezier(.3, .8, .3, 1) }
+* { box-sizing: border-box; margin: 0 }
+body { font: 500 18px/1.35 Outfit, system-ui, sans-serif; color: var(--navy); background: #fff }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+
+.cost { position: relative; min-height: max(700px, 100svh); text-align: center; overflow: hidden }
+.say { position: relative; z-index: 1; pointer-events: none; width: 100%; padding: clamp(28px, 7svh, 72px) 20px 0; display: grid; justify-items: center }
+h1 { font-size: min(112px, 8.6vw); line-height: 1.02; font-weight: 700; letter-spacing: -.035em }
+h1 > span { display: block } h1 b { color: var(--blue); font-weight: inherit; font-variant-numeric: tabular-nums }
+.sum { margin-top: 18px; font-size: 20px }
+
+.say > :nth-child(n+3) { pointer-events: auto }
+.amount { appearance: none; width: min(480px, 100%); height: 48px; margin: 22px 0 16px; background: none; cursor: grab; touch-action: pan-y; --thumb: 36px; border-radius: 24px }
+.amount:active { cursor: grabbing; --thumb: 42px }
+/* The filled part stops under the middle of the thumb, not at the raw percentage. */
+.amount::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--blue) calc(18px + (100% - 36px) * var(--at)), #d5e3f3 0) }
+.amount::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--blue) calc(18px + (100% - 36px) * var(--at)), #d5e3f3 0) }
+.amount::-webkit-slider-thumb { appearance: none; width: 36px; height: 36px; margin-top: -15px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #0d1e3512, 0 2px 4px #0d1e3524, 0 8px 20px #0d1e3530; transition: scale .15s var(--ease) }
+.amount::-moz-range-thumb { width: 36px; height: 36px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #0d1e3512, 0 2px 4px #0d1e3524, 0 8px 20px #0d1e3530 }
+.amount:active::-webkit-slider-thumb { scale: 1.12 }
+
+.terms { position: relative; z-index: 1; width: min(420px, 100%); height: 60px }
+.pill { position: absolute; inset: 0 0 auto; height: 60px; overflow: hidden; border-radius: 30px; background: #fff; box-shadow: 0 0 0 1px #cddbea; transition: height .24s var(--ease), box-shadow .24s }
+.pill[data-open] { height: var(--tall); box-shadow: 0 0 0 1px #cddbea, 0 20px 50px #0d1e3530 }
+.pill > button { width: 100%; height: 60px; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; border-radius: 30px }
+.pill > button:focus-visible { outline-offset: -4px }
+.pill svg { transition: rotate .24s var(--ease) } .pill[data-open] svg { rotate: 180deg }
+@media (hover: hover) { .pill > button:hover { color: var(--blue) } }
+[hidden] { display: none !important }
+.sets { padding: 4px 16px 16px; display: grid; gap: 10px }
+.set { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border: 0; padding: 0; min-width: 0 }
+.set button { height: 52px; border-radius: 26px; background: var(--pale); font-weight: 600; transition: background .15s, color .15s }
+.set button:hover { background: #dde9f6 }
+.set [aria-pressed=true] { background: var(--blue); color: #fff }
+
+.steps { position: absolute; inset: auto 0 0; height: var(--high); display: flex; align-items: end; gap: 4px }
+.steps button { position: relative; flex: 1 1 0; min-width: 0; padding: 0; background: var(--blue); border-radius: 10px 10px 0 0; outline-offset: -5px; transition: background .15s; animation: rise .6s calc(var(--i) * 25ms) var(--ease) backwards }
+.steps i { position: absolute; inset: 0 0 auto; background: var(--gold); border-radius: 10px 10px 0 0 }
+.steps button:focus-visible { background: var(--navy); outline-color: #fff }
+@media (hover: hover) { .steps button:hover { background: var(--navy) } }
+@keyframes rise { from { transform: translateY(100%) } }
+
+@media (max-width: 799px) { h1 { font-size: min(62px, (100vw - 40px) / var(--chars) / .49) } h1 .for { display: block } .sum { font-size: 18px; max-width: 300px; text-wrap: balance; min-height: 2.7em } .steps { gap: 2px } .steps button, .steps i { border-radius: 5px 5px 0 0 } }
+@media (max-height: 760px) and (min-width: 800px) { h1 { font-size: min(92px, 8.6vw) } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
+</style>
+
+<main class="cost">
+  <div class="say">
+    <h1><span><b class="big"></b> <span class="for"></span></span><span>costs <b class="price"></b></span></h1>
+    <p class="sum"></p>
+    <input class="amount" type="range" aria-label="Amount">
+    <div class="terms"><div class="pill">
+      <button aria-expanded="false" aria-controls="sets"><span class="phrase"></span><svg width="14" height="9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 5 5 5-5"/></svg></button>
+      <div class="sets" id="sets" hidden></div>
+    </div></div>
+  </div>
+  <div class="steps" role="group" aria-label="Every payment"></div>
+</main>
+
+<script>
+const LOAN = {
+  amount: 40000, least: 10000, most: 250000, step: 5000,
+  apr: 12, aprs: [9, 12, 15],
+  weeks: 12, terms: [8, 12, 16],
+  every: 'week', paid: 'paid weekly',
+  label: 'Worked example',
+};
+
+const $ = (q) => document.querySelector(q), usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const slider = $('.amount'), pill = $('.pill'), opener = $('.pill > button'), sets = $('.sets'), chart = $('.steps');
+const names = { terms: (n) => `${n} weeks`, aprs: (n) => `${n}% APR` };
+let payments = [], pointed = -1;
+
+// Equal slices of the amount each week, plus interest by the day on what is still owed.
+const schedule = ({ amount, apr, weeks }) => Array.from({ length: weeks }, (_, i) => {
+  const slice = amount / weeks, interest = (amount - slice * i) * apr / 100 * 7 / 365;
+  return { total: slice + interest, interest, owed: amount - slice * i };
+});
+
+const told = (p, i) => `Payment ${i + 1}: ${usd(p.total)}, ${i + 1 < payments.length ? `then ${usd(p.owed - LOAN.amount / LOAN.weeks)} to go` : 'and it is paid back'}`;
+function sum() {
+  const p = payments[pointed];
+  $('.sum').textContent = p ? told(p, pointed) : `${LOAN.label}: ${payments.length}\u00a0payments, the\u00a0first\u00a0${usd(payments[0].total)}`;
+}
+
+function show() {
+  payments = schedule(LOAN); pointed = -1;
+  const at = (LOAN.amount - LOAN.least) / (LOAN.most - LOAN.least);
+  $('.big').textContent = usd(LOAN.amount);
+  $('.for').textContent = `for ${names.terms(LOAN.weeks)}`;
+  $('.price').textContent = usd(payments.reduce((a, p) => a + p.interest, 0));
+  $('.phrase').textContent = `${names.terms(LOAN.weeks)}, ${names.aprs(LOAN.apr)}, ${LOAN.paid}`;
+  slider.value = LOAN.amount; slider.style.setProperty('--at', at);
+  slider.setAttribute('aria-valuetext', `${usd(LOAN.amount)}, costs ${$('.price').textContent}`);
+  if (chart.children.length !== payments.length) chart.replaceChildren(...payments.map((_, i) => { const b = document.createElement('button'); b.append(document.createElement('i')); b.tabIndex = i ? -1 : 0; return b; }));
+  // Each step is what is still owed that week, and its gold tread is that week's payment.
+  payments.forEach((p, i) => {
+    const b = chart.children[i];
+    b.setAttribute('aria-label', told(p, i));
+    b.style.cssText = `--i:${i};height:${100 * p.owed / LOAN.amount}%`;
+    b.firstChild.style.height = `${100 * p.total / p.owed}%`;
+  });
+  climb();
+  for (const b of sets.querySelectorAll('button')) b.setAttribute('aria-pressed', LOAN[b.dataset.key] === +b.value);
+  sum();
+}
+
+// The stairs grow with the amount (gently, or $10,000 would be a sliver) and never climb into the pill.
+function climb() {
+  const box = $('.cost').getBoundingClientRect(), p = $('.terms').getBoundingClientRect(), under = Math.floor((p.left - 24) / box.width * payments.length);
+  const room = (box.bottom - p.bottom - 20) / (payments[Math.max(0, under)].owed / LOAN.amount);
+  chart.style.setProperty('--high', Math.min(room, box.height * .62) * (LOAN.amount / LOAN.most) ** .25 + 'px');
+}
+
+// Sized once for the dearest answer the slider can give, so the headline never changes size under the hand.
+const dearest = schedule({ amount: LOAN.most, apr: Math.max(...LOAN.aprs), weeks: Math.max(...LOAN.terms) }).reduce((a, p) => a + p.interest, 0);
+$('h1').style.setProperty('--chars', Math.max(12, `costs ${usd(dearest)}`.length));
+
+Object.assign(slider, { min: LOAN.least, max: LOAN.most, step: LOAN.step });
+slider.oninput = () => { LOAN.amount = +slider.value; show(); };
+slider.onkeydown = (e) => { const d = { PageUp: 5, PageDown: -5 }[e.key]; if (d) { e.preventDefault(); slider.value = LOAN.amount + d * LOAN.step; slider.oninput(); } };
+
+for (const [key, list, label] of [['weeks', 'terms', 'Weeks'], ['apr', 'aprs', 'APR']]) {
+  const set = document.createElement('fieldset'); set.className = 'set'; set.setAttribute('aria-label', label);
+  for (const n of LOAN[list]) set.append(Object.assign(document.createElement('button'), { value: n, textContent: names[list](n), onclick: () => { LOAN[key] = n; show(); } }));
+  set.querySelectorAll('button').forEach((b) => (b.dataset.key = key)); sets.append(set);
+}
+const isOpen = () => pill.hasAttribute('data-open'), tidy = () => { if (!isOpen()) sets.hidden = true; };
+function open(on) {
+  if (on === isOpen()) return;
+  if (on) { sets.hidden = false; pill.style.setProperty('--tall', 60 + sets.offsetHeight + 'px'); }
+  pill.toggleAttribute('data-open', on); opener.setAttribute('aria-expanded', on);
+  if (!on) setTimeout(tidy, 250);                     // the choices leave once the pill has closed over them
+}
+opener.onclick = () => open(!isOpen());
+addEventListener('pointerdown', (e) => { if (!pill.contains(e.target)) open(false); });
+pill.onkeydown = (e) => { if (e.key === 'Escape') { open(false); opener.focus(); } };
+
+const point = (i) => { pointed = i; sum(); };
+chart.onpointerover = (e) => { const b = e.target.closest('button'); if (b) point([...chart.children].indexOf(b)); };
+chart.onpointerleave = () => point([...chart.children].findIndex((b) => b.matches(':focus-visible')));
+chart.addEventListener('focusin', (e) => point([...chart.children].indexOf(e.target)));
+chart.addEventListener('focusout', () => point(-1));
+chart.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], to = d && chart.children[pointed + d]; if (to) { e.preventDefault(); for (const b of chart.children) b.tabIndex = b === to ? 0 : -1; to.focus(); } };
+show(); document.fonts.ready.then(climb); addEventListener('resize', climb);
+</script>

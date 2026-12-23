@@ -1,0 +1,93 @@
+{
+ "id": "lf-andwalsh",
+ "name": "&Walsh: the client's product is the page, and the logo signs it",
+ "url": "https://andwalsh.com",
+ "made_by": "&Walsh (Jessica Walsh)",
+ "kinds": [
+  "portfolio",
+  "landing"
+ ],
+ "audiences": [
+  "brand-founder",
+  "public"
+ ],
+ "gives": [
+  "structure",
+  "imagery",
+  "type",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Each screen is one job as one photograph: a cookie bitten into a moon on its own box, two stacked jars of yoghurt. The studio says five words about itself on arrival. You judge it by the food.",
+ "steal": [
+  {
+   "move": "One job, one picture, one screen",
+   "how": "Picture 1434px wide on a 1512px screen, about 39px margins on #f3f3f3, square corners, about 650px high; its name under it in Maison 48.8px weight 500, #060509. No year, no tags, no summary",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "The logo's first character signs every client",
+   "how": "The ornate ampersand from the studio's name is set before each client's name at the same 48.8px, so the caption reads '&Insomnia Cookies'",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Two sizes of type for the whole home page",
+   "how": "35.9px for the longer text and the logo, 48.8px for menu, captions and links, both weight 500. 5 words on the first screen, 61 on the page",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The idea is in the photograph, not laid over it",
+   "how": "The product itself is changed (a bite makes the moon, 3 printed stars finish it) and shot flat from above in hard light on oak. No text or shape added afterwards",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "A customer wall: one product per screen, signed the same way ('Your studio + the client'), with a single figure where &Walsh has nothing, such as how many were sold. Commission the picture with an idea in it, not a packshot.",
+ "avoid": "17 screens of the same rhythm gets long; six is enough. The header fades over the picture and makes two names collide in passing (scroll-2.jpg).",
+ "basis": "Seen on desktop (5 frames) and phone, measured 2026-12-23. The client list in the captures (Insomnia Cookies, Bombas, Coconut Cult, Coolhaus) shows that consumer brands of that size chose this studio. No outside review of the site itself was found.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 74,
+  "score_why": "One product, one picture and one signed name a screen is a clean plan for a customer wall, though everything depends on photographs with an idea in them.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Sees Insomnia Cookies and Coconut Cult given a whole screen each and starts to picture their own there."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Judges the studio from a bitten cookie that makes a moon, not from a list of services."
+   }
+  ],
+  "use_when": "You have five or six customers with strong products and want the page to stop talking about you.",
+  "not_for": "Someone comparing agencies: seventeen screens hold sixty-one words and none of them is a fact.",
+  "recreate": [
+   {
+    "asset": "Customer wall with one picture a screen",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Picture to within 39px of both edges, square corners, 650px high, on #f3f3f3. One 48.8px caption beneath at weight 500 and nothing else. Stop at six.",
+    "needs": "A commissioned photograph per customer; packshots make it a catalogue",
+    "value": 4
+   },
+   {
+    "asset": "Logo character that signs every customer's name",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Your mark at cap height, 1 space before the client's name, same size and colour as the text. Use it on every caption, invoice title and story.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Photograph where the product makes the picture",
+    "made_with": "photo",
+    "effort": "days",
+    "how": "Change the product so it draws something true to the brand, shoot flat from above in one hard light on its own box. Write five ideas first and shoot the simplest.",
+    "needs": "The real product, a camera and somebody to shoot it",
+    "value": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "id": "linear-insights",
+ "name": "Linear Insights and dashboards",
+ "url": "https://linear.app/docs/insights",
+ "made_by": "Linear",
+ "kinds": [
+  "analytics",
+  "chart",
+  "explorer",
+  "data-table"
+ ],
+ "audiences": [
+  "operator",
+  "team"
+ ],
+ "gives": [
+  "structure",
+  "data",
+  "density",
+  "interaction"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "The chart opens beside the list it is counting and the same icons sit under the bars and in the rows, so there is never a question of what a bar is made of. People are drawn as their faces on the axis.",
+ "steal": [
+  {
+   "move": "Faces for axis labels",
+   "how": "25 bars, each about 8px wide on a 25px pitch, with the assignee avatar centred under it and no text, no rotation. The names appear once, in the table directly below, in the same order.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Chart on top, its table underneath, three dropdowns at the side",
+   "how": "Panel about 78% chart and table, 22% controls. The controls read as a sentence: Measure (Issue count), Dimension (Assignee), Segment (Status). The total sits above them as \"1,665 issues\" with the word smaller and grey.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Open the chart next to the list",
+   "how": "The list keeps 60% of the width and the chart takes 40%. Bars take the status colours already used on the list (orange triage, yellow started) with the status glyph as the axis label. Picking a bar filters the list."
+  },
+  {
+   "move": "Every item as a dot",
+   "how": "For time taken, one 3px dot per issue scattered in a column per priority, not an average bar, so the slow ones are visible and can be opened."
+  }
+ ],
+ "better": "Put product shots or brand marks on the axis in place of angled names, and make a help desk's requests a dot plot of days to resolve, each dot opening the request it stands for. Do it on a light ground.",
+ "avoid": "The dark ground on a purple gradient, a worn look, and thin low-contrast axis text; a single figure floating in the middle of an empty tile, as in Total open bugs.",
+ "basis": "Seen in Linear's own documentation pictures, with proportions measured from them. Read: the docs say selecting a bar or segment filters the view to those issues, and that cycle time, lead time and age are scatterplots.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 38,
+  "score_why": "Faces under the bars and a chart opened beside its own list are good, but the pictures are near-black on purple gradients and one tile is a lone 33 in an empty box.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "The orange Triage bar uses the same mark as the orange Triage rows, so no key is needed."
+   },
+   {
+    "who": "team",
+    "fit": 2,
+    "because": "Twenty-five small faces on the axis turn a count into who is carrying the work, for better or worse."
+   }
+  ],
+  "use_when": "People ask what a bar is made of and the rows behind it are already on the page.",
+  "not_for": "An investor or founder: a dark chart counting issues per assignee looks like a tool showing off to its makers.",
+  "recreate": [
+   {
+    "asset": "One dot per case, not an average bar",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "3 to 5px dot per item in a column per group, spread sideways so none overlap, a short line at the middle value. Hover names it, click opens it. Label the axis in days.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Pictures as axis labels",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "20px round marks centred beneath 8px bars on a 25px pitch, no text, names printed once in the table below in the same order.",
+    "needs": "Brand logos or staff photographs.",
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "id": "btw-ibry-trains",
+ "name": "Ibry's train graph, a day's railway on one sheet",
+ "url": "https://commons.wikimedia.org/wiki/File:PSM_V15_D338_Ibry_graphic_of_progress_of_trains_on_railways.jpg",
+ "made_by": "Charles Ibry, 1840s method, published by E. J. Marey; this printing Popular Science Monthly, 1879",
+ "kinds": [
+  "timeline",
+  "pipeline",
+  "queue",
+  "chart"
+ ],
+ "audiences": [
+  "operator",
+  "learner"
+ ],
+ "gives": [
+  "data",
+  "idea",
+  "density",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Each train is one line from Paris to Lyon. Steep is fast, shallow is slow, flat is standing in a station, and where two lines cross is where the trains pass. One picture holds a day that would fill pages of timetable.",
+ "steal": [
+  {
+   "move": "Give each item a line and let slope be speed",
+   "how": "Time runs across, 24 hours from 6 to 6 at about 64px an hour; places run down. A flat step means it stopped there: at Chalons and Dijon you see the waits without being told"
+  },
+  {
+   "move": "Space the rows by real distance",
+   "how": "12 stations over 512km sit at their true spacing, so Moret and Montereau almost touch and Dijon stands clear. Even rows would make the slopes lie"
+  },
+  {
+   "move": "Weight for the few that matter",
+   "how": "Expresses are about 3px, the rest a broken hairline. Same ink, no colours. Main stations in capitals, small ones in italic"
+  },
+  {
+   "move": "Repeat the scale top and bottom",
+   "how": "Hours are printed on both edges with NOON and MIDNIGHT in words, so no value is far from its label. One vertical every 10 minutes"
+  }
+ ],
+ "better": "A repair shop's job board as this: rows are booked, checked in, diagnosed, repaired, collected, spaced by the usual number of days, and each job is a line moving through this month. A stuck job is a line gone flat, which a kanban board hides. Bold the ones flat for longer than usual, hover to name one and dim the rest to 15%, and end today's lines at a now rule.",
+ "avoid": "The grid here is too heavy and fights the lines: make yours 5% grey or nothing. Past about 40 lines, draw only the late ones and shade the usual range.",
+ "basis": "Seen and measured. Often credited to Marey, who himself credited Ibry (read, Sandra Rendgen's history). Graded A and not S because this printing is rough and the grid is over-inked.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 54,
+  "score_why": "Slope as speed and flat as waiting is a brilliant way to see a stuck job, and it is 180 years old; the picture itself is a dark mesh of grid lines that hides its own trains.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "A job that stops moving becomes a flat line, which columns of cards never show."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "Once told that steep means fast, you can follow the late-morning express from Paris to Lyon with a finger."
+   }
+  ],
+  "use_when": "Many things pass through the same stages and the trouble is how long they wait between them.",
+  "not_for": "Anyone new to it with no time: the reader must be taught that a line going down the page is a train going south.",
+  "recreate": [
+   {
+    "asset": "Pipeline drawn as a train graph",
+    "made_with": "svg",
+    "effort": "days",
+    "how": "Rows are booked, checked in, diagnosed, repaired, collected, spaced by the usual number of days. Each job is a line; flat longer than usual goes to 3px and gets its name. Others 1px at 30%, a now line at the right, grid at 5% grey. Forty lines at most.",
+    "needs": "Dated stage changes for each job.",
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "id": "reuters-trash-balloons",
+ "name": "A torrent of trash, the count is the crowd",
+ "url": "https://www.reuters.com/graphics/NORTHKOREA-SOUTHKOREA/TRASH/klvynygmjpg/",
+ "made_by": "Sudev Kiyada, Han Huang, Adolfo Arranz and Simon Scarr, Reuters",
+ "kinds": [
+  "scroll-story",
+  "explainer"
+ ],
+ "audiences": [
+  "public",
+  "learner",
+  "brand-founder"
+ ],
+ "gives": [
+  "imagery",
+  "motion",
+  "data",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "One painted balloon with a bag under it, then you scroll and the screen fills until there is no sky. The number arrives after you have already felt the amount, and the next waves are smaller crowds with their own numbers.",
+ "steal": [
+  {
+   "move": "Meet one, then meet all of them",
+   "how": "Opens on a single painted balloon about 390px tall including its bag, alone in the middle, one 18px/22px weight 500 sentence at the left. A screen later hundreds pass, from about 10px to 350px tall",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Two colours, so quantity is the only variable",
+   "how": "Ground #fff4cc, balloons purple in three strengths, bags left white with a pencil line. Far ones are paler and smaller; the nearest blur. The number is #8547b2, the same purple",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Number in the gap",
+   "how": "Each wave is a stack in the centre: date about 17px, name in bold capitals, figure about 72px bold purple with the unit about 18px, unit beneath. The crowd thins to leave room, then the next one rises"
+  },
+  {
+   "move": "Depth from four sizes of one drawing",
+   "how": "Balloon widths of about 8, 28, 56 and 118px, the smallest paler, the largest cropped by the screen edge, single and in heart-shaped pairs. A flat ground reads as deep air with no shading or horizon"
+  }
+ ],
+ "better": "A shop's month as its own product: one jar, then the 4,200 sold, falling as they scroll, with the few that were returned in a second colour. Photograph the real pack from the shop and use the exact count.",
+ "avoid": "Balloons pass over the sentences and hide words at two points: keep a clear lane for text. The count on screen is an impression, not one for one; if yours is exact, say so.",
+ "basis": "Information is Beautiful Awards 2024, bronze in Current Affairs. Seen at nine scroll positions; type and colours measured, heights judged from the picture.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 70,
+  "score_why": "You feel the amount before you read it, using one painting in two colours; it loses points because balloons cover the words and the cream sky is weak.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "Meets one balloon, then loses the sky to hundreds, and remembers the number."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "Grasps 3,500 against 330 as two crowds with no chart to read."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Would know their own month at once if the balloons were their jars."
+   }
+  ],
+  "use_when": "A count is the story and one unit is a thing people can picture.",
+  "not_for": "Anyone who needs the exact figure or has a weak phone: hundreds of moving pictures and an impression, not a tally.",
+  "recreate": [
+   {
+    "asset": "Crowd built from one object",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "One cut-out at four widths, 8, 28, 56 and 118px. Smallest palest, largest blurred and cropped by the edge. Each size drifts at its own speed with the scroll. Two colours only on a flat ground. Keep a clear lane behind any text.",
+    "needs": "A cut-out of a real product, or a drawing made in SVG",
+    "value": 4
+   },
+   {
+    "asset": "Number in the gap between waves",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Centred stack: date 17px, name in bold capitals, figure 72px bold in the object's own colour, unit 18px. Thin the crowd to leave the space, hold for half a screen, then let the next wave rise.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

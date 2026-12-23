@@ -1,0 +1,101 @@
+{
+ "id": "btw-road-signs",
+ "name": "British road signs, laid out in stroke widths",
+ "url": "https://assets.publishing.service.gov.uk/media/5c78f8c7e5274a0ebfec719c/traffic-signs-manual-chapter-07.pdf",
+ "made_by": "Jock Kinneir and Margaret Calvert (from 1957), Department for Transport manual, chapter 7",
+ "kinds": [
+  "system-map",
+  "card",
+  "status",
+  "type"
+ ],
+ "audiences": [
+  "operator",
+  "team",
+  "public"
+ ],
+ "gives": [
+  "structure",
+  "type",
+  "colour",
+  "density"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "You read these at 70mph. Place names sit where the road goes, a big road is drawn fatter than a small one, and a patch of another colour inside the sign tells you that part belongs to a different kind of road.",
+ "steal": [
+  {
+   "move": "Space everything in one unit taken from the type",
+   "how": "sw = a quarter of the x-height. Capitals 5.6sw, line height 8sw (twice the x-height), 2.5sw between words and inside the top and side edges (1.5sw under the last line, because the line already carries 2sw below the letters), 1.5sw border with the same 1.5sw inner radius, 12sw between two things that are not related. At a 12px x-height sw is 3px: line 24, padding 7.5, border 4.5, unrelated gap 36"
+  },
+  {
+   "move": "Importance is thickness, not a label",
+   "how": "Route arms on one sign: 6sw for a primary route, 4sw for a numbered one, 2.5sw for a local road. Three steps, each clearly different, no legend needed"
+  },
+  {
+   "move": "A panel of another colour means another system",
+   "how": "Green #036138 sign with white patches, or a white sign with green, blue #076fb4 and brown patches. Patch radius 1sw, no border on a light ground, 0.5sw white edge on a dark one. A panel is never placed on a panel"
+  },
+  {
+   "move": "Lighter weight for white text, heavier for black",
+   "how": "The manual sets white letters in Transport Medium and black letters in Transport Heavy because light shapes spread into dark ones. On screen: if black text is 600, set the same text reversed at 500"
+  },
+  {
+   "move": "A gap is the punctuation",
+   "how": "GIVE WAY and 50 yards are two messages, so 2sw goes between the lines, no full stop, rule or second colour (manual, 2.5.3)"
+  }
+ ],
+ "better": "Build status and next-step cards this way: name and figure on one plain field, and one solid patch for the part that belongs to somebody else (the courier, the pharmacy, the venue). Draw flow lines at 12, 8 and 5px by how much runs through them. A screen can change the patch as the state changes; a sign cannot.",
+ "avoid": "Do not use the Transport face or the real sign colours, or it becomes a joke about roads. Triangles and red rings only for real warnings.",
+ "basis": "Measured: every figure is from the government manual's text and drawings, looked at page by page. The Design Museum's account of Kinneir and Calvert gives the same stroke-width system (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 54,
+  "score_why": "The spacing rules are exact and you grasp each junction in a second; the look belongs so firmly to British roads that only the measurements can travel.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "A patch of another colour says this part belongs to someone else without a word, which suits a busy record page."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "Anyone building parts can space a card from one unit and get it right without asking."
+   },
+   {
+    "who": "public",
+    "fit": 2,
+    "because": "People admire how a sign seen at speed was reasoned out, which makes it a good story to tell."
+   }
+  ],
+  "use_when": "A small card or label has to be read in one glance and its spacing keeps coming out by guesswork.",
+  "not_for": "Audiences such as US readers, who drive past different signs and would see a green and brown panel as a foreign joke.",
+  "recreate": [
+   {
+    "asset": "Spacing scale worked out from the letter height",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Let sw be a quarter of the x-height. Line height 8sw, side padding 2.5sw, bottom 1.5sw, border 1.5sw with the same inner radius, unrelated things 12sw apart. Express all of it in ex units so it follows any type size.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Solid colour patch inside a plain card for the part that is someone else's",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "White card, patch filled with the owner's colour, 1sw corners, no border and never a patch on a patch. Text on it one weight lighter than the black text around it.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Junction drawing where a thicker arm means a bigger route",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Three widths only, 12, 8 and 5px for the flows, pointed ends, the name placed where the arm goes.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

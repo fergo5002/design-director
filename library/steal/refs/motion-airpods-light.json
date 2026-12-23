@@ -1,0 +1,89 @@
+{
+ "id": "motion-airpods-light",
+ "name": "AirPods Pro 3: a black shape, then the inside, then the light comes on",
+ "url": "https://www.apple.com/airpods-pro/",
+ "made_by": "Apple",
+ "kinds": [
+  "scroll-story",
+  "product-page",
+  "hero-motion"
+ ],
+ "audiences": [
+  "consumer",
+  "investor"
+ ],
+ "gives": [
+  "motion",
+  "imagery",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The earbuds first scroll in as flat black cut-outs on pale grey. Then an x-ray of one, with its chip lit, fades up between them. By the next screen all three are lit like photographs. You look for the product before you are shown it.",
+ "steal": [
+  {
+   "move": "Silhouette first, light second",
+   "how": "On #f5f5f7 with no other object: two pure black shapes, each about half the screen height and cropped by the top edge. A thin rim of light starts on the upper edge, then the full studio lighting comes up, tied to scroll over about 1.5 screens (seen at stops 754px apart). It takes two renders of the same frame, dark and lit, and the opacity between them."
+  },
+  {
+   "move": "The inside sits between the outsides",
+   "how": "The see-through bud fades in at the centre, over the two solid ones, with a single blue outline round the one part that matters (the H2 chip). One coloured line in a grey picture does the pointing, so there are no labels."
+  },
+  {
+   "move": "Sound as rings of light",
+   "how": "The invisible thing is drawn as about 6 thin concentric rings, 1 to 6px, with a rainbow fringe on #f5f5f7; on scroll the ring closes round the headline and its edge breaks into spikes, a noise being cancelled. The same ring is in the first picture, so the idea is planted before it is explained."
+  },
+  {
+   "move": "Text comes up from grey, line by line",
+   "how": "Heading at 0 to #1d1d1f and paragraph a step behind it, so in mid-scroll the heading is dark and the copy is still pale. House values elsewhere on the page are 200 to 400 ms ease-out and cubic-bezier(0, 0, 0.5, 1)."
+  }
+ ],
+ "better": "Shoot the customer's pack once dark and once lit on the same tripod. Two photographs and a scroll-driven opacity give the whole move, with no 3D. Then put the see-through step to work: the same jar with the money inside it, one layer outlined in your accent colour. Reduced motion: show the lit picture.",
+ "avoid": "Copying Apple's grey and its centred headings, which now read as anyone's. Twelve screens of it. Copy in pale grey that people stop to read while it is still pale.",
+ "basis": "Seen: captured live at 12 scroll stops on 23 December 2026. Measured: ground, text colours and curves from the page's CSS; the length of the fade is judged between stops, not measured continuously. The page's CSS has a reduced-motion rule. Second reason: the picture carries the chip claim with no caption, which can be checked in scroll-10.jpg.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 62,
+  "score_why": "Dark shape, x-ray, then light makes you look for the product, and it can be done with two renders; the rest is Apple's grey page, which everyone has copied.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Hunts for the shape in the dark and is paid with the lit earbuds."
+   },
+   {
+    "who": "investor",
+    "fit": 2,
+    "because": "Sees the one part that matters outlined in blue inside the see-through bud."
+   }
+  ],
+  "use_when": "You are revealing an object people half know and one hidden part of it is the news.",
+  "not_for": "A software page with no object of its own: a black shape that turns into a chart is a let-down.",
+  "recreate": [
+   {
+    "asset": "Silhouette that lights up on scroll",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Render the same frame twice in Blender, once black with a thin rim light and once fully lit. Stack them and tie the top one's opacity to 1.5 screens of scroll. Ground #f5f5f7 or your own. Reduced motion shows the lit one.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "See-through version with one part outlined",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Third render of the same frame in glass, with the parts modelled inside. Fade it in between the two solid ones. One coloured outline round the single part that matters, with no label.",
+    "needs": "A product whose insides are worth modelling",
+    "value": 2
+   },
+   {
+    "asset": "Rings that show something invisible",
+    "made_with": "webgl",
+    "effort": "hours",
+    "how": "Six thin rings, 1 to 6px, with the red, green and blue channels pushed a few pixels apart for the rainbow fringe. Noise on the outer edge makes spikes as you scroll.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

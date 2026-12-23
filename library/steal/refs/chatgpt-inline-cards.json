@@ -1,0 +1,86 @@
+{
+ "id": "chatgpt-inline-cards",
+ "name": "ChatGPT, rules for cards inside a conversation",
+ "url": "https://developers.openai.com/apps-sdk/concepts/ui-guidelines",
+ "made_by": "OpenAI",
+ "kinds": [
+  "assistant",
+  "card",
+  "mobile"
+ ],
+ "audiences": [
+  "developer",
+  "consumer"
+ ],
+ "gives": [
+  "structure",
+  "imagery",
+  "interaction",
+  "data"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Ask for pizza and the answer is pizza: photographs, a score, two times you can press, and only then a couple of sentences. The card comes first and the talk after it.",
+ "steal": [
+  {
+   "move": "Card first, words second",
+   "how": "3 parts in this order: app icon and name on a small line, then the card, then a short reply that must not repeat the card. The follow-up suggests the next step"
+  },
+  {
+   "move": "Two actions at most, at the foot",
+   "how": "1 filled primary and 1 optional second. Lists show 5 rows then '+3 more'. A row is a 40px picture, name, second line, value on the right"
+  },
+  {
+   "move": "Four things banned inside a card",
+   "how": "4 bans: no tabs, no back arrow or deeper pages, no second input box, no inner scrolling: the card grows to fit instead"
+  },
+  {
+   "move": "Side by side when choosing",
+   "how": "3 to 8 square pictures with about 16px radius, title, 1 score badge, at most 3 lines of detail, then the real choices as buttons (6:00pm, 6:30pm) in place of 'View'"
+  },
+  {
+   "move": "Full screen keeps the conversation at the foot",
+   "how": "the composer stays over the map; while it works the input itself says 'Thinking' and shimmers with a stop button; the reply shows as a 2 to 3 line snippet above the input, tap to open the chat"
+  }
+ ],
+ "better": "A shop tool: ask 'can I fit in the big wholesale order?' and the answer is a card with the product picture, the quantity, the two dates that matter, and buttons that are the choices ('Order 400', 'Order 250'). Real product photography from the shop itself makes it theirs.",
+ "avoid": "The orange pills and generic rounded cards are sample styling. Do not wrap a one-line answer in a card.",
+ "basis": "seen: OpenAI's published guideline pictures, 2026-12-23. read: the written limits quoted here (2 actions, 3 to 8 items, 3 lines, no nested scrolling). Pixel sizes for rows and radii are estimates from the pictures. The signed-in app was not opened.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 56,
+  "score_why": "Card first, words after, and four things you may not put in it is a rule sheet worth obeying; the sample pizza cards themselves are plain.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "Gets hard limits for a card in chat: two actions, no tabs, no inner scroll."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Asks for pizza and gets photographs and bookable times before any talk."
+   }
+  ],
+  "use_when": "An assistant's answer should be something to press, and you're deciding what goes in the card.",
+  "not_for": "Deep casework: a reviewer needs tabs, history and scrolling, all of which these rules ban.",
+  "recreate": [
+   {
+    "asset": "Answer card with the choices as buttons",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Small source line, picture, title with one score badge at the right, three lines at most, then the real options ('6:00pm', '6:30pm') as pills, one short sentence below that repeats nothing.",
+    "needs": "A real picture of the thing being chosen.",
+    "value": 4
+   },
+   {
+    "asset": "Composer that says it's working",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Keep the input pinned under a full-screen view; while running, its placeholder becomes 'Thinking' with a moving light band and a stop button.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "id": "pd-bazza-filter",
+ "name": "bazza/ui table filter: the filter reads as a sentence",
+ "url": "https://ui.bazza.dev/docs/data-table-filter",
+ "made_by": "Kian Bazza",
+ "kinds": [
+  "filter",
+  "data-table",
+  "status",
+  "menu"
+ ],
+ "audiences": [
+  "operator",
+  "developer"
+ ],
+ "gives": [
+  "interaction",
+  "structure",
+  "density",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A filter becomes a chip that reads Status, is any of, 2 statuses, and each part can be clicked on its own, so you change one word of the question instead of opening a form again.",
+ "steal": [
+  {
+   "move": "One chip, four separate targets",
+   "how": "28px high, 16px corners, 1px #e5e5e5 border, 12px text. Cut by 1px dividers into field (icon and name), operator in grey, value (the chosen states' own glyphs overlapped, then 2 statuses), and a 28px wide cross. The row scrolls sideways with a 64px fade at each end"
+  },
+  {
+   "move": "The control shape follows the kind of data",
+   "how": "Choices open a searchable list with a count beside each; numbers open a Single or Range switch with a slider and a typed box; all from the same 28px Filter button"
+  },
+  {
+   "move": "State as a drawn circle and a word",
+   "how": "16px line glyphs: dashed ring Backlog, empty ring Todo, ring with a dot In progress, ring with a tick Done, one ink colour, 14px label beside it, no fill or pill"
+  },
+  {
+   "move": "The unit steps back",
+   "how": "7h is set with the figure in ink and the h smaller and grey, so a column of numbers reads as numbers. Rows 48px, hover #f7f7f7 at half strength over 0.15s"
+  },
+  {
+   "move": "The Filter button shrinks to its icon once there are chips",
+   "how": "Label drops, the 28px square stays put, and the chips take the room"
+  }
+ ],
+ "better": "In staff lists, open with the sentence already filled for the job (Items, whose stock lasts, under 60 days), let keyboard F add a clause, show the live count beside each value, and save a sentence as a view. Show exact counts rather than 100+.",
+ "avoid": "The red Clear button shouts louder than anything in the table: make it plain text. The demo table cuts its last columns off at the card edge.",
+ "basis": "Seen with four states opened, measured, and read in the source. The maker says it is inspired by Linear, which the library already holds in linear-list-filters; this is the version you can read and run. MIT, about 800 stars; marked alpha by its maker.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 60,
+  "score_why": "It is the light, runnable version of Linear's filter chip, with counts beside each choice; the red Clear button and cut-off columns show it is still alpha.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Reads the filter back as Status, is any of, 2 statuses, and changes one word of it."
+   },
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "The code is open and works with TanStack Table, so the pattern can be read and not guessed."
+   }
+  ],
+  "use_when": "Building the filter row itself for a light table, after choosing the pattern from Linear.",
+  "not_for": "Founders: a sentence of operators is a query tool, and they came to see one figure.",
+  "recreate": [
+   {
+    "asset": "Filter chip in four clickable parts",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "28px high, 1px #e5e5e5 border, 12px text, 1px dividers: field with icon, operator in grey, value with its own marks, 28px cross. Each part opens its own small list with a live count beside every choice. F adds one.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Unit set smaller than its number",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Figure in ink at 14px, unit at 11px in grey with a 1px gap, right-aligned so the digits still line up.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

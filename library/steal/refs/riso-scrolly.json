@@ -1,0 +1,95 @@
+{
+ "id": "riso-scrolly",
+ "name": "Ideal, a print taken apart into its three inks",
+ "url": "https://www.annali.me/riso-scrolly/",
+ "made_by": "Anna Li",
+ "kinds": [
+  "scroll-story",
+  "explainer"
+ ],
+ "audiences": [
+  "learner",
+  "public",
+  "brand-founder"
+ ],
+ "gives": [
+  "motion",
+  "idea",
+  "colour",
+  "imagery"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "You see the finished print, big. You scroll and it comes apart into a yellow, a pink and a blue sheet, then they slide back over each other and orange and violet appear where they cross. The process is learnt by watching the cover get made.",
+ "steal": [
+  {
+   "move": "Show the finished thing, take it apart, put it back",
+   "how": "Six steps of 100vh over one sticky full-screen canvas: whole print; three sheets in a row; yellow alone at 45% width with the other two small and faded at the right; pink slides over; blue slides over; whole again at half size"
+  },
+  {
+   "move": "The mix is real, not drawn",
+   "how": "Three inks only, #ffe800, #ff48b0 and #3255a4, each a separate layer with mix-blend-mode multiply on paper #f7f1e3, a grain mask on each and a few pixels out of register. Every other colour on the page is an overlap"
+  },
+  {
+   "move": "One sentence a step, with the ink in the word",
+   "how": "Caption centred, at most 620px wide, 20 to 26px/1.5, 7vh from the bottom, fading between steps. The colour words are bold in their own ink with multiply, so yellow, pink and red are samples as well as names"
+  },
+  {
+   "move": "Three-step machine drawing, one lit",
+   "how": "A 600px frame with Burn, Wrap, Print side by side; the current one is in full ink and the others fade to about 25%. One caption line below changes with it"
+  }
+ ],
+ "better": "Take a price apart: a jar on a shelf splits into its retailer share, freight, ingredients and what the founder keeps, as physical slices, then closes up again. Photograph the jar and keep the rule that the words carry the slice colours.",
+ "avoid": "Cream ground with a bookish serif is an overused look; it is earned here only because the subject is paper. Do not take the ragged yellow boxes and rubber-stamp icons lower down.",
+ "basis": "Pudding Cup 2026 winner; judge Alvin Chang praised how it breaks a simple picture down to show the work behind it. Seen at 11 scroll positions; inks, steps and blend modes read from the page source.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 77,
+  "score_why": "Taking the finished print apart and putting it back teaches with almost no words, and the overlap colours are real; the cream paper and bookish serif suit only a subject about print.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "Learns how three inks make every colour by watching the cover come apart and close again."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Gets a lovely poster first and the lesson second, so there is a reason to scroll."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Would follow a jar's price coming apart into shop, freight and margin the same way."
+   }
+  ],
+  "use_when": "The thing you must explain is made of layers and the reader has already seen the whole.",
+  "not_for": "A task screen or a pricing page: six full screens of scroll stand between the reader and the answer.",
+  "recreate": [
+   {
+    "asset": "Take-apart and put-back scroll scene",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "One sticky full-screen canvas over six steps of 100vh. Whole, parts in a row, first part alone at 45% width with the rest small and pale, second slides over, third slides over, whole again at half size. One caption a step, 24px, 7vh from the bottom.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Three-ink overprint picture",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Split any picture into three greyscale plates. Print #ffe800, #ff48b0 and #3255a4 with multiply, a grain mask on each and 2 to 4px out of line. Put it on white or a cool ground, never the cream.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Caption whose words carry the colours",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Set the name of each part bold in that part's own colour inside the sentence, so the caption is also the key. Darken the yellow for text, since pure #ffe800 cannot be read on white.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

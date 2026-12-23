@@ -1,0 +1,72 @@
+{
+ "id": "pc-emil-hold-delete",
+ "name": "Emil Kowalski: hold to delete",
+ "url": "https://emilkowal.ski/ui/building-a-hold-to-delete-component",
+ "made_by": "Emil Kowalski",
+ "kinds": [
+  "button",
+  "micro"
+ ],
+ "audiences": [
+  "operator",
+  "team"
+ ],
+ "gives": [
+  "interaction",
+  "motion",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Press and the red creeps across the button from the left. Keep holding and it fills; let go and it snaps back. The button asks 'are you sure?' with your own finger, so no box has to open.",
+ "steal": [
+  {
+   "move": "Slow in, fast out",
+   "how": "A second copy of the button in red lies on top, clipped to nothing: clip-path inset(0 100% 0 0). While held it opens to inset(0) over 2s linear; on release it returns in 200ms ease-out. Linear, because it is a clock"
+  },
+  {
+   "move": "Words change colour as the edge passes",
+   "how": "Because the overlay repeats the same icon and label in red on pale red, the letters under the edge are half grey and half red. No text swap, no layout shift, 0 extra elements in the reading order (overlay is aria-hidden)"
+  },
+  {
+   "move": "The press itself is felt at once",
+   "how": "scale(.97) on :active, 160ms ease-out, so something answers in the first frame even though the fill takes 2s"
+  },
+  {
+   "move": "Quiet at rest",
+   "how": "40px high pill, 24px side padding, 16px weight 500, ground #f6f5f5, ink #21201c. Red only appears while held"
+  }
+ ],
+ "better": "In a team tool, use it for the step that cannot be undone (delete a project, cancel a booking) at 900ms, and let the label count what happens: 'Hold to send $12,000' turning into 'Sent' in the same button. Give keyboard users the same by holding Enter or Space, and after a tap that was too short show 'Hold to confirm' beside it.",
+ "avoid": "Two seconds is a demo value and too long to do twice a day. The article's code has no action attached and no keyboard hold: both have to be built. If the action can be undone, a toast with Undo is better than a hold.",
+ "basis": "Seen and measured live 2026-12-23 (scale .97 and the fill photographed mid press). Read: the author's step by step article with the full CSS. Rauno Freiberg lists a 'Hold Enter to confirm' study from November 2021, and Not Boring's checkbox uses the same wind-up, so three separate makers landed on it.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 65,
+  "score_why": "Holding while red creeps across is a better 'are you sure' than a box for a few serious actions; it is one button with nothing built behind it.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Confirms a serious step without a box covering the row they are checking."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "One hold pattern across the tool tells a colleague that this is the kind you cannot take back."
+   }
+  ],
+  "use_when": "An action cannot be undone, happens a few times a day, and a box would only be clicked through.",
+  "not_for": "Founders on a first visit, and anything that can be undone: a hidden hold looks like a broken button.",
+  "recreate": [
+   {
+    "asset": "Hold to confirm button",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Second copy of the button on top in pale red with red text, clipped to inset(0 100% 0 0). Held it opens over 900ms linear, let go it returns in 200ms ease-out, with scale .97 at once. Fire at the end, support holding Enter or Space, and show 'Hold to confirm' after a short tap.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

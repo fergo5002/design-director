@@ -1,0 +1,100 @@
+{
+ "id": "lv-commonvow",
+ "name": "Common Vow: a page drawn with rules, and one blue dot",
+ "url": "https://www.commonvow.com/",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "brand-founder",
+  "public",
+  "partner"
+ ],
+ "gives": [
+  "structure",
+  "interaction",
+  "type",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Everything is one grey on one paler grey, divided by 2px rules like a printed form, except some rules lean over. Then near the end one electric blue circle appears, and it is the button. Move the pointer and the letters and lines shuffle out of its way.",
+ "steal": [
+  {
+   "move": "One accent on the whole page, and it is the action",
+   "how": "Ground #f0efef, all type and rules #575656, and a single 110px circle in #3940fa holding CONNECT at 18px. The blue covers about 1% of the page"
+  },
+  {
+   "move": "The grid is the picture: rules that lean",
+   "how": "2px #575656 rules inside a 1200px column. Horizontal rules close each band; upright dividers lean a few degrees in the menu, about 18 degrees in the process steps and about 34 degrees in the services, so four labels become a drawing without any image",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Letters step aside for the pointer",
+   "how": "Each letter is its own span. Within 60px of the pointer it moves away by up to 14px and turns up to 10 degrees, strength (1 - distance/60) squared, eased back over .22s power3.out; off for people who ask for reduced motion",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "The dot comes to meet the hand, the lines back off",
+   "how": "Magnet on the dot: 220px reach, moves up to 30px towards the pointer and grows to 1.2x, following at 0.22 per frame and letting go at 0.16. Lines and small pictures repel instead: 120px reach, 10px push, 2 degree turn, with an extra 18px hit area because lines are thin"
+  },
+  {
+   "move": "Two faces, two jobs, two sizes",
+   "how": "Martian Mono 500 capitals at 28 to 34px with line-height 1.0 and -2px tracking for statements, Geist 14px/18px for everything else",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Use the leaning rules to carry a meaning: the slope of a divider can be the slope of a real month of data. Raise body type to 16px and the grey to at least #4a4a4a, and give the repelling letters to the headline figure only, so it feels like a detail rather than a trick.",
+ "avoid": "211 words on the first screen in the markup and most of it at 14px. Paragraphs in mono capitals are slow to read (scroll-1.jpg). Do not make the reader wait for letters to assemble.",
+ "basis": "Interaction values read directly from the page's own script on 2026-12-23; sizes and colours from the anatomy file. No designer credit found.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 66,
+  "score_why": "The leaning rules with one blue dot are memorable; but it is grey, small and wordy in capitals, so only the parts travel.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Sees Aesop and Native in the first screen and a page with taste, though the grey mono paragraphs tire them."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Moves the pointer, the letters shuffle out of its way, and they play for half a minute."
+   },
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "The ruled bands work like a printed form, so services, process and contact are easy to locate."
+   }
+  ],
+  "use_when": "There are no pictures at all and the page still needs a drawing, made only from its own dividers.",
+  "not_for": "Reading: whole paragraphs in pale mono capitals, half faded as they assemble, lose people at the manifesto.",
+  "recreate": [
+   {
+    "asset": "Letters that step aside for the pointer",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Split into spans, keep one label for screen readers. Inside 60px move each away by up to 14px and turn up to 10 degrees, strength (1 - d/60) squared, back over .22s. Headline only.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Dividers that lean to make a drawing",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "2px rules inside a 1200px column, uprights turned 5, 18 or 34 degrees by band. Tie the angle to a number, such as month-on-month growth, so it means something.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "One coloured dot that comes to meet the hand",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "110px circle, the only colour on the page. 220px reach, moves up to 30px to the pointer and grows to 1.2, following at .22 a frame. Keep the click area still.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

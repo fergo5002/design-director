@@ -1,0 +1,100 @@
+{
+ "id": "raycast-command-window",
+ "name": "Raycast window with the Action Panel open",
+ "url": "https://manual.raycast.com/action-panel",
+ "made_by": "Raycast",
+ "kinds": [
+  "command",
+  "menu",
+  "list-row"
+ ],
+ "audiences": [
+  "operator",
+  "learner",
+  "developer"
+ ],
+ "gives": [
+  "interaction",
+  "structure",
+  "density",
+  "type"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "You pick a thing with the arrows, press one key, and everything you can do to that thing opens in the corner beside it with its own search. Finding and acting are two short lists and never one long one.",
+ "steal": [
+  {
+   "move": "Two steps: find the thing, then its actions",
+   "how": "A 750 x 475px window. First list is things. Cmd K opens a second panel about 350px wide, anchored 8px off the bottom right corner over the first, titled with the name of the chosen thing at 11 to 12px grey, with its own search field at the bottom.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Enter always does the obvious one",
+   "how": "First action is already selected and shows the return key. Others carry their own keys, each in its own 18px square cap, 5px radius, 1px grey outline, 2px apart, right-aligned.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One row recipe",
+   "how": "Rows 38px in the main list, 36px in the panel. 21px icon, name in white 13px medium, and the kind of thing right after it in grey, not in a far column. Selected row is a #3b3b3b fill with 10px radius inset 8px from the window edge: no accent colour, no left bar.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Danger by colour, not by position",
+   "how": "Close Window is the only coloured item: icon and label in one soft red, keys left grey. Groups are split by a 1px line.",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "In a team tool: type a client, press Enter to open it or Cmd K for what can be done to it (ask a question, start a review, add a note, open its invoices). Show the client's logo as the 21px icon and its live state (active, next payment) in grey beside the name, so half the lookups end without opening a page. Light theme.",
+ "avoid": "The dark glass over a wallpaper, which is a Mac app's look and not a web admin's; hiding an action only in the panel with no visible route to it.",
+ "basis": "Seen and measured from Raycast's own 2x picture. Read: the manual says the primary action sits on top and runs on Enter, and typing filters actions. The same split is offered to every extension through its public ActionPanel API, so it holds across thousands of commands.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 94,
+  "score_why": "The action pop-up is superbly done, and it holds up as a very clear window for staff tools.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Two short lists and the Enter key replace opening a page just to press a button on it."
+   },
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "The see-through panel and the small action pop-up make acting on a thing quick and pleasant."
+   },
+   {
+    "who": "developer",
+    "fit": 3,
+    "because": "Every action prints its own keys in little caps, which is how this reader likes to learn a tool."
+   }
+  ],
+  "use_when": "People look up the same records all day and then do one of six things to them.",
+  "not_for": "A brand founder on a phone: it needs a keyboard, and its best actions are hidden behind Cmd K.",
+  "recreate": [
+   {
+    "asset": "Find window with an action pop-up in its corner",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "750 by 475px window, 38px rows with a 21px icon, name then its kind in grey. Cmd K opens a 350px panel 8px in from the bottom right, titled with the chosen thing, 36px rows, its own search field at the foot, first action already selected.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Smoky see-through panel",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "For a light tool use rgba(255,255,255,.78) with backdrop-filter blur(30px) saturate(160%), a 1px inner highlight at the top edge, 16px corners and a wide soft shadow. The dark version is about rgba(20,20,20,.8). Test it over a busy table, not a plain page.",
+    "needs": "Something with colour behind it; on white the glass disappears.",
+    "value": 4
+   },
+   {
+    "asset": "Key caps",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "18px square, 5px corners, 1px grey outline, 11px glyph, 2px apart, right-aligned. One cap per key, never a joined string.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

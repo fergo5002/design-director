@@ -1,0 +1,92 @@
+{
+ "id": "pd-calcom",
+ "name": "Cal.com booking: month, day and time on one card",
+ "url": "https://cal.com/peer",
+ "made_by": "Cal.com",
+ "kinds": [
+  "date",
+  "card",
+  "application"
+ ],
+ "audiences": [
+  "brand-founder",
+  "partner",
+  "business-buyer"
+ ],
+ "gives": [
+  "interaction",
+  "structure",
+  "density"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The days you can have are the only filled squares, so the eye goes straight to them and skips the rest without reading. Pick one and its times appear beside it, with no second screen and no popover over the month.",
+ "steal": [
+  {
+   "move": "Fill what is available, leave the rest as bare numbers",
+   "how": "59px squares, 8px corners, about 3px apart. Free day #e5e7eb with 14px 500 text; unavailable day no fill, 14px 300 in #3c3e44; chosen day #292929 with white text; today has a small dot under the number"
+  },
+  {
+   "move": "Hover shows the edge, not a new colour",
+   "how": "A 2px transparent border is there at rest and turns #292929 on hover over 0.15s, so nothing shifts"
+  },
+  {
+   "move": "The next step slides in at the side",
+   "how": "Three columns on one white card about 1030px wide: who and what (15 min, Cal Video, time zone), the month, then a 239px column of 38px time buttons, 10px corners, 1px 10% black border, 1px shadow at 5%; hover turns the border #292929"
+  },
+  {
+   "move": "The month rolls on when it is nearly over",
+   "how": "Late in December the grid drops the first past week and continues into January with a tiny JAN tag over the 1st, so there are always days to pick",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Say why a day is off",
+   "how": "Days off show a small picture about 14px high in place of the number (mostly a palm tree), where most calendars show grey"
+  }
+ ],
+ "better": "For picking a delivery or payment date: fill only the days that can really be chosen, print what each choice changes (arrives Tue, first payment 14 Jan) in the side column where the times are, and accept a typed date. On the phone keep the month and put the choice in a bar at the bottom.",
+ "avoid": "Emoji as day marks are the host's own choice: use one drawn mark. Focus is a faint 1px outline on the days, too weak: use a 2px ring. The side column scrolls with no sign that it does.",
+ "basis": "Seen on the live public page (desktop, phone, one day opened, nothing booked) and measured. The open-source repo has about 51,000 stars, MIT for calcom/cal.diy as GitHub lists it today; check before copying code.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 67,
+  "score_why": "Filling only the days you can have is a clear rule that carries to any date choice; the banner, palm tree emoji and small type keep it mid-shelf.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Books a call in two taps because the few free days are the only filled squares."
+   },
+   {
+    "who": "partner",
+    "fit": 4,
+    "because": "Sees who, how long and which time zone on the same card as the times."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "The times open beside the month, so changing the day costs nothing."
+   }
+  ],
+  "use_when": "Someone must pick a date when only some dates work, and picking leads to one more choice.",
+  "not_for": "Ranges or dates far away: it shows five weeks and has no typed entry.",
+  "recreate": [
+   {
+    "asset": "Calendar that fills only the possible days",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "56px squares, 8px corners, 3px gaps. Possible days pale fill and medium ink, others a bare light number, chosen one near-black with white. A 2px clear border turns dark on hover so nothing shifts. 2px focus ring.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Third column that answers the chosen day",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "The card holds facts, month and a 240px column that slides in over 200ms with what that day means. On a phone it becomes a bar at the bottom.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

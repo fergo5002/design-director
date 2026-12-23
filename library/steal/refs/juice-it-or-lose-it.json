@@ -1,0 +1,103 @@
+{
+ "id": "juice-it-or-lose-it",
+ "name": "Juice it or lose it, the breakout you can switch on piece by piece",
+ "url": "https://grapefrukt.com/f/games/juicy-breakout/",
+ "made_by": "Martin Jonasson and Petri Purho, sound by Niklas Strom",
+ "kinds": [
+  "game-feel",
+  "micro"
+ ],
+ "audiences": [
+  "player",
+  "developer",
+  "learner"
+ ],
+ "gives": [
+  "motion",
+  "interaction",
+  "idea",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The same bat and ball twice. First a flat green and cream court, where a hit removes a block. Then every effect on: the whole wall of blocks jumps, the hit one breaks in two along the ball's path, the bat watches the ball. The rules did not change, so you can feel exactly what the response is worth, and the menu lets you turn off one effect at a time.",
+ "steal": [
+  {
+   "move": "Everything near the hit reacts, not only the thing hit",
+   "how": "On each bounce every block does a jelly: scaleX 1 to 1.2 in 50 ms (quad in-out), then back to 1 over 600 ms elastic out; scaleY does the same 50 ms later, so it wobbles and doesn't just pulse. Each block starts at a random delay of 0 to 20 ms so the wall ripples"
+  },
+  {
+   "move": "Sound climbs while you keep it up",
+   "how": "12 'pling' files, one step up for each block hit in a row; the count goes back to the first after 60 frames (1 s) with no hit. The bat and the wall each have one plain sound of their own, so the ladder means blocks"
+  },
+  {
+   "move": "Break it where it was struck",
+   "how": "The block is cut in 2 along the ball's direction, the halves spin at up to 5 units, fall with gravity 0.4 a frame, shrink to 0 over up to 2 s and darken to 70% so they read as gone. 5 chips fly in a 45 degree cone away from the ball; the bat throws 20 confetti pieces in a 90 degree cone"
+  },
+  {
+   "move": "Shake follows the blow",
+   "how": "Camera is pushed opposite to the ball's velocity x 0.5, then a spring brings it home: drag 0.1 and elasticity 0.1 a frame. The ball itself flashes white and grows by 1.5, losing 35% of the extra each frame"
+  }
+ ],
+ "better": "Ship the switchboard. For a game or a motion tool, build a tuning panel with a toggle for each effect and judge the plain version beside the full one; keep only what is missed when it goes. In a product, use one of these at a time: neighbours making room when a card lands is the jelly at 1.02, not 1.2.",
+ "avoid": "All of it at once is the joke of the talk. The random confetti hues fight the 6-colour palette.",
+ "basis": "Seen running with effects off and on. Values read from the authors' own source on GitHub (Settings.as, Block.as, Shaker.as, Main.as). The talk is cited in Squirrel Eiserloh's GDC 2016 slides beside Vlambeer's as where 'juice' comes from.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 64,
+  "score_why": "The menu of effects you can turn on one at a time is a tool worth owning, with the easing values open in its source; the coral and mint breakout itself is a talk's prop, not something to look like.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Feels the whole wall of blocks wobble and hears the plings climb, over rules that never changed."
+   },
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "Can read each wobble, shake and trail as a setting in the published code and lift the numbers."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "Can judge plain against full with their own hand on the switches, where a description of motion tells them little."
+   }
+  ],
+  "use_when": "A game or a control works and feels dead, and nobody can agree which effect it needs.",
+  "not_for": "A founder on a money screen. With everything on, confetti, shake, eyes and trails at once are the joke the talk was making.",
+  "recreate": [
+   {
+    "asset": "A feel switchboard: one toggle and slider per effect, with all off and all on",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "A 250px side panel opened with Tab, grouped as stretch, shake, particles, sound, pause. Key 2 turns everything off and Enter turns it all on, as here. Save the chosen set as a small settings file the build reads.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Neighbours that wobble when one thing is hit",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "scaleX 1 to 1.2 in 50 ms, back over 600 ms with an elastic ease, scaleY 50 ms behind, and a random 0 to 20 ms delay on each. For a product card use 1.02 and no bounce.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A block that splits along the line it was struck",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Cut the rectangle in two along the ball's direction, spin the halves, gravity 0.4 a frame, shrink over up to 2 s and darken to 70%. Add 5 chips in a 45 degree cone away from the hit.",
+    "needs": null,
+    "value": 2
+   },
+   {
+    "asset": "A ladder of plings that climbs with a streak",
+    "made_with": "sound",
+    "effort": "hours",
+    "how": "12 notes a step apart, one per hit in a row, back to the first after 1 s of nothing. Make them in WebAudio with a short bell shape and keep every other sound in the game off that scale.",
+    "needs": "A good ear for the tuning.",
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "id": "game-mini-metro",
+ "name": "Mini Metro, menus as station signs",
+ "url": "https://store.steampowered.com/app/287980/",
+ "made_by": "Dinosaur Polo Club (visual design Jamie Churchman)",
+ "kinds": [
+  "game-menu",
+  "hud",
+  "game-onboarding",
+  "menu"
+ ],
+ "audiences": [
+  "player",
+  "learner",
+  "brand-founder"
+ ],
+ "gives": [
+  "type",
+  "colour",
+  "structure",
+  "copy",
+  "idea"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Three words on blue strips with a black arrow beside each, over the lines of a map. You read it the way you read a station wall, so nobody has to learn that these are buttons. When you lose, the camera stops on the exact station that overflowed and the words sit next to it.",
+ "steal": [
+  {
+   "move": "The menu is wayfinding: an arrow and a strip as wide as its word",
+   "how": "At 1600x900 each strip is 115px high with a 9px gap, square corners, #508cc0, bold neo-grotesque in off-white with about 8px on the left and 28px on the right, so the strips end raggedly. A 95px arrow in #363135 sits outside the strip and points where that choice sends the screen: right for Play, down for Options, left for back. 3 choices, no icons, no boxes round the group"
+  },
+  {
+   "move": "The failure screen stops on the cause",
+   "how": "The map zooms and tilts to the station that overflowed, puts a 200px dark disc round it, keeps it sharp and fades and blurs the rest. Copy is 2 lines: what happened here, then 408 passengers over 30 days. 4 ways on, directly below, in 69px strips on a 74px pitch"
+  },
+  {
+   "move": "Neighbours stay visible but quiet while you choose",
+   "how": "1 chosen city in a 333x775 panel of #e2dfda with its map at full colour on white; 2 cities either side keep name and map at roughly 40% strength on a 27px line of #d9bf5e that runs behind the panel and off both edges"
+  },
+  {
+   "move": "The board is the display",
+   "how": "Everything you own is one row of 57px discs at the foot: line colours as solid discs, lines not earned yet as 29px grey dots, stock as a dark disc with a small raised count, and grey when the count is 0. Only a count, a day and a clock face sit top right"
+  }
+ ],
+ "better": "In onboarding, when an account link fails, hold the user's own picture of connected accounts on screen, sharpen the one that failed, fade the others and put the two ways forward beside it. For an app menu, use strips as wide as their words in one accent, with the arrow telling the truth about where the next screen comes from.",
+ "avoid": "The nine-page text tutorial is the weakest screen in it. The off-white vignette is not a ground to copy either.",
+ "basis": "Seen and measured on full-size screenshots. Finalist for Excellence in Visual Art at the Independent Games Festival 2016 (studio site, read in search results). Churchman's GDC 2017 talk starts from asking what the game is about before drawing any interface (Game Developer, read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 78,
+  "score_why": "The menu is made of the game's own world and the game over screen points at the guilty station, both ideas ready to use; the grey vignette ground is flat.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Reads Play, Daily and Options like signs on a platform wall and is off without learning an interface."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "A map of a system can stop, blur everything else and hold the one broken part sharp with two lines beside it."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "When a bank link drops, the picture of their accounts stays and the broken one is the only thing in focus."
+   }
+  ],
+  "use_when": "Something failed and the screen should show where, or an app needs a menu that belongs to it and not to a component library.",
+  "not_for": "A buyer comparing software plans. Ragged blue strips and big arrows carry three choices with charm, and fall apart at twelve.",
+  "recreate": [
+   {
+    "asset": "The error screen that stops on the cause",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Scale and tilt the existing picture so the failed node sits in the centre, put a 200px dark disc behind it, blur the rest by 6px and drop it to 50%. Two lines of copy, then the ways forward straight below.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Menu strips as wide as their words, each with a true arrow",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Strips 115px high with 9px between, square corners, 8px left and 28px right padding, one flat colour. A 95px arrow sits outside and points the way the next screen will slide in.",
+    "needs": "A bold neo-grotesque; a free one such as Inter at tight tracking does the job.",
+    "value": 3
+   },
+   {
+    "asset": "Map lines crossing a page at 45 degrees with soft bends",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Strokes 40px wide, only 0, 45 and 90 degree runs, corner radius about 55px, each line leaving the screen at both ends. Draw them with a dash offset over 900 ms. Use only when lines stand for something real.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A chooser with the picked one in a panel and its neighbours faded",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "Centre panel 333 x 775 with a full colour picture; two items each side keep their place at 40% strength. A 27px coloured band runs behind the lot and off both edges, so it reads as one line you travel along.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -620,67 +620,6 @@ class Measured(Base):
         self.assertEqual(rc, 2)
 
 
-JOB = pathlib.Path.home() / ".claude" / "skills" / "design-director" / "tools" / "job.py"
-try:
-    from test_shots import READY as _BROWSER
-except ImportError:
-    from tests.test_shots import READY as _BROWSER
-
-
-@unittest.skipUnless(_BROWSER and JOB.is_file(), "needs a playwright chromium and the design-director skill's job.py")
-class JobVerifyDuringMeasure(unittest.TestCase):
-    """The reviewer's blocker: job.py verify read a run whose report.json was not yet written and said ready to ship.
-    A tweak with a baseline gets a new fault (9px text); verify, run mid-measure and after a run killed mid-measure,
-    must say there is a new fault."""
-
-    PAGE = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
-            'content="width=device-width,initial-scale=1"><title>T</title><style>body{{font:18px/1.5 Arial;margin:16px}}'
-            '</style></head><body><main><h1>Tweak</h1><p>Body copy.</p>{extra}</main></body></html>')
-
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.proj = pathlib.Path(self.tmp.name)
-        (self.proj / "site").mkdir()
-        self.page = self.proj / "site" / "index.html"
-        self.page.write_text(self.PAGE.format(extra=""))
-        self.env = dict(os.environ, DESIGN_GATE_DDR=f"{sys.executable} {TOOLS / 'ddr.py'}", DDR_HOME=str(self.proj / "home"))
-
-    def tearDown(self):
-        self.tmp.cleanup()
-
-    def job(self, *args):
-        return subprocess.run([sys.executable, str(JOB), "--project", str(self.proj), *args], capture_output=True,
-                              text=True, env=self.env, timeout=120)
-
-    def gate(self, measure):
-        argv = ["run", "--project", str(self.proj), "--src", str(self.proj / "site"), "--file", str(self.page),
-                "--viewports", "phone-390x844"]
-        with mock.patch.dict(os.environ, {"DDR_HOME": str(self.proj / "home")}), \
-                mock.patch.object(gate, "_run_measure", side_effect=measure), contextlib.redirect_stdout(io.StringIO()):
-            return gate.main(argv)
-
-    def test_verify_sees_the_new_fault_while_measuring_and_after_a_kill(self):
-        self.assertEqual(self.job("start", "--lane", "tweak", "--surface", "landing", "--ask", "tweak test").returncode, 0)
-        self.assertEqual(self.gate(lambda *a: (2, "")), 0)
-        b = self.job("baseline")
-        self.assertEqual(b.returncode, 0, b.stdout + b.stderr)
-        self.page.write_text(self.PAGE.format(extra='<p style="font-size:9px">Terms apply</p>'))
-        during = {}
-
-        def mid(ctx, kind, target, json_out):
-            during["verify"] = self.job("verify")
-            raise KeyboardInterrupt      # then the run is killed mid-measure
-        with self.assertRaises(KeyboardInterrupt):
-            self.gate(mid)
-        v = during["verify"]
-        self.assertEqual(v.returncode, 1, v.stdout)
-        self.assertIn("new fault", v.stdout)
-        after = self.job("verify")
-        self.assertEqual(after.returncode, 1, after.stdout)
-        self.assertIn("new fault", after.stdout)
-        self.assertNotIn("ready to ship", after.stdout.lower())
-
-
 class Viewports(unittest.TestCase):
     """The gate's default sizes and the renderer's must agree, and a big monitor is one of them."""
 

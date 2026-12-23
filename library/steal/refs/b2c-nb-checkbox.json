@@ -1,0 +1,90 @@
+{
+ "id": "b2c-nb-checkbox",
+ "name": "The most satisfying checkbox, from (Not Boring) Habits",
+ "url": "https://notbor.ing/words/the-most-satisfying-checkbox",
+ "made_by": "Andy Allen and Not Boring Software, sound by Thomas Williams",
+ "kinds": [
+  "micro",
+  "reward",
+  "game-feel",
+  "button"
+ ],
+ "audiences": [
+  "player",
+  "consumer"
+ ],
+ "gives": [
+  "motion",
+  "interaction",
+  "idea"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Ticking off a day takes a held press: specks rush in, a ball swells to fill the ring, then it bursts into rays across the whole screen. The wait is what makes the tick feel earned.",
+ "steal": [
+  {
+   "move": "Wind-up, burst, settle",
+   "how": "Hold: a solid ball grows from the centre to fill a 285px circle on a 375px wide screen while short strokes fly inwards; the published loop is 2.5 s (84 frames at 30 ms). Release early and it plays backwards to nothing. Burst: 0.75 s in all (25 frames at 30 ms)"
+  },
+  {
+   "move": "The burst, frame by frame",
+   "how": "0 ms small white disc and 3 rays already reaching the edge; 60 ms disc more than doubles; 180 ms a hole opens in the middle; 270 ms disc is a thick ring in amber with 4 crescents breaking off; 390 ms ring turns blue and widens; 540 ms thin white ring; 720 ms gone. 6 to 8 tapered rays at uneven angles in white, amber, blue and pink on black"
+  },
+  {
+   "move": "The whole screen is the button",
+   "how": "The circle is the picture of the button, but any press on the area above the week strip counts, so a thumb never has to aim. Week strip under it: 7 discs of 32px with 8px gaps, done days invert to white with a black tick, today has a 2px amber underline"
+  },
+  {
+   "move": "Sound swells with the hold",
+   "how": "One sound that rises slowly and lands in a heavy thunk at the burst; the vibration is generated from the same sound file so hand and ear agree. For repeated taps, 8 to 12 recorded variants of one click, played at random"
+  }
+ ],
+ "better": "Use it once per product, on the moment that matters: a patient confirming a booking, or finishing a dictation streak. Cut the hold to 700 to 900 ms, keep the reverse on release (which also makes it a safe confirm for payments) and offer a plain button for keyboard and reduced motion.",
+ "avoid": "Do not put it on anything done more than once a day, and never hide that a hold is needed: the ring must move on the first touch.",
+ "basis": "Read: the maker's own breakdown. Measured: timings and frames taken from the GIFs in that article, which may not match the shipped app exactly. Read: Habits shows an Apple Design Award in its App Store pictures.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 58,
+  "score_why": "The best worked example of making one tap feel earned, frame by frame; it is loud, black and built for a daily habit, so use it once at most.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Gets wind-up, burst and settle under one thumb, with sound that swells into a thunk."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "A finished habit feels like an event rather than a tick in a box."
+   }
+  ],
+  "use_when": "A person has just done something hard or rare and the screen should celebrate for under a second.",
+  "not_for": "A founder taking on debt: rays bursting across the screen cheer at the moment they want calm.",
+  "recreate": [
+   {
+    "asset": "Hold that winds up and bursts",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Hold 800ms: a disc grows to fill the ring while short strokes fly inwards, and it runs backwards on early release. Burst 750ms: 6 to 8 tapered rays at uneven angles, the disc becomes a ring at 270ms, thins by 540ms and is gone at 720ms.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Rising sound that ends in a thunk",
+    "made_with": "sound",
+    "effort": "hours",
+    "how": "One Web Audio tone climbing about an octave over the hold, cut into a 60Hz thump with 40ms of noise at the burst. Tie pitch to how far the hold has got, so letting go drops it.",
+    "needs": "A sound designer's ear, since a synthesised thunk will be thinner than theirs",
+    "value": 2
+   },
+   {
+    "asset": "Week strip of filled days",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Seven 32px discs with 8px gaps. Done days invert to white with a black tick, today gets a 2px amber underline, day names in small capitals below.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

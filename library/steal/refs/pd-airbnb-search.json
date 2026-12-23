@@ -1,0 +1,95 @@
+{
+ "id": "pd-airbnb-search",
+ "name": "Airbnb filters: the price histogram and the button that counts",
+ "url": "https://www.airbnb.ie/s/Galway/homes",
+ "made_by": "Airbnb",
+ "kinds": [
+  "filter",
+  "card"
+ ],
+ "audiences": [
+  "consumer",
+  "operator",
+  "brand-founder"
+ ],
+ "gives": [
+  "interaction",
+  "data",
+  "imagery",
+  "structure"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The price filter shows where the prices are before you touch it: bars rise in the middle, so you can see which cut would leave you with nothing. The button at the bottom says Show 838 places, so the result of the choice is read before it is made.",
+ "steal": [
+  {
+   "move": "Draw the spread of the data on top of the range slider",
+   "how": "About 50 thin bars in one accent pink-red stand on the slider's own track line; white round handles sit at both ends; under them two outlined capsules headed Minimum and Maximum hold typed values (50 and 2800+ euro), the one being edited gets a dark 2px outline. Drag and type are the same control"
+  },
+  {
+   "move": "The apply button carries the count",
+   "how": "Sticky footer: Clear all as plain text on the left, a near-black button with about 8px corners on the right reading Show 838 places. The words are verb, live count, noun"
+  },
+  {
+   "move": "The commonest filters are objects, not checkboxes",
+   "how": "First section is 4 outlined tiles in a row, about 12px corners, each with one rendered object (whisk and knife, washing machine, television) and a two-word name below"
+  },
+  {
+   "move": "Quick filters press like something physical",
+   "how": "34px high pill, 12px type, 1px #dddddd border on white; hover darkens the border to #c1c1c1; press scales it to about 0.976 by 0.941 over 0.1s; round icon buttons press to 0.95 over 0.25s cubic-bezier(0.2,0,0,1)"
+  }
+ ],
+ "better": "In a staff list of shops, put the spread of shops over the monthly-sales range filter and dim the bars outside the handles as you drag (Airbnb's rest state does not show that), with a button reading Show 23 shops. Offer the typed value first for people who know the number.",
+ "avoid": "Do not copy the full modal for a tool used all day: the page behind goes grey and you lose the list you are filtering. Baymard's testing found people misread two-handled sliders, so never ship the slider without the typed boxes.",
+ "basis": "Seen and measured on the live page, 23 Dec 2026. Read: Nick Babich's slider article uses Airbnb's histogram as the way to prevent an empty result. No licence: take the pattern, not the artwork.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 93,
+  "score_why": "The price bars are excellent, but they are one part of a screen, so they sit just behind whole windows and pages.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Sees that most stays sit in the middle of the price range, so nobody drags the handle to where there is nothing."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "The bars over the slider and the counted button suit any long list of brands, once the full-screen box is swapped for a small panel."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "The Total or Nightly switch above the bars shows how to let someone read one cost two ways without a second page."
+   }
+  ],
+  "use_when": "Someone has to pick a range, such as price, sales or amount, and could easily pick one that returns nothing.",
+  "not_for": "Staff who filter all day: the box covers the 838 homes they are filtering and greys out the rest.",
+  "recreate": [
+   {
+    "asset": "Range slider with the spread of the data standing on its track",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "About 50 bars, 4px wide with 1px gaps and up to 32px tall, standing on a 2px track in one accent. White 20px round handles with a soft shadow. Two outlined capsules below hold typed minimum and maximum. Bars outside the handles drop to 25% as you drag, which is an addition to the original.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Apply button that carries the live count",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Sticky footer with Clear all as plain text on the left and one near-black button on the right, 8px corners, reading verb, count, noun. Recount on every change, and at zero turn it off and name the filter to loosen.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Row of four picture tiles for the commonest filters",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Four outlined tiles about 120px wide with 12px corners, one small Blender render in each on a clear ground, two words below. Chosen tile gets a 2px dark outline. For a shop these might be a pallet, a shelf, a parcel and a card reader.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

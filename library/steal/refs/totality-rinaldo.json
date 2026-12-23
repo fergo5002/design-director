@@ -1,0 +1,101 @@
+{
+ "id": "totality-rinaldo",
+ "name": "Minutes of Totality, one circle that is title, diagram and clock",
+ "url": "https://giulia-rinaldo.github.io/eclipse/",
+ "made_by": "Giulia Rinaldo",
+ "kinds": [
+  "scroll-story",
+  "explainer"
+ ],
+ "audiences": [
+  "learner",
+  "public",
+  "player"
+ ],
+ "gives": [
+  "motion",
+  "idea",
+  "structure",
+  "colour"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Your scroll pushes a black disc up over a white one beside the title. When it covers it, the whole page goes black in one step and the same circle becomes a dial that counts to 7m 29s. The event is felt before it is defined.",
+ "steal": [
+  {
+   "move": "The page itself undergoes the event",
+   "how": "Stage is 100vh, sticky, inside a 340vh block. Moon position runs over the first 70% of the scroll, eased t*t*(3-2t). At full cover the two page variables swap, paper #fff to #000 and ink the reverse, with no fade; the dial fades in over 0.6s",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "One circle, three jobs",
+   "how": "The disc's rim becomes a clock face: an 8px arc drawn from 12 o'clock, 1.5px ticks with 3px long ones, the figure at 92px in the centre and one 22px line under it. The last 30% of the scroll sweeps 0 to 449 seconds"
+  },
+  {
+   "move": "Type that survives the change of ground",
+   "how": "Title Xanh Mono 130px at 0.95 line height, -0.03em, white with mix-blend-mode difference, so it reads black on paper, white on black, and flips where the circle's edge crosses a letter",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "The figure moves by scroll or by hand",
+   "how": "Text and figure are pinned in a track 2.5 screens long, centred in the window. Scroll drives a range slider and the slider can be dragged; one sentence under it changes with position (The Moon is just touching the Sun). Reduced motion removes the track"
+  },
+  {
+   "move": "Cause on the left, what you would see on the right",
+   "how": "Every type repeats a pair in a 920px frame between two 1px rules: 1. The geometry, 2. The Sun from inside it. Shadow is solid black, half shadow a dot pattern, labels 12px capitals on short vertical lines"
+  }
+ ],
+ "better": "Payment season as an event: stock leaves, the cash circle empties, the sale lands and it fills, in the same place on the page. Use one strong colour and paper, and keep the flip for one moment only.",
+ "avoid": "On a 390px phone the sun's outline runs through the opening paragraph: move the circle below the text there. Mono for long passages is slow to read.",
+ "basis": "Won The Pudding Cup 2026 (judge Michelle Pera-McGhee: 'Sometimes less is more!'). Seen at 13 scroll positions and on a phone; values read from the page's own style.css and script.js.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 73,
+  "score_why": "One circle is the title, the event and the clock, which is rare and simple enough to feel; the mono serif and strict black and white make it cooler and more austere than most product sites.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "The reader pushes the moon over the sun with their own scroll and then drags the slider themselves."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Feels the page go dark at full cover, then gets the one number, 7m 29s."
+   },
+   {
+    "who": "player",
+    "fit": 3,
+    "because": "The page turns black in one step because of something they did."
+   }
+  ],
+  "use_when": "The subject is an event with a tipping point and one figure that matters most.",
+  "not_for": "A founder reading on a phone: the circle's outline runs straight through the opening text there.",
+  "recreate": [
+   {
+    "asset": "Circle that becomes a dial",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Sticky 100vh stage inside a 340vh block. A disc rises over the first 70% of scroll, eased t*t*(3-2t). At full cover its rim becomes a dial: 8px arc from 12 o'clock, 1.5px ticks, 92px figure in the middle. The last 30% sweeps the count.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Page that turns at one moment",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Swap the ground and ink variables in one step with no fade when the scroll passes the tipping point. Set the title in white with mix-blend-mode difference so it reads on both. Once a page only.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Figure moved by scroll or by hand",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Pin the figure in a track 2.5 screens long. Scroll writes to a range input and the input draws the picture, so dragging works too. One sentence below changes by position. Reduced motion drops the track.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

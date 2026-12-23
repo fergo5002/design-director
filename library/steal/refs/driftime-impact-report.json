@@ -1,0 +1,110 @@
+{
+ "id": "driftime-impact-report",
+ "name": "Driftime impact report 2025: the letter comes out of an envelope, the contents are covers",
+ "url": "https://impact.driftime.com",
+ "made_by": "Driftime (Abb-d Taiyo)",
+ "kinds": [
+  "report",
+  "memo"
+ ],
+ "audiences": [
+  "public",
+  "partner",
+  "brand-founder"
+ ],
+ "gives": [
+  "idea",
+  "type",
+  "motion",
+  "structure",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The title fills the screen over a band of red burning into straw. Then a paper envelope rises over letters taller than your hand, opens, and the founder's note slides out signed. After that the contents are little posters, one per chapter, so choosing where to go feels like picking a record.",
+ "steal": [
+  {
+   "move": "The founder letter is an object",
+   "how": "A grey paper envelope about 820px wide with visible grain crosses the giant headline; on scroll the sheet slides up out of it and turns into a page about 730px wide with a fold line, 20px serif on a 32px line, a real signature, name and role in bold sans 14px"
+  },
+  {
+   "move": "Each chapter has a cover",
+   "how": "Square cover about 316px, 4px white frame, chapter number in a small oval, title in the display face broken wherever it fits (LANDS / CAPE), and its own two-colour blur (blue to grey, plum to pink). Same template, new colours"
+  },
+  {
+   "move": "Contents row in 4 columns",
+   "how": "Cover 316, title 36px w600 Helvetica with \"Themes covered\" listed at the foot in 14px, then 2 text columns about 336px each, oval arrow button bottom right, 3px black rule between rows"
+  },
+  {
+   "move": "One gradient, vertical, with grain",
+   "how": "Black at the top edge, pure red by a quarter down, straw #f5e08a by two thirds, page grey #dbdcd7 at the foot, so the cover melts into the page. Title in the page grey, not white",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Type as scenery",
+   "how": "Koulen capitals at about 500px in #010101 on #dbdcd7, cropped by the screen, with a hairline of orange and blue on the edges. It is there to be passed over",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "Use the envelope once, for a letter that matters: an offer, a member's first year. The page that slides out holds the reader's one figure and a signature by a named person. Chapter covers take each subject's own pack colours. Let the reader skip to the letter in one key.",
+ "avoid": "A huge headline takes 3 screens to say \"A quick look at our year\". Justified text in narrow columns opens rivers. The fixed buttons run over the content on the way down.",
+ "basis": "Seen at 6 scroll positions and measured; colours other than the ground are read off the capture. Awwwards gave the 2025 report an honourable mention (read in search results), and Anjori Tandon, whose Wakuli report won Readymag Community Choice, names the 2024 edition as a main inspiration (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 93,
+  "score_why": "The big type over a burning red to straw ground is a very strong first screen; only the slow scroll through a giant headline holds it back.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "A visitor feels a studio with nerve from one word pair and one gradient, before reading a line about impact."
+   },
+   {
+    "who": "partner",
+    "fit": 4,
+    "because": "A signed letter sliding out of an envelope puts a named person in front of the report, which is what a partner checks for."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "The chapter covers look like records in a rack, close to how a founder thinks about packs, though the title says nothing about them."
+   }
+  ],
+  "use_when": "You need the cover of a report, a yearly letter or a launch page to hit hard with only type and colour, and there is no photograph.",
+  "not_for": "Someone checking a price or a payment date, because the headline A QUICK LOOK AT OUR YEAR takes three screens before any content arrives.",
+  "recreate": [
+   {
+    "asset": "Burning horizon cover: a full-screen vertical blend from black through hot red to straw and pale grey, with film grain and two giant words on top",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "One linear gradient top to bottom: #000 at 0, pure red near 25%, #f5e08a near 65%, #dbdcd7 at 100%. Lay an SVG turbulence grain over it at 12 to 18% in overlay, set the title in the foot grey so it belongs to the ground, and move the stops 3% over 12s. A cooler variant runs navy to cobalt to pale sky.",
+    "needs": "A tall condensed display face: Koulen is free, or cut the words in the product's own face at its heaviest.",
+    "value": 5
+   },
+   {
+    "asset": "Paper envelope that rises over the headline, opens, and lets a signed letter slide up out of it on scroll",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Three layers: back panel, 730px letter, front pocket about 820px wide with a slightly flared top edge. Tie the letter's vertical position to scroll, add paper grain and one fold line at 2% darker, and give it a Skip to the letter link.",
+    "needs": "A real signature from the person who wrote the letter.",
+    "value": 4
+   },
+   {
+    "asset": "A set of square chapter covers, one template with a different two-colour blur each and a title broken across lines",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "316px square, 4px white frame, number in a small oval at the top, title at about 60px on 0.95 line height, ground a soft vertical blend of two colours such as blue to grey or plum to pink. Take the pair from each brand's pack.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Giant letters as scenery, cropped by the screen, with a hairline of orange above and blue below each edge",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Capitals at about 500px in #010101 on #dbdcd7, then two copies behind at 2px up in orange and 2px down in blue so only a thin edge shows.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

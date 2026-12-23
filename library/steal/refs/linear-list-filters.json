@@ -1,0 +1,105 @@
+{
+ "id": "linear-list-filters",
+ "name": "Linear issue list, filter chips and selection bar",
+ "url": "https://linear.app/docs/filters",
+ "made_by": "Linear",
+ "kinds": [
+  "list-row",
+  "filter",
+  "table",
+  "queue"
+ ],
+ "audiences": [
+  "operator",
+  "team"
+ ],
+ "gives": [
+  "interaction",
+  "structure",
+  "density"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A filter reads as a sentence whose words are separate buttons, so you change one word of it and leave the rest. Rows have no columns to keep: the title starts at one edge and the facts pack against the other.",
+ "steal": [
+  {
+   "move": "The filter chip in four parts",
+   "how": "One rounded chip cut by 1px gaps: field with glyph | operator in grey | value with its own colour or faces | close. Clicking \"is\" offers \"is not\"; with several values it becomes \"is any of\" and the value reads \"3 assignees\" behind overlapping faces. In the docs picture (about 2.5x) the chip is 55px high, so about 22px, on a bar about 40px high.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "And/or built from the same chips",
+   "how": "Each line starts with a small \"or\" or \"and\" block in a fixed left column, the chip follows, and a nested group is a 1px rounded outline with its own Add filter and its own close."
+  },
+  {
+   "move": "Group bands that show how much the filter hid",
+   "how": "Band the full width, about 36px, one step lighter than the rows (#17181a on #0f1011), with status ring, name and \"2 / 11\": matching in light ink, total in dim ink.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Row order: fixed facts left, variable facts right",
+   "how": "About 44px rows: priority, ID in grey, status ring, title in the brightest ink. Labels, project and milestone are outlined pills pushed to the right edge, so rows missing one leave no hole. The status ring fills by quarter: empty, half, three quarters.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Bulk bar floats at the foot and says how many",
+   "how": "On selection the items go to a blue-grey ground (#252b39 on #27282c) with a 1px bluish edge. A bar about 460 to 500px wide and 46px high appears at the bottom centre: \"3 selected\" in grey, two likely actions as outlined buttons, then Command, which opens every other action. Nothing above moves."
+  }
+ ],
+ "better": "A booking queue in light: the same four-part chips, and the bulk bar states the money as well as the count (\"3 selected, $84,200\") with the one likely action filled. Put the irreversible action behind Command.",
+ "avoid": "The dark developer ground: take the structure and not the theme. Pills of different widths on the right cannot be compared down the page, so any figure that gets compared needs a real column. The selection picture is an old version of the app shown on a board, not a list.",
+ "basis": "Seen in Linear's own docs and changelog pictures; sizes inferred from picture scale, colours sampled, motion not seen. Linear's docs confirm the clickable operator, the F key for filters and a bulk toolbar at the bottom of the view; their redesign write-up describes the work on aligning labels, icons and buttons and on raising density (linear.app/now/how-we-redesigned-the-linear-ui).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 79,
+  "score_why": "The four-part filter chip and the bar that floats up on selection are superb list behaviour; the heavy black ground holds it back.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Changes 'is' to 'is not' in one click and acts on three picked items without losing the list."
+   },
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "Bands reading 2 / 11 say how much of each stage the filter is hiding."
+   }
+  ],
+  "use_when": "A work queue long enough that people ask several questions of it and act on many rows at once.",
+  "not_for": "A founder with six orders: filters, bands and bulk actions would make a short list look like hard work.",
+  "recreate": [
+   {
+    "asset": "Selection bar that floats at the foot",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "46px high, about 480px wide, bottom centre, 12px radius. Slides up 12px over 160ms on the first tick. Count and total money at the left, two outlined actions, then a Command button for the rest. Nothing above moves.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "And / or filter builder",
+    "made_with": "interaction",
+    "effort": "days",
+    "how": "Fixed 40px left column for 'and' or 'or', four-part chips after it, and nested groups in a 1px outline with 12px corners and their own Add filter and close.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Stage band with matched over total",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "36px full-width band one step darker than the rows, stage ring, name, then '2 / 11' with the match in ink and the total at 45%.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Stage ring that fills by quarter",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "14px ring with a 1.5px stroke and an inner pie at 0, 50, 75 and 100%, one colour a stage.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

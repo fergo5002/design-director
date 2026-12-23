@@ -1,0 +1,79 @@
+{
+ "id": "motion-clip-tabs",
+ "name": "Stripe blog tabs: the pill passes and the letters change under it",
+ "url": "https://emilkowal.ski/ui/the-magic-of-clip-path",
+ "made_by": "Seen on Stripe; explained by Emil Kowalski, who credits Paco Coursey",
+ "kinds": [
+  "micro",
+  "tabs",
+  "nav",
+  "transition"
+ ],
+ "audiences": [
+  "operator",
+  "developer",
+  "business-buyer"
+ ],
+ "gives": [
+  "motion",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The purple pill slides from one tab to the next and each letter turns white exactly where the pill covers it. Halfway across, 'Corporate' is half dark and half white. Most tabs fade the text and the pill apart, and you feel the join.",
+ "steal": [
+  {
+   "move": "Two rows, one window",
+   "how": "Lay a second copy of the tab row over the first: same type, white text, #584ffa ground, aria-hidden, no pointer events. Show only the active tab with clip-path: inset(0 R% 0 L% round 17px), where L and R come from the tab's offsetLeft and offsetWidth. Move the inset and the pill, its width and the text colour all change together. In the Stripe film the trip takes about 200 to 250 ms, ease-out."
+  },
+  {
+   "move": "The same trick wipes a whole theme",
+   "how": "The new theme lies over the old one, clipped to nothing, and is revealed top to bottom: inset(0 0 100% 0) to inset(0) over 1s cubic-bezier(0.77, 0, 0.175, 1). Text turns over line by line as the edge passes. Today a View Transition does it without a second copy of the page."
+  }
+ ],
+ "better": "For list filters, put the count inside each tab so it is carried by the same window, and move straight to the new tab with no animation when it was changed by keyboard. On a site, use the wipe to change a case study from the client's brand colour to the house colour. Reduced motion: move the window with no transition.",
+ "avoid": "The 1 s theme wipe on something pressed often. Rounding the percentages to whole numbers, as the sample does, which leaves the pill a pixel or two off on wide rows; use pixels.",
+ "basis": "Seen: frames cut from his films of the Stripe blog and of his own Vercel prototype. Read: his article with the code. The tabs are live on Stripe's blog; the theme wipe is his own 2021 prototype on Vercel's dashboard, and he says Vercel uses the same property on its security page.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 60,
+  "score_why": "A perfect fix for a join most tabs get wrong, and cheap; it is one detail inside one control, so it cannot shape a whole page.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Tracks which filter is on without the text blinking between two colours."
+   },
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "Gets a trick with one property that moves pill, width and text colour together."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 2,
+    "because": "Senses that a tidy product was made by careful people."
+   }
+  ],
+  "use_when": "You have two to six tabs or a segmented switch and the chosen one is a filled pill.",
+  "not_for": "Tabs that wrap to two lines or scroll sideways on a phone: the overlay row drifts out of place.",
+  "recreate": [
+   {
+    "asset": "Tab pill that recolours letters as it passes",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Lay a second row over the first in white on the accent, aria-hidden, no pointer events. Clip it with inset(0 R 0 L round 17px) from the active tab's offsetLeft and offsetWidth in pixels. 220ms ease-out, and 0ms when changed by keyboard.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Top to bottom theme wipe",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "A View Transition on the root, new page clipped from inset(0 0 100% 0) to inset(0) over 600ms on cubic-bezier(0.77, 0, 0.175, 1). Use it once, when a page changes from one brand colour to another.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

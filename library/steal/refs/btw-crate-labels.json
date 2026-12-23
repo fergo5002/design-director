@@ -1,0 +1,95 @@
+{
+ "id": "btw-crate-labels",
+ "name": "California fruit crate labels, one name, one picture, seen across a warehouse",
+ "url": "https://archive.org/details/cscrm_000867",
+ "made_by": "Schmidt, Western, Stecher-Traung and other lithographers, about 1920s to 1950s; California State Railroad Museum scans",
+ "kinds": [
+  "packaging",
+  "identity",
+  "type",
+  "landing"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "type",
+  "colour",
+  "imagery",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "These were pasted on the end of a box so a buyer could pick a grower out of a wall of crates. Name, one picture, what is inside. A bucking horse has nothing to do with vegetables, and you remember it.",
+ "steal": [
+  {
+   "move": "The name takes the width",
+   "how": "King o'Hearts runs about 80% of the label; Bronco Buster is two lines and about 45% of the height. Everything legal or factual (30 lbs, Produce of U.S.A.) is under 1/6 of that size and pushed to the bottom corners"
+  },
+  {
+   "move": "A deep flat ground and three or four loud inks",
+   "how": "Hearts: ground #09080f, red #dc150a, cream lettering, one green. El Z: ground #08296d, yellow #dcba02, red and black only in the shadow. Have One!: ground #3c2626, yellow #f7dd00, sky #78ccd8. Never white behind"
+  },
+  {
+   "move": "Name over picture, not beside it",
+   "how": "Cream #fdfbec lettering crosses the heart with a black offset shadow about 20% of the stroke wide, down and right, so it stays readable on red and black alike. The card pokes out of the top of the heart to give depth"
+  },
+  {
+   "move": "Bold capitals for the name, a brush script for the joke",
+   "how": "Have One! in brush capitals, Bartletts in blue script tilted about 15 degrees, facts in condensed capitals. Three voices, three colours, one label"
+  },
+  {
+   "move": "The product held at more than life size",
+   "how": "One pear in one hand, 64% of the label's height, cropped off the right edge. The offer is two words: Have one!"
+  }
+ ],
+ "better": "For a marketplace's site and mail: give every seller a label in this spirit, with a real photograph of its product where the painting was, name edge to edge, and one fact in the corner (since 1998, 14 flavours). A wall of them says who is on board better than a logo strip. Commission lettering for the few that matter and use one heavy display face for the rest.",
+ "avoid": "Several labels of the time trade on racist and leering pictures: check what you borrow. Do not add fake age, wood grain or a 'vintage' texture. Rights on individual labels are unknown, so take the moves and not the art.",
+ "basis": "Seen: I looked at 167 thumbnails and 6 large scans. The Henry Ford says growers needed labels to tell their goods from competitors' and let grocers reorder a brand; Smithsonian and JSTOR Daily say they were aimed at wholesale buyers (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 79,
+  "score_why": "Name edge to edge over one picture still works at the size of a stamp. It sits below the grid pieces because the charm is in painted pictures that are hard to make.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "These are their trade's own ancestors: a label that had to win a buyer across a warehouse."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "One big pear and the words HAVE ONE! need no more explaining."
+   }
+  ],
+  "use_when": "A wall of customers or products looks like a logo strip and you want each one to shout.",
+  "not_for": "An investor's figures page or a partner's scope. Six loud labels compete, and the eye lands on the horse and not on the number.",
+  "recreate": [
+   {
+    "asset": "A crate label card with the name laid over the product",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "Landscape 4 by 3 on a deep flat ground such as #08296d or #09080f. Name at 80% of the width across the product, 3 or 4 inks, facts under a sixth of the name's size in the bottom corners. Never a white ground.",
+    "needs": "Real customers' product photos and their permission",
+    "value": 4
+   },
+   {
+    "asset": "Lettering with a hard two-step block shadow",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Yellow #dcba02 letters, a red extrusion of 10% of the cap height down and right, then black behind it. Stack 1px text-shadows, or offset paths in SVG for clean corners.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A brush script line tilted across plain capitals",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Script line rotated 10 to 15 degrees in sky #78ccd8, yellow brush capitals above, condensed facts below. Three voices, three inks, one card.",
+    "needs": "A licensed brush script. Free ones look like a menu.",
+    "value": 2
+   }
+  ]
+ }
+}

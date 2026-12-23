@@ -1,0 +1,113 @@
+{
+ "id": "b2c-dia",
+ "name": "Dia browser home",
+ "url": "https://www.diabrowser.com",
+ "made_by": "The Browser Company",
+ "kinds": [
+  "landing",
+  "product-page",
+  "logo",
+  "assistant"
+ ],
+ "audiences": [
+  "consumer",
+  "public",
+  "business-buyer"
+ ],
+ "gives": [
+  "colour",
+  "structure",
+  "imagery",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Sunlight through leaves on a yellow wall, a huge name half hidden behind the app window, and a pale hill rising from the foot of the screen with the one button on it. It feels like a morning, and the button is never out of reach.",
+ "steal": [
+  {
+   "move": "A field of light, not a flat fill",
+   "how": "Yellow #ffcb30 with large, very blurred leaf shadows a shade darker (about #d9a51c) drifting over it; no edge in it is sharp, so white type and a sharp window stand out",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Name, then window, then hill",
+   "how": "3 layers: wordmark about 730px wide in white with long swashes; the app window (1068px wide, 12px radius) covers its lower third; the off-white hill #fbfaf6 covers the foot of the window. Depth comes from the overlap alone",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The button has ground to stand on",
+   "how": "A shallow arc the full width of the page, about 150px high at its peak at the bottom of the viewport, fixed there while you scroll; on it a black pill 443 by 56 with a 20px label. It stays through the feature sections and gets smaller (about 370 wide)",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Sticky list, changing window",
+   "how": "Left: 3 headings at 22px, the active one black with a 3px rule and 4 lines of text, the others grey. Right: one window of about 755px that changes tint with each (white, blue, yellow)",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Sources as little pictures of the real thing",
+   "how": "before the answer, a 2-column set of what it is reading: a tiny thumbnail of the actual thread or page (about 115 by 38px for a conversation, 40px for a page) with the app's icon on its top left corner, beside 2 or 3 lines of 12px grey saying what is in it. Items still loading are 2 grey bars, so the set fills in one by one. The chat is tinted to match the profile (pale sand, bubble about #f3dcab, stop button gold)"
+  }
+ ],
+ "better": "The field can be a brand's own colour with the shadow of its product or shelf falling across it, the real app in the middle layer, and the hill carrying the one action. On the phone keep the hill, it is a better sticky bar than a sticky bar. For an assistant: show the invoice page or the shop order as the thumbnail, so a user recognises their own paper.",
+ "avoid": "The lower page turns to cream with a serif, which loses the freshness. Take the yellow screen and the hill only.",
+ "basis": "Seen and measured on 23 December 2026. Second reason: the hill keeps one action in thumb reach on every screen scrolled without a full-width bar cutting the page. No outside praise for the site was found. The chat sources move was seen in the page's product replica on 23 December 2026, mid-animation; sizes come from the 1x capture.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 70,
+  "score_why": "The yellow sunlit field and the hill that carries one button are fresh and easy to build; below the first screen it turns to a weaker cream and serif.",
+  "use_when": "The product is software, there is no object to photograph and the first screen still needs warmth.",
+  "not_for": "A founder who needs terms first: the screen promises a better workday and leaves what Dia does differently to the sections below.",
+  "recreate": [
+   {
+    "asset": "A hill at the foot of the page that carries the one button",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Fixed ellipse, width 130vw, showing about 150px at its peak in #fbfaf6, pill 443 by 56 in black with a 20px label centred on it. On scroll the hill drops 40px and the pill narrows to 370. Hide it when the page's own form is in view.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Sunlight through leaves moving over a flat colour",
+    "made_with": "webgl",
+    "effort": "hours",
+    "how": "Two layers of blurred leaf noise, a shade darker than the ground (#d9a51c on #ffcb30), drifting a few pixels on slow sines. Use the shadow of a customer's pack or a shelf in place of leaves. Still image for reduced motion.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Name behind the product window",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Three layers by z-index: wordmark about 730px wide, app window 1068px with 12px radius over its lower third, hill over the window's foot. No shadow needed.",
+    "needs": "Dia's swash lettering is drawn for it. Use your own wordmark.",
+    "value": 3
+   },
+   {
+    "asset": "Sources shown as tiny pictures of the real papers",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Two columns before the answer, a 40 to 115px thumbnail of the actual statement or order with the source's icon on its corner, two lines of 13px text beside it. Grey bars stand in and each fills as it loads.",
+    "needs": null,
+    "value": 5
+   }
+  ],
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Feels a bright morning and always has the download button in thumb reach."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Remembers the big white name half hidden behind the window."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "Sees a real report and its sources in the window, enough to picture it at work."
+   }
+  ]
+ }
+}

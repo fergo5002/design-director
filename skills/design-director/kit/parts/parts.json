@@ -1,0 +1,232 @@
+[
+ {
+  "slug": "limit-ribbons",
+  "name": "Sales channels as ribbons that become a credit line",
+  "from": "",
+  "for": "brand-founder",
+  "family": "app",
+  "use": "Shows someone what they can draw from a credit line and where it comes from, and lets them drag to an amount and draw it. For an app's home screen, a website's product section or a deck's product slide.",
+  "made_with": "svg",
+  "change": "LINE at the top of the script: limit, drawn, draw, step, nextPayment, shops (name, sales, colour). Put the real call in $('.draw').onclick and $('.undo').onclick. Colours are --navy, --blue, --gold in :root. Open with #drawn=0 or #drawn=300000 to see the untouched and full states."
+ },
+ {
+  "slug": "headline-slider",
+  "name": "A one-slider example where the answer is the headline",
+  "from": "airbnb-host-estimate",
+  "for": "brand-founder",
+  "family": "web",
+  "use": "Answers what a loan costs in one sentence that changes as the slider moves, over stairs showing the balance coming down week by week. For a lender's website, first or second screen, or the start of an application.",
+  "made_with": "interaction",
+  "change": "LOAN at the top of the script: amount, least, most, step, apr, aprs, weeks, terms, paid, label. The headline words are in the h1; schedule() holds the sum and assumes weekly payments."
+ },
+ {
+  "slug": "coloured-nouns",
+  "name": "Words that wear the colour of their part",
+  "from": "ciechanowski-mechanical-watch",
+  "for": "learner",
+  "family": "doc",
+  "use": "Explains how a few parts push on each other: a tap, tank and jar move with one slider, and each noun in the sentence lights its own part. For any explainer about a system with a few moving parts.",
+  "made_with": "interaction",
+  "change": "S.opens and S.rests (where the slider plays from and to), S.rise and S.fall (the words that swap), S.tank (shortest and tallest), S.shapes (the mark before each noun); the sentence in #say with <part-word of=\"...\">; the four hue classes .sales .limit .draw .payment; for a different machine, redraw the groups in #picture (keep data-part) and rewrite pour()"
+ },
+ {
+  "slug": "ruler-dial",
+  "name": "A draw amount you drag like a tape measure",
+  "from": "pc-rauno-slider",
+  "for": "brand-founder",
+  "family": "app",
+  "use": "Sets one amount by dragging a gold tape under a fixed needle, or by typing it. The tape ends where the limit ends. For an amount step in an app, or any single figure with a hard top.",
+  "made_with": "canvas",
+  "change": "Everything is in `dial` at the top of the script: start, limit, limitName, mark, bigStep, gap, apr, payments, everyDays. setAmount(n) is the one place the amount changes, so send it to your app from there. Rewrite the `cost` line for another figure. The tape's colours are in paint(). It starts at zero, so if you have a smallest amount, refuse anything under it."
+ },
+ {
+  "slug": "horizon-cover",
+  "name": "A burning horizon cover with chapter covers to match",
+  "from": "driftime-impact-report",
+  "for": "investor",
+  "family": "deck",
+  "use": "A full screen cover from two words and one blend of colour, with chapter covers under it that each open as a cover of their own. For a deck's title slide, a yearly letter or the front of any report. It saves the cover as a 1920 x 1080 PNG.",
+  "made_with": "css",
+  "change": "REPORT: words (any two), date, palettes (five sets of five colours, keys 1 to 5), stops, chapters (words, palette). The Anton typeface is held inside the file, at the foot, in capitals only."
+ },
+ {
+  "slug": "counted-total",
+  "name": "A total counted up one cause at a time",
+  "from": "balatro-scoring",
+  "for": "brand-founder",
+  "family": "app",
+  "use": "Adds up sales in front of the person who made them: each store lifts, its amount pops out over its own piece of the bar, and the big total jumps. Turning a store off takes its amount away. For the moment figures arrive after connecting an account, or a deck's product slide.",
+  "made_with": "interaction",
+  "change": "`example.rows` (name, amount, colour, icon; an amount below zero takes away), `under`, `off` and `none` for the words, `once` (the name it remembers a person by; '' plays it every time), `first` and `last` for the pace. Add drawings to `icons`. Call `build(example.rows)` then `count()` to play new figures, or `finish()` to show them at once."
+ },
+ {
+  "slug": "payment-in-week",
+  "name": "Weeks of sales with the payment cut out of each",
+  "from": "stripe-capital-daily-sales",
+  "for": "brand-founder",
+  "family": "app",
+  "use": "Shows what each week's sales look like after a loan payment, quiet weeks included, for three loan sizes. For the screen where someone picks an amount, or a website's pricing section.",
+  "made_with": "svg",
+  "change": "LOAN at the top of the script: amounts, chosen, apr, weeks, every, label, sales (one figure a week, same count as weeks). The line under the choices is written from label, weeks and apr. Colours are --sales, --blue and --tight; the hatch is the #hatch pattern."
+ },
+ {
+  "slug": "rolling-figure",
+  "name": "A money figure that rolls the way it moved",
+  "from": "motion-number-flow",
+  "for": "brand-founder",
+  "family": "part",
+  "use": "Shows a sum going up or down by rolling only the digits that change. For any live money figure: a balance, a cost, a next payment. The demo adds a limit bar you drag.",
+  "made_with": "css",
+  "change": "Lift the RollFigure class with its CSS.registerProperty line, then write <roll-figure value=\"211500\" decimals=\"2\"> and set the value attribute; add `live` while a hand is dragging. It takes the font, size and colour of whatever it sits in. The demo's figures are in `example`: limit, start, step, payBack, apr, payments, everyDays, inTheBank."
+ },
+ {
+  "slug": "sales-waves",
+  "name": "A grainy wave field drawn by a shop's sales",
+  "from": "strangers-candies",
+  "for": "brand-founder",
+  "family": "brand",
+  "use": "Heads a shop's home screen, its monthly statement or its share card with a picture drawn by its own 52 weeks of sales. Touch the picture and that week sharpens and shows its date and dollars. Saves a 1200 by 630 card and a 2400 by 800 banner.",
+  "made_with": "webgl",
+  "change": "waves.brands: id (the seed), name, ground, wave, month, growth, season, channels, busy. With real weekly sales, make yearOf(b) return the 52 weeks as shares of the year and drop busy. waves.firstWeek is the first Monday. Remove #brands and #panel for a page with one brand."
+ },
+ {
+  "slug": "hue-panels",
+  "name": "Product panels that each live in one color",
+  "from": "ls-clay",
+  "for": "brand-founder",
+  "family": "web",
+  "use": "A website's product section told in three steps. Three panels stack as you scroll, each with two short lines, one link and a toy that shows the idea and answers a press. One hue number colors a whole panel, its toy included.",
+  "made_with": "layout",
+  "change": "story.panels: hue, pill, first, second, link, press, and toy (shelf, scale or track). The links are placeholders (#cost, #payments, #line). Words on the goods are in labels. A new toy is an entry in toys with art, draw(parts, t, dt), start and rest. Remove .hue and the slider code (including showHue) on a live page: it only proves the color rule."
+ },
+ {
+  "slug": "light-up-line",
+  "name": "A sentence that lights up as you do it",
+  "from": "threes-tutorial",
+  "for": "player",
+  "family": "motion",
+  "use": "Teaches a gesture with one line whose words light as the person does them, then leaves for good. Shown twice: a sliding number board, and a key you hold, talk and let go. For first runs in an app or game, such as a dictation app, and one step in an explainer.",
+  "made_with": "interaction",
+  "change": "Lift the `TeachLine` class and the `teach-line` styles. Write `<teach-line words=\"hold,talk,let go\">Hold the key, talk, let go.</teach-line>` and light a word with `document.dispatchEvent(new CustomEvent('teach', { detail: 'hold' }))`. Add `once=\"a-name\"` so nobody sees it twice, and set `--dim` to suit the background. The class reads `lesson.wait` for its idle nudge, so bring that number with it. The demos' own settings are in `lesson`: `start`, `next`, `slide`, `turn`, `microphone`, `sentences`."
+ },
+ {
+  "slug": "kind-jump",
+  "name": "A jump that forgives you, with the kindness on switches",
+  "from": "celeste-forgiveness",
+  "for": "player",
+  "family": "game",
+  "use": "A small playable rabbit game with late jump, early jump and corner nudge on switches, and a ghost at the spot where each one saved you. For the movement in any small game, and for showing why a control feels fair.",
+  "made_with": "canvas",
+  "change": "All movement numbers and the course are in `game`: `run`, `gravity`, `jump`, `holdFor`, `float`, the kindnesses `late`, `early` and `corner`, `stretch`, `squash`, `ledges`, `start` and `flag`. `C` is the scenery's colours, `RABBIT` the character's colours, and `HEAD`, `BODY` and `LEGS` her drawing, one letter to a square. To lift only the feel, take `tick()`, `press()` and `leap()`."
+ },
+ {
+  "slug": "cash-gap",
+  "name": "Two lines with the shortfall shaded and named",
+  "from": "btw-playfair-balance",
+  "for": "brand-founder",
+  "family": "app",
+  "use": "Shows the weeks a business runs short, with the amount written in the gap. Sliding a loan fills the gap in blue and shows the weekly payments coming back out. For a cash forecast, a page explaining why businesses borrow, or a deck's problem slide.",
+  "made_with": "svg",
+  "change": "In S: in and out (thousands of dollars a week, the same number of weeks in each); draw (most, step, start); apr; payments; words; nameAt (the week each line's name sits on); phoneWeeks and phoneFrom. The repayment rule is in plan()."
+ },
+ {
+  "slug": "payday-preview",
+  "name": "Paydays that fill in as you move the amount",
+  "from": "game-into-the-breach",
+  "for": "brand-founder",
+  "family": "app",
+  "use": "Shows every weekly payment on a calendar and stripes the weeks that would run tight, before anyone presses the button. For a borrowing screen; the same idea suits any change whose effects land on dates.",
+  "made_with": "interaction",
+  "change": "Everything is in `plan` at the top of the script: amount, least, most, step, apr, payments, everyDays, firstDay, months, cash (one figure a payday), tightUnder, undoFor. The number of `cash` entries must match `payments`. Hook the real draw and undo into setDrawn()."
+ },
+ {
+  "slug": "exceptions-first",
+  "name": "What is wrong, then one block for everything fine",
+  "from": "pd-tfl-status",
+  "for": "operator",
+  "family": "ops",
+  "use": "Opens a queue on only what needs someone, each row with one button that fixes it, then one solid block that counts everything on track. A fixed row folds away, its mark drops into the block and the count goes up. For a staff tool's home page and any queue; the block alone suits a customer's home screen.",
+  "made_with": "layout",
+  "change": "BOARD.loan (payments, apr, everyDays), BOARD.brands (id, name, colour, drawn, day; each payment is worked out from drawn), BOARD.others (brands counted but not listed), BOARD.problems (state, tone, button, done, worst first), BOARD.wrong, BOARD.week, BOARD.show. In fix(), replace await wait(pace) with the real request and handle a failure. Delete .demo, BOARD.next, add() and clear() with their two onclick lines, and the lines that use them in render() and fix()"
+ },
+ {
+  "slug": "follow-one-line",
+  "name": "One bank line followed through every stage",
+  "from": "",
+  "for": "learner",
+  "family": "doc",
+  "use": "Follows one real record as it changes shape over six stages, forwards or back, and becomes a numbered rail of still cards in print or with reduced motion. For any explainer of what a system does to one piece of data.",
+  "made_with": "interaction",
+  "change": "S.raw (the line as sent), S.read (name, amount and logo after), S.shop (the matching record), S.weeks and S.adds (the bars and what lands on the last one), S.stages (name, tint, hue, line), S.hold (autoplay speed); field labels are in scene(). A different number of stages also needs its own .s2 to .s6 rules in the CSS"
+ },
+ {
+  "slug": "money-lanes",
+  "name": "Who holds the money, one band each",
+  "from": "increase-ach-docs",
+  "for": "partner",
+  "family": "web",
+  "use": "Answers who has the money now and on which day, for a transfer that goes through or comes back, with the reader's own band marked You. For a page explaining a transfer to a partner or a customer. The day timings are made up: source them first.",
+  "made_with": "svg",
+  "change": "S.amount, S.you (the band marked You, null for none), S.bands and S.phone (names), S.steps (name, icon, slot, band, has, day, end), S.back (from, and its steps), S.hop and S.rest (speed), S.icons; say() holds the headline wording"
+ },
+ {
+  "slug": "one-square",
+  "name": "Everything counted in the same small square",
+  "from": "deck-victor-one-square",
+  "for": "investor",
+  "family": "deck",
+  "use": "Makes one amount feel tiny beside another by drawing every amount in the same $5,000 square and dropping the rest away. For a market slide, or to show a year's sales, an order and its cost side by side. See all, or printing, puts every amount on one sheet.",
+  "made_with": "canvas",
+  "change": "SCALE: unit (what one square is worth), amounts (amount, name, note; largest first), perRow, most. LOAN (amount, payments, apr, everyDays) works out the last amount and its note. Also change the page title, which names the unit. Colour is --square in the CSS and #2f4fd6 in draw() and the still version."
+ },
+ {
+  "slug": "find-window",
+  "name": "A find window with its actions in the corner",
+  "from": "raycast-command-window",
+  "for": "operator",
+  "family": "ops",
+  "use": "Cmd K from any page: type a rough name, press Enter to open it, or press Cmd K again for what you can do to it. On a phone it is a full screen sheet with a three dot button on each row. For any staff tool with a lot of named things.",
+  "made_with": "interaction",
+  "change": "FIND.brands (name, colour, limit, drawn, wrong), FIND.others (pages and reviews), FIND.recent (by name, so rename there too), FIND.actions (name, icon, key, only, when, run). Each mark is the first letter of the name on its colour; mark() is where to use a logo instead. Delete .desk, #lines and the $('lines') line in render() to drop the table behind; keep a button that calls open()"
+ },
+ {
+  "slug": "finding-chart",
+  "name": "A chart panel whose title is the finding",
+  "from": "stripe-annual-letter",
+  "for": "investor",
+  "family": "deck",
+  "use": "One function that draws a chart panel with the finding as its title, tags on the lines in place of a key, and a gold flag for the event that changed things. Works at page size or as a 1920 by 1080 slide. For an investor deck, a dashboard or any report with a chart.",
+  "made_with": "svg",
+  "change": "In S.panels, one entry a chart: title (needs a verb, or the console warns), unit, source, from (what is missing when there is no data), picture (optional), big, kind 'lines' or 'bars', say (how a value reads), x (how a date reads), lines (name, color, data), event (at, name). Call panel(p, { w, h, k, full }) for the SVG as a string."
+ },
+ {
+  "slug": "ledger-rows",
+  "name": "A money list with raised cents",
+  "from": "mercury-transactions",
+  "for": "operator",
+  "family": "ops",
+  "use": "Reads and adds up bank lines. Net stands large over an In bar and an Out bar that move with the search and the In or Out filter. Rows can be ticked for a running sum, or grouped by category with subtotals. For a list of bank lines or transactions in any money tool.",
+  "made_with": "layout",
+  "change": "LEDGER.lines (date, name, dollars with money out below zero, account, category, 'failed'), LEDGER.categories (name to colour), LEDGER.ways (the filter words). LOAN works out the one repayment in the sample lines; delete it with that line"
+ },
+ {
+  "slug": "spread-slider",
+  "name": "A range slider with the data standing on it",
+  "from": "pd-airbnb-search",
+  "for": "operator",
+  "family": "part",
+  "use": "Filters a list by an amount while showing where the items are, so nobody drags to an empty range. Drag the handles, use the arrow keys, click a bar or type 250k; the button says how many you will get. For filtering any list by price, size or sales.",
+  "made_with": "svg",
+  "change": "RANGE.name, one, many, from, to, bins, start, rows (name, value, owed, colour) and others (put real values here and delete makeOthers). tidy() sets the rounding steps, short() how an amount is written"
+ },
+ {
+  "slug": "engraved-lines",
+  "name": "Any shape engraved in lines that swell",
+  "from": "",
+  "for": "brand-founder",
+  "family": "brand",
+  "use": "Makes the big picture for a front page, a deck cover or a brand page when there is no photograph good enough. It turns a letter, a can, a pouch, a dropper bottle or a dropped photograph into engraved lines that change from one shape to the next, on blue, pale or gold, and saves an SVG with real paths.",
+  "made_with": "canvas",
+  "change": "Add to shapes: { name, lit, grow, draw(pen) }, painted in greys on a 600 by 720 space where white is a full line. engraving.start picks the first shape, engraving.grounds the colors, and engraving.pitch, thin, thick and bow set the line. For a page hero, remove the .bar element with its control code and keep engrave(), ribbon(), hairs() and draw()."
+ }
+]

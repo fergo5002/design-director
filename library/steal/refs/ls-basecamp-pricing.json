@@ -1,0 +1,95 @@
+{
+ "id": "ls-basecamp-pricing",
+ "name": "Basecamp pricing: a list on the left, one plan on the right",
+ "url": "https://basecamp.com/pricing",
+ "made_by": "37signals",
+ "kinds": [
+  "pricing"
+ ],
+ "audiences": [
+  "business-buyer",
+  "brand-founder"
+ ],
+ "gives": [
+  "structure",
+  "interaction",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Five plans are a short list you pick from, and only the picked one is described. The reader compares two facts a plan and reads one feature list, where the usual page makes them scan five columns of ticks. One line tells the undecided where to begin.",
+ "steal": [
+  {
+   "move": "Choose, then read",
+   "how": "White sheet about 900px wide on a pale tint. Left column about 310px: five radio rows, name 18px semibold, two facts under it ('8 projects, 25 GB'), about 74px apart. Right column: 'Pro, $79/mo' at 26px semibold with /mo small, one sentence, the button, then the list",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Labels that give advice",
+   "how": "'Not sure? Start here' on Pro as a pale blue tag, 'The sweet spot' on Pro Plus as solid burnt orange, both about 13.6px. The chosen row gets a pale blue fill and a green tick in place of the empty circle",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Say what is missing in the same list",
+   "how": "18px rows about 28px apart. 8 included items have a green disc and tick; the 2 or more this plan lacks stay in the same list in grey with a pale red cross. Main limits are weight 600, extras 400",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The definition is one tap away",
+   "how": "A 23px round '?' at 10% ink after any term that needs it, opened as a native disclosure"
+  },
+  {
+   "move": "The same thing on a phone",
+   "how": "At 390px the 5 rows stack above the chosen plan inside one sheet, split by a 1px line: no sideways scroll, and the pick and its detail stay in one column",
+   "shot": "phone.jpg"
+  }
+ ],
+ "better": "For three ways to pay for one course (4, 8 or 12 weeks), use the same list with two facts a row, dollars a week and total cost, and draw the chosen schedule on the right as bars where Basecamp has ticks. Slide between schedules so the change is visible.",
+ "avoid": "Below the fold it turns into centred text, several shadows and a long FAQ. The live headcount in the subhead is a nudge not to copy.",
+ "basis": "Seen and measured on desktop and phone. A plain fetch of the same address returned a different layout tagged pricing_2026_10_b, so 37signals appears to be testing versions and this one may go; the picture is the record. Second reason: it answers the choice with two facts a plan instead of a 5-column tick table. I have no source on which version won.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 67,
+  "score_why": "Honest and useful, but it is mostly a long list of words, so it can't sit among the best looking pages.",
+  "for": [
+   {
+    "who": "business-buyer",
+    "fit": 5,
+    "because": "Compares five plans on two facts each and reads one feature list in place of a tick table."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "'Not sure? Start here' gives them a place to begin without a sales call."
+   }
+  ],
+  "use_when": "There are three to six options with a clear order and somebody has started drawing equal columns.",
+  "not_for": "Choices that can't be ranked, such as unlike products: a radio list hides everything about the four you haven't picked.",
+  "recreate": [
+   {
+    "asset": "Option list with one detail pane",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Sheet 900px wide. Left column 310px of radio rows, 18px name with two facts beneath, 74px apart, chosen row in pale blue. Right pane: name and price at 26px, button, then detail. On a phone the list stacks above in the same sheet.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Advice tags on the options",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Two tags at 13.6px, one pale and one solid: 'Not sure? Start here' in spirit. For example 'Lowest total cost' and 'Smallest payment', which are facts you can prove.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Question mark that opens the definition in place",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "23px circle at 10% ink after the term, a native details element, the definition opening beneath the row. No hover needed, so it works on a phone.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

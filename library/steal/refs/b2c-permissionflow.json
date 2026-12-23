@@ -1,0 +1,81 @@
+{
+ "id": "b2c-permissionflow",
+ "name": "PermissionFlow: your app docks itself to System Settings",
+ "url": "https://github.com/jaywcjlove/PermissionFlow",
+ "made_by": "jaywcjlove (open source, SwiftUI)",
+ "kinds": [
+  "onboarding",
+  "consumer-app",
+  "upload"
+ ],
+ "audiences": [
+  "developer",
+  "consumer"
+ ],
+ "gives": [
+  "interaction",
+  "idea",
+  "structure"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "macOS makes you leave the app to switch on Accessibility, and that is where people get lost. Here a small tray follows you, sticks to the bottom of the Settings window and hands you the app icon to drag into the list above.",
+ "steal": [
+  {
+   "move": "Follow them into the other window",
+   "how": "On click, open the exact Settings pane by its URL, then fly a tray from the clicked button to the Settings window and dock it under the list: same width as the content column (about 2/3 of the window), touching the bottom edge, moving when that window moves"
+  },
+  {
+   "move": "Hand them the thing to drag",
+   "how": "Tray is 2 rows: an arrow pointing up and one sentence, Drag Example.app to the list above to allow Accessibility (shown in Chinese in these frames); below it a dark row with the app icon, its name and a drag hint. The row itself is the draggable app"
+  },
+  {
+   "move": "It answers when it is done",
+   "how": "Back in the app each permission is a chip with a grey arrow on the left; when the switch goes on, that 1 icon becomes a white tick on a green disc without a restart or a Check again button"
+  },
+  {
+   "move": "It travels, so you know whose it is",
+   "how": "The tray appears beside the button that called it at roughly half its final width (text wrapped to 3 lines), then widens to 1 line as it moves to its dock, so the eye follows from app to Settings"
+  }
+ ],
+ "better": "For a Mac app: ask for one permission at a time, each at the moment it is first needed, microphone first with a live level on the same screen as proof. Style the tray in the app's colours so it reads as the app's, not Apple's, and say in five words why it is needed.",
+ "avoid": "The demo app round it is a bare list of buttons. Do not dress the tray up as a system dialog.",
+ "basis": "Seen: frames from the project's own recording (277 frames). Read: the README describes the tracking panel and the draggable app, and a second project (OpenAra) built the same pattern on its own.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 38,
+  "score_why": "Following someone into System Settings with the thing to drag is clever help at the worst moment; it's a rough Mac demo with one narrow use.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "Gets a working way through the Mac's Accessibility step, where people get lost."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "Is handed the icon to drag at the foot of the very list it goes in."
+   }
+  ],
+  "use_when": "A Mac app needs Accessibility or Screen Recording and must send people to System Settings.",
+  "not_for": "Any web product: a page can't dock a tray onto another program's window.",
+  "recreate": [
+   {
+    "asset": "Tray that docks under the Settings window",
+    "made_with": "interaction",
+    "effort": "days",
+    "how": "Native Swift: open the pane by its URL, read the Settings window's frame, animate a borderless panel from the button to its foot and follow it on move, with the app bundle as the drag item.",
+    "needs": "A native Mac app and its signing identity; a browser can't do this.",
+    "value": 1
+   },
+   {
+    "asset": "Permission chip that ticks itself",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Chip with a grey arrow; check the state every second and on return to the window, then swap to a white tick on green with no Check again button.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "id": "motion-number-flow",
+ "name": "NumberFlow: a money figure that rolls to its new value",
+ "url": "https://number-flow.barvian.me/",
+ "made_by": "Maxwell Barvian",
+ "kinds": [
+  "micro",
+  "stat",
+  "money",
+  "chart"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer",
+  "operator"
+ ],
+ "gives": [
+  "motion",
+  "data",
+  "interaction"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "$211,500 becomes $198,250 and you see it go down: each digit rolls the short way round, the top and bottom edges fade, and it settles without a jump. You read a change, not a replaced string.",
+ "steal": [
+  {
+   "move": "Each digit is its own reel",
+   "how": "Every digit column moves by transform for 900 ms on a baked spring with no overshoot: linear(0, .005, .019, .039, .066, .096, .129, .165, .202, .24, .278, .316, .354 ... 1), about 73% there at 250 ms, 98% at 600 ms. Digits that enter or leave fade over 450 ms ease-out. Unchanged digits do not move."
+  },
+  {
+   "move": "Direction carries meaning",
+   "how": "trend sets which way the reels turn: 1 up, -1 down, 0 for the shortest way. Left alone, it follows the sign of the change. The digits above and below the one you see are really there in the reel, which is what makes it read as a roll."
+  },
+  {
+   "move": "Soft edges and steady widths",
+   "how": "A mask fades the reel over 0.25em above and below, so digits come out of the page and not out of a box. font-variant-numeric: tabular-nums, line-height 1, and commas, currency signs and new digits slide to their place in the same 900 ms."
+  },
+  {
+   "move": "The button it sits beside",
+   "how": "44px pill, near-black, 14px medium; hover lightens it with a filter, press adds a small scale down, focus is a blue ring set off the edge."
+  }
+ ],
+ "better": "On a dashboard, roll a balance only when the person did something (paid, topped up, moved the slider) and on first load show it still. While dragging a slider, cut to 250 ms so the number keeps up with the hand. Reduced motion is on by default in the library (respectMotionPreference: true): the value just changes.",
+ "avoid": "Counting up from zero on page load, rolling a figure nobody changed, or 900 ms in a table an operator reads all day.",
+ "basis": "Measured: version 0.6.2's own defaults read from the package, and roll.jpg is the real component frozen at each time with sample figures and a system font. Read: about 7,900 GitHub stars on the page; Barvian credits Emil Kowalski's course for it.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 87,
+  "score_why": "Money that visibly goes down or up is something almost every finance or checkout screen can use, and the values are measured; the page showing it is plain library docs, so only the part scores.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Drags a savings slider and sees the deposit and the total answer in dollars, each digit rolling the way the money moved."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "A balance that rolls after a payment says the payment counted."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "Spots which figure on a brand changed after an edit, if it is cut to 250ms."
+   }
+  ],
+  "use_when": "A person has just done something that changes a figure and should notice how it changed.",
+  "not_for": "A dense table or live feed: twenty rows rolling for 900ms turns reading into waiting.",
+  "recreate": [
+   {
+    "asset": "Rolling dollar figure",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Use the number-flow package or a 0 to 9 column per digit moved by transform. 900ms no-bounce spring, 250ms while dragging, tabular figures, line-height 1, mask fading 0.25em top and bottom. Up rolls up, down rolls down. Only digits that change move.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Cost line that answers the slider",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "One slider over three figures: amount, total cost, each payment. All three roll at 250ms on input and settle on release. Figures come from the server's own terms. First load and reduced motion are still.",
+    "needs": "Live terms from the app, never figures typed into the page",
+    "value": 5
+   }
+  ]
+ }
+}

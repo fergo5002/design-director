@@ -1,0 +1,76 @@
+{
+ "id": "amp-named-consequence",
+ "name": "Amp, a confirm that lists who it will reach",
+ "url": "https://ampcode.com",
+ "made_by": "Amp",
+ "kinds": [
+  "dialog",
+  "assistant"
+ ],
+ "audiences": [
+  "operator",
+  "brand-founder"
+ ],
+ "gives": [
+  "copy",
+  "structure",
+  "idea"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "Before the agent emails anyone, the box says how many people, who they are, who sends it and what they get. You can catch a wrong address by reading, because the names are there.",
+ "steal": [
+  {
+   "move": "Count and object in the title",
+   "how": "'Invite 2 TestFlight Testers?' in 600 weight with a 15px icon tile of the service that will act. Not 'Are you sure?'"
+  },
+  {
+   "move": "One sentence on what happens outside",
+   "how": "'Apple emails each person an invitation to test Beans in the Friends group:' in muted ink, with only the 2 names that matter in 600 weight and full ink"
+  },
+  {
+   "move": "List the people",
+   "how": "each recipient on its own bulleted line at 1.4 line height, before the buttons; the sample shows 2, and past about 5 fold the rest under a count"
+  },
+  {
+   "move": "The button is the verb",
+   "how": "Cancel as plain text, Invite as the one filled button in deep green, right aligned with a 4px gap. Card radius 12px, padding about 9px, ring 1px at 14% black, shadow 0 10px 28px -8px rgba(0,0,0,.35)"
+  },
+  {
+   "move": "Answer 'what needs me?'",
+   "how": "one neighbouring drawing shows the whole status page as a text exchange: 'Checkout redesign is waiting on your answer. Two other threads are still working.' 1 blocker first, then the count of the rest"
+  }
+ ],
+ "better": "A team tool that sends mail: title 'Email 3 suppliers?', the addresses, the first line of the message, and Send 3. For a payment: 'Send $120 to account 4021?', arrives Friday, what it pays for, and the button says Send $120.",
+ "avoid": "Drawn at thumbnail size on their page (9.5 to 10.5px text), so scale up: 15px body, 17px title, 20 to 24px padding. The dark hero glow and wireframe orbs are decoration to leave behind.",
+ "basis": "seen: the drawing on the maker's homepage, 2026-12-23. measured: its stylesheet (.ask, .title, .actions). It is an illustration of the product, not a capture of the running app. Second reason: Family's confirm screens list the parties and amounts the same way.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 56,
+  "score_why": "The box names who will be emailed before you press Invite, which is just the right idea; it is a thumbnail drawing on someone else's homepage, so there is little to look at.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Catches a wrong address by reading two lines before Apple emails anyone."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "The same shape would tell them the amount, the account and the day before money moves."
+   }
+  ],
+  "use_when": "A press will send something to other people or move money, and it cannot be called back.",
+  "not_for": "Everyday reversible steps: a list of consequences on every click teaches people to skip it.",
+  "recreate": [
+   {
+    "asset": "Confirm box that lists the consequences",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Title with verb, count and object at 17px semibold. One sentence on what happens outside, with only the key names in ink. Each recipient on its own line, folded past five. Plain Cancel, one filled button with the verb. 420px wide, 24px padding, 12px corners.",
+    "needs": null,
+    "value": 5
+   }
+  ]
+ }
+}

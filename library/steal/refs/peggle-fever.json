@@ -1,0 +1,63 @@
+{
+ "id": "peggle-fever",
+ "name": "Peggle, Extreme Fever",
+ "url": "https://store.steampowered.com/app/3480/Peggle_Deluxe/",
+ "made_by": "Sukhbir Sidhu, Brian Rothstein and PopCap",
+ "kinds": [
+  "reward",
+  "game-feel",
+  "hud"
+ ],
+ "audiences": [
+  "player"
+ ],
+ "gives": [
+  "idea",
+  "motion",
+  "structure"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "The last orange peg goes, the title fills the top third of the board, the ball slows down and the floor turns into five bins worth points. The level is already won and the ball is still falling, so you get to enjoy it with something left to hope for.",
+ "steal": [
+  {
+   "move": "Win first, then one more small gamble that can't be lost",
+   "how": "The moment the last peg is hit the open floor is replaced by 5 arches reading 10,000 / 50,000 / 100,000 / 50,000 / 10,000, the best one in the centre. Every outcome pays, so the slow fall is watched and not dreaded"
+  },
+  {
+   "move": "Let the title be bigger than the game",
+   "how": "2 lines of italic capitals take about 70% of the board's width and a third of its height, orange to yellow fill, dark red edge, a white-yellow glow about 15 px wide. It sits over play without stopping it, at the top, clear of where the ball is"
+  },
+  {
+   "move": "A meter that shows the next rung",
+   "how": "A vertical gauge on the right fills from the bottom with a stack of short bars; 4 marks at x2, x3, x5 and x10 get closer together towards the top, so the end of a level speeds up. A round lamp on top lights only at the finish"
+  }
+ ],
+ "better": "Give completion a second beat: after the last onboarding step, the confirmation keeps moving and shows what is now possible, best thing in the middle, and nothing asked. For a game, spend the budget here first: the makers found the ending by overdoing a placeholder.",
+ "avoid": "The chrome frame, 12 competing glows and 2007 lettering. The finish is worth taking, the skin isn't.",
+ "basis": "Seen: PopCap's own screenshots on Steam. Read: Gamezebo's interview (it began as a placeholder with Beethoven's Ninth; John Vechey: 'It just feels good') and PC Gamer's Making of Peggle, where the last peg had been 'super frustrating' and Kapalka insisted on keeping the excess. Slow motion and zoom are as described in reviews; I have not timed them.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 29,
+  "score_why": "Winning first and then giving one gamble that can't be lost is a lovely thought, but it is one thought inside chrome tubes, glowing bubble letters and dated 2007 clutter.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Has already won when the ball starts its last slow fall, so 10,000 or 100,000 are both good news."
+   }
+  ],
+  "use_when": "The end of a level in a game is flat and you need a second beat after the win.",
+  "not_for": "Every reader outside a game. Chrome pipes, a many-armed frog and EXTREME FEVER in orange gel look dated and noisy.",
+  "recreate": [
+   {
+    "asset": "The last ball in slow motion with the camera closing in",
+    "made_with": "canvas",
+    "effort": "minutes",
+    "how": "Drop time to about a quarter when the ball is within a body length of the deciding hit, zoom to 1.6 over 300 ms, then release. These are suggested starting figures, as the original was never timed.",
+    "needs": "A swell of music that you own or license.",
+    "value": 3
+   }
+  ]
+ }
+}

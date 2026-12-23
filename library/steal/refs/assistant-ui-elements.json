@@ -1,0 +1,100 @@
+{
+ "id": "assistant-ui-elements",
+ "name": "assistant-ui Elements, every state an assistant can be in",
+ "url": "https://www.assistant-ui.com/elements",
+ "made_by": "assistant-ui",
+ "kinds": [
+  "assistant",
+  "loading",
+  "dialog",
+  "empty-error"
+ ],
+ "audiences": [
+  "developer",
+  "operator"
+ ],
+ "gives": [
+  "structure",
+  "interaction",
+  "copy",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "151 small live pieces, one for each moment a chat product usually forgets: stopped halfway, failed on the second try, asked for permission, guessed rather than knew. Each is a short line or one card with the way out on it.",
+ "steal": [
+  {
+   "move": "Say how sure you are, sentence by sentence",
+   "how": "underline under the claim: solid green for sourced, solid amber for inferred, dotted red for a guess. 13px text, about 1.5px line, no badges or percentages. The reader sees which sentence to check"
+  },
+  {
+   "move": "Approve one act",
+   "how": "384px card, 16px padding, about 16px radius: 36px icon tile, what it wants in 2 lines, the exact command in a grey inset, then right-aligned Deny, Always allow, and Allow once as the only filled pill (32px high, near-black). The safest yes is the loud one"
+  },
+  {
+   "move": "Grant a capability, with its reach",
+   "how": "a different card from the one above: name, who asks, then 'this grants' and 3 plain lines including what it can NOT do ('No network access')"
+  },
+  {
+   "move": "Long work that ends in the truth",
+   "how": "title left, elapsed time right in mono (1m 12s), a 4px bar, stage names under it (clone, install, build, test), then one sentence. A partial result is amber with 'Build passed. Tests stopped after the preview timed out.', not red, not green"
+  },
+  {
+   "move": "Stopping keeps what you have",
+   "how": "after Stop the half answer stays, with a small 'stopped by you' chip in 12px mono under it and Continue and Discard beside it; messages typed during a run queue as numbered rows with an X each"
+  },
+  {
+   "move": "New words arrive soft",
+   "how": "the last 3 or 4 words stream in blue (about oklch(.62 .21 260)) and settle to ink over .7s, so the eye follows the edge without a blinking block",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "Use the three underlines in any assistant's reports (from a source record, worked out, assumed), which is what a reviewer needs and is rarely shown. An approval card can show the real change, such as the new booking time, instead of a command. On permission cards make the narrow choice the filled one: theirs fills 'Always', which is the riskier pick.",
+ "avoid": "It is a parts shelf, not a design: do not place 6 of these cards in one thread. Leave out mono labels, token counts, model names and the pulsing status dot for anyone who is not a developer. Colour underlines need a second cue (solid, dashed, dotted) for colour-blind readers.",
+ "basis": "seen: the gallery (first 12 screens) and the approval, permission, job progress, confidence, sources and reasoning pages, 2026-12-23. measured: type and radii from the page, card sizes from the 1x capture. Second reason: it covers failure and partial states the other products here do not show in public. The site states 3.9M weekly downloads (its claim).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 51,
+  "score_why": "The widest set of awkward assistant states in one place, and underlining sentences by how sure you are is a real find; it's a parts tray in small grey mono type with no page to admire.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "Finds a worked version of the state they forgot, such as stopped halfway or queued."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "Solid, amber and dotted underlines show a reviewer which claim to check first."
+   }
+  ],
+  "use_when": "You're listing every state an assistant can be in and want the wording for the bad ones.",
+  "not_for": "A founder-facing chat: shell commands, 'Filesystem access' and token limits would scare them off.",
+  "recreate": [
+   {
+    "asset": "Sentences underlined by how sure it is",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "1.5px underline 3px down: solid green for read from a source, dashed amber for worked out, dotted red for assumed. Hover gives the source. The dash pattern carries it without colour.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Approve-once card that shows the exact act",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "384px, 16px padding, 36px icon tile, two lines of what it wants, the change in a grey inset, then Deny, Always allow and a filled Allow once.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Finished run that admits it's partial",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Title left, time right, 4px amber bar, stage names, then one sentence saying what passed and where it stopped.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

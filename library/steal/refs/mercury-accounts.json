@@ -1,0 +1,90 @@
+{
+ "id": "mercury-accounts",
+ "name": "Mercury accounts page (live demo)",
+ "url": "https://demo.mercury.com/accounts",
+ "made_by": "Mercury product design",
+ "kinds": [
+  "home",
+  "money",
+  "table",
+  "list-row"
+ ],
+ "audiences": [
+  "brand-founder",
+  "operator"
+ ],
+ "gives": [
+  "type",
+  "structure",
+  "data",
+  "density"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "One large balance, two small ones beside it, then every account on its own line with its balance and the rule that moves money in or out. A finance page with 5 million dollars on it reads as quietly as a contents page.",
+ "steal": [
+  {
+   "move": "Cents step back",
+   "how": "balance in Arcadia at 34px, weight 380, #1e1e2a; the point and cents at 24.8px (0.73 of the size), raised to the cap height. Same ratio in every row: 15px dollars, 11px cents. Eight digits read as one number and columns still align on the right",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Hierarchy by size and grey, not by boxes",
+   "how": "no cards at all: 968px column on white. Main figure 34px; Pending deposits and Pending transfers sit on the same baseline zone with 14px labels #535461 and 15px figures in grey. Nothing is heavier than 480; most text is 400",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Give a money row room and one job",
+   "how": "66px rows with a 1px rule, 32px round mark, name at 15px over a 12px line with the last 4 digits, balance right-aligned, then the rule for that account or a quiet \"+ Create rule\". Hover: ground #f7f7f9, 8px radius, extends 16px past both edges of the text, and a drag handle appears outside it. 160ms ease-out",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Swap the bank mark repeated 6 times for something that tells rows apart: each channel's own logo or a product photo. Put the main action button directly under the main figure; Mercury makes you look to the top right for it.",
+ "avoid": "The same round logo on every row, the lavender-blue accent #5266eb and the greeting on their home screen. All three are now the default look of finance software.",
+ "basis": "Seen in the public demo. Measured: sizes, weights and row heights from the page. Independent: 925 Studios' breakdown credits the restraint in colour and showing the financial state before the controls.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 82,
+  "score_why": "Mostly the same table as Mercury transactions, which is the stronger piece, so it should sit clearly below it.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Reads one balance, two pending sums and six accounts in a single pass, like a contents page."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Right-aligned balances with small cents compare down the column, and each row carries its own transfer rule."
+   }
+  ],
+  "use_when": "A list of balances, orders or payments that feels heavy, and you want it calm without losing a figure.",
+  "not_for": "A first-time visitor to a website: white, thin type and no picture says nothing about what the company does or for whom.",
+  "recreate": [
+   {
+    "asset": "Money figure with small raised cents",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Dollars at 34px, cents and point at 0.73 of the size raised to cap height, tabular figures. Hold the ratio in rows: 15px and 11px, right-aligned on the cents so the column still lines up.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Ruled money table with no boxes",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "66px rows, 1px rule at 10% ink, 32px round mark, 15px name over a 12px second line, nothing heavier than 480. Swap their repeated mark for the channel logo or product.",
+    "needs": "A typeface with in-between weights; theirs is Arcadia, a variable sans such as Inter gets close.",
+    "value": 5
+   },
+   {
+    "asset": "Hover that reaches past the text",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "#f7f7f9 fill, 8px radius, 16px beyond the text on each side using a negative inset pseudo-element, 160ms ease-out, drag handle fading in outside it.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

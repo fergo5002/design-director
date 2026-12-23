@@ -1,0 +1,97 @@
+{
+ "id": "aw-devouring",
+ "name": "Devouring Details: a ruler for a page and a line that sells",
+ "url": "https://devouringdetails.com",
+ "made_by": "Rauno Freiberg",
+ "kinds": [
+  "landing",
+  "product-page",
+  "docs-site"
+ ],
+ "audiences": [
+  "developer",
+  "learner",
+  "partner"
+ ],
+ "gives": [
+  "interaction",
+  "structure",
+  "type",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A single orange line crosses the page and slides down a ruler as you read, carrying the Register button with it. The price of a sticky call to action is one hairline, and it tells you how much is left.",
+ "steal": [
+  {
+   "move": "The progress line carries the button",
+   "how": "A 1px line in display-p3 0.99 0.4 0.02 (about #ff5a00) across the full page width, with a small triangle at the left end and a 110 by 24px solid tag hanging from it on the right: REGISTER NOW, 13px mono, white. It moves down the ruler as the page scrolls, from about 253px to 352px by the fifth screen"
+  },
+  {
+   "move": "The page's outline is a ruler",
+   "how": "Fixed at the left, 32px in: ticks 9px apart, 24px long in light grey, every 7th or 8th 40px long and black for a section. About 315px tall whatever the page's length"
+  },
+  {
+   "move": "Praise set as one running paragraph",
+   "how": "13 quotes run on as one block at 28px on 42px, weight 500. A 28px round face starts each; the quotes alternate #171717 and #6f6f6f so you see where one stops. The last 2 lines blur and fade into Read testimonials"
+  },
+  {
+   "move": "Paper on a desk",
+   "how": "One white sheet 1200px wide on #ededed, starting 128px down, text 128px in from its edge at 24px on 40px. No header bar, no cards round the text",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Use the ruler and line on long documents and explainers: ticks at real section lengths, the line's tag naming the section you are in and turning into the action at the end. Make ticks clickable with a 24px hit area and give the line a rest state at the top so it does not cross the first sentence.",
+ "avoid": "The line crosses the text while you read it. Stop it at the sheet's edge, or run it behind the words, if the reader is not a designer.",
+ "basis": "Seen and measured here. Praised on the page by named makers: Andy Allen of Not Boring, Benji Taylor, Jose Rago of basement.studio, Birk Jernström of Polar.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 62,
+  "score_why": "Most of what you see is grey running text, however fine the ruler beside it.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "Reads it as a craft object: ruler ticks, one orange line and a manual with 23 components to take apart."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "Always knows how much of a long explainer is left, and can jump by tick."
+   },
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "In a long brief, a ruler with real section lengths shows the size of the job before they start."
+   }
+  ],
+  "use_when": "The page is long text that people must finish, and a normal sticky header would waste the top of every screen.",
+  "not_for": "A founder on a phone: the ruler needs a side margin they don't have, and a line through the sentence looks like a fault.",
+  "recreate": [
+   {
+    "asset": "Ruler outline with a line that follows your reading",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Fixed 32px from the left: ticks 9px apart, 24px long in grey, 40px and black at section starts. A 1px accent line moves with scroll and holds a 24px tag at the right. Run it behind the text, and make ticks clickable.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Quotes run together as one paragraph",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "28px on 42px at weight 500, a 28px round face before each quote, alternate #171717 and #6f6f6f. Blur and fade the last two lines into a 'read all' link.",
+    "needs": "Real quotes and faces, with permission",
+    "value": 4
+   },
+   {
+    "asset": "White sheet on a grey desk",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "1200px sheet on #ededed starting 128px down, text 128px in from its edge at 24px on 40px, no header and no cards.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

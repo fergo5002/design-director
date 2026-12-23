@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working capital, 2026</title>
+<style>
+/* Anton, free under the SIL Open Font License, is at the foot of this file. */
+@font-face { font-family: Outfit; src: url(Outfit.woff2); font-weight: 100 900; font-display: block }
+* { box-sizing: border-box; margin: 0 }
+body { background: var(--e); color: var(--a); font: 600 18px/1.2 Outfit, system-ui, sans-serif; overflow-x: hidden; -webkit-tap-highlight-color: transparent }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer }
+button:focus-visible { outline: 3px solid var(--a); outline-offset: 4px }
+
+.cover { height: 165svh }
+.view { position: sticky; top: 0; height: 100svh; min-height: 420px; overflow: hidden; background: var(--e) }
+.ground { position: absolute; inset: 0; overflow: hidden; isolation: isolate }
+.lean { position: absolute; inset: -7% 0; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1) }
+.sky { position: absolute; inset: 0; animation: drift 12s ease-in-out infinite alternate }
+@keyframes drift { from { transform: translateY(-1.5%) } to { transform: translateY(1.5%) } }
+.away .sky { animation-play-state: paused }
+.grain { position: absolute; inset: 0; mask-image: linear-gradient(#000 75%, transparent); mix-blend-mode: overlay; opacity: .16; background-size: 192px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3 0 0 0 -1'/%3E%3C/filter%3E%3Crect width='192' height='192' fill='white'/%3E%3Crect width='192' height='192' filter='url(%23n)'/%3E%3C/svg%3E") }
+.type { position: absolute; inset: 0; width: 100%; height: 100% }
+.type text { font-family: Anton, Impact, sans-serif; font-weight: 400 } .type .date { font: 700 30px Outfit, sans-serif; text-anchor: middle }
+
+.inside { position: relative; min-height: 78svh; padding: 48px clamp(16px, 3vw, 64px) 32px; display: flex; flex-direction: column; justify-content: center; gap: 48px }
+.chapters { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2.2vw, 40px) }
+.chapter { position: relative; aspect-ratio: 1; overflow: hidden; border: 4px solid #fff; background: #fff; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s }
+.chapter .grain { mask-image: none }
+.chapter .sky { inset: -9% 0; animation: none; transition: transform .6s cubic-bezier(.2, .8, .2, 1) }
+@media (hover: hover) { .chapter:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -14px #0006 } .chapter:hover .sky { transform: translateY(-6.8%) } }
+.chapter:active { transform: translateY(0) }
+.tools { display: flex; align-items: center; gap: 10px }
+.swatch { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 3px solid #fff } .swatch[aria-pressed=true] { box-shadow: 0 0 0 3px var(--a) }
+.save { margin-left: auto; white-space: nowrap; height: 52px; padding: 0 28px; border-radius: 26px; background: var(--a); color: #fff } .save:hover { background: var(--b) }
+@media (max-width: 760px) { .chapters { grid-template-columns: 1fr 1fr } .inside { min-height: 0; padding: 32px 16px; gap: 28px } .tools { flex-wrap: wrap; justify-content: space-between; row-gap: 24px } .save { width: 100%; margin: 0 } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+</style>
+
+<section class="cover">
+  <div class="view">
+    <div class="ground"><div class="lean"><div class="sky"></div></div><div class="grain"></div></div>
+    <svg class="type" role="img"></svg>
+  </div>
+</section>
+<section class="inside">
+  <div class="chapters"></div>
+  <div class="tools"><span class="swatches" style="display:contents"></span><button class="save">Save the cover</button></div>
+</section>
+
+<script>
+const REPORT = {
+  words: ['WORKING', 'CAPITAL'], date: '2026',       // any two words: they are measured and fitted edge to edge
+  palettes: [                                        // top to bottom; keys 1 to 5
+    ['#050b16', '#253fae', '#ff6a2b', '#f7dd8a', '#e9edf2'],
+    ['#1c0618', '#8a1c64', '#ff6f9f', '#ffcdb8', '#f5e9ed'],
+    ['#050f22', '#0d3fa6', '#4fa3f0', '#c5e4f5', '#ebf1f6'],
+    ['#04150f', '#07583f', '#66cb42', '#e8f38c', '#eef3e4'],
+    ['#1d0705', '#a52a1c', '#ff8a48', '#ffd59e', '#f6ece2'],
+  ],
+  stops: [.03, .32, .6, .75, .88],                    // the ends are flat, so the drift never shows an edge
+  chapters: [                                        // press one and it becomes the cover
+    { words: ['BIG', 'ORDER'], palette: 1 },
+    { words: ['LONG', 'WAIT'], palette: 2 },
+    { words: ['OPEN', 'LINE'], palette: 3 },
+    { words: ['PAID', 'BACK'], palette: 4 },
+  ],
+};
+
+const $ = (q) => document.querySelector(q), root = document.documentElement, view = $('.view'), type = $('.type');
+const pen = document.createElement('canvas').getContext('2d');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let cover = { words: REPORT.words, mark: REPORT.date, palette: 0 };
+
+// ---- colour. Mixed round the wheel, so blue reaches orange through rose and never through mud.
+const line = (c) => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4, bend = (c) => c <= .0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - .055;
+const rgb = (hex) => [1, 3, 5].map((i) => line(parseInt(hex.slice(i, i + 2), 16) / 255));
+function lch(hex) {
+  const [r, g, b] = rgb(hex), l = Math.cbrt(.4122 * r + .5363 * g + .0514 * b), m = Math.cbrt(.2119 * r + .6807 * g + .1074 * b), s = Math.cbrt(.0883 * r + .2817 * g + .63 * b);
+  const A = 1.978 * l - 2.4286 * m + .4506 * s, B = .0259 * l + .7828 * m - .8087 * s;
+  return [.2105 * l + .7936 * m - .0041 * s, Math.hypot(A, B), Math.atan2(B, A)];
+}
+function mix(from, to, t) {
+  const p = lch(from), q = lch(to); let turn = q[2] - p[2];
+  turn -= Math.round(turn / 2 / Math.PI) * 2 * Math.PI;
+  const L = p[0] + (q[0] - p[0]) * t, C = p[1] + (q[1] - p[1]) * t, h = p[2] + turn * t;
+  let A = C * Math.cos(h), B = C * Math.sin(h);
+  if (q[1] < .03) [A, B] = [Math.cos, Math.sin].map((f) => p[1] * f(p[2]) * (1 - t) + q[1] * f(q[2]) * t);     // a near white has no hue to turn to, so go straight
+  const l = (L + .3963 * A + .2158 * B) ** 3, m = (L - .1056 * A - .0639 * B) ** 3, s = (L - .0895 * A - 1.2915 * B) ** 3;
+  return [4.0767 * l - 3.3077 * m + .231 * s, -1.2685 * l + 2.6098 * m - .3413 * s, -.0042 * l - .7034 * m + 1.7076 * s].map((c) => Math.max(0, Math.min(1, c)));
+}
+function colourAt(p, y) {
+  const s = REPORT.stops, n = s.slice(1).findIndex((stop) => y <= stop), i = n < 0 ? 3 : n, t = Math.max(0, Math.min(1, (y - s[i]) / (s[i + 1] - s[i])));
+  return mix(p[i], p[i + 1], t);
+}
+const css = (c) => `rgb(${c.map((v) => Math.round(bend(v) * 255)).join(' ')})`;
+const blend = (p) => Array.from({ length: 33 }, (_, i) => [i / 32, css(colourAt(p, i / 32))]);
+const sky = (p) => `linear-gradient(${blend(p).map(([y, c]) => `${c} ${(y * 100).toFixed(1)}%`)})`;
+const light = ([r, g, b]) => .2126 * r + .7152 * g + .0722 * b, contrast = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+// Whichever end of the blend reads better over this stretch of it: the foot's pale or the top's dark.
+function inkOver(p, y0, y1) {
+  const under = [y0 - .04, (y0 + y1) / 2, y1 + .04].map((y) => light(colourAt(p, Math.max(0, Math.min(1, y))))), worst = (hex) => Math.min(...under.map((u) => contrast(u, light(rgb(hex)))));
+  const pick = worst(p[4]) >= worst(p[0]) ? p[4] : p[0];
+  if (worst(pick) < 3) console.warn(`Type at ${Math.round(y0 * 100)} to ${Math.round(y1 * 100)}% is only ${worst(pick).toFixed(1)} to 1`);
+  return pick;
+}
+
+// ---- type. Measure the real ink of a word, then squeeze or stretch it to fill its box exactly.
+function fit(word, box) {
+  pen.font = '200px Anton';
+  const m = pen.measureText(word), inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, inkH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+  let sx = box.w / inkW, sy = Math.min(box.h / inkH, sx / .52);      // never thinner than about half width: a very long word gets shorter instead
+  sx = Math.min(sx, sy * 1.7);                                      // never fatter than this: a very short one sits in the middle
+  const w = inkW * sx, h = inkH * sy, y = box.foot ? box.y + box.h - h : box.y;
+  return { word, sx, sy, x: box.x + (box.w - w) / 2 + m.actualBoundingBoxLeft * sx, y: y + m.actualBoundingBoxAscent * sy, top: y, h };
+}
+function layout(W, H, words, oval = true) {
+  const edge = Math.max(14, W * (oval ? .021 : .05)), gap = oval ? Math.max(64, Math.min(120, H * .12)) : H * .05, w = W - edge * 2;
+  const h = Math.min((H - edge * 2 - gap) / 2, oval ? Math.max(W * .24, H * .27) : 1e9);
+  return [fit(words[0], { x: edge, y: edge, w, h }), fit(words[1], { x: edge, y: H - edge - h, w, h, foot: true })];
+}
+const textAt = (f, ink) => `<text font-size="200" fill="${ink}" transform="matrix(${f.sx} 0 0 ${f.sy} ${f.x} ${f.y})">${f.word}</text>`;
+
+function draw() {
+  const W = view.clientWidth, H = view.clientHeight, p = REPORT.palettes[cover.palette], [a, b] = layout(W, H, cover.words), mid = (a.top + a.h + b.top) / 2;
+  const inks = [inkOver(p, a.top / H, (a.top + a.h) / H), inkOver(p, mid / H - .03, mid / H + .03), inkOver(p, b.top / H, (b.top + b.h) / H)];
+  p.forEach((c, i) => root.style.setProperty('--' + 'abcde'[i], c));
+  $('.lean .sky').style.background = sky(p);
+  type.setAttribute('viewBox', `0 0 ${W} ${H}`); type.setAttribute('aria-label', `${cover.words.join(' ')}, ${cover.mark}`);
+  pen.font = '700 30px Outfit'; const mark = pen.measureText(cover.mark).width / 2, k = Math.min(1, (W / 2 - 58) / mark), rx = mark * k + 34;
+  type.innerHTML = `<g>${textAt(a, inks[0])}</g><g><ellipse cx="${W / 2}" cy="${mid}" rx="${rx}" ry="27" fill="none" stroke="${inks[1]}" stroke-width="3"/><text class="date" x="${W / 2}" y="${mid + 10.5 * k}" style="font-size:${30 * k}px" fill="${inks[1]}">${cover.mark}</text></g><g>${textAt(b, inks[2])}</g>`;
+  document.querySelectorAll('.swatch').forEach((s, i) => s.setAttribute('aria-pressed', i === cover.palette));
+  part();
+}
+
+// ---- scroll parts the words
+function part() {
+  const H = view.clientHeight, t = calm.matches ? 0 : Math.max(0, Math.min(1, scrollY / (H * .65))), e = t * t * (3 - 2 * t), [top, date, foot] = type.children;
+  if (!foot) return;
+  top.setAttribute('transform', `translate(0 ${-e * H * .6})`); foot.setAttribute('transform', `translate(0 ${e * H * .6})`); date.setAttribute('opacity', 1 - Math.min(1, t * 2.5));
+}
+addEventListener('scroll', part, { passive: true });
+new IntersectionObserver(([e]) => view.classList.toggle('away', !e.isIntersecting)).observe(view);
+view.onpointermove = (e) => { if (!calm.matches) $('.lean').style.transform = `translateY(${(e.clientY / view.clientHeight - .5) * 3.5}%)`; };
+view.onpointerleave = () => $('.lean').style.transform = '';
+
+// ---- chapters, palettes, picture
+const covers = () => REPORT.chapters.forEach((c, i) => {
+  const el = document.createElement('button'), p = REPORT.palettes[c.palette], [a, b] = [0, 1].map((n) => fit(c.words[n], { x: 18, y: 78 + n * 108, w: 264, h: 96 }));
+  el.className = 'chapter'; el.setAttribute('aria-label', `${i + 1}, ${c.words.join(' ')}`);
+  // Two colours only, dark at the foot or at the head by turns.
+  const two = i % 2 ? [p[0], p[1], p[2]] : [p[2], p[1], p[0]], num = i % 2 ? '#fff' : p[0];
+  el.innerHTML = `<div class="sky" style="background:linear-gradient(in oklab,${two[0]} 8%,${two[1]} 45%,${two[2]} 96%)"></div><div class="grain"></div><svg class="type" viewBox="0 0 300 300" aria-hidden="true"><ellipse cx="43" cy="39" rx="25" ry="16" fill="none" stroke="${num}" stroke-width="2"/><text class="date" style="font-size:18px" x="43" y="45.500" fill="${num}">${i + 1}</text>${textAt(a, '#fff')}${textAt(b, '#fff')}</svg>`;
+  el.onclick = () => { cover = { words: c.words, mark: String(i + 1), palette: c.palette }; draw(); scrollTo({ top: 0, behavior: calm.matches ? 'instant' : 'smooth' }); };
+  $('.chapters').append(el);
+});
+const paint = (i) => { cover.palette = i; draw(); };
+REPORT.palettes.forEach((p, i) => {
+  const b = Object.assign(document.createElement('button'), { className: 'swatch', ariaLabel: `Palette ${i + 1}`, onclick: () => paint(i) });
+  b.style.background = sky(p); $('.swatches').append(b);
+});
+addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (REPORT.palettes[e.key - 1]) paint(e.key - 1);
+  if (e.key === 'Escape') { cover = { words: REPORT.words, mark: REPORT.date, palette: 0 }; draw(); }
+});
+
+$('.save').onclick = async () => {
+  const W = 1920, H = 1080, k = 1.3, sheet = Object.assign(document.createElement('canvas'), { width: W, height: H }), c = sheet.getContext('2d'), p = REPORT.palettes[cover.palette], [a, b] = layout(W, H, cover.words), mid = (a.top + a.h + b.top) / 2;
+  const g = c.createLinearGradient(0, 0, 0, H); blend(p).forEach(([y, colour]) => g.addColorStop(y, colour)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const noise = new Image(); noise.src = getComputedStyle($('.grain')).backgroundImage.slice(5, -2).replace(/\\"/g, '"');
+  await noise.decode(); c.globalAlpha = .16; c.globalCompositeOperation = 'overlay'; c.fillStyle = c.createPattern(noise, 'repeat'); c.fillRect(0, 0, W, H); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  for (const f of [a, b]) { c.save(); c.transform(f.sx, 0, 0, f.sy, f.x, f.y); c.font = '200px Anton'; c.fillStyle = inkOver(p, f.top / H, (f.top + f.h) / H); c.fillText(f.word, 0, 0); c.restore(); }
+  c.font = `700 ${30 * k}px Outfit`; c.textAlign = 'center'; c.fillStyle = c.strokeStyle = inkOver(p, mid / H - .03, mid / H + .03); c.lineWidth = 3 * k;
+  c.fillText(cover.mark, W / 2, mid + 10.5 * k); c.beginPath(); c.ellipse(W / 2, mid, c.measureText(cover.mark).width / 2 + 34 * k, 27 * k, 0, 0, 7); c.stroke();
+  sheet.toBlob((blob) => { const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${cover.words.join('-').toLowerCase()}.png` }); link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 5000); });
+};
+
+</script>
+<style>
+@font-face { font-family: Anton; font-display: block; src: url(data:font/woff2;base64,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) }
+</style>
+<script>
+Promise.all([document.fonts.load('200px Anton', 'WORDS'), document.fonts.load('700 30px Outfit')]).then(() => { covers(); draw(); new ResizeObserver(draw).observe(view); });
+</script>
+</html>

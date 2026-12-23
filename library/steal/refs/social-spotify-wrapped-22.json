@@ -1,0 +1,95 @@
+{
+ "id": "social-spotify-wrapped-22",
+ "name": "Spotify Wrapped 2022, the card system",
+ "url": "https://www.itsnicethat.com/features/spotify-wrapped-campaign-identity-2022-graphic-design-301122",
+ "made_by": "Spotify brand design (Rasmus Wangelin, Bruno Borges), motion with Hornet",
+ "kinds": [
+  "social",
+  "identity"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder",
+  "public"
+ ],
+ "gives": [
+  "data",
+  "colour",
+  "structure",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "One figure, one sentence, one ornament, one flat colour. You read 660% from across the room, and the ornament tells you whose number it is before you find the logo. The same four parts make a poster, a story and a wide post.",
+ "steal": [
+  {
+   "move": "A post is one figure at poster size",
+   "how": "1080 by 1350px card. Figure about 140px tall, medium weight, black on #12d85f, centred at the top. 1 sentence of about 45px under it on 3 lines. Data dates in 22px. Logo bottom left, tag bottom right"
+  },
+  {
+   "move": "Ornaments built from one grid so they always match",
+   "how": "Each monogram is drawn on a 16 by 16 grid from layered square, spiky, round and soft shapes, a band is cut through the middle for the word, and the numerals 22 interlock in front of and behind it. The team made 48 shape and colour combinations"
+  },
+  {
+   "move": "Five flat inks, reshuffled",
+   "how": "Purple #6901b9, orange #fe8a21, yellow #f1fc4c, green #12d85f, pink #f26fbb plus black. Each card takes 1 as the ground and 3 for the ornament. No gradients, no photo behind text"
+  },
+  {
+   "move": "Same parts, wide",
+   "how": "1600 by 900px: ornament in a 640px square on one side, figure and sentence or a 5-line list on the other, footer line unchanged"
+  }
+ ],
+ "better": "Build ornaments from the shapes of your subject (for packaged goods: lid, can end, box flap, label seal) on the same 16 by 16 grid, and make each post one true figure from your own records, with its date range in small type.",
+ "avoid": "The 2022 clashing palette and spiky shapes belong to Spotify and were copied everywhere. Take the grid and the four-part card, not the look.",
+ "basis": "1. Read: the designers explain the 16 by 16 grid and the 48 combinations to It's Nice That, 30 November 2022. 2. Measured: colours sampled from four published cards; the same four parts are in each. Card type sizes are read off the pictures.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 84,
+  "score_why": "The 660% card shows how one true figure becomes a post, and the 16 by 16 ornament grid can make hundreds without a designer.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Reads one number about themselves or their scene, in hot colour, and passes it on."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Would post a card with their own best week on it, because the figure flatters them and the card doesn't look like a company advert."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "One figure, one sentence and its dates is a claim the press can lift whole."
+   }
+  ],
+  "use_when": "You have one good figure and want people to share it, or a year-end recap to make for every account.",
+  "not_for": "A reader who needs the figure broken down. Each card holds one number and three lines, and the ornament takes half the space.",
+  "recreate": [
+   {
+    "asset": "A one-figure post with four fixed parts",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "1080 by 1350 on one flat ink. Figure at 140px, sentence at 45px over 3 lines, ornament in a square about half the width, date range at 22px, logo bottom left. Same parts at 1600 by 900 with the ornament in a 640px square.",
+    "needs": "A real figure from your own records, with its dates",
+    "value": 5
+   },
+   {
+    "asset": "Ornaments stamped from a 16 by 16 grid",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Four layers a tile: stepped squares in the corners, a 20-point star, an 8-lobed cloud and a circle. Pick shapes and 3 of 5 inks from a seed. Cut a clean band through the middle for the word. Draw your shapes from your subject, such as lids, can ends and box flaps.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Numerals that weave in front of and behind a word",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Draw the word, the numerals over it, then the word again clipped to alternate letters. 2 inks. Test at 200px, where the W must still read.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

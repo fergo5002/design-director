@@ -1,0 +1,113 @@
+{
+ "id": "david-protein",
+ "name": "David, a protein bar sold like a watch",
+ "url": "https://davidprotein.com",
+ "made_by": "Day Job (Los Angeles); an earlier hand in the pack is credited to Stine Nielsen",
+ "kinds": [
+  "shop",
+  "landing",
+  "packaging",
+  "chart"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer",
+  "investor"
+ ],
+ "gives": [
+  "imagery",
+  "type",
+  "data",
+  "copy"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A gold bottle stands among polished steel in near darkness, with three words beside it. The food is treated as an object of value, so a $39 box of bars stops looking dear. Further down, the claim is one chart with the packs themselves as the labels.",
+ "steal": [
+  {
+   "move": "Metal, black and one lit product",
+   "how": "black set, chrome props that pick up the same strip light (goblet, whisk, spoon), the pack in gold foil right of centre at about 60% of the frame's height. Only the flavour label brings colour, a rectangle about a third of the pack's width",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Three words, one line, one button",
+   "how": "'Cereal is back.' in Instrument Serif 60/66 white, 'Nostalgic flavor. 30g protein. 100% spoon free.' at about 16px, a 45px white pill with 14px ABC Monument Grotesk Mono. All on the left third, everything else is picture",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "A category is a still life, not a cut-out",
+   "how": "5 portrait tiles about 335 by 415px, 5px radius, 10px gaps; each pack balanced with one prop that says how it tastes (three stacked cookies, a whisk of chocolate, milk mid-pour) and the name set over the bottom of the picture in serif",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "A comparison that can be read across the room",
+   "how": "3 touching bars about 196px wide, 100%, 75% and 44%. First fades from deep blue to black, second from gold to black, the rival is a hairline outline only. Percentages above in white, the real packs as x-axis labels, a 2-way switch changes the measure"
+  },
+  {
+   "move": "The bundle is a case of money",
+   "how": "the range laid in black foam inside an aluminium briefcase, shot straight on, filling a 710px wide panel",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "The chart is the steal: price against the other ways to get the same job done, 3 touching bars, yours solid, theirs in outline, the product shot under the bar. Photograph one pack in this light for the hero and the page needs almost no words.",
+ "avoid": "The doctors and influencers further down, the scrolling strip of claims, and black on every page: this is one product's mood, and a dark ground with a glow rarely suits software.",
+ "basis": "Seen and measured 2026-12-23. Fast Company profiled Day Job for this work and its 2026 innovative companies list (read). Dieline gave David Cod second place in its 2026 awards (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 90,
+  "score_why": "The lit still life and the three-bar comparison both transfer to selling a service, and it is the best proof here that one serious picture can raise the value of an ordinary thing.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "This is a brand they envy, so they see at once how their own pack could look if somebody lit it properly."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Reads three words and wants the gold bottle, and the cookies or whisk beside each pack say how it tastes."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "The 100, 75 and 44% bars show how to win a comparison in three seconds with the rival drawn as an empty outline."
+   }
+  ],
+  "use_when": "You have to compare your cost with two other options, or make one product the hero of a whole page.",
+  "not_for": "Software screens: take the black page without the studio light and it becomes a generic dark glowing look.",
+  "recreate": [
+   {
+    "asset": "Three touching bars where the rival is only an outline",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Bars 196px wide with no gap, yours solid, the second fading to the ground, the rival a 1px outline. Figure above each at about 20px, the thing itself as the label below, a two-way switch for price or unit cost.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A pack standing among polished metal in the dark",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Blender Cycles: black floor with low roughness, chrome goblet and cylinder at roughness .05, one long strip light for the vertical highlight, pack at 60% of frame height on the right, label the only colour.",
+    "needs": "The customer's real label artwork and pack dimensions; food itself must be photographed",
+    "value": 4
+   },
+   {
+    "asset": "Range laid in black foam inside an aluminium case",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Model a brushed aluminium case with egg-box foam in the lid, cut wells the exact shape of each pack, camera straight on, one soft overhead light with fall-off at the bottom.",
+    "needs": "Real pack artwork from one brand",
+    "value": 3
+   },
+   {
+    "asset": "Category tile with the name set over the photograph",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "335 by 415px, 5px radius, 10px gaps, dark fade over the bottom fifth, name in a 28px condensed serif at the lower left, one prop per picture.",
+    "needs": "A photograph per tile, with the prop in shot",
+    "value": 3
+   }
+  ]
+ }
+}

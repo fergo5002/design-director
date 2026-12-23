@@ -1,0 +1,102 @@
+{
+ "id": "shape-up-pitch",
+ "name": "Shape Up, Write the Pitch: a proposal in five parts with a marker drawing on the real screen",
+ "url": "https://basecamp.com/shapeup/1.5-chapter-06",
+ "made_by": "Ryan Singer, Basecamp",
+ "kinds": [
+  "proposal",
+  "memo",
+  "guide"
+ ],
+ "audiences": [
+  "team",
+  "learner",
+  "partner"
+ ],
+ "gives": [
+  "structure",
+  "copy",
+  "imagery",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "You get the idea from a fat pen box drawn on a real dashboard: the finished parts are what exists, the scrawl is what is proposed. The page beside it keeps its title and its parts pinned at the left, so you can always see which part of the pitch you are in.",
+ "steal": [
+  {
+   "move": "Hand marker on a real screenshot",
+   "how": "Keep the live screen in full colour, cover the area that changes with a white box and write in one blue pen about 6px thick, capitals: \"PAYMENT FORM PREVIEW AND LINKS GO HERE\". Then one step closer with the parts sketched in"
+  },
+  {
+   "move": "Labels in a second pen colour",
+   "how": "2 pens: sketch in orange, names and arrows in purple, on a pale cream panel 846px wide. What the thing is and what is said about it never mix"
+  },
+  {
+   "move": "Five fixed parts",
+   "how": "5 headings at 36px w700, always in this order: Problem (1 specific story), Appetite (how much you are willing to spend), Solution, Rabbit holes, No-gos. Appetite comes before the solution, and what is left out has its own heading",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Title and contents hang in the margin",
+   "how": "Right-aligned column ending at about x=413, fixed while the text scrolls: chapter label 14.7px with 3px tracking, title 45px w700, links 19px italic underlined; text column 846px from x=490 at 22.6px. One ink, #1d2d35, on white"
+  },
+  {
+   "move": "A drawing before the first sentence",
+   "how": "Black pen drawing about 560px wide opens the chapter: a person at a desk thinking \"are they going to get it?\"",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Open a proposal on the real screen with the marker on it, then the five parts, each answerable: the reader can mark a part agreed or question it in place. State appetite as weeks and money.",
+ "avoid": "After the first picture it is a book: 22.6px serif for thousands of words. For a proposal keep each part to 80 words. The blank right third is wasted at 1512px.",
+ "basis": "Seen over 10 captures and measured. The five-part pitch is widely used by product teams outside Basecamp (known), and the chapter itself explains why each sketch step was needed (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 60,
+  "score_why": "Blue marker on a real dashboard settles where a change goes faster than any mock, because the real screen comes first; after that picture it is a long serif book chapter.",
+  "for": [
+   {
+    "who": "team",
+    "fit": 5,
+    "because": "Colleagues see at once which parts exist and which are only proposed, because the new part is scrawled."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "The client gets the idea on their own real screen before anyone spends money on a finished mock."
+   },
+   {
+    "who": "partner",
+    "fit": 2,
+    "because": "The No-gos heading tells a partner what is left out, though the pen look needs a finished page around it."
+   }
+  ],
+  "use_when": "You are proposing a change to a screen that already exists and don't want people arguing about colours yet.",
+  "not_for": "An investor or a formal buyer meeting you for the first time, who would take a pen scrawl on a dashboard as unfinished.",
+  "recreate": [
+   {
+    "asset": "Fat-marker box over a real screenshot",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Screenshot at full colour, white patch over the changing area, then a closed path of about 6px in #1f3fb0 with slightly wobbling points and overshot corners. Capitals in a hand face. Generate the wobble from a seed so it stays put.",
+    "needs": "A free hand-lettered font, or your own capitals.",
+    "value": 4
+   },
+   {
+    "asset": "Two-pen rule: orange for the sketch, purple for names and arrows",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Same wobble function in two colours on a pale panel, arrows as single curved strokes with a two-line head.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Five fixed headings with a word cap for each",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Problem as one story, Appetite in weeks and dollars before the Solution, Rabbit holes, No-gos. Cap each at 80 words and refuse a proposal with an empty No-gos.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

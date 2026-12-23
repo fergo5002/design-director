@@ -1,7 +1,7 @@
 {
   "name": "design-director",
-  "description": "An agent design workflow: a design lead skill, a verified catalogue of 933 verified design sources (reference sites, libraries, MCP servers, skills), a taste ledger that rewards good design without converging on it, a slop linter and a screenshot gauntlet.",
-  "version": "0.1.0",
+  "description": "Your agent looks at great work, takes specific moves with their real values, fits them to the reader and checks its own work beside the original. 279 ranked references, 23 working pieces, 936 verified sources and the tools to look and measure.",
+  "version": "0.4.0",
   "author": { "name": "Fergus O'Reilly" },
   "license": "MIT",
   "homepage": "https://github.com/fergo5002/design-director",

@@ -1,0 +1,81 @@
+{
+ "id": "motion-transitions-dev",
+ "name": "Transitions.dev: a small set of times and distances with names",
+ "url": "https://transitions.dev/",
+ "made_by": "Jakub Antalik",
+ "kinds": [
+  "micro",
+  "dialog",
+  "status",
+  "loading"
+ ],
+ "audiences": [
+  "developer",
+  "operator"
+ ],
+ "gives": [
+  "motion",
+  "structure"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "66 little transitions in plain grey boxes, each with one Animate button, so all you can judge is the movement. Behind them all is one short list of values, which is why a menu, a toast and a tick look like the same product.",
+ "steal": [
+  {
+   "move": "Seven times, five distances, four sizes",
+   "how": "80 ms (tiny delays), 150 (close, text swap), 250 (open), 350 (toast, press-in), 400 (panels), 500 (a celebration), and 40 between items. Travel 4, 6, 8, 12 or 30px. Start scale 0.99, 0.98, 0.97 or 0.96. Blur 2, 3 or 8px. Curves: cubic-bezier(0.22, 1, 0.36, 1) for nearly everything, cubic-bezier(0.34, 1.36, 0.64, 1) where a bounce is wanted."
+  },
+  {
+   "move": "Closing is quicker than opening",
+   "how": "Menu: 250 ms open from scale 0.97, 150 ms close to 0.99. Dialog: 250 open and 150 close at 0.96. Panel: 400 open, 350 close. The person has already decided when they close."
+  },
+  {
+   "move": "A status line that swaps in place",
+   "how": "'Transaction processing' to 'Complete': old text shifts 4px and blurs 2px out in 150 ms, then the new text comes in from 4px away the same way (which way each goes was not checked). The box does not resize until the text has changed."
+  },
+  {
+   "move": "A tick that arrives",
+   "how": "500 ms: rises 40px, turns from 80 degrees, blur 10px to 0, with a bob on cubic-bezier(0.34, 1.35, 0.64, 1); the stroke of the tick draws starting 80 ms later."
+  }
+ ],
+ "better": "Give a product one file of these tokens and allow no loose numbers in components. Cut it further for staff tools: 100 and 150 ms only, 4px travel, no bounce. Keep the 500 ms tick for one moment, such as money landing.",
+ "avoid": "The page itself, which is a tool catalogue with a glowing prompt box. Using blur and bounce on every element because the tokens exist.",
+ "basis": "Measured: the values are the page's own CSS variables, read on 23 December 2026. Seen: page captured. The page carries many reduced-motion rules. Second source: the main curve and the under 300 ms range agree with Emil Kowalski's published advice.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 41,
+  "score_why": "The named list of times and distances is useful plumbing; the page is grey boxes under a glowing prompt box, and Emil covers the same ground with more feeling.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "Copies a small set of named values rather than inventing 0.3s again."
+   },
+   {
+    "who": "operator",
+    "fit": 2,
+    "because": "Feels menus shut faster than they open, without ever noticing why."
+   }
+  ],
+  "use_when": "You are writing the motion tokens file and want sensible numbers to start from.",
+  "not_for": "Anyone choosing a look: the page has no colour, no product and mostly empty cards.",
+  "recreate": [
+   {
+    "asset": "Motion token file",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Durations 80, 150, 250, 350, 400 and 500ms. Travel 4, 8 and 12px. Start scale 0.97 or 0.99. One curve, cubic-bezier(0.22, 1, 0.36, 1). Closing always one step shorter than opening. For staff tools allow only 100 and 150ms.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Status line that swaps in place",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Old words shift 4px and blur 2px out in 150ms, new words come in from 4px away. The box resizes only after the text has changed. For example: 'Sending' to 'Sent'.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "id": "game-persona-5",
+ "name": "Persona 5, the menu that is a poster",
+ "url": "https://kotaku.com/persona-5-strikers-menus-are-as-vibrantly-alive-as-its-1846340592",
+ "made_by": "Atlus P-Studio (UI lead Masayoshi Suto), with Koei Tecmo on Strikers",
+ "kinds": [
+  "game-menu",
+  "hud",
+  "menu"
+ ],
+ "audiences": [
+  "player",
+  "consumer"
+ ],
+ "gives": [
+  "type",
+  "colour",
+  "motion",
+  "idea",
+  "interaction"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Seven words cut out like a ransom note are thrown across a red wall while the hero looks at you from the other half. It breaks every spacing rule and you can still find the chosen line at once, because it is the only place on the screen where the colours go wrong.",
+ "steal": [
+  {
+   "move": "Selection by breaking the palette",
+   "how": "The screen has 3 colours: black, white and red #ff2323. Only the chosen line inverts to black on white and gets 4 loose shards behind it in #fd23fe, #fbff22, pure green and blue, multiplied so they overlap. Nothing else on the screen uses those 4"
+  },
+  {
+   "move": "Disorder with a spine",
+   "how": "7 items. Each starts with a letter about twice the height of the rest, each leans its own way (from about 35 degrees down at the top to 28 degrees up at the bottom), but all of them pivot round the same point on the right, by the hero's shoulder, so the eye runs down one column. Every word has a black slab behind it about 20px thick, which keeps white readable over red and black"
+  },
+  {
+   "move": "Help text lives on the chosen item only",
+   "how": "One line of 30px text (Use/View Items) set along the slope of the chosen word. The other 6 say nothing"
+  },
+  {
+   "move": "Loud frame, plain sentence",
+   "how": "In battle the speech frame is a jagged white outline about 10px thick, but the 2 lines inside are level, 27px, white on black. Health and stamina are 2 thin lines in 2 colours kept only for them: green-blue and pink"
+  }
+ ],
+ "better": "For a game, or a launch page for a brand with nerve: 3 colours, one outsider kept for the thing you are pointing at. In a quiet product the same rule works at low volume: a page in ink and white where the accent appears only on the current choice, never on a heading or an icon.",
+ "avoid": "Do not take the look itself, everyone recognises it. Never tilt money, tables or legal text. The director has said early versions could not be read, so test reading first.",
+ "basis": "Seen and measured. Siliconera's report of the Atlus talk at CEDEC Kyushu 2017 says the team held to red and kept other colours to health and stamina (read as a search extract). The New York Times piece on these menus traces the type to Sex Pistols sleeves (read in syndication). The menu picture is from Persona 5 Strikers, which shares the main game's design; motion was not seen.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 52,
+  "score_why": "The single most striking menu here and a sharp rule about breaking the palette for the chosen item, but everyone knows whose look it is and nothing about it suits money.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Opens the menu and feels like a thief, and still finds Item at once because it alone has pink, yellow and blue behind it."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "A streetwear or energy drink launch could carry this nerve with its own cut-out type and one outsider colour."
+   }
+  ],
+  "use_when": "A game menu or a launch page is timid, and you want proof that disorder can still be read.",
+  "not_for": "A first-time visitor to a finance or health website. Ransom-note type tilted 35 degrees next to a money figure says scam.",
+  "recreate": [
+   {
+    "asset": "A list where only the chosen line breaks the palette",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Keep the page to three colours. The chosen line reverses and gets 4 loose shards behind it in hues used nowhere else, set to multiply. Move the shards about 6px at random every 120 ms.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Cut-paper words that lean but share one pivot",
+    "made_with": "type",
+    "effort": "hours",
+    "how": "Convert the words to outlines, first letter about twice the height of the rest, each line turned from 35 degrees down to 28 up round one point at the right. Black slab 20px deep behind each word.",
+    "needs": "A heavy display face licensed for cutting up, or letters drawn from scratch.",
+    "value": 2
+   },
+   {
+    "asset": "A jagged speech frame round level text",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Four or five uneven points, 10px white line, black fill, the points shifting by a few px every 100 ms. Keep the words level, 27px, white on black.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

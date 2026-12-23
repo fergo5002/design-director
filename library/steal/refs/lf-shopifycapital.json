@@ -1,0 +1,107 @@
+{
+ "id": "lf-shopifycapital",
+ "name": "Shopify Capital: the repayment as three lines beside a customer's pouch",
+ "url": "https://www.shopify.com/capital",
+ "made_by": "Shopify",
+ "kinds": [
+  "product-page",
+  "landing"
+ ],
+ "audiences": [
+  "brand-founder",
+  "partner",
+  "team"
+ ],
+ "gives": [
+  "copy",
+  "data",
+  "imagery",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Beside a hand taking a pouch of matcha off a shelf, a small card does the sum: sales today $6,000, we take $600, you keep $5,400. A founder understands the whole product from three numbers next to something that looks like their own shelf.",
+ "steal": [
+  {
+   "move": "The deal shown as one day's arithmetic",
+   "how": "White card 245 x 126px, about 6px radius. First line 17px (Daily sales, $6,000); then two at 14px (Capital repayment $600, Daily balance $5,400), figures right-aligned. Only the $600 has colour: a pale green chip, about #bbe9c2"
+  },
+  {
+   "move": "The card hangs off a photograph of the product",
+   "how": "Photo 472px wide with a 20px radius, a real branded pack in focus in someone's hand; the card overlaps the top right corner and sticks out 60px past the photo's edge onto the grey #f2f2f0"
+  },
+  {
+   "move": "Objections answered in heading size, one line each",
+   "how": "Right column: 4 headings at about 28px in black (Get funds in days, Repay as you sell, Renew early), each with one 18px grey sentence, about 107px from one to the next. No icons, no cards"
+  },
+  {
+   "move": "Compared with a bank loan in a plain table",
+   "how": "Black header row, features at the left, two columns only: the company's offer and Traditional loans, with a tick or a dash. Rows about 75px high"
+  },
+  {
+   "move": "Sections lift over one another",
+   "how": "Each ground (grey #f2f2f0, white, near-black green) starts with 48px round top corners over the last one"
+  }
+ ],
+ "better": "Use the visitor's own numbers: a marketplace seller types monthly sales and the three lines (sales, fee, what you keep) recalculate beside a product from their category, with the total cost and the end date added, which Shopify leaves out. State the price; that is where trust is won.",
+ "avoid": "The first screen is two smiling men and a generic headline, a very tired shape. The card omits what the money costs. Quotes with percentages and no terms.",
+ "basis": "Seen on desktop (7 frames) and phone, measured 2026-12-23. It is a widely known offer, and it sits next to stripe-capital-daily-sales, which draws the same idea as a chart.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 86,
+  "score_why": "Three lines of arithmetic beside a matcha pouch explain a loan faster than anything else here; the stock hero and missing cost hold it at 86.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "$6,000 in, $600 out, $5,400 kept, next to a shelf like theirs, answers whether they can carry the payments."
+   },
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "A finance provider sees how Shopify explains repayment in one card, and where it leaves out the price."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "Whoever writes payment copy can see how few words the sum needs."
+   }
+  ],
+  "use_when": "You're writing the section on how repayment works and it's turning into prose or a five-step diagram.",
+  "not_for": "A page that copies the daily percentage when its own charge works differently.",
+  "recreate": [
+   {
+    "asset": "A three-line sum card hanging off the corner of a product photograph",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "White card 245 by 126px, 6px radius, first line 17px, two lines at 14px, figures right-aligned in tabular numerals. One pale green chip on the payment only. Let it stick out 60px past the photo",
+    "needs": "A real customer's pack photographed in a hand or on a shelf",
+    "value": 5
+   },
+   {
+    "asset": "The same sum, live from the visitor's own weekly sales",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "One input for a normal week. Recalculate the fee, what is left, total cost in dollars and final date from one pricing file, and add a slow-week line at 60% of sales. Roll only digits that change",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A two-column comparison against what the reader uses now",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "Black header row, features left, rows 75px high. Swap ticks for dollar figures on the same amount and the same term, since ticks hide the price",
+    "needs": "Checked figures for the other option and a legal read",
+    "value": 4
+   },
+   {
+    "asset": "Objections answered as headings with one sentence each",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Four headings at 28px, one 18px sentence under each, 107px apart, no icons. Use speed, payments, next time and early repayment",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

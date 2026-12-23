@@ -1,0 +1,85 @@
+{
+ "id": "deck-jobs-iphone-2007",
+ "name": "The iPhone introduction, nine slides that place it",
+ "url": "https://presentationzen.com/blog/steve-jobs-and-visual-presentation",
+ "made_by": "Apple, presented by Steve Jobs; stills and analysis by Garr Reynolds",
+ "kinds": [
+  "pitch",
+  "demo",
+  "deck",
+  "comparison"
+ ],
+ "audiences": [
+  "investor",
+  "partner",
+  "team"
+ ],
+ "gives": [
+  "structure",
+  "idea",
+  "data",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "An empty chart goes up first and he explains the two directions with his arm. Then the rivals drop into the bad half, one group at a time. By the time the green dot lands alone in the top right corner the audience has already worked out where it must go.",
+ "steal": [
+  {
+   "move": "Build the comparison chart with nothing on it first",
+   "how": "Four clicks: axes only, worded at their ends in plain speech (smart, not so smart, hard to use, easy to use); then one pink disc; then three overlapping blue discs; then one green disc alone at the far top right. Discs are about 14% of slide width with the name inside, so there is no key."
+  },
+  {
+   "move": "Colour says side, position says why",
+   "how": "3 colours only: rivals blue, ordinary phones pink, the presenter's product green. Same disc size for all, so nobody can say the chart was drawn to flatter."
+  },
+  {
+   "move": "One noun, then one line that turns it",
+   "how": "'Smartphone' stays put for 4 clicks in white sans at about 45% of slide width while the line under it changes from the definition to 'Not so smart. Not so easy to use.' The final slide has the same layout with 'iPhone' and 4 words under it."
+  }
+ ],
+ "better": "Pick the two axes the customer feels: say, how soon they get it, and how much effort it takes. Put real rival names in, plot them from published terms, and keep the source one click away.",
+ "avoid": "The blue gradient and glossy discs are 2007. A two by two is a cliche when the axes are chosen to win; pick axes the rival would accept.",
+ "basis": "Seen: the stills, opened large. Read: Garr Reynolds sets the nine slides beside a bullet-point version of the same words, which is the clearest proof there is that the slides carry it. It is still the talk presenters cite.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 94,
+  "score_why": "Very simple, and the empty chart that fills in four clicks can be rebuilt today; only the glossy 2007 discs hold it back.",
+  "for": [
+   {
+    "who": "investor",
+    "fit": 5,
+    "because": "Sees where the product sits against named rivals on two plain directions, and guesses the empty corner before it is filled."
+   },
+   {
+    "who": "partner",
+    "fit": 4,
+    "because": "Finds their own disc on the chart and sees which gap the presenter wants to work in with them."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "Learns that one noun and one short line is a whole slide, so a talk can lose its bullets."
+   }
+  ],
+  "use_when": "You have to say how you differ from named rivals and someone will be standing beside the slide to talk.",
+  "not_for": "A brand founder comparing offers on their own: a two by two hides the dollars, the payment and the end date they came for.",
+  "recreate": [
+   {
+    "asset": "Four-click position chart",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Two crossing 2px arrows in a thin frame, plain words at all four ends. Discs all one size, about 12% of slide width, name inside. Click 1 axes, 2 one disc, 3 three overlapping discs, 4 yours alone top right. One colour per side, flat, on your own ground.",
+    "needs": "Rival positions worked out from published terms, with a source for each",
+    "value": 5
+   },
+   {
+    "asset": "Noun that stays while its line changes",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "One noun centred at about half the slide width. Under it, at about a third of the size, swap one line per click for four clicks. Hard cut, and the noun never moves. End on the product name in the same place.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

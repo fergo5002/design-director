@@ -1,0 +1,96 @@
+{
+ "id": "pd-dubois-spiral",
+ "name": "W. E. B. Du Bois's data portraits, 1900",
+ "url": "https://commons.wikimedia.org/wiki/File:The_Georgia_Negro_LCCN2013650445.jpg",
+ "made_by": "W. E. B. Du Bois and his Atlanta University students",
+ "kinds": [
+  "chart",
+  "report",
+  "explainer"
+ ],
+ "audiences": [
+  "investor",
+  "public",
+  "learner"
+ ],
+ "gives": [
+  "data",
+  "idea",
+  "colour",
+  "type"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Six totals for the value of household and kitchen furniture, 1875 to 1899, are six coloured bands coiled round one centre, so the biggest runs nearly two full laps. You see the growth as distance travelled before you read a single dollar figure, on paper with nothing else on it.",
+ "steal": [
+  {
+   "move": "Wind the bar when it will not fit",
+   "how": "Bars all start on one vertical line at 12 o'clock and wrap clockwise at one constant width; each label sits left of its own start with leader dashes and the dollar value. Flat inks on buff paper: crimson near #b83248, gold near #d9a52b, grey-blue, pink"
+  },
+  {
+   "move": "Let the outlier fold back on itself instead of shrinking the others",
+   "how": "Five short bars keep their true scale (12, 98, 152, 161, 383); the sixth, 2,252, runs to the right margin, turns in a half-circle, comes back, and turns again. Same thickness throughout, so length still means count"
+  },
+  {
+   "move": "One hue, sorted by time, two numbers",
+   "how": "24 or so crimson bars, a year at the left of each, equal gaps of about half a bar; only the first (338,769) and the last (1,062,223) have the figure printed inside"
+  },
+  {
+   "move": "Write the cause beside the bend",
+   "how": "The line is thick black, 1870 to 1900, on a faint red grid; short phrases such as Political unrest and Rise of the new industrialism are lettered in the empty grid where they happened"
+  }
+ ],
+ "better": "For a yearly review, wind each shop's sales since opening from one start line, animate the winding once in about 900ms, and print the value at the head of the band. Use the folded bar in a dashboard whenever one category is ten times the rest, rather than a log axis.",
+ "avoid": "A spiral flatters inner bands (the same angle is a shorter length), so print the values and never use it where two close amounts must be compared. Do not fake old paper: the flat colour and the one idea are the point, not the stains. These plates are about Black life in Georgia; credit them when shown.",
+ "basis": "Seen: the Library of Congress scans, public domain on Wikimedia Commons. Read: Library of Congress and WBUR on the 1900 Paris exhibition (about 60 plates, several medals) and the 2019 book by Battle-Baptiste and Rusert. Colours sampled from the scan, so approximate.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 80,
+  "score_why": "A striking red spiral: size is felt as distance first.",
+  "for": [
+   {
+    "who": "investor",
+    "fit": 4,
+    "because": "Growth is seen as distance round a coil, which sticks after forty other bar charts."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Six flat bands on empty paper stop people the way a poster does."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "The folded bar beside it shows how to keep a huge value honest without squashing the small ones."
+   }
+  ],
+  "use_when": "One slide or poster has to make growth over a few years unforgettable, and the exact figures are printed beside it.",
+  "not_for": "Analysts comparing two close amounts: the inner bands are shorter for the same angle.",
+  "recreate": [
+   {
+    "asset": "Wound bars from one start line",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Bands of one width, about 14px, all starting at 12 o'clock and winding clockwise inwards. Work out length along the band, not angle, so distance is true. Label and value at the left of each start with leader dashes. Wind on once in 900ms.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Bar that folds back when it is too long",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Keep every bar at true scale. At the right margin turn in a half-circle, come back, turn again. Same thickness all the way, length measured on the centre line, value at the start.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Sorted bars with only two figures",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "One hue, a year at the left of each bar, gap half a bar, and the number printed only in the first and last.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

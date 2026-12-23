@@ -1,0 +1,78 @@
+{
+ "id": "github-og",
+ "name": "GitHub, the link card every repository gets",
+ "url": "https://opengraph.githubassets.com/1/vercel/next.js",
+ "made_by": "GitHub",
+ "kinds": [
+  "social",
+  "card"
+ ],
+ "audiences": [
+  "developer",
+  "partner"
+ ],
+ "gives": [
+  "data",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Paste a link and the card tells you what it is, how many people use it and what it is made of, with no slogan. The strip along the bottom is not decoration: each colour is a language and its length is that language's share.",
+ "steal": [
+  {
+   "move": "The brand strip is the data",
+   "how": "A 24px strip across the full 1200px foot of the card, split by share of code: yellow #ebe35e first, blue #317bc6 second, then the small ones. No labels, no key. Every repository gets its own stripe",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Owner light, thing bold",
+   "how": "Path on one line at about 76px: owner in regular, name in bold, near-black. One grey line of description at about 34px. Avatar 200px square at the top right with corners about 24px",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Five counts on one line",
+   "how": "Icon, figure at about 32px, label at 24px underneath, 5 across at the foot, rounded to 4k, 29k, 144k. All grey, so the name stays first",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "A share card for a shop page or team report, drawn on the server from live data, whose bottom strip is that page's own sales or work by category. It looks different for each one because the thing behind it is different.",
+ "avoid": "It is built for developers and stays plain on purpose. For consumer brands put their product in the avatar's place and give it half the card.",
+ "basis": "1. Seen: fetched live from GitHub's own card address, so this is the shipping design. 2. Measured: 1200 by 600px picture, strip colours sampled. That the strip is language share is known from GitHub's repository pages, not stated on the card.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 70,
+  "score_why": "A strip of colour that is really data is a small, perfect idea that works on any shared link. The rest of the card is plain on purpose.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "Reads owner, name, stars and languages from a chat preview without opening the page."
+   },
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "A shared link could say whose page it is and what it is made of before anyone signs in."
+   }
+  ],
+  "use_when": "Links to your pages get pasted into Slack and show a blank box or a logo.",
+  "not_for": "A brand founder. Five grey counts and a small avatar are how a repository introduces itself, and their product would be 200px wide.",
+  "recreate": [
+   {
+    "asset": "A share card whose bottom strip is the subject's own mix",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "1200 by 600 rendered on the server. Strip 24px tall across the full foot, widths set by share of sales by channel, biggest first, tiny ones kept at 4px. No key on the card. Never publish a brand's mix on a public link.",
+    "needs": "A brand's yes before any of its figures leave the app",
+    "value": 4
+   },
+   {
+    "asset": "Owner light, name bold, on one line",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "76px, owner in regular, name in bold, near black, one grey line at 34px under it. Shrink the size to fit and never wrap the name.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

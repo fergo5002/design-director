@@ -1,0 +1,97 @@
+{
+ "id": "increase-ach-docs",
+ "name": "Increase, how a US bank transfer moves and when",
+ "url": "https://increase.com/documentation/ach",
+ "made_by": "Increase",
+ "kinds": [
+  "system-map",
+  "guide",
+  "docs-site",
+  "partner-brief"
+ ],
+ "audiences": [
+  "partner",
+  "team",
+  "developer"
+ ],
+ "gives": [
+  "structure",
+  "data",
+  "colour",
+  "density"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Three bands name who holds the money, and the steps sit in the band of whoever does them. You see at a glance that things can come back, in blue. A second figure shows why a transfer sent at three waits till the next cut-off.",
+ "steal": [
+  {
+   "move": "Who does it is a band, not a label on every box",
+   "how": "672px wide figure, 306px tall, 1px border and 8px corners. Three rows of 101px, tinted #edf0f7, #f4f8fb, #edf0f7, with the party's name at 14px weight 500 at the left, 26px in. No lines between rows"
+  },
+  {
+   "move": "Three box colours carry the whole story",
+   "how": "Ordinary steps are white, 36px high, 4px corners, a hairline and a 16px icon. The end state is one dark box #324758 with a tick. The two ways it can go backwards are sky blue #41bff9, and their lines are blue as well, set apart at the far right"
+  },
+  {
+   "move": "Arrows with manners",
+   "how": "1px lines, right angles with a 12px rounded corner, small open heads. In a row they are short and straight; between rows they leave from the bottom of the last box and land on the top of the first box in the next band. The two return lines run 8px apart and never cross a box"
+  },
+  {
+   "move": "Waiting time drawn as hatching",
+   "how": "Bars 39px high on an hourly grid. White with a 4px green foot is the time you can still get in; diagonal hatch is the wait until it settles. A dotted line drops from each cut-off, its time set at 45 degrees above a small ring, and each next bar starts exactly where the last one closed. The night is a pale blue field"
+  }
+ ],
+ "better": "A marketplace's help page: bands for Buyer, Platform, Bank and Seller, the flow of an order and its refund, and under it the real clock from paying to cash landing. Put the two figures first and cut the eight paragraphs that repeat them.",
+ "avoid": "The text that follows defines every box again. If the figure needs that, label the figure better.",
+ "basis": "Seen: whole page in full. Measured: sizes and fills from the picture and page. Independent reason: it does a real job, the transfer rules banks work to, and both figures can be checked against the text beneath them. No outside praise found.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 78,
+  "score_why": "Bands that name who holds the money, with the money's way back in blue, is a very clear picture for any payments page; it is a small figure inside ordinary documentation, so the craft is quiet.",
+  "for": [
+   {
+    "who": "partner",
+    "fit": 5,
+    "because": "A bank or processor finds its own band at a glance and sees which steps are its job and what can come back."
+   },
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "The timing figure settles arguments about why a transfer sent at three waits until the 4:45 cut-off."
+   },
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "It shows returns and reversals as real branches of the flow before any endpoint is mentioned."
+   }
+  ],
+  "use_when": "Two or more parties handle the same thing in turn and someone asks whose job a step is, or when it lands.",
+  "not_for": "A brand founder, who wants the date the cash arrives and gets clearing, batching and the Federal Reserve.",
+  "recreate": [
+   {
+    "asset": "Swimlane flow with a tinted band for each party and its name at the left",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "672px wide, bands 101px tall in #edf0f7 and #f4f8fb, 8px outer corners. Steps are 36px white boxes with a 16px icon, 4px corners and a hairline; the end state is one box in #324758 with a tick.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Return paths in one bright colour, parallel and off to the side",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Boxes and lines both #41bff9, two lines 8px apart, right angles with 12px corners, routed round the far right so they cross no box. Everything that goes forward stays dark.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Cut-off chart: solid while you can still get in, hatched while you wait",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Hourly grid, 39px bars, white with a 4px green foot for the open window and a 45 degree hatch until settlement. Dotted drop lines carry the cut-off time above a small ring. Add a line for now, read from the clock in Eastern time.",
+    "needs": "The actual cut-off times from your bank or payment processor.",
+    "value": 4
+   }
+  ]
+ }
+}

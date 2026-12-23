@@ -1,0 +1,95 @@
+{
+ "id": "aw-klim-soehne",
+ "name": "Klim: how Söhne was drawn",
+ "url": "https://klim.co.nz/blog/soehne-design-information/",
+ "made_by": "Klim Type Foundry with Springload",
+ "kinds": [
+  "article",
+  "record-doc"
+ ],
+ "audiences": [
+  "public",
+  "learner",
+  "developer"
+ ],
+ "gives": [
+  "type",
+  "structure",
+  "imagery"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A 3,834-word essay opens on a full-screen photograph of the subway sign it is about, with no words on it. Then the title, then one large paragraph that gives the whole argument, then a narrow column you can read for half an hour.",
+ "steal": [
+  {
+   "move": "Picture, title, answer, in three separate screens",
+   "how": "Screen 1: a black and white photograph filling the page less a 20px black margin, no headline. Screen 2: title at 100px on 98px, weight 600, -2px spacing, white on black. Then a mid-grey band (about #c6c6c6) with the summary at 36px on 42px in #383838, and at its foot word count and author left, date right at 16px",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Notes live beside the line they belong to",
+   "how": "Text column about 720px of 20px serif starting 265px in from the left. Notes at 14px in #8d8d8d in a right column about 375px wide, starting level with their paragraph, so nobody jumps to the foot of the page"
+  },
+  {
+   "move": "Pictures break the column on purpose",
+   "how": "3 photographs in a row run the full page width with about 10px between them and 2px corners; a scanned book spread takes about 1215px on white with no frame; the text returns to the same left edge after each"
+  },
+  {
+   "move": "The breadcrumb rides along as small tabs",
+   "how": "Klim Type Foundry, Blog, page title at 16px, each on its own solid patch that takes the ground's colour (black over black, white over white), fixed at the top left. No header bar"
+  }
+ ],
+ "better": "For explainers and records: keep the picture first, the one-paragraph answer second, and the side notes, but set the body in a sans and make the side column carry live figures and sources that light up when their sentence is in view.",
+ "avoid": "Two families, serif text on white, and a 34-screen length work because the subject is type. For most readers that is too wordy, so steal the frame and write a quarter of the words.",
+ "basis": "Seen and measured here. Read: Best Awards and TDC 2020 honours for the site, Webby nominee for visual design, and a CSS-Tricks writer singled out this essay.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 43,
+  "score_why": "The order of picture, title, then answer in one paragraph is sound and the side notes are well done, but it is 3,834 words of serif essay for people who love typefaces.",
+  "use_when": "Something long has to be written and kept, with sources, and you want it to open well.",
+  "not_for": "A buyer or designer with a quick question: past the summary of what Söhne is, every other answer is buried in half an hour of reading.",
+  "recreate": [
+   {
+    "asset": "Opening of picture, title and answer on three screens",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Photograph filling the window inside a 20px black margin with no words, title at 100px on black, then a grey band with one 36px paragraph and the date and length at its foot. Keep all three inside one and a half screens for an explainer.",
+    "needs": "A photograph of the real subject. Theirs is a New York subway sign.",
+    "value": 4
+   },
+   {
+    "asset": "Side notes level with the line they belong to",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Text column up to 720px, notes 14px in a 375px right column placed by grid row, pushed down when two would overlap. Light the note while its sentence is on screen. On a phone a tap opens it under the line.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Breadcrumb as small floating tabs",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Three 16px labels fixed at the top left, each on its own patch that takes the ground colour of the section under it, no header bar.",
+    "needs": null,
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Is drawn in by a subway sign before finding out the page is about a font."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "Gets the whole argument in one 36px paragraph and can stop there."
+   },
+   {
+    "who": "developer",
+    "fit": 2,
+    "because": "Readers may know Söhne from interfaces they use and enjoy where it came from."
+   }
+  ]
+ }
+}

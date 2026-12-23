@@ -1,0 +1,96 @@
+{
+ "id": "duolingo-streak-milestone",
+ "name": "Duolingo, the owl becomes a phoenix",
+ "url": "https://blog.duolingo.com/streak-milestone-design-animation",
+ "made_by": "Duolingo design and animation team, written up by Kurt Hartfelder",
+ "kinds": [
+  "reward",
+  "micro",
+  "consumer-app"
+ ],
+ "audiences": [
+  "consumer",
+  "player",
+  "brand-founder"
+ ],
+ "gives": [
+  "motion",
+  "imagery",
+  "idea",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The grey 364 rolls over to an orange 365, then the owl under your count crouches, spins until it is a plain shape, and opens into a phoenix in sunglasses. The number gets its moment and then the character does, so you feel it was you who changed something.",
+ "steal": [
+  {
+   "move": "Number first, character second",
+   "how": "Only the last digit moves: it rolls up in about 0.2 s, and grey #dddddd goes to orange #ff9900 for the whole number and its label at once. Then about 1 s of nothing but a blink before the owl moves"
+  },
+  {
+   "move": "Long wind-up, instant change",
+   "how": "Crouch with wings out at 1.75 s, spin from 2.1 s to 3.6 s with the face dropped so only a rounded shape is left; its colour goes green to yellow in about 0.3 s; the wings are fully open 1 or 2 frames later (40 ms each). About 15 parts waiting to 1 part change"
+  },
+  {
+   "move": "Hold the best frame",
+   "how": "The open pose is held about 1.5 s with a slow float, one thin yellow ring spreads and is gone in about 0.7 s with 4 dots. Then it lands small, still changed"
+  },
+  {
+   "move": "Keep it for days that matter",
+   "how": "Only on milestone days (7, 30, 100, 365), ordinary days get the number alone. White ground, 1 subject, 2 colours, 1 line of text"
+  }
+ ],
+ "better": "For any product: first order shipped, a year of membership. Change the user's own picture, not a house mascot, and keep the order: figure, pause, wind-up, one strong frame held. Under 3 s, and a share card made from the held frame.",
+ "avoid": "Streaks as guilt. Do not make a money product punish a missed day.",
+ "basis": "Measured from the team's own 25 fps GIF of the rough beside the near-final. Read: Hartfelder says 'timing is everything', that rough passes were made to find the rhythm before any clean drawing, and that early figures showed more people keeping their streaks. Milestone day list is from the article's one week, one month, 100 days and one year.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 58,
+  "score_why": "The timing, a long wind-up then an instant change and a held pose, is properly good craft; the payoff leans on a well-loved mascot, and streaks suit few products.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Sees 364 roll to 365 and gets that moment alone before the owl steals the show."
+   },
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Gets a reward only on days that matter, so the phoenix still surprises at one year."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 2,
+    "because": "Could enjoy one such moment a year if it is their own thing that changes, not a company cartoon."
+   }
+  ],
+  "use_when": "There is one rare thing to celebrate and you need to know how long to wait, when to change and when to hold.",
+  "not_for": "A founder who missed a payment or a day. Anything that counts streaks would feel like being told off by a bird.",
+  "recreate": [
+   {
+    "asset": "A last digit that rolls over while the whole number takes colour",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Only the changed digit slides up in 0.2 s inside a clipped box; the number and its label go from #dddddd to the brand colour in the same frame. Then 1 s of nothing.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Wind-up, snap and hold for one object",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Crouch at 1.75 s, spin as a plain rounded shape from 2.1 to 3.6 s, swap to the open pose in 1 or 2 frames, hold 1.5 s with a slow float. One thin ring spreads and is gone in 0.7 s. Cut the whole to 3 s.",
+    "needs": "An original character or product drawing with two strong poses.",
+    "value": 3
+   },
+   {
+    "asset": "A share card made from the held frame",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "White ground, one subject, two colours, one line under a very large number. Export at 1080 square and 1080 x 1920 from the same scene.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

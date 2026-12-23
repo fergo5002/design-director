@@ -1,0 +1,91 @@
+{
+ "id": "cash-app",
+ "name": "Cash App, home and send money (iPhone)",
+ "url": "https://apps.apple.com/us/app/cash-app/id711923939",
+ "made_by": "Cash App design, Block",
+ "kinds": [
+  "mobile",
+  "consumer-app",
+  "money",
+  "home"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "structure",
+  "type",
+  "colour",
+  "interaction"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The balance is a number on an empty sheet, with your own card tucked behind its top edge, so you see what you have before you read a word. To send money the whole screen becomes the amount and a keypad: there is no form.",
+ "steal": [
+  {
+   "move": "The amount is the screen",
+   "how": "Entering money: white sheet, amount centred, digits about 76pt tall in black at medium weight, bare keypad with no key boxes (digits about 19pt tall, 123pt apart across, 68pt apart down), then two equal black pills 168 x 53pt at the foot, one per direction (Get paid, Pay). Three things on the screen: who, how much, which way"
+  },
+  {
+   "move": "Balance, then air, then its two actions",
+   "how": "14pt label, digits about 41pt tall in black directly under it, roughly 95pt of nothing, then two white pills 175 x 52pt with a 10pt gap on #f0f0f0. Every later section is one white card 361pt wide with a large radius and holds one figure"
+  },
+  {
+   "move": "The customer's own thing peeks out from behind the money",
+   "how": "the balance sheet has a radius of about 36pt and overlaps the user's card artwork, leaving a strip of about 60pt visible; the screen ground behind takes the card's own colours (magenta into violet), so colour comes from the person and the interface stays black, white and #f0f0f0"
+  },
+  {
+   "move": "The tab bar states the balance",
+   "how": "the home tab is the live figure \"$325\" in a 71 x 52pt grey pill, not a house icon, beside two plain glyphs; you can read your balance from any screen"
+  }
+ ],
+ "better": "For a top-up or donation screen: the amount at 76pt, what it buys or its fee on the line under it, updating per keypress, and one pill. Behind the balance sheet, a strip of the user's own photograph where Cash App shows the card. Put the running total in the home tab.",
+ "avoid": "The fluorescent green #01e013 is theirs. In this shot the tab bar covers the Bitcoin figure: keep clear space under a floating bar.",
+ "basis": "seen: the maker's App Store screenshots looked at full size on 2026-12-23; measured: sizes and colours read off those pixels, scaled to a 393pt wide phone. read: Design Compass (3 Dec 2025) reports the 2025 redesign (Cash Sans, brighter green, 650+ new icons, custom motion and responsive feedback), so this is the current considered system. Motion not seen.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 88,
+  "score_why": "Three things on a whole screen and the amount is the biggest of them, which is real simplicity; it needs a cost line added wherever a payment has a price, so it sits just behind the ones that already show cost.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Sees $325.78 before reading a word, and pays Anna by typing $20 and pressing Pay."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Same calm for a bigger sum: type the amount, read one line of cost, press one button, phone in hand."
+   }
+  ],
+  "use_when": "A phone screen where someone enters an amount of money and you're tempted to build a form.",
+  "not_for": "Staff moving many payments: one amount per full screen and no list makes the tenth one of the day slow.",
+  "recreate": [
+   {
+    "asset": "Full-screen amount with a bare keypad",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "White sheet, amount centred at about 76pt medium in black, no boxes round the keys, digits 19pt tall on a 123 by 68pt grid, two black pills 168 by 53pt at the foot. Shrink the amount in steps past five digits. Add a cost line right under it, updating on each key.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Balance sheet overlapping the owner's artwork",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "White sheet with a 36pt top radius pulled 60pt over the artwork behind, 41pt figure, 95pt of air, then two 52pt pills on #f0f0f0. Sample the ground behind from the artwork.",
+    "needs": "The brand's real packaging photograph or artwork.",
+    "value": 4
+   },
+   {
+    "asset": "Home tab that prints the live balance",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "71 by 52pt grey pill holding the rounded figure in bold in place of a house icon, two plain glyphs beside it. Leave 90pt of clear space under the bar: theirs hides the Bitcoin amount.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

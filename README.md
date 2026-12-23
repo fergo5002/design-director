@@ -1,30 +1,57 @@
 # design-director
 
-A design workflow for coding agents. Install it into Claude Code, Codex, Cursor or
-Gemini CLI and your agent stops designing like a model.
+Design skill for coding agents: Claude Code, Codex, Cursor, Gemini CLI.
 
-Agents design well in areas they have studied and badly everywhere else, and they
-cannot tell the difference. design-director makes the difference visible. Every brief
-is matched to a **design domain** (a sector like fintech or independent stays, plus a
-pattern like onboarding or booking) with a confidence score built from evidence: what
-the agent has actually looked at, whether it has named the category's slop, what it
-has shipped and how that was judged. When the score is too low for the job, the agent
-goes and researches the category itself, writes down what it learnt, and only then
-designs. It keeps its own library of exemplars and counter-examples, retires the ones
-that date, and gets better in every area it works in.
+Left alone, every model makes the same page. This one makes your agent look at great work first, take
+specific moves with their real values, fit them to whoever is going to read the page, and then check
+its own work beside the original.
 
-Around that: four skills, guides distilled from a lot of rejected work, a catalogue of
-933 verified design sources, and a small command-line toolkit (`ddr`).
+![Twelve of the working pieces that ship with it](docs/pieces.jpg)
+
+```bash
+ddr direct start --kind landing --for brand-founder --ask "a front page for a bakery supplier"
+```
+
+That prints who is looking and what they want to know, one page on how the best do that kind of thing, and
+six pieces of real work to steal from, dealt so your pages don't all come out alike. Then:
+
+| Step | Command |
+|---|---|
+| See them at full size, on your own machine | `ddr library pictures --for brand-founder --kind landing` |
+| Say what you're taking, and how yours will be better | `ddr direct steal "<id>:<gives>:<the move and its values>" ... --better "..." --says "..."` |
+| Build, then see it beside what you stole from | `ddr direct look --file page.html` |
+| Ask a fresh agent, blind, which is better | `ddr direct judge` |
+| Keep what the person said, so the next one starts from it | `ddr direct said liked "their words"` |
+
+Only broken things stop it: cut-off words, overlaps, unreadable text, sideways scroll, missing pictures,
+script errors. Taste is advice.
+
+## What's in it
+
+- **279 pieces of great work, ranked**, from bank apps and packaging to 1930s maps and games. Each says who it is
+  for, when to use it, who it would put off, the moves worth taking with their measured sizes, colours and
+  timings, and what you can rebuild. `ddr library open` shows them in a browser, where you can vote.
+- **23 working pieces** rebuilt from them, one HTML file each: a slider whose answer is the headline, a ruler you
+  drag, a table for money, a Cmd K window, charts, a small platform game. `ddr library parts` lists them.
+- **Eleven readers and ten one-page playbooks**: what a founder, an investor or someone at a desk all day looks for
+  first, and how the best make a site, an app, a deck, a document or a game for them.
+- **Everything from before**: guides to type, colour, UX and evidence, design domains with a confidence score, 936
+  verified sources, and the `ddr` tools for linting, measuring and screenshots.
+
+No pictures of other people's work are in this repo. The entries hold links and measurements, and the tool takes the
+pictures on your machine. Take the move, never the logo, the words or the images.
 
 ## Install
 
-You need git and Python 3.9+. Node 18+ is needed only for screenshots.
+You need git and Python 3.9+. Node 18+ takes the pictures, and most of this is about looking, so install it too.
+ImageMagick is optional: with it, pictures come side by side on one sheet, and each control is shown at rest,
+hovered, pressed and focused.
 
 ```bash
 git clone https://github.com/fergo5002/design-director ~/design-director
 cd ~/design-director
 python3 tools/ddr.py install                 # Claude Code, Codex and ~/.agents
-npm install && npx playwright install chromium   # optional: the screenshot gauntlet
+npm install && npx playwright install chromium   # takes the pictures
 ddr doctor
 ```
 
@@ -104,7 +131,7 @@ rejection once it has produced a rule, and `ddr domain edit` changes a domain's 
 
 | Skill | What it does |
 |---|---|
-| `design-director` | The lead. Checks its confidence in the domain, names the job, the one memorable thing and what the page claims, routes to the right guide and specimen, bans the generated defaults, acquires missing libraries and fonts, sets the gate, and writes what it learnt back to the domain. |
+| `design-director` | The lead. Works out who is looking, deals great work to steal from, has you name the moves and beat them, then looks at yours beside the original. |
 | `design-research` | The expertise loop: maps the best work in a category, looks at it properly, tears it down, hunts the category's slop, writes the dossier, retires what has dated, and re-scores until the agent has earned the right to design. |
 | `design-review` | Lint, render, measure, then one fresh critic: a cold read of the first screen before it sees the ask, the ask checked in the asker's words, defects worst first, no scores. Must-fixes close on evidence. |
 | `design-taste` | Logs praise, rejections, what shipped and process errors, so the next piece starts from them. |
@@ -130,6 +157,8 @@ avoid, and how it was verified.
 
 | Command | What it does |
 |---|---|
+| `ddr direct start/steal/look/judge/said` | The seven steps in the skill: the reader, the hand, the moves, the check, the verdict. |
+| `ddr library best/find/show/pictures/open/parts` | The ranked library and the working pieces, by reader and by kind. Your votes and additions live in `~/.design-director/steal`, on top of what ships. |
 | `ddr domain match "<brief>"` | Which domains a brief falls in and how much the agent knows about each. |
 | `ddr domain brief/status/plan` | The dossier and best references; the score and its gaps; what the stakes need. |
 | `ddr domain new/edit/ref/relate/merge/resolve/audit` | Build, curate and share the expertise. |
@@ -193,6 +222,7 @@ specific. Every change goes through a reviewed pull request.
 
 ## Licence
 
-MIT for everything in this repo. Sources in the catalogue are links, each under its
+MIT for everything in this repo except the fonts in `skills/design-director/kit`, which are under the SIL Open Font
+License (see `OFL.txt` there). Sources in the catalogue are links, each under its
 own terms; the catalogue records licences for code, fonts and assets, and marks sites
 whose terms forbid scraping.

@@ -1,0 +1,101 @@
+{
+ "id": "cfpb-loan-estimate",
+ "name": "The Loan Estimate form (US CFPB, Know Before You Owe)",
+ "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/",
+ "made_by": "Consumer Financial Protection Bureau with Kleimann Communication Group",
+ "kinds": [
+  "statement",
+  "proposal",
+  "money",
+  "comparison"
+ ],
+ "audiences": [
+  "brand-founder",
+  "partner",
+  "consumer"
+ ],
+ "gives": [
+  "structure",
+  "copy",
+  "type",
+  "data"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Each term sits beside the question a borrower is afraid to ask: 'Can this amount increase after closing?' and the answer is one word, NO. Every lender must use the same page, so two offers can be laid side by side and read across.",
+ "steal": [
+  {
+   "move": "Answer the fear in one word",
+   "how": "3 columns: term in bold (27% of the width), value at about 1.25 times the text size, then a grey band #e5e6e8 holding the question. Below it each row says NO or YES in bold capitals. YES is the only one followed by a line of text, with the worst case in bold: \"As high as $3,240 if you pay off the loan during the first 2 years\""
+  },
+  {
+   "move": "Black tabs make 3 stops on the page",
+   "how": "section names are white bold on a black tab, only as wide as the first column, top corners rounded, sitting on a 1px rule that runs the full width: Loan Terms, Projected Payments, Costs at Closing. The rest of the page is white, with 1px grey rules and no boxes"
+  },
+  {
+   "move": "Show the sum, then the two numbers to remember",
+   "how": "payments listed with their plus signs in a column of their own, then a heavier 2px rule and the total one step larger ($1,050 for years 1 to 7, $968 for years 8 to 30). Costs end on 2 figures: closing costs and cash to close, each with its parts written out in one line"
+  }
+ ],
+ "better": "A gym or phone plan's offer page and monthly statement can use the same question column with the customer's own questions: 'Can the price go up?' NO. 'Do I pay in a month I don't use it?' 'Is there a fee to leave?' Set it in the product's own type with one accent and let each answer open the clause it comes from.",
+ "avoid": "The government-form look, the 9pt italics and the 3 pages. Do not call your page by the regulated name or imply it is the official form.",
+ "basis": "Seen: page 1 of the official sample. Read: the bureau's 2013 study by Kleimann tested 858 people, and those with the new forms answered 76.2% of 39 questions correctly against 59.3% with the old ones. Proportions measured from the picture.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 79,
+  "score_why": "The yes or no column is worth stealing, but it is a dense black and white form full of words.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "They see the amount, then Can this amount increase? NO, which is the worry they would have been too shy to ask about."
+   },
+   {
+    "who": "partner",
+    "fit": 4,
+    "because": "A lawyer can check each term against its answer on one ruled page and compare two offers line by line."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "A home buyer gets the worst case in dollars, as with the $3,240 prepayment charge, in place of a clause number."
+   }
+  ],
+  "use_when": "You are setting out the terms of an offer, and the reader is wondering what the catch is.",
+  "not_for": "A first visit to the website, because a ruled form with three black tabs reads as paperwork before anyone has a reason to want the money.",
+  "recreate": [
+   {
+    "asset": "Term, figure, fear, answer: a four-part row where the last column is a bold YES or NO",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Columns at 27%, 17% and the rest. Term bold 15px, figure 1.25 times larger with tabular numerals, question once in a band of #e5e6e8 above its rows, answer in bold capitals. Only YES gets a line after it, with the worst case in bold dollars. On a phone the question sits above its own answer.",
+    "needs": "Answers cleared by a lawyer.",
+    "value": 5
+   },
+   {
+    "asset": "A sum shown as a sum: parts with plus signs in their own column, a heavier rule, then the total one size up",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Right-align figures, put the plus signs in a separate 16px column, 1px grey rules between parts and a 2px black rule above the total. Use it for principal plus interest equals each payment.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "The real document as the page, with notes pinned to its parts",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Document picture at 60% width, a column of questions on the right. Pressing one opens its answer and tints the matching area of the page, orange for things to check and pink for definitions, as the bureau's web version does. Position the tints in percentages so they survive resizing.",
+    "needs": "The final agreement text, so the pins point at real clauses.",
+    "value": 4
+   },
+   {
+    "asset": "Black tab headings that split one page into three stops",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "White bold 14px on #111, only as wide as the first column, 6px top corners, sitting on a full-width 1px rule. Three to a page at most.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

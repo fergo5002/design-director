@@ -1,0 +1,75 @@
+{
+ "id": "btw-skf-share",
+ "name": "SKF share certificate, a document that shows everything that happened to it",
+ "url": "https://commons.wikimedia.org/wiki/File:Stock_Certficate_SKF_1913.jpg",
+ "made_by": "Aktiebolaget Svenska Kullagerfabriken, Gothenburg, 1913",
+ "kinds": [
+  "statement",
+  "record-doc",
+  "proposal",
+  "status"
+ ],
+ "audiences": [
+  "learner",
+  "public"
+ ],
+ "gives": [
+  "structure",
+  "imagery",
+  "type",
+  "idea"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "The company makes ball bearings, so there is a ball bearing on its shares, drawn large on black. Then history lands on top: tax stamps, purple marks for each year's rights used, and finally CANCELLED across the lot. You can read its whole life without a log.",
+ "steal": [
+  {
+   "move": "Show the thing you make, a third of the width",
+   "how": "Left column 30% of the sheet holds the name in a drawn blackletter above and the bearing below, about 440px across on the 1800px scan, breaking out over its own frame. SKF in #c03105 is the only strong colour on that side"
+  },
+  {
+   "move": "State is stamped over, never edited",
+   "how": "Printed layer in brown and black. Events are rubber stamps in violet and red, off the grid, each with a year: rights 1915, 1916, 1917 used. The end is one word at about 52 degrees across the text, 60px letters"
+  },
+  {
+   "move": "The amount is under the words",
+   "how": "500 about 260px tall in pale blue-green line behind the paragraph, printed again top right in figures and again in words on an orange burst, so the number is there three ways"
+  },
+  {
+   "move": "Three voices for three kinds of fact",
+   "how": "3 faces: heavy sans about 45px for the company, copperplate script for what is promised, fat serif numerals in a tinted 350 x 45px bar for the serial number"
+  }
+ ],
+ "better": "A rental or service agreement page: the thing itself drawn large in the left third, the terms as plain sentences on the right, and events added as marks with a date (signed, collected, first payment, returned). The finished one, stamped complete, is worth sending the customer as a print. Marks should land with a 150ms press and a slight random turn of 2 to 4 degrees.",
+ "avoid": "No guilloche border and no blackletter: they make a new service look like it is dressing up. Never let a stamp cover a figure someone needs, which happens here. This is banknote costume: only the dated marks over a fixed page are worth taking.",
+ "basis": "Seen and measured on a 3306px scan. Made out to Sven Wingquist, whose signature is on it too. Graded B because it is crowded and ornate; no design critic's view found, so this rests on looking.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 24,
+  "score_why": "Dated marks stamped over a fixed page is one good idea inside an ornate certificate that is crowded, brown and hard to read.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 2,
+    "because": "There is one clear lesson to take: you can read this share's whole life from its stamps without a log."
+   },
+   {
+    "who": "public",
+    "fit": 2,
+    "because": "A visitor to a history page would enjoy seeing a ball bearing drawn on the shares of the firm that makes them."
+   }
+  ],
+  "use_when": "A finished agreement should show what happened to it and when, on the document itself.",
+  "not_for": "Someone signing with a new supplier, because the patterned border and blackletter look like a banknote costume, and the stamps cover the terms.",
+  "recreate": [
+   {
+    "asset": "Dated stamp that lands on a page with a press and a slight turn",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "One word and a date in a single ink, 2 to 4 degrees off level from a seed, turbulence mask at low strength for uneven ink. Scale 1.15 to 1 in 150ms. Keep it in the margin, clear of every figure.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

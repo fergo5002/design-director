@@ -1,0 +1,76 @@
+/* Working parts, measured off the best and made plain. Change the first block and it is another brand.
+   Each part says where its move came from: look the id up with tools/library.py show <id>. */
+@font-face { font-family: "Kit"; src: url(schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root {
+  --font: "Kit", system-ui, sans-serif;
+  --ink: #0d1e35; --ink-2: #4b5a70; --ground: #fff; --wash: #f2f5f9; --line: #e3e8ef; --edge: #8b99ad;
+  --act: #2f4fd6; --act-deep: #2239a8; --act-pale: #e4effb; --on-act: #fff;
+  --good: #0c7a4d; --good-pale: #e3f4ec; --bad: #c0301c; --bad-pale: #fdebe8; --warn: #8a5a00; --warn-pale: #fdf1d5;
+  --r: 8px; --row: 40px;
+  --out: cubic-bezier(.2, .8, .2, 1); --sheet: cubic-bezier(.32, .72, 0, 1);
+}
+.kit, .kit * { box-sizing: border-box; } .kit { font: 500 14px/1.4 var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.kit button, .kit input { font: inherit; color: inherit; } .kit :focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
+.kit [hidden] { display: none !important; }
+
+/* Button. Tool size 34, customer size 52. It goes down when pressed and comes back slower (duolingo-press, b2c-monologue). */
+.btn { --h: 34px; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: var(--h); padding: 0 13px; border: 0; border-radius: var(--r); background: var(--wash); font-weight: 600; white-space: nowrap; cursor: pointer; user-select: none; touch-action: manipulation; transition: background-color .15s, box-shadow .15s, transform .24s var(--out); }
+.btn:active { transform: scale(.97); transition-duration: .15s, .15s, .06s; } .btn svg { width: 16px; height: 16px; margin-left: -2px; }
+.btn.main { background: var(--act); color: var(--on-act); } .btn.line { background: var(--ground); box-shadow: inset 0 0 0 1px var(--line); } .btn.bare { background: transparent; } .btn.stop { background: var(--bad); color: #fff; }
+.btn.big { --h: 52px; padding: 0 24px; font-size: 18px; border-radius: 12px; }
+.btn.floor { --f: var(--act-deep); box-shadow: 0 4px 0 var(--f); transition: filter .15s; } .btn.floor:active { transform: translateY(4px); box-shadow: 0 0 0 var(--f); }
+@media (hover: hover) { .btn:hover { background: #e6ebf2; } .btn.main:hover { background: var(--act-deep); } .btn.line:hover { background: var(--wash); } .btn.stop:hover { background: #a02615; } .btn.floor:hover { background: var(--act); filter: brightness(1.08); } }
+.btn:disabled { background: var(--wash); color: #8491a4; box-shadow: none; cursor: not-allowed; transform: none; }
+.btn[data-busy] { pointer-events: none; color: transparent; } .btn[data-busy]::after { content: attr(data-busy); position: absolute; inset: 0; display: grid; place-items: center; color: var(--on-act); } .btn.done { background: var(--good) !important; }
+
+/* Field. The label stays, the edge can be found, the error says what to do. */
+.field { display: grid; gap: 6px; font-weight: 600; } .field small { font-size: 13px; font-weight: 500; color: var(--ink-2); min-height: 1.4em; }
+.field input { height: 44px; padding: 0 13px; border: 1.5px solid var(--edge); border-radius: var(--r); background: var(--ground); font-weight: 500; font-size: 16px; transition: border-color .15s, box-shadow .15s; }
+.field input:hover { border-color: var(--ink); } .field input:focus { outline: 0; border-color: var(--act); box-shadow: 0 0 0 3px var(--act-pale); } .field[data-bad] input { border-color: var(--bad); } .field[data-bad] small { color: var(--bad); }
+/* Money field: the figure that matters is the biggest, its cost rides under it (wise-send, apple-card-wheel). */
+.cash { border: 1.5px solid var(--edge); border-radius: 14px; padding: 14px 18px 0; background: var(--ground); transition: border-color .15s, box-shadow .15s; } .cash:focus-within { border-color: var(--act); box-shadow: 0 0 0 3px var(--act-pale); }
+.cash label { font-weight: 600; color: var(--ink-2); } .cash div { display: flex; align-items: baseline; } .cash div span, .cash input { font-size: 46px; font-weight: 750; letter-spacing: -.035em; line-height: 1.15; } .cash input { width: 100%; min-width: 0; border: 0; outline: 0; padding: 0; background: none; }
+.cash dl { margin: 10px -18px 0; } .cash dl p { display: flex; justify-content: space-between; margin: 0; padding: 11px 18px; border-top: 1px solid var(--line); font-size: 15px; } .cash dl b { font-weight: 700; }
+
+/* Choice of a few: the block slides to the choice. */
+.pick { position: relative; display: inline-flex; padding: 3px; border-radius: 10px; background: var(--wash); } .pick button { position: relative; z-index: 1; height: 28px; padding: 0 12px; border: 0; background: none; font-weight: 600; color: var(--ink-2); cursor: pointer; transition: color .15s; } .pick button[aria-pressed=true] { color: var(--ink); } .pick i { position: absolute; top: 3px; bottom: 3px; left: 0; border-radius: 7px; background: #fff; box-shadow: 0 1px 2px #0d1e3526, 0 0 0 .5px #0d1e351f; transition: transform .26s var(--out), width .26s var(--out); }
+
+/* Filter chip in four parts: field, operator, value, away (linear-list-filters). */
+.chip { display: inline-flex; gap: 1px; } .chip > * { display: inline-flex; align-items: center; height: 28px; padding: 0 9px; border: 0; background: var(--wash); font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color .15s; } .chip > :nth-child(2) { color: var(--ink-2); font-weight: 500; } .chip > :first-child { border-radius: 7px 0 0 7px; cursor: default; } .chip > :last-child { border-radius: 0 7px 7px 0; padding: 0 7px; } .chip button:hover { background: #dfe6ef; }
+
+/* Table. The row is quiet, the wrong row is not; the figure is drawn in its own cell (openstatus-infinite-logs, mercury-transactions, attio-table, tradingview-screener). */
+.sheet { border-block: 1px solid var(--line); overflow: auto; max-height: 560px; overscroll-behavior: contain; } .sheet table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.sheet th { position: sticky; top: 0; z-index: 2; height: 38px; padding: 0 12px; background: var(--ground); border-bottom: 1px solid var(--line); text-align: left; font-size: 13px; font-weight: 500; color: var(--ink-2); white-space: nowrap; } .sheet th button { all: unset; cursor: pointer; padding: 6px 0; } .sheet th button:hover { color: var(--ink); } .sheet th button:focus-visible { outline: 2px solid var(--act); border-radius: 4px; } .sheet th[aria-sort] { color: var(--ink); font-weight: 700; }
+.sheet td { height: var(--row); padding: 0 12px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--ground); transition: background-color .12s; } .sheet .n { text-align: right; font-variant-numeric: tabular-nums; } .sheet .n small { font-size: 11px; color: var(--ink-2); margin-left: 2px; }
+.sheet tr > :first-child { padding-left: 4px; width: 36px; } .sheet td:nth-child(2) { position: sticky; left: 0; z-index: 1; min-width: 210px; } .sheet td:nth-child(2) span { display: flex; align-items: center; gap: 10px; font-weight: 650; } .sheet .logo { width: 24px; height: 24px; border-radius: 7px; flex: none; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 800; }
+.sheet tbody tr:hover td, .sheet tr[data-cur] td { background: var(--wash); } .sheet tr[data-cur] td:first-child { box-shadow: inset 2px 0 var(--act); } .sheet tr[data-on] td { background: var(--act-pale); } .sheet tr[data-wrong] td { background: var(--bad-pale); } .sheet tr[data-wrong]:hover td { background: #fbdfda; }
+.sheet .use { position: relative; min-width: 170px; } .sheet .use i { position: absolute; inset: 7px auto 7px 6px; width: calc(var(--v) * (100% - 12px)); border-radius: 4px; background: #d5e6f9; } .sheet .use b { position: relative; font-weight: 600; } .sheet .n u { font-variant-numeric: normal; text-decoration: none; } .sheet .use[data-full] i { background: #f7d98c; }
+.sheet .go { width: 118px; text-align: right; color: var(--ink-2); } .sheet .go .btn { display: none; --h: 28px; } .sheet tr:hover .go span, .sheet tr[data-cur] .go span { display: none; } .sheet tr:hover .go .btn, .sheet tr[data-cur] .go .btn { display: inline-flex; }
+.sheet tfoot td { position: sticky; bottom: 0; z-index: 2; border: 0; border-top: 1px solid var(--line); font-weight: 700; } .sheet svg.spark { display: block; width: 84px; height: 22px; overflow: visible; fill: none; stroke: var(--act); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; }
+.tick { appearance: none; width: 18px; height: 18px; margin: 0 8px; border: 1.5px solid var(--edge); border-radius: 5px; background: #fff; vertical-align: middle; cursor: pointer; transition: background-color .12s, border-color .12s, transform .2s var(--out); } .tick:active { transform: scale(.86); } .tick:checked { border-color: var(--act); background: var(--act) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.4 3 3 6-6.6'/%3E%3C/svg%3E") center / 15px no-repeat; }
+.bulk { position: absolute; left: 50%; bottom: -58px; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 16px; border-radius: 13px; background: var(--ink); color: #fff; box-shadow: 0 10px 30px #0d1e3540; transform: translate(-50%, 0); transition: transform .3s var(--out), opacity .18s; } .bulk[data-off] { opacity: 0; transform: translate(-50%, 16px); pointer-events: none; } .bulk .btn { background: #ffffff1f; color: #fff; } .bulk .btn:hover { background: #ffffff38; } .bulk b { margin-right: 8px; }
+
+/* Words for a state. A mark that means it, never a dot on its own. */
+.state { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; } .state svg { width: 15px; height: 15px; } .state.ok { color: var(--good); } .state.bad { color: var(--bad); } .state.wait { color: var(--warn); }
+.ring { width: 15px; height: 15px; border-radius: 50%; background: conic-gradient(currentColor calc(var(--p) * 1turn), #d8dfe8 0); -webkit-mask: radial-gradient(circle, #0000 4.6px, #000 5px); mask: radial-gradient(circle, #0000 4.6px, #000 5px); }
+
+/* Menu and command: it grows from what opened it; the chosen row nests in the corner (apple-menu-rules, raycast-command-window). */
+.menu { position: absolute; z-index: 30; min-width: 232px; padding: 5px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #0d1e351a, 0 14px 38px -6px #0d1e3538; transform-origin: var(--from, 0 0); animation: grow .16s var(--out); } @keyframes grow { from { opacity: 0; transform: scale(.94); } }
+.menu button { display: flex; align-items: center; width: 100%; height: 32px; padding: 0 9px; border: 0; border-radius: 7px; background: none; text-align: left; cursor: pointer; } .menu button:hover, .menu button:focus, .menu [data-cur] { background: var(--wash); outline: 0; } .menu kbd { margin-left: auto; font: 600 12px var(--font); color: var(--ink-2); } .menu hr { margin: 5px 9px; border: 0; border-top: 1px solid var(--line); } .menu .risk { color: var(--bad); }
+
+/* Dialog: what happens, to whom, and a button that is the verb (amp-named-consequence, family-tray). */
+dialog.ask { width: min(420px, calc(100vw - 32px)); padding: 22px; border: 0; border-radius: 18px; color: var(--ink); box-shadow: 0 24px 70px -12px #0d1e3570; } dialog.ask[open] { animation: rise .32s var(--sheet); } @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.98); } } dialog.ask::backdrop { background: #0d1e3552; animation: fade .2s; } @keyframes fade { from { opacity: 0; } }
+.ask h3 { margin: 0; font-size: 21px; letter-spacing: -.02em; line-height: 1.2; } .ask dl { margin: 16px 0 20px; } .ask dl p { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; } .ask dl span { color: var(--ink-2); } .ask form { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Toast: says what happened, offers the way back; a pile opens when pointed at (sonner-toast). */
+.toasts { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: min(356px, calc(100vw - 32px)); height: 0; } .toast { position: absolute; right: 0; bottom: 0; width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 8px 8px 16px; border-radius: 13px; background: var(--ink); color: #fff; box-shadow: 0 8px 26px -4px #0d1e3559; transform: translateY(calc(var(--i) * -12px)) scale(calc(1 - var(--i) * .05)); opacity: var(--o, 1); transition: transform .4s var(--out), opacity .25s; } .toast[data-new] { transform: translateY(130%); } .toasts:hover .toast { transform: translateY(calc(var(--i) * -60px)); opacity: 1; } .toast .btn { margin-left: auto; background: #ffffff1f; color: #fff; } .toast .btn:hover { background: #ffffff38; }
+
+/* Stat: one figure, what it is against, and the drawing that suits it (copilot-money, liveline). */
+.stat b { display: block; font-size: 34px; font-weight: 750; letter-spacing: -.035em; line-height: 1.1; } .stat span { color: var(--ink-2); } .stat svg { display: block; width: 100%; height: 74px; margin-top: 10px; overflow: visible; }
+/* Waiting: the real shape at rest, and only after 300ms. */
+.wait-row { height: 12px; border-radius: 4px; background: var(--wash); animation: breathe 1.6s .3s ease-in-out infinite alternate both; } @keyframes breathe { from { opacity: .45; } to { opacity: 1; } }
+/* Tip */
+[data-tip] { position: relative; } [data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 40; width: max-content; max-width: 230px; padding: 6px 10px; border-radius: 8px; background: var(--ink); color: #fff; font: 500 13px/1.35 var(--font); white-space: normal; opacity: 0; transform: translate(-50%, 4px); pointer-events: none; transition: opacity .12s, transform .2s var(--out); } [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: .25s; }
+@media (max-width: 600px) { .sheet tr > :first-child { display: none; } .sheet td:nth-child(2) { min-width: 0; max-width: 168px; padding-left: 2px; } .sheet td:nth-child(2) span { white-space: normal; line-height: 1.15; } .sheet .use { min-width: 130px; } }
+@media (pointer: coarse) { .btn:not(.big) { --h: 44px; } .chip > * , .pick button { height: 40px; } .menu button { height: 46px; } }
+@media (prefers-reduced-motion: reduce) { .kit *, .kit *::after, .kit *::before { animation: none !important; transition-duration: .01ms !important; } }

@@ -1,0 +1,72 @@
+{
+ "id": "pc-fluid-tooltip",
+ "name": "A row of tooltips that is one bubble",
+ "url": "https://www.fluidfunctionalism.com/docs/tooltip",
+ "made_by": "Micka (@micka_design), after Radix and Emil Kowalski",
+ "kinds": [
+  "tooltip",
+  "micro"
+ ],
+ "audiences": [
+  "operator",
+  "developer"
+ ],
+ "gives": [
+  "interaction",
+  "motion"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Rest on the first icon and its name appears after a short beat. Move along the row and the same black label slides and stretches to the next name with no wait, so you can read a toolbar in one sweep.",
+ "steal": [
+  {
+   "move": "Wait once, then never",
+   "how": "200ms before the first one opens. Move to a neighbour within 300ms and there is no wait. Leave and come back later and the 200ms returns. Accidental passes show nothing"
+  },
+  {
+   "move": "The bubble is handed on",
+   "how": "The next tooltip starts at the old one's box and moves its 4 edges to its own over .08s (edges, not scale, so the corners keep their shape); old text fades out in .06s, new text fades in over .08s. The old bubble is held 150ms to allow the handover"
+  },
+  {
+   "move": "Small, black, close",
+   "how": "12px on 16px text in the page's ground colour on the ink colour, 8px sides, about 24px high; it enters by fading and travelling 4px toward the icon"
+  },
+  {
+   "move": "Shortcut lives in the tip",
+   "how": "Name first, then the key in its own cap with 8px between: the 1 place people learn shortcuts",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "Use it on figures too. Rest on a term such as 'Conversion rate' in a header row and slide along to read each definition, with the source and date as the second line. On touch, where there is no hover, tapping the term opens the same bubble and it stays.",
+ "avoid": "Never put the only copy of a name in a tooltip when there is room for a word. No links or buttons inside, none on a disabled button: say the reason on the page.",
+ "basis": "Seen live by keyboard focus 2026-12-23 (three positions photographed; the slide itself was not watched). Read: tooltip.tsx, MIT licence. Second reason: Emil Kowalski's animation tips say the same (delay the first, none after, 125ms ease-out, start at scale .97), and Radix and Base UI both ship the skip.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 40,
+  "score_why": "Waiting once and then never again along a row of icons is right, and worth setting everywhere; there is nothing more to see than a black label.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Reads three unknown icons in one sweep instead of waiting over each."
+   },
+   {
+    "who": "developer",
+    "fit": 3,
+    "because": "The handover between bubbles is written out with its timings."
+   }
+  ],
+  "use_when": "A toolbar or a row of figures has names or definitions people learn once.",
+  "not_for": "Phones, where nothing hovers, and any fact the reader must have: it stays hidden.",
+  "recreate": [
+   {
+    "asset": "Definition bubble that slides along a row",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "200ms before the first, none for a neighbour within 300ms. The next bubble starts at the old one's edges and moves over 80ms. 13px text on ink, 8px sides, 4px travel. Tap opens and holds it on touch.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

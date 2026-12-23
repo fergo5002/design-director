@@ -1,0 +1,101 @@
+{
+ "id": "btw-dubois-budget",
+ "name": "Du Bois, where a family's income goes",
+ "url": "https://www.loc.gov/item/2013650354/",
+ "made_by": "W. E. B. Du Bois and students at Atlanta University, for the Paris Exposition, 1900",
+ "kinds": [
+  "chart",
+  "report",
+  "comparison",
+  "money"
+ ],
+ "audiences": [
+  "brand-founder",
+  "investor",
+  "learner"
+ ],
+ "gives": [
+  "data",
+  "imagery",
+  "colour",
+  "structure"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The key is a row of photographs: a house for rent, two young people in their clothes. Thin lines run from bar to bar, so you watch rent shrink to nothing and savings grow to half as families earn more.",
+ "steal": [
+  {
+   "move": "Make the legend out of the real things",
+   "how": "Five equal header boxes, each 20% of the chart's width, holding a photograph or a real document, with a 24px strip of that category's colour along the bottom. The strip sits right above the first bar"
+  },
+  {
+   "move": "Join the bars so change has a slope",
+   "how": "Seven bars of equal length, 58px tall on a 118px pitch (1800px wide scan). A hairline joins each boundary to the same boundary in the next bar. The slope is the finding"
+  },
+  {
+   "move": "Print the number in the bar",
+   "how": "19%, 43%, 28% centred in each segment at about 40% of the bar's height, white on black and black on everything else. No axis, no gridlines, no ticks"
+  },
+  {
+   "move": "Strong colours for what you must pay, paper for what is left",
+   "how": "Rent black #151513, food purple #735074, clothes pink #d59785, tax grey-blue #9e9492, and savings hardly tinted. The free money looks like open space"
+  },
+  {
+   "move": "Put the plain verdict at the end of the row",
+   "how": "Poor, Fair, Comfortable, Well-to-do in brackets down the right side; the bracket and actual average ($139.10) at the left"
+  }
+ ],
+ "better": "Show a shop owner where each dollar of sales goes, month by month: stock, freight, ads, fees, theirs. Their own photographs as the key, the last segment left open and called 'yours'. On a phone turn it upright with three months. Tapping a photograph fades the other segments to 20% and prints the change.",
+ "avoid": "Use the real Du Bois title only when showing the original. Keep it to five parts; more and the joining lines tangle. The grey-blue and the paper are too close for small segments, so separate them.",
+ "basis": "Seen and measured on a 2880px scan; colours sampled from faded card. In the Library of Congress as LC-DIG-ppmsca-33893, and reproduced by Time magazine (read). A sister entry, pd-dubois-spiral, covers other plates.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 81,
+  "score_why": "Photographs as the key and lines joining the bars make a spending breakdown human and easy to follow; five near-equal greys and the old title need replacing.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Rent, food and clothes become ingredients, freight and ads, with their own photographs saying which is which."
+   },
+   {
+    "who": "investor",
+    "fit": 4,
+    "because": "Follow one joined edge down the seven bars and the money left over grows from about a tenth to half."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "Every share is printed in its bar, so the picture and the proof are the same object."
+   }
+  ],
+  "use_when": "Showing how the split of one whole changes across a few months, sizes or groups.",
+  "not_for": "More than five parts or daily data: the joining lines cross and the photographs have nowhere to sit.",
+  "recreate": [
+   {
+    "asset": "Joined stacked bars",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Up to seven bars of equal length, 40px tall on an 82px pitch. A 1px line joins each boundary to the same one below. Share printed in the middle of each segment at 40% of its height, white on dark. No axis.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Legend made of photographs",
+    "made_with": "photo",
+    "effort": "hours",
+    "how": "A row of equal boxes above the first bar, each holding a real picture, with a 16px strip of its colour along the bottom edge lined up with the bars.",
+    "needs": "Real photographs from one brand: its ingredients, a crate, an ad. Stock pictures would kill it.",
+    "value": 4
+   },
+   {
+    "asset": "Plain verdict bracketed at the row end",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "One word such as Tight, Fine or Comfortable at the right, joined by a thin bracket to the rows it covers.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

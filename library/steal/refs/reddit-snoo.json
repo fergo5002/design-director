@@ -1,0 +1,89 @@
+{
+ "id": "reddit-snoo",
+ "name": "Reddit, Snoo rebuilt as an object",
+ "url": "https://www.pentagram.com/work/reddit",
+ "made_by": "Pentagram with Reddit, 2023",
+ "kinds": [
+  "mascot",
+  "identity",
+  "logo",
+  "type"
+ ],
+ "audiences": [
+  "consumer",
+  "player",
+  "public"
+ ],
+ "gives": [
+  "imagery",
+  "colour",
+  "idea",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Snoo used to be a flat doodle in thousands of versions. Now there is one body with weight and light on it, so it can wave, sleep and hang off a key ring, and you believe it is the same creature.",
+ "steal": [
+  {
+   "move": "White toy on one saturated field",
+   "how": "Matt white figure on flat #FE4600 with the field colour bouncing into the eyes. 1 soft light from the left, a faint cool edge, no floor drawn, though the asleep still has a soft shadow under it. Head about half of the height, eyes set wide, the aerial breaks the outline"
+  },
+  {
+   "move": "Props take the field's colour",
+   "how": "Rocket, cake, crayon and controller are modelled in the same orange: body near #F36752, shade #CB3322, highlight #FD917E, on #FE4600. Only the mascot is white, so it always wins"
+  },
+  {
+   "move": "Show it asleep",
+   "how": "One still has Snoo face down on the same field with nothing else: 1 pose, no expression at all, and it is the funniest thing in the set. The body has to work with the face hidden"
+  },
+  {
+   "move": "Put the interface's own shape into the type",
+   "how": "The counters of the round lowercase letters are cut as speech bubbles, with 1 small corner tail, and the same bubble holds community names as patches and post frames"
+  }
+ ],
+ "better": "For an app character: model it once with the brand field as the only light colour, then render 6 states (idle, listening, thinking, done, lost, asleep) at 2x with transparent ground. Asleep is the empty state.",
+ "avoid": "Soft 3D blobs are easy to get wrong and quickly look like stock. It needs one real character with a history. Orange tone-on-tone props lose their edges under about 64px.",
+ "basis": "seen: 22 stills. measured: colours sampled from the renders. read: Pentagram say they formalised its shape and details so it could stand beside Super Mario, and built the display face from bubbles in the counters.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 64,
+  "score_why": "The white toy on one orange field is superbly lit, and the face-down one is funny with no face at all. Soft 3D creatures are close to a generic stock look.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Believes the creature is one solid thing that can wave, sleep and hang off a bag."
+   },
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Six poses of one body is a full set of states for a companion."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "A doodle with thousands of versions now has one body the press can print."
+   }
+  ],
+  "use_when": "A flat mascot has to become solid enough to pose, render and put in an app.",
+  "not_for": "A new brand with no character history. Snoo is charming because people knew the doodle for years, and a fresh white blob is just stock.",
+  "recreate": [
+   {
+    "asset": "A matt white figure lit only by its background colour",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Blender: simple rounded forms, head half of the height, eyes set wide. White at roughness 0.6 with slight subsurface. World set to the field colour, #FE4600 in theirs, one soft key from the left, a faint cool rim. Render 6 poses with alpha.",
+    "needs": "An original character that has earned its place first",
+    "value": 3
+   },
+   {
+    "asset": "Props modelled in the same colour as the field",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Three tones of the field hue: body near #F36752, shade #CB3322, highlight #FD917E. Soft bevels, no outlines, no floor. Check at 64px, where the edges start to go.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

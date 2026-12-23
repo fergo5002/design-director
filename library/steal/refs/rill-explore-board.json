@@ -1,0 +1,105 @@
+{
+ "id": "rill-explore-board",
+ "name": "Rill explore: ranked tables you filter by clicking",
+ "url": "https://ui.rilldata.com/demo/rill-openrtb-prog-ads/explore/auction_data_metrics_explore",
+ "made_by": "Rill Data",
+ "kinds": [
+  "explorer",
+  "table",
+  "data-table",
+  "filter",
+  "analytics"
+ ],
+ "audiences": [
+  "operator",
+  "investor"
+ ],
+ "gives": [
+  "data",
+  "density",
+  "interaction",
+  "structure"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Every row has a bar behind its own name, so the share is seen before the figure is read, except where a \"Not Available\" row, as on the cover, flattens the rest. Six short ranked lists fit where one chart would, and each list is also the filter for the rest.",
+ "steal": [
+  {
+   "move": "The bar is the row's ground",
+   "how": "Rows 22px high with no rules and no gaps, 12px Inter in near black, 8px left padding. Behind the text a flat fill in #dde4fe starts at the row's left edge, full row height, square ends, width = value / largest value of a 290px row. The name sits on top of the bar and the figure is right-aligned at the far end. No axis, no legend.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Seven rows, then a way to open it",
+   "how": "Each dimension shows its top 7 and a grey \"(Expand Table)\" line. Blocks are 290px wide, 40px apart, two across, about 224px from one heading to the next. Heading is the dimension name in 12px bold grey, the measure as a # with a sort arrow.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Short numbers in lists",
+   "how": "Three figures and a letter: 92.3k, 2.5k, 1.1k, all one decimal, right-aligned. The exact value belongs in the hover or the opened table.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Totals and time on the left, breakdown on the right",
+   "how": "A 585px left half stacks measures: label 12px bold, value about 26px weight 400, and beside it a 340 by 120px area line on a shared time axis printed once at the top. The right half is the ranked lists. One time range and one filter line at the top rule both halves.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The row is the filter",
+   "how": "A picked row gets a tick in a gutter to the left of its name, the name goes bold and its #dde3fe bar deepens; the unpicked rows of that list stay on screen so you can add or swap. The choice reads as one pill in the filter bar, \"Advertiser Name  Leafly +2 others\", and every other list and line answers for it."
+  },
+  {
+   "move": "Say the period in words",
+   "how": "One strip: back and forward arrows, \"Last 24 Hours\" in bold with the exact dates beside it in regular, then time zone, a compare switch and the grain, \"by hour\".",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "A shop's sales explorer: Channel, Product, Region and Customer type as four ranked lists with real channel logos, sales over time on the left, and a click on Amazon narrowing everything. Under each bar draw last year's share as a 2px line so growth shows without a second column. Scale the bars to share of the total and not to the biggest row, so a reader sees concentration at once.",
+ "avoid": "The demo's \"Not Available\" and \"null\" rows top most lists and flatten every other bar: pull unknowns out into one grey line at the foot. The # as a measure name is too terse. 22px is for a mouse only; use 32px or more for touch. The documentation picture shows twenty lists at once: start with six.",
+ "basis": "Seen and measured on the public demo. Rill's own docs and 0.6 release notes describe leaderboards as the way to focus on dimension values, showing the top 7 for a measure, and as filters for the dashboard; clicking to filter was read there, not tested. The bar behind the label is the same device trading screens use for order book depth (seen on Hyperliquid in this pass). The filtered picture is from Rill's documentation (docs.rilldata.com/guide/dashboards/explore); its coloured boxes are the docs' own marks, not the product.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 83,
+  "score_why": "Lists that are also the filter let an analyst question sales by clicking; it looks plain, and on the live demo 'Not Available' flattens most of the bars.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Click a name and every other list and line answers for it, so there is no query to write."
+   },
+   {
+    "who": "investor",
+    "fit": 2,
+    "because": "On a shared screen in diligence, one click can split sales by channel, though the density is too much without someone driving."
+   }
+  ],
+  "use_when": "Someone keeps asking 'and what is that made of?' about a total.",
+  "not_for": "A brand founder: twenty ranked lists of tiny rows is homework, and 22px rows cannot be tapped with a thumb.",
+  "recreate": [
+   {
+    "asset": "Ranked list with the bar as the row's ground",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "290px block, 28px rows with no rules, flat fill #dde4fe from the left edge at value divided by total. Name on top of the bar, figure at the right to one decimal: 92.3k. Unknowns go in one grey line at the foot.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Lists that filter each other",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "A click adds a tick in a gutter left of the name, bolds it and deepens its bar while the other rows stay. The choice becomes one pill at the top, and every list and line recalculates in 200ms.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Column of measures on one time axis",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Label 12px bold and figure 26px at the left, a 340 by 120px area line beside it, dates printed once above the stack. One pointer line runs down through all of them.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

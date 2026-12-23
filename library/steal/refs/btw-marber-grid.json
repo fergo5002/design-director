@@ -1,0 +1,89 @@
+{
+ "id": "btw-marber-grid",
+ "name": "Penguin Crime covers on the Marber grid",
+ "url": "https://romekmarber.com/portfolio/penguin-grid",
+ "made_by": "Romek Marber, art director Germano Facetti, 1961",
+ "kinds": [
+  "identity",
+  "type",
+  "card",
+  "social"
+ ],
+ "audiences": [
+  "learner",
+  "public",
+  "brand-founder"
+ ],
+ "gives": [
+  "structure",
+  "type",
+  "imagery",
+  "colour"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Four books by four writers with four unrelated pictures, and you would never mistake them for anyone else's. The top third never moves. The lower two thirds is a single dark image that does whatever it likes.",
+ "steal": [
+  {
+   "move": "Fix the top 28%, free the rest",
+   "how": "Rules at 10.4%, 21.9% and 28.0% of the cover height. Band 1: logo, series name, price. Band 2: title. Band 3: author. Below 28% there is only a picture, edge to edge"
+  },
+  {
+   "move": "Start the type at 44%, not at the margin",
+   "how": "Series, title and author share one left edge 44% of the way across; the logo sits alone at far left. Long titles may start at 28%. Two more allowed starts are drawn on the grid and nothing else is"
+  },
+  {
+   "move": "Two sizes of one face, split by colour",
+   "how": "Title about 5% of the height, author about 2.8%, both in a medium grotesque, ranged left. Title black, author white, same green behind. Rules are a hairline in black"
+  },
+  {
+   "move": "One hue plus black, and the picture obeys it",
+   "how": "Green #8cc555, black #060706, a cream #f6eed9 used once. Photographs are pushed to hard black shapes so tree, maze, hand and sea all belong to the same set"
+  }
+ ],
+ "better": "Use it for anything made in quantity: explainer covers, product cards, share images. Fix the top band and one left edge at 44%, and let the picture be the subject's own product shot reduced to one ink on its own colour. The set then needs no logo on each. On a phone the top band can stay put while the picture changes under it.",
+ "avoid": "Do not reuse the green, the penguin or the crime mood. If the picture is weak this collapses: the frame gives it nowhere to hide.",
+ "basis": "Seen, and proportions measured from Marber's own grid drawing on his site. Also read: Rick Poynor's 2004 piece in Eye, as quoted there.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 86,
+  "score_why": "Three ruled bands and one free picture made a series nobody mistakes, and the original construction drawing gives the exact proportions.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "Every explainer and record gets a cover that can be told apart in a folder, with the title always in the same place."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "A run of posts in this frame reads as one publisher after the second one."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Their product shot in one ink gets the lower two thirds to itself, under a quiet band."
+   }
+  ],
+  "use_when": "You are about to make ten of something, covers, cards or share images, and each has a different picture.",
+  "not_for": "A single hero page. The fixed top third is a cost that only pays back across a set, and on its own it looks like a template.",
+  "recreate": [
+   {
+    "asset": "A series cover with a fixed ruled band and one free picture",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Hairline rules at 10.4%, 21.9% and 28% of the height. Series name, title and author all start 44% across, with the mark alone at far left. Title about 5% of the height, author 2.8%. Below 28%, picture only, edge to edge.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Any photograph pushed to one black shape on one flat colour",
+    "made_with": "canvas",
+    "effort": "minutes",
+    "how": "Greyscale, blur 1 to 2px, hard threshold near 45%, drop specks under 40px, multiply on to one saturated flat colour. Keep one cream patch at most.",
+    "needs": "A photo with a clear silhouette",
+    "value": 5
+   }
+  ]
+ }
+}

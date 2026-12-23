@@ -1,0 +1,89 @@
+{
+ "id": "lv-vmgpartners",
+ "name": "VMG Partners: two doors on a dusk landscape in November, a name list that changes the picture now",
+ "url": "https://www.vmgpartners.com",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "brand-founder",
+  "investor",
+  "public"
+ ],
+ "gives": [
+  "imagery",
+  "structure",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "On its earlier version, an investor in consumer brands opens on one dusk hillside, a three-word promise, and two frosted cards: one for brands, one for software. A founder knows which door is theirs in a second. The live page has since changed: a list of the brands they backed runs down the right, and the lit name decides the full-screen photograph.",
+ "steal": [
+  {
+   "move": "Two audiences, two glass cards, one landscape",
+   "how": "Cards in a 1fr 1fr grid with 24px gap, near the bottom of the screen: background rgba(255,255,255,0.10), backdrop blur 16px, radius 2px, padding 24px, a square product photo about 220px at the left, serif name, one 18px line, and EXPLORE NOW in 13px bold caps with 1.17px tracking at the foot"
+  },
+  {
+   "move": "A quiet serif only for the promise, a grotesk for the rest",
+   "how": "Cedrat Text 70px/77px weight 400, tracking -0.7px, white; subline ABC Diatype 24px/26px; menu 13px bold caps tracked 1.17px, turning #c4b88c on hover over .3s"
+  },
+  {
+   "move": "Proof is the names of real brands, and each name is a switch for the picture",
+   "how": "Right-aligned column of 28px names at 35% white, the current one at 100%, faded out at the top and bottom of a list about 430px tall. The background is that brand's own photograph under a 25% black layer, crossfading .4s ease-in-out",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Use the live list with customers who have agreed to be shown, real photos of their shelves and workplaces, and what was done beside each name. Keep the earlier version's dusk colour and calm rather than the gym picture.",
+ "avoid": "The earlier page is gone from the live site: use the 2026-11-25 capture for its look. On the live phone version names run together in a grey paragraph over a busy photo and are hard to read.",
+ "basis": "The earlier picture is the directory's own capture of 2026-11-25; type sizes, card and hover values were measured from the live CSS on 2026-12-23, which still carries the older card styles.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 80,
+  "score_why": "Calm, with two clear audiences, but a sunset and serif line are common, and only two small tiles show product.",
+  "use_when": "Two kinds of visitor arrive at one address and each needs their own way in without a menu.",
+  "not_for": "A page that has to sell one offer to one reader: two equal doors would split a founder's attention when you only want one click.",
+  "recreate": [
+   {
+    "asset": "Column of brand names where the lit one changes the whole background",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Right-aligned 28px names, 35% white, current at 100%, mask-image fading the top and bottom of a 430px list. Each name swaps a full-screen photo under a 25% black layer, .4s ease-in-out. On a phone show five names, not VMG's grey paragraph.",
+    "needs": "A strong photograph and permission for each brand.",
+    "value": 4
+   },
+   {
+    "asset": "Two frosted doors on one landscape",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "1fr 1fr grid, 24px gap, near the foot of the screen. rgba(255,255,255,.10), backdrop blur 16px, 2px radius, 24px padding, a 220px square product photo left, name, one 18px line, a 13px capital link at the bottom.",
+    "needs": "A dusk landscape with a real sense of place, and two product photographs.",
+    "value": 3
+   },
+   {
+    "asset": "Dusk sky that deepens to a dark hill for white type",
+    "made_with": "webgl",
+    "effort": "hours",
+    "how": "Vertical gradient from teal through pale gold to brown-black with fine grain, a rendered ridge line and haze from Blender. It gives white 70px type a calm ground when you have no photograph.",
+    "needs": null,
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Finds the door marked for consumer brands straight away, with bright skincare tubes on it, or reads down names they shop."
+   },
+   {
+    "who": "investor",
+    "fit": 4,
+    "because": "Sees two strategies split cleanly in two cards and a track record that is just brand names."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "Gets a sense of a calm, established firm from one hillside and three words."
+   }
+  ]
+ }
+}

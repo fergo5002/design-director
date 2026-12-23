@@ -1,0 +1,102 @@
+{
+ "id": "lv-useautumn",
+ "name": "Autumn: a revenue chart made of tiny blocks, beside a two-tone promise",
+ "url": "https://useautumn.com",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "developer",
+  "business-buyer"
+ ],
+ "gives": [
+  "data",
+  "type",
+  "structure",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The hero is a stacked growth chart built from thousands of tiny squares, each layer a paler violet or grey, running off the right side. It explains usage billing before the copy does. The headline says the main thing in black and the rest in grey, and every heading below repeats that.",
+ "steal": [
+  {
+   "move": "Heading in two tones: the claim, then the qualifier",
+   "how": "Host Grotesk 80px/80px weight 400, tracking -3.2px, first line #101016, second line mid grey; section headings the same way at 56px/60px, tracking -1.4px",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Chart as texture",
+   "how": "Canvas of dots a few pixels wide in about 7 stacked bands, two violets, two pale violets, three greys, rising from nothing at 10% of the width to about 60% of the hero height at the right; no axis or labels",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Feature tiles where a tiny working drawing does the talking",
+   "how": "Four across, about 290px wide, radius 10px, a pale panel with one real fragment (1,240 over a row of squares, a limit bar, Day 30), then a 17px name and one 13px line",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Allowance as a row of small squares",
+   "how": "Squares about 8px with 2px gaps: used in grey, the current one violet, the rest pale, next to 12,400 / 20,000"
+  },
+  {
+   "move": "A page thread",
+   "how": "1px vertical line at the left with an open dot per section that fills violet when you reach it"
+  }
+ ],
+ "better": "Use the row of squares for a prepaid plan: each square is 5 hours, filled when used, and pointing at one shows the date it was booked. Give the hero chart real data and one readable label.",
+ "avoid": "It speaks to engineers: faint 13px text, many small panels. It also has a dark theme, which leans further into the developer look.",
+ "basis": "Seen and measured 2026-12-23. The headline had changed over the previous month but the layout and chart were the same.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 67,
+  "score_why": "The row of small squares is almost a ready-made usage or limit meter; the rest is faint, panelled developer software.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "They see a ledger, a limit and a hierarchy drawn as working scraps, so each feature is clear without docs."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 4,
+    "because": "The stacked growth chart and two-tone headline explain usage billing before the small print starts."
+   }
+  ],
+  "use_when": "A limit has been partly used and you want people to count what is left, not read a percentage.",
+  "not_for": "A brand founder as a whole page. Credits, quotas and entitlements in 13px grey text would lose them by the second row.",
+  "recreate": [
+   {
+    "asset": "A prepaid allowance drawn as countable squares",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "One square is one fixed unit, so 20 squares show a whole allowance. Use 16px with 4px gaps, not their 8px. Drawn squares filled, the next one due in the accent, unused ones outlined. Point or tap to see the date",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A growth chart built from thousands of tiny blocks",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "One canvas, blocks about 3px on a 4px step, bands stacked by product line from real monthly sales, colour per band. Sweep in from the left over 900ms and label the last value",
+    "needs": "A brand's real sales by line, or an honest example label",
+    "value": 4
+   },
+   {
+    "asset": "Feature tiles where a tiny working drawing does the explaining",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "290px tiles, 10px radius, a pale 128px panel with one scrap: a row of squares, a limit bar, a day marker. Name at 20px and one line at 14px. Animate the scrap once on hover",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A page thread that fills as you read",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "1px vertical line with an open dot per section, dark up to the reader's position, the dot filling in the accent colour on arrival",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

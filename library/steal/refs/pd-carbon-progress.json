@@ -1,0 +1,85 @@
+{
+ "id": "pd-carbon-progress",
+ "name": "Carbon progress steps: five states told by shape",
+ "url": "https://www.carbondesignsystem.com/building-blocks/core/components/progress-indicator",
+ "made_by": "IBM Carbon",
+ "kinds": [
+  "stepper",
+  "status"
+ ],
+ "audiences": [
+  "brand-founder",
+  "operator",
+  "partner"
+ ],
+ "gives": [
+  "structure",
+  "data"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The half-filled circle says you are part way through this one, which a number in a circle cannot. Done, now, next, wrong and closed are five different shapes, so the row still works printed in black and white.",
+ "steal": [
+  {
+   "move": "One small glyph for each state",
+   "how": "16px circles: outline with a tick for done, half filled for now, dashed or empty outline for to come, outline with an exclamation in the error red for wrong, pale for closed. All sit at the left of the label, no numbered discs"
+  },
+  {
+   "move": "The track is a line above, not a chain between",
+   "how": "2px line across the top of each step, blue (Carbon's interactive, #0f62fe) for done and current, border grey after. Each step at least 128px wide, label 14px, optional 12px line below for Optional or the error"
+  },
+  {
+   "move": "Which steps can be clicked",
+   "how": "Only finished steps: hover underlines the label with a 1px line and colours it over 110ms; the rest keep the default cursor"
+  },
+  {
+   "move": "Down the side when there is room",
+   "how": "The same 16px glyphs in a column, one step about 58px below the last, with a 2px line down the left edge: blue beside done and current, grey after. Labels have room to be whole sentences, and the error or Optional line sits in 12px type directly under its label."
+  }
+ ],
+ "better": "For a long application: vertical, with what is already known printed under each finished step (address confirmed, 26 months of records) and how long the current one takes. Let a wrong step say what to do in five words. Use it as the state glyph in tables too, so one set of shapes serves the whole product.",
+ "avoid": "IBM's own guidance says not to use it for fewer than three steps or where order varies. Labels cut off with dots at 128px: write one-word labels or go vertical. The blue and the square IBM forms are theirs.",
+ "basis": "Seen in the live demo and read in the component's published styles; pressed and focus states were not photographed. IBM's status guidance says icon indicators need an icon, a shape, a colour and a label together. Apache-2.0. The vertical picture is Carbon's own storybook, story components-progressindicator--default with vertical on.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 69,
+  "score_why": "Five states told by five shapes would sort out a multi-step form and its tables in one set; the look is plain IBM and a labels-cut-off version sits in the pictures.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "A half-filled ring says 'you are here', and a red mark sits by the one step that needs fixing."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "The same shapes work at 16px in a table cell, even printed in black and white."
+   },
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "Shows a provider which setup steps are done and which is theirs, straight down the page."
+   }
+  ],
+  "use_when": "A job has three to seven steps that can be finished, open, blocked or wrong.",
+  "not_for": "Work with no fixed order, where a line down the side promises a sequence that does not exist.",
+  "recreate": [
+   {
+    "asset": "Five state shapes drawn as one set",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "16px, 1.5px stroke: ring with tick, half-filled ring with the other half dashed, dashed ring, ring with an exclamation mark in red, dashed ring at 35%. One accent plus red.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Vertical steps with facts under them",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "2px line down the left, accent to the current step and grey after. Glyph 12px in, 16px label, 13px line below for the fact already read or the fix needed. About 58px a step, growing with its text.",
+    "needs": null,
+    "value": 5
+   }
+  ]
+ }
+}

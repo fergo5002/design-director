@@ -1,0 +1,73 @@
+{
+ "id": "apple-menu-rules",
+ "name": "Apple, how a menu is put together",
+ "url": "https://developer.apple.com/design/human-interface-guidelines/menus",
+ "made_by": "Apple Human Interface Design",
+ "kinds": [
+  "menu"
+ ],
+ "audiences": [
+  "operator",
+  "developer"
+ ],
+ "gives": [
+  "structure",
+  "density",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Two menus sit side by side: seven days with seven pictures, and seven days without. The plain one reads faster, and you see at once why most menus have too many icons.",
+ "steal": [
+  {
+   "move": "Icons by group, all or none",
+   "how": "a group either has an icon on every row or on none; add one only when it shows the thing (a window half filled for Move & Resize). Groups may differ, split by 1 hairline"
+  },
+  {
+   "move": "Tight rows, quiet shortcuts",
+   "how": "24px row pitch with 13 to 14px text, 12px outer radius, about 16px side padding, shortcut keys right aligned in roughly 30% ink, chevron only where there is a submenu"
+  },
+  {
+   "move": "Selection nests inside the corner",
+   "how": "the highlighted row is inset about 4px from the menu edge with its own smaller radius (about 6 inside 10), filled in the accent with the text on top",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Words",
+   "how": "4 rules: start with a verb, drop 'a' and 'the', add ... only when it will ask for more before acting, dim what is unavailable but leave it listed; the most used item goes first",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "Row menus in a team tool: 2 or 3 groups at most, act on this first, copy and open second, remove last and alone. On a phone raise rows to 48px like Family's Options tray. Where an action is blocked, put the reason in small text on the row, which Apple does not do.",
+ "avoid": "The orange glass picture at the top is an illustration of layering, not a skin to copy. 24px rows are for a pointer, never for touch.",
+ "basis": "seen: Apple's published guidance and pictures, 2026-12-23. read: the written rules on icons, groups and labels. Sizes were read off the 1x capture of Apple's drawing, so treat them as close, not exact. Second reason: every Mac user already has this rhythm in the hand.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 42,
+  "score_why": "The two weekday menus prove in a second that icons should be all or none; the rest is written guidance and a skin every Mac already has.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Finds the action by its verb because the row has no decorative picture to get past."
+   },
+   {
+    "who": "developer",
+    "fit": 3,
+    "because": "Clear rules on wording, dots and dimmed items settle arguments in review."
+   }
+  ],
+  "use_when": "Checking a right-click or row menu before it ships.",
+  "not_for": "Founders on phones: 24px rows are for a pointer and too small for a thumb.",
+  "recreate": [
+   {
+    "asset": "Row menu in ordered groups",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "24px row pitch, 13px text, 12px outer radius, 4px inset highlight with a 6px radius, shortcuts right-aligned at 30% ink, one hairline between groups. Verb first, remove last and alone, blocked items stay with the reason beside them.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

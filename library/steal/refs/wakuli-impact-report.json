@@ -1,0 +1,106 @@
+{
+ "id": "wakuli-impact-report",
+ "name": "Wakuli impact report: a coffee brand reports like it sells",
+ "url": "https://readymag.website/u535388591/5312805/",
+ "made_by": "Anjori Tandon, with creative director Daan van der Sluijs, for Wakuli",
+ "kinds": [
+  "report"
+ ],
+ "audiences": [
+  "brand-founder",
+  "public",
+  "consumer"
+ ],
+ "gives": [
+  "colour",
+  "type",
+  "imagery",
+  "structure",
+  "motion"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Pure yellow, sky blue letters and one small photo; scroll and the photo opens to the whole screen with the title now yellow on real sky. It is a compliance document and you want to keep going, because it looks like the bag of coffee and shows the place it came from.",
+ "steal": [
+  {
+   "move": "The cover photo grows into the page",
+   "how": "Screen 1: ground #fcfd00, photo about 322 x 227px centred, title about 80px. Screen 2: the same photo fills 1512 x 820 and the title grows to about 150px and swaps colour from sky #00ceff to yellow",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Name shouted, year whispered",
+   "how": "WAKULI IMPACT in a heavy condensed sans, 2024 in a thin italic serif of the same height on the same baseline. One title, two voices",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Contents as 5 pills on the photo",
+   "how": "5 equal pills about 270 x 50px, radius 100px, yellow fill, blue #0458ff capitals 16px, in one row near the foot of the picture. They shrink to 2 outline pills at top left as you read: report name, current chapter",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "All text is brand blue, none is black",
+   "how": "Every word in #0458ff on white, a 10px yellow frame round the page. 2 colours and photographs hold the whole report together"
+  },
+  {
+   "move": "Things, not smiles",
+   "how": "The founder letter opens on a full-width photo of enamel pots and a teal watering can drying on bamboo; the people photo comes after, small, tilted about 8 degrees with a yellow offset block behind"
+  },
+  {
+   "move": "Terms explained where they occur",
+   "how": "1 pop-up per trade word, open by default and closable, in place of a glossary at the end (from the published interview; the shot shows the text it belongs to, not the pop-up)"
+  }
+ ],
+ "better": "For a small business's own report built from its data: its pack colours, one photo of the product in use that grows, and sales drawn as product (rows of bags). Body at 18px sentence case, and the phone version designed first.",
+ "avoid": "The phone capture came back blank, so treat it as desktop only. Capitals at 16px for running text and sky blue on yellow are both hard to read. It uses emoji in the standfirst.",
+ "basis": "Seen at 6 scroll positions and measured on desktop. Community Choice winner in Readymag Websites of the Year 2025, and the designer explains the choices in the Readymag interview of 19 March 2026 (read), naming Driftime 2024 as what she learnt from. The glossary pop-ups are from that interview, not seen.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 71,
+  "score_why": "It is made by a consumer brand and looks like its coffee bags, with a small photo that opens into the whole sky; body text in capitals and a blank phone capture bring it down.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "This is a brand like theirs reporting on itself, so it shows the energy they expect from anything with their name on."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "A coffee drinker is taken to the farm by one picture and five yellow buttons, and wants to go on."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "It feels like the bag in their kitchen, though the letter is long and in capitals."
+   }
+  ],
+  "use_when": "You are making something in a brand's own colours and it has to feel like their pack and not like a software tool.",
+  "not_for": "A funder checking figures, who gets a founder letter set entirely in blue capitals before the first number.",
+  "recreate": [
+   {
+    "asset": "Cover photo that grows from a stamp to the whole screen while the title changes colour",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Pin the first screen. Scale a clipped photo from 322 x 227px to full view over one screen of scroll, grow the title from 80 to 150px, and cross its colour from #00ceff to #fcfd00 as the picture passes behind.",
+    "needs": "One very good, wide photograph from the brand with clear sky or space at the top.",
+    "value": 4
+   },
+   {
+    "asset": "Two-voice title: name shouted in a heavy condensed face, year in a thin italic of the same height",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Match the italic's figures to the capital height of the heavy face, share a baseline, and leave a narrow word space. One colour for both.",
+    "needs": "A condensed grotesque and a light display italic; free pairs exist, theirs are not yours to use.",
+    "value": 3
+   },
+   {
+    "asset": "Contents as pills on the picture that shrink to two at the top as you read",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Five pills 270 x 50px in the pack colour, 16px capitals. On scroll fade them, then show two outlined pills at top left: the report and the current chapter.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "id": "stripe-hosted-invoice",
+ "name": "Stripe hosted invoice: amount, date, then who",
+ "url": "https://docs.stripe.com/invoicing/hosted-invoice-page",
+ "made_by": "Stripe",
+ "kinds": [
+  "statement",
+  "money"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer",
+  "business-buyer"
+ ],
+ "gives": [
+  "structure",
+  "type",
+  "copy"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "A bill you understand in a second: the amount, when it is due, who it is from, and a note in a human voice. The formal document is a little sheet of paper in the corner that you can take away, and the itemised lines are one tap further.",
+ "steal": [
+  {
+   "move": "Amount is the title of the document",
+   "how": "$107.42 at about 34px w600 near black, \"Due Dec 31, 2020\" at 14px grey straight under it. The word invoice does not appear as a heading",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Three facts on a hanging label column",
+   "how": "To, From, Memo in grey 14px at the card edge; values in ink 59px to the right, rows about 24px apart. No boxes, no colons",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The PDF is a drawing of itself",
+   "how": "A 57 x 71px white sheet with grey bars for text, soft shadow, and a 24px round download badge over its lower right corner",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Two cards: what you owe, how to pay",
+   "how": "Cards 408px wide, radius about 10px, 30px padding, 14px apart on #f1f2f7. The sender's logo sits above both and its colour is used once, on the full-width 40px pay button",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Detail behind one line",
+   "how": "\"View invoice details\" with a chevron, 14px grey, under a 1px line that starts at the value column (59px in) and not the card edge",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "For any statement or receipt: amount and date the same way, then one bar showing what this payment takes off the balance and what is left, and any fee in money as its own line. The Memo row becomes a sentence from a named person.",
+ "avoid": "The docs picture is from 2020 and its own numbers disagree ($107.42 at the top, Pay $123.00 on the button): the button must always repeat the headline figure. Grey 14px labels are light; go to 4.5:1.",
+ "basis": "Seen as Stripe's own documentation picture, with sizes measured off the capture at 1512px wide; the live page was not opened because it needs a real invoice. It is the default bill sent by Stripe's customers, so its order has been tested at very large scale (known, not measured).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 52,
+  "score_why": "The amount as the title and the PDF drawn as a tiny sheet are right for statements and bills; the picture is a pale 2020 docs image with little character.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "They see what is owed and when before any heading tells them it is an invoice."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "The Memo line reads like a person wrote it, which calms a bill down."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "To, From and a downloadable sheet cover what an accounts team needs to file it."
+   }
+  ],
+  "use_when": "Someone opens a link to a single bill or payment and wants to know how much, when and to whom.",
+  "not_for": "A page meant to win somebody over, since two white cards on pale grey have nothing to remember.",
+  "recreate": [
+   {
+    "asset": "Amount-first bill card with a hanging label column",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "408px card, 30px padding, 10px corners. Amount 34px/600, due date 14px below, then labels at the card edge and values 59px in, 24px a row. Darken the labels to pass 4.5:1.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Tiny drawn sheet of paper with a download badge",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "57 x 71px white sheet, five grey bars for text, soft shadow, 24px round badge over the lower right corner. Lift it 3px on hover.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Balance bar: what this payment takes off and what is left",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "One 12px bar scaled to the total: paid, this payment, remaining, with money on each part. It is an addition to the original, placed between the due date and the labels.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

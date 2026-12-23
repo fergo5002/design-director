@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Available to draw</title>
+<style>
+@font-face { font-family: Outfit; src: url(Outfit.woff2) format("woff2"); font-weight: 100 900; }
+:root { --navy: #0d1e35; --blue: #2f4fd6; --gold: #ffb627; --pale: #f0f4f9; --red: #d03b3b; --edge: clamp(20px, 5vw, 80px); }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; gap: clamp(28px, 5vh, 48px); padding: 32px var(--edge); overflow-x: hidden; background: #fff; color: var(--navy); font: 500 19px/1.3 Outfit, system-ui, sans-serif; }
+
+.available { font-size: clamp(20px, 2vw, 28px); font-weight: 600; }
+/* --length is how many characters the largest sum has, so a bigger limit makes smaller type and never spills */
+.available roll-figure { display: flex; margin: .2em 0 .1em -.03em; font-size: min(270px, 31vh, calc((100vw - 2 * var(--edge)) / var(--length) / .59)); font-weight: 700; color: var(--blue); transition: color .6s; }
+.available.up roll-figure { color: #0c7a4d; transition-duration: 0s; }
+
+/* the bar is the whole limit: gold is what you draw, blue is what's left, and the join is the handle */
+@property --drawn { syntax: "<number>"; inherits: true; initial-value: 0; }
+.bar { transition: --drawn .6s cubic-bezier(.2, .8, .2, 1); position: relative; height: clamp(72px, 12vh, 104px); --thumb: 28px; --join: calc(var(--thumb) / 2 + var(--drawn) * (100% - var(--thumb))); }
+.bar.live { transition: none; }
+.bar::before { content: ""; position: absolute; inset: 0; border-radius: 20px; background: linear-gradient(90deg, var(--gold) var(--join), var(--blue) 0); }
+.bar i { position: absolute; top: -8px; bottom: -8px; left: calc(var(--join) - var(--thumb) / 2); width: var(--thumb); border: 6px solid #fff; border-radius: 16px; background: var(--navy); pointer-events: none; }
+.bar input { position: absolute; z-index: 1; inset: -8px 0; width: 100%; height: calc(100% + 16px); margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.bar input::-webkit-slider-thumb { width: 28px; height: 104px; }
+.bar input:focus-visible ~ i { outline: 3px solid var(--blue); outline-offset: -2px; }
+
+.parts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 24px; }
+.parts dd { margin: 6px 0 0; font-size: clamp(27px, 3vw, 44px); font-weight: 700; }
+@media (max-width: 760px) { .parts dd { font-size: min(27px, calc((50vw - 36px) / var(--longest) / .52)); } }
+.parts .minus { color: var(--red); }
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+button { height: 56px; padding: 0 28px; border: 0; border-radius: 28px; background: var(--navy); color: #fff; font: 600 19px Outfit, system-ui, sans-serif; cursor: pointer; transition: scale .2s, background .15s; }
+button:hover { background: #1d3a63; }
+button:active { scale: .97; transition-duration: .08s; }
+button.plain { padding: 0 12px; background: none; color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+button.plain:hover { color: var(--blue); }
+button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.do p { margin-left: auto; }
+@media (max-width: 760px) { .parts { grid-template-columns: 1fr 1fr; } .do p { margin: 0; width: 100%; font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { button, .bar, .available roll-figure { transition: none; } }
+</style>
+
+<section class="available" id="available">Available to draw<roll-figure id="left"></roll-figure></section>
+<div class="bar" id="bar"><input type="range" id="slider" min="0" aria-label="You draw"><i></i></div>
+<dl class="parts">
+  <div><dt>You draw</dt><dd><roll-figure id="drawn"></roll-figure></dd></div>
+  <div><dt>Interest</dt><dd><roll-figure id="interest" decimals="2"></roll-figure></dd></div>
+  <div><dt>First payment</dt><dd><roll-figure id="first" decimals="2"></roll-figure></dd></div>
+  <div><dt>In the bank after it</dt><dd id="bankBox"><roll-figure id="bank" decimals="2"></roll-figure></dd></div>
+</dl>
+<div class="do"><button id="payBack"></button><button class="plain" id="reset">Reset</button><p id="terms"></p></div>
+
+<script>
+const example = {
+  limit: 211500, start: 40000, step: 500, payBack: 10000,
+  apr: 0.12, payments: 12, everyDays: 7,
+  inTheBank: 12400,                       // on the first payday, before the payment leaves
+};
+
+/* <roll-figure value="211500" decimals="2">
+   Rolls up when the value goes up and down when it goes down. Add the attribute `live` while a hand is dragging.
+   --p is where a digit's wheel is, as a number that can be animated, so a new value always starts from what is on screen. */
+CSS.registerProperty({ name: '--p', syntax: '<number>', inherits: true, initialValue: '0' });
+class RollFigure extends HTMLElement {
+  static observedAttributes = ['value'];
+  static look = `
+    :host { display: inline-flex; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums;
+      --time: 900ms; --ease: linear(0, 0.04, 0.13, 0.241, 0.355, 0.462, 0.559, 0.642, 0.713, 0.771, 0.819, 0.858, 0.889, 0.913, 0.933, 0.948, 0.96, 0.97, 0.977, 0.982, 0.987, 0.99, 0.993, 0.995, 0.996, 0.997, 0.998, 0.999, 0.999, 1, 1); }
+    :host([live]) { --time: 250ms; --ease: cubic-bezier(.1, .8, .3, 1); }
+    .g { position: relative; flex: none; width: calc(var(--w) * 1em + .015em); height: 1.5em; margin: -.25em 0; line-height: 1.5; text-align: left; transition: --p var(--time) var(--ease), width var(--time) var(--ease), opacity .45s ease-out; }
+    .g.digit { overflow: hidden; mask: linear-gradient(transparent, #000 .25em calc(100% - .25em), transparent); }
+    .g.digit b { position: absolute; inset: 0; font-weight: inherit; transform: translateY(calc((mod(var(--i) - var(--p) + 5, 10) - 5) * 1.35em)); }
+    .g.out { width: 0; opacity: 0; }
+    .g.cents { font-size: .6em; margin-top: -.17em; }
+    .still .g { transition: none; }
+    .row { display: contents; }
+    .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (prefers-reduced-motion: reduce) { .g { transition: none; } }`;
+  #cells = new Map(); #value = null; #timer = 0; #widths = {};
+
+  connectedCallback() {
+    if (this.shadowRoot) return;
+    this.attachShadow({ mode: 'open' }).innerHTML = `<style>${RollFigure.look}</style><span class="row still" aria-hidden="true"></span><span class="said" aria-live="polite"></span>`;
+    this.#measure(); document.fonts.ready.then(() => this.#measure());
+    this.attributeChangedCallback();
+  }
+  #measure() {
+    const size = parseFloat(getComputedStyle(this).fontSize), probe = document.createElement('span');
+    probe.style.cssText = 'position:absolute;visibility:hidden'; this.shadowRoot.append(probe);
+    for (const c of '0,.$−') { probe.textContent = c; this.#widths[c] = probe.getBoundingClientRect().width / size; }
+    probe.remove();
+    for (const cell of this.#cells.values()) cell.style.setProperty('--w', this.#widths[cell.char] ?? this.#widths[0]);
+  }
+  attributeChangedCallback() {
+    if (!this.shadowRoot || !this.hasAttribute('value')) return;
+    const value = Number(this.getAttribute('value')), places = Number(this.getAttribute('decimals') || 0);
+    const text = (value < 0 ? '−$' : '$') + Math.abs(value).toLocaleString('en-US', { minimumFractionDigits: places, maximumFractionDigits: places });
+    const row = this.shadowRoot.querySelector('.row'), up = this.#value === null || value >= this.#value, wanted = new Map();
+    // Each character is known by its place (tens, thousands, cents), which also fixes where it stands.
+    const point = text.includes('.') ? text.indexOf('.') : text.length; let place = 0;
+    for (let i = point - 1; i >= 0; i--) { const c = text[i]; wanted.set(/\d/.test(c) ? 'd' + place++ : c === ',' ? 'comma' + place : c, [c, i - point]); }
+    for (let i = point; i < text.length; i++) wanted.set('after' + (i - point), [text[i], i - point + 1]);
+
+    const where = new Map([...this.#cells].map(([key, cell]) => [key, Number(getComputedStyle(cell).getPropertyValue('--p'))]));   // read everything first, then write
+    const fresh = [];
+    for (const [key, [char, order]] of wanted) {
+      let cell = this.#cells.get(key);
+      const digit = /\d/.test(char);
+      if (!cell) {
+        cell = document.createElement('span'); cell.char = char;
+        cell.className = 'g out' + (digit ? ' digit' : '') + (key.startsWith('after') && digit ? ' cents' : '');
+        cell.innerHTML = digit ? Array.from({ length: 10 }, (_, i) => `<b style="--i:${i}">${i}</b>`).join('') : char;
+        cell.style.setProperty('--w', this.#widths[char] ?? this.#widths[0]); cell.goal = 0;
+        this.#cells.set(key, cell); row.append(cell); fresh.push(cell);
+      }
+      cell.style.order = order;
+      clearTimeout(cell.leaving); cell.leaving = 0;
+      if (digit && ((cell.goal % 10) + 10) % 10 !== Number(char)) {
+        const p = where.get(key) ?? 0, d = Number(char);
+        cell.goal = up ? Math.ceil((p - d) / 10 - 1e-6) * 10 + d : Math.floor((p - d) / 10 + 1e-6) * 10 + d;      // the next time that digit comes round, going the right way
+      }
+    }
+    if (fresh.length) row.offsetWidth;
+    for (const [key, cell] of this.#cells) {
+      const stays = wanted.has(key);
+      cell.classList.toggle('out', !stays);
+      cell.style.setProperty('--p', cell.goal);
+      if (!stays && !cell.leaving) cell.leaving = setTimeout(() => { cell.remove(); this.#cells.delete(key); }, 950);
+    }
+    if (this.#value === null) { this.shadowRoot.querySelector('.said').textContent = text; requestAnimationFrame(() => requestAnimationFrame(() => row.classList.remove('still'))); }
+    this.#value = value;
+    clearTimeout(this.#timer);
+    this.#timer = setTimeout(() => { const said = this.shadowRoot.querySelector('.said'); if (said.textContent !== text) said.textContent = text; }, 1400);     // the roll, then half a second
+  }
+}
+customElements.define('roll-figure', RollFigure);
+
+const $ = id => document.getElementById(id);
+const slider = $('slider');
+function show(drawn, live) {
+  const week = example.apr * example.everyDays / 365, first = drawn / example.payments + drawn * week;
+  const set = (id, n) => { $(id).toggleAttribute('live', live); $(id).setAttribute('value', n); };
+  slider.value = drawn; slider.ariaValueText = '$' + drawn.toLocaleString('en-US');
+  $('bar').classList.toggle('live', live); $('bar').style.setProperty('--drawn', drawn / example.limit);
+  set('left', example.limit - drawn);
+  set('drawn', drawn);
+  set('interest', drawn * week * (example.payments + 1) / 2);     // principal is split evenly, so interest falls each week and adds up to this
+  set('first', first);
+  set('bank', example.inTheBank - first);
+  $('bankBox').classList.toggle('minus', example.inTheBank < first);
+  $('payBack').textContent = `Pay back $${Math.min(example.payBack, drawn || example.payBack).toLocaleString('en-US')}`;
+}
+slider.max = example.limit; slider.step = example.step;
+$('available').style.setProperty('--length', ('$' + example.limit.toLocaleString('en-US')).length);
+const most = example.limit * (1 / example.payments + example.apr * example.everyDays / 365);     // the largest first payment sets the size of the small figures
+document.body.style.setProperty('--longest', ('−$' + Math.round(most).toLocaleString('en-US') + '.00').length);
+$('terms').textContent = `Worked example: ${+(example.apr * 100).toFixed(2)}% APR, ${example.payments} weekly payments`;
+slider.oninput = () => show(Number(slider.value), true);
+$('payBack').onclick = () => {
+  if (Number(slider.value) === 0) return;
+  show(Math.max(0, Number(slider.value) - example.payBack), false);
+  $('available').classList.add('up'); $('available').offsetWidth;
+  setTimeout(() => $('available').classList.remove('up'), 120);
+};
+$('reset').onclick = () => show(example.start, false);
+show(example.start, false);
+</script>
+</html>

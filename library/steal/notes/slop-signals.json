@@ -1,0 +1,717 @@
+[
+ {
+  "id": "centred-pill-hero",
+  "family": "layout",
+  "tell": "Centred hero: small pill badge, big headline, two-line grey sub, filled button plus outline button.",
+  "instead": "Open on the subject itself: the product, the place, or one working control. Give one action.",
+  "weight": 3,
+  "detect": {
+   "type": "html",
+   "pattern": "<(?:div|span|a|p)\\b[^>]{0,400}(?:rounded-full|badge|pill|eyebrow|chip)[^>]{0,300}>[\\s\\S]{0,700}?<h1\\b"
+  }
+ },
+ {
+  "id": "icon-tile-card-grid",
+  "family": "layout",
+  "tell": "Three or six equal cards, each a tinted rounded square with a line icon, a bold noun and two grey lines.",
+  "instead": "Show each feature as itself: a cropped real screen, a photo, a working control. Unequal things get unequal room.",
+  "weight": 3,
+  "detect": {
+   "type": "html",
+   "pattern": "<(?:div|span)\\b[^>]{0,300}(?:icon|\\bh-1[0-4] w-1[0-4]|\\bw-1[0-4] h-1[0-4]|\\bsize-1[0-4])[^>]{0,200}>\\s*<svg[\\s\\S]{0,1500}?</svg>\\s*</(?:div|span)>\\s*(?:<div[^>]{0,200}>\\s*)?<h[2-4]\\b",
+   "min": 3
+  }
+ },
+ {
+  "id": "stat-row",
+  "family": "layout",
+  "tell": "A row of three or four big numbers with small labels, equal weight, often invented and round.",
+  "instead": "Pick the one number that settles the argument, draw it as a picture at its true proportion, name its source and date.",
+  "weight": 2,
+  "detect": null
+ },
+ {
+  "id": "numbered-steps",
+  "family": "layout",
+  "tell": "01, 02, 03 beside headings that are not a sequence.",
+  "instead": "Number only what happens in order. Otherwise let size and position carry the order.",
+  "weight": 2,
+  "detect": {
+   "type": "html",
+   "pattern": ">\\s*0[1-3]\\s*[.\\/]?\\s*<",
+   "min": 3
+  }
+ },
+ {
+  "id": "stacked-section-recipe",
+  "family": "layout",
+  "tell": "Hero, logo strip, features, steps, testimonials, pricing, FAQ, closing sign-up band, in that order.",
+  "instead": "Write the reader's questions in order and build only those. If the page still works with another company's name on it, start again.",
+  "weight": 3,
+  "detect": null
+ },
+ {
+  "id": "one-gap-everywhere",
+  "family": "layout",
+  "tell": "Every section has the same padding and every grid the same gap.",
+  "instead": "Two or three spacing steps with a clear job each: tight inside a group, wide between ideas.",
+  "weight": 1,
+  "detect": {
+   "type": "html",
+   "pattern": "<section\\b[^>]{0,300}\\bpy-(?:20|24|32)\\b",
+   "min": 5
+  }
+ },
+ {
+  "id": "nested-cards",
+  "family": "layout",
+  "tell": "A bordered box inside a bordered box inside a page panel.",
+  "instead": "Keep one container level. Separate the inside with space, alignment or a hairline.",
+  "weight": 2,
+  "detect": null
+ },
+ {
+  "id": "broadsheet-costume",
+  "family": "layout",
+  "tell": "Hairline rules, dense columns, zero radius and issue or volume numbers on something that is not a publication.",
+  "instead": "Take the structure from the subject's own paperwork: a label, a till receipt, a route card.",
+  "weight": 1,
+  "detect": {
+   "type": "text",
+   "pattern": "\\b(?:vol(?:ume)?\\.?|issue|edition)\\s*(?:no\\.?\\s*)?(?:\\d{1,3}|[ivx]{1,5})\\b"
+  }
+ },
+ {
+  "id": "default-font",
+  "family": "type",
+  "tell": "Inter, Geist, Space Grotesk, Instrument, Fraunces, Playfair, DM Sans, Syne or Plus Jakarta with no reason given.",
+  "instead": "Choose the face from the subject and the hardest line it must set. Write the reason beside the token.",
+  "weight": 2,
+  "detect": {
+   "type": "css",
+   "pattern": "font-family\\s*:\\s*[\"\\']?(?:Inter|Geist|Space Grotesk|Instrument S(?:erif|ans)|Fraunces|Playfair Display|DM S(?:ans|erif Display)|Syne|Plus Jakarta Sans|Outfit|Manrope|Sora|Cormorant Garamond|Crimson Pro|Bricolage Grotesque)\\b"
+  }
+ },
+ {
+  "id": "accent-word",
+  "family": "type",
+  "tell": "One word or phrase in the headline is italic serif, coloured or gradient.",
+  "instead": "Set the whole line one way. Get emphasis from the words, the line break or the size.",
+  "weight": 3,
+  "detect": {
+   "type": "html",
+   "pattern": "<h1\\b[^>]{0,400}>(?:[^<]|<br[^>]{0,20}>){0,200}<(?:em|i|mark)\\b|<h1\\b[^>]{0,400}>(?:[^<]|<br[^>]{0,20}>|<span[^>]{0,80}>){0,200}<span\\b[^>]{0,200}(?:italic|serif|text-(?:primary|accent|transparent)|bg-clip-text|gradient|accent|highlight)"
+  }
+ },
+ {
+  "id": "gradient-text",
+  "family": "type",
+  "tell": "Heading or metric filled with a gradient.",
+  "instead": "One flat ink. If the word must be special, change its size or what it says.",
+  "weight": 2,
+  "detect": {
+   "type": "css",
+   "pattern": "background-clip\\s*:\\s*text|\\bbg-clip-text\\b"
+  }
+ },
+ {
+  "id": "caps-eyebrow",
+  "family": "type",
+  "tell": "Tiny tracked capitals above a heading, on section after section.",
+  "instead": "Delete it and read the heading again. If the words carried something, put them in the heading.",
+  "weight": 3,
+  "detect": {
+   "type": "css",
+   "pattern": "\\buppercase\\b[^\"\\x27`{}]{0,80}\\btracking-(?:wide(?:r|st)|\\[0?\\.[1-4]\\d{0,2}em\\])|\\btracking-(?:wide(?:r|st)|\\[0?\\.[1-4]\\d{0,2}em\\])[^\"\\x27`{}]{0,80}\\buppercase\\b|text-transform\\s*:\\s*uppercase[^{}]{0,200}letter-spacing\\s*:\\s*0?\\.(?:0[89]|[1-4])\\d{0,2}em|letter-spacing\\s*:\\s*0?\\.(?:0[89]|[1-4])\\d{0,2}em[^{}]{0,200}text-transform\\s*:\\s*uppercase",
+   "min": 3
+  }
+ },
+ {
+  "id": "mono-costume",
+  "family": "type",
+  "tell": "Monospace on labels, dates and buttons to look technical when nothing is code.",
+  "instead": "Use the text face with tabular figures. Keep mono for code, keys and IDs people copy.",
+  "weight": 2,
+  "detect": {
+   "type": "html",
+   "pattern": "class=\"[^\"]{0,300}\\bfont-mono\\b",
+   "min": 6
+  }
+ },
+ {
+  "id": "grey-small-text",
+  "family": "type",
+  "tell": "Body and labels at 12 to 14px in mid grey, so the page looks tidy and reads badly.",
+  "instead": "Text at 16px or more in near-full ink. Make things quieter by moving or cutting them.",
+  "weight": 2,
+  "detect": {
+   "type": "html",
+   "pattern": "class=\"[^\"]{0,200}\\btext-(?:xs|sm)\\b[^\"]{0,120}\\btext-(?:muted-foreground|(?:gray|zinc|slate|neutral|stone)-(?:400|500))",
+   "min": 8
+  }
+ },
+ {
+  "id": "indigo-violet",
+  "family": "colour",
+  "tell": "Indigo to violet, usually #667eea to #764ba2, #6366f1 or #8b5cf6.",
+  "instead": "Take the colour from the product, its packaging or its place, and give it one job.",
+  "weight": 3,
+  "detect": {
+   "type": "css",
+   "pattern": "#(?:667eea|764ba2|6366f1|8b5cf6|7c3aed|4f46e5|a855f7)\\b|\\b(?:from|via|to|bg)-(?:indigo|violet|purple)-[4-7]00\\b"
+  }
+ },
+ {
+  "id": "cream-ground",
+  "family": "colour",
+  "tell": "Warm off-white page (near #F4F1EA, #FAF9F5) under a serif and a clay or rust accent.",
+  "instead": "Ask what surface this thing lives on. White, a cool grey, a saturated field or a photograph are all available.",
+  "weight": 3,
+  "detect": {
+   "type": "css",
+   "pattern": "#(?:f4f1ea|faf9f5|f5f0e8|faf7f2|fdfbf7|f5f1e8|fbf9f4|f7f3ec|faf8f5|f8f5f0|f5f2eb|fffdf8|fefcf8)\\b|--(?:background|bg|paper|cream|ivory|canvas)\\s*:\\s*(?:hsl\\()?(?:[34]\\d|5[0-5])(?:deg)?[ ,]+(?:[2-9]\\d|100)%[ ,]+9[0-8]%|--(?:background|bg|paper|cream|ivory|canvas)\\s*:\\s*oklch\\((?:0?\\.9[2-8]\\d*|9[2-8][.\\d]*%)\\s+0?\\.0[0-3]\\d*\\s+(?:[6-9]\\d|10\\d)"
+  }
+ },
+ {
+  "id": "clay-accent",
+  "family": "colour",
+  "tell": "Terracotta or clay accent near #D97757 or #C96442.",
+  "instead": "Pick the accent from the subject. On a client page Claude's own orange reads as Claude's.",
+  "weight": 2,
+  "detect": {
+   "type": "css",
+   "pattern": "#(?:d97757|c96442|cc785c|c8553d|c2562e|b8532f|c4633f|bf5b3d|c65d3b|cb785c)\\b|--(?:primary|accent|clay|terracotta|rust)\\s*:\\s*(?:hsl\\()?(?:1\\d|2[0-4])(?:deg)?[ ,]+[4-7]\\d%[ ,]+[4-6]\\d%|--(?:primary|accent|clay|terracotta|rust)\\s*:\\s*oklch\\((?:0?\\.[5-7]\\d*|[5-7]\\d[.\\d]*%)\\s+0?\\.1[0-7]\\d*\\s+(?:3\\d|4\\d|5[0-5])\\b"
+  }
+ },
+ {
+  "id": "black-plus-neon",
+  "family": "colour",
+  "tell": "Near-black page (#0a0a0a, #0b0f14) with one acid green, cyan or orange accent.",
+  "instead": "Dark only where the work or the room is dark. Then light it with real pictures, not one neon.",
+  "weight": 3,
+  "detect": {
+   "type": "css",
+   "pattern": "(?:body|html|:root)\\s*\\{[^{}]{0,1500}?(?:background(?:-color)?|--(?:bg|background))\\s*:\\s*(?:#(?:0[0-9a-f]0[0-9a-f][01][0-9a-f]|0[0-9a-f]1[0-9a-f][12][0-9a-f]|111(?:111)?)\\b|(?:hsl\\()?\\d{1,3}(?:deg)?[ ,]+\\d{1,2}%[ ,]+[2-9]%|oklch\\((?:0?\\.(?:0|1)\\d*|1?\\d(?:\\.\\d+)?%))"
+  }
+ },
+ {
+  "id": "glow-orb",
+  "family": "colour",
+  "tell": "Blurred coloured circles or radial washes behind the hero.",
+  "instead": "A flat ground, a photograph, or light that falls on a real object.",
+  "weight": 2,
+  "detect": {
+   "type": "css",
+   "pattern": "filter\\s*:\\s*blur\\((?:[4-9]\\d|1\\d\\d)px\\)|\\bblur-(?:2xl|3xl|\\[(?:[4-9]\\d|1\\d\\d)px\\])"
+  }
+ },
+ {
+  "id": "glow-shadow",
+  "family": "colour",
+  "tell": "Coloured halo under buttons, cards or dots.",
+  "instead": "Neutral shadow with a direction, or none. Show pressable things by how they move when pressed.",
+  "weight": 1,
+  "detect": {
+   "type": "css",
+   "pattern": "box-shadow\\s*:\\s*0(?:px)?\\s+0(?:px)?\\s+[1-9]\\d*px[^;}]*(?:rgba?\\((?!0,\\s*0,\\s*0)|#(?!000)|var\\(--(?:accent|primary|glow))|shadow-\\[0_0_[1-9]\\d*px"
+  }
+ },
+ {
+  "id": "five-pastel-badges",
+  "family": "colour",
+  "tell": "Every category in a table gets its own pastel pill, so nothing stands out.",
+  "instead": "Plain text for normal. One mark, one colour, for the row that needs a person.",
+  "weight": 2,
+  "detect": {
+   "type": "html",
+   "pattern": "\\bbg-(?:green|emerald|amber|yellow|blue|red|purple|orange)-(?:50|100)\\b[^\"]{0,120}\\btext-(?:green|emerald|amber|yellow|blue|red|purple|orange)-[6-8]00\\b",
+   "min": 4
+  }
+ },
+ {
+  "id": "side-stripe-card",
+  "family": "component",
+  "tell": "A rounded card or callout with a 3 or 4px coloured bar down one side.",
+  "instead": "If it matters, say so in the first words. If it is a quotation, indent it. Keep the bar for a selected row.",
+  "weight": 3,
+  "detect": {
+   "type": "css",
+   "pattern": "border-(?:left|inline-start)\\s*:\\s*[2-6]px\\s+solid|\\bborder-l-(?:2|4|\\[[3-6]px\\])\\b"
+  }
+ },
+ {
+  "id": "hairline-plus-soft-shadow",
+  "family": "component",
+  "tell": "Every card has a 1px grey border, a 12 to 16px radius and a wide faint shadow.",
+  "instead": "Edge or elevation, not both. Radius by size: small controls small, large sheets larger, tables square.",
+  "weight": 2,
+  "detect": {
+   "type": "css",
+   "pattern": "box-shadow\\s*:\\s*0\\s+(?:\\d+px)\\s+(?:[2-6]\\d)px[^;}]*rgba?\\(0,\\s*0,\\s*0,\\s*0?\\.(?:0\\d|1\\d?)\\)"
+  }
+ },
+ {
+  "id": "glass-panel",
+  "family": "component",
+  "tell": "Translucent blurred panels where nothing worth seeing is behind them.",
+  "instead": "A solid surface. Blur only over moving content, as in a toolbar that content scrolls under.",
+  "weight": 1,
+  "detect": {
+   "type": "css",
+   "pattern": "backdrop-filter\\s*:\\s*[^;}]*blur|\\bbackdrop-blur"
+  }
+ },
+ {
+  "id": "stock-shadcn",
+  "family": "component",
+  "tell": "Untouched shadcn: the default tokens, button, card, badge and tabs exactly as installed.",
+  "instead": "Keep the behaviour, redraw the look: heights, press state, focus, radius and type set for this product.",
+  "weight": 2,
+  "detect": {
+   "type": "css",
+   "pattern": "--(?:muted-foreground|card-foreground|popover-foreground)\\s*:"
+  }
+ },
+ {
+  "id": "card-hover-lift",
+  "family": "component",
+  "tell": "Every card rises 2 to 4px with a bigger shadow on hover, clickable or not.",
+  "instead": "Only things that act respond. Show what the click will do: reveal the row action, move the arrow, preview the page.",
+  "weight": 1,
+  "detect": {
+   "type": "css",
+   "pattern": ":hover[^{}]*\\{[^}]*translateY\\(-[1-8]px\\)|\\bhover:(?:-translate-y-|scale-10[2-5])"
+  }
+ },
+ {
+  "id": "fake-window-chrome",
+  "family": "component",
+  "tell": "Red, amber and green dots on a box that is not a Mac window, often holding a fake dashboard.",
+  "instead": "A real screenshot, cropped to the part that matters, at a readable size.",
+  "weight": 2,
+  "detect": {
+   "type": "html",
+   "pattern": "(?:#ff5f5[67]|#ff5f57|bg-red-(?:400|500)).{0,400}(?:#ffbd2e|#febc2e|#ffbd2f|bg-(?:yellow|amber)-(?:400|500)).{0,400}(?:#27c93f|#28c840|#28ca42|bg-green-(?:400|500))"
+  }
+ },
+ {
+  "id": "faq-accordion",
+  "family": "component",
+  "tell": "An FAQ accordion of questions nobody asked, near the foot of the page.",
+  "instead": "Answer the real worry at the point it comes up. Keep an FAQ only when support logs supply the questions.",
+  "weight": 1,
+  "detect": {
+   "type": "text",
+   "pattern": "frequently asked questions"
+  }
+ },
+ {
+  "id": "initials-avatar",
+  "family": "component",
+  "tell": "Gradient or tinted circles with initials for invented people.",
+  "instead": "Real names and faces with permission, or the thing itself: the shop, the pack, the document.",
+  "weight": 1,
+  "detect": null
+ },
+ {
+  "id": "emoji-icons",
+  "family": "icon",
+  "tell": "Emoji as section icons or bullets.",
+  "instead": "No icon, or one drawn set matched to the type weight. Words usually do the job.",
+  "weight": 3,
+  "detect": {
+   "type": "html",
+   "pattern": ">\\s*(?:🚀|📊|💡|🔒|📈|🛡|🔥|💰|🔍|🎯|🎨|🌟|🎉|✨|⚡|✅|❌|🤖|📦|💬|📱|🌍|🏆|👋|🧠|⚙|📝|🔔|💳|🛒|🌱|⭐|📅|🔗|👥)\\ufe0f?\\s*(?:<|[A-Z])"
+  }
+ },
+ {
+  "id": "sparkle-ai",
+  "family": "icon",
+  "tell": "A sparkle for anything that has a model behind it, or a star glyph as decoration.",
+  "instead": "Say what it does: \"Draft a reply\". Mark machine-written content in words where it matters.",
+  "weight": 2,
+  "detect": {
+   "type": "html",
+   "pattern": "lucide-(?:sparkles?|wand)|[\\u2726\\u2728\\u2727]"
+  }
+ },
+ {
+  "id": "lucide-default",
+  "family": "icon",
+  "tell": "Lucide line icons at 24px, 2px stroke, one beside every label.",
+  "instead": "Drop icons that repeat the word. Redraw the few left to the type's stroke weight.",
+  "weight": 1,
+  "detect": {
+   "type": "html",
+   "pattern": "class=\"lucide\\b",
+   "min": 12
+  }
+ },
+ {
+  "id": "trailing-arrow",
+  "family": "icon",
+  "tell": "An arrow after every link and button.",
+  "instead": "Keep the arrow for leaving the page or moving along a sequence.",
+  "weight": 1,
+  "detect": {
+   "type": "html",
+   "pattern": "(?:\\u2192|&rarr;|lucide-arrow-right)(?:[^<]{0,3}|[^>]{0,80}>[\\s\\S]{0,160}?)</(?:a|button|span|svg)>",
+   "min": 4
+  }
+ },
+ {
+  "id": "shape-pile-illustration",
+  "family": "imagery",
+  "tell": "A scene or object built from SVG circles and rectangles, or a concept diagram of floating boxes.",
+  "instead": "A photograph, a scan, a real screenshot or a proper render. If none exists, set type large and leave the picture out.",
+  "weight": 3,
+  "detect": null
+ },
+ {
+  "id": "css-placeholder-picture",
+  "family": "imagery",
+  "tell": "A gradient box, an icon in a grey frame or a caption where a picture should be.",
+  "instead": "Get the picture first and design round it. No picture means a layout that does not need one.",
+  "weight": 3,
+  "detect": {
+   "type": "text",
+   "pattern": "\\b(?:dashboard|image|product|app|photo|video) (?:preview|placeholder|goes here)\\b"
+  }
+ },
+ {
+  "id": "grid-wallpaper",
+  "family": "imagery",
+  "tell": "Faint grid or dot pattern behind the hero, fading at the edges.",
+  "instead": "Leave the ground plain, or use a grid the content really sits on, as on a map or graph.",
+  "weight": 1,
+  "detect": {
+   "type": "css",
+   "pattern": "(?:linear|radial)-gradient\\([^;{}]{0,120}\\b1px\\s*,\\s*(?:transparent|#0000)\\s+[01]"
+  }
+ },
+ {
+  "id": "grain-overlay",
+  "family": "imagery",
+  "tell": "SVG noise laid over everything at low opacity to look made.",
+  "instead": "Texture from a real scan, on the one surface that would have it.",
+  "weight": 1,
+  "detect": {
+   "type": "css",
+   "pattern": "feTurbulence|fractalNoise"
+  }
+ },
+ {
+  "id": "even-pastel-render",
+  "family": "imagery",
+  "tell": "Generated picture: even soft light, tidy spacing, plastic sheen, garbled label text.",
+  "instead": "A real product shot, or direct the render: one hard light, one side in shade, true label art composited in.",
+  "weight": 2,
+  "detect": null
+ },
+ {
+  "id": "fade-up-everything",
+  "family": "motion",
+  "tell": "Every block fades and rises 20px as it scrolls in, staggered.",
+  "instead": "One moment, tied to the content. The rest is simply there.",
+  "weight": 2,
+  "detect": {
+   "type": "css",
+   "pattern": "@keyframes\\s+[\\w-]*(?:fade-?(?:in-?)?up|slide-?up|fade-?in|rise|reveal)[\\w-]*|initial\\s*[:=]\\s*\\{+\\s*opacity\\s*:\\s*0\\s*,\\s*y\\s*:"
+  }
+ },
+ {
+  "id": "pulse-dot",
+  "family": "motion",
+  "tell": "A small dot that pulses or glows beside \"Live\", \"Available\" or \"Online\".",
+  "instead": "A still mark and a fact: \"Updated 14:02\".",
+  "weight": 3,
+  "detect": {
+   "type": "html",
+   "pattern": "\\banimate-ping\\b|\\b(?:rounded-full|dot)\\b[^\"]{0,120}\\banimate-pulse\\b|\\banimate-pulse\\b[^\"]{0,120}\\brounded-full\\b|\\.[\\w-]{0,16}(?:dot|live|status)[\\w-]{0,12}(?:::?(?:before|after))?\\s?\\{[^{}]{0,300}?animation\\s?:[^;}]{0,60}infinite"
+  }
+ },
+ {
+  "id": "marquee",
+  "family": "motion",
+  "tell": "Logos or phrases sliding past for ever.",
+  "instead": "Show the four that matter, still, each with what they did.",
+  "weight": 2,
+  "detect": {
+   "type": "css",
+   "pattern": "@keyframes\\s+[\\w-]*(?:marquee|ticker|scroll-x|infinite-scroll)[\\w-]*|\\banimate-(?:\\[)?marquee"
+  }
+ },
+ {
+  "id": "transition-all",
+  "family": "motion",
+  "tell": "transition: all .3s ease on everything, so nothing feels different in the hand.",
+  "instead": "Name the property. Press answers in about 100ms, release a little slower. Large moves get their own curve.",
+  "weight": 1,
+  "detect": {
+   "type": "css",
+   "pattern": "transition\\s*:\\s*all\\b|\\btransition-all\\b",
+   "min": 4
+  }
+ },
+ {
+  "id": "buzzwords",
+  "family": "copy",
+  "tell": "Seamless, streamline, empower, elevate, unlock, supercharge, effortless.",
+  "instead": "Say what it does with a noun and a number the reader can check.",
+  "weight": 1,
+  "detect": {
+   "type": "text",
+   "pattern": "\\b(?:seamless(?:ly)?|streamlin(?:e|es|ed|ing)|empower(?:s|ing)?|elevat(?:e|es|ing) your|unlock(?:s|ing)? (?:your|the|new)|supercharg(?:e|es|ed|ing)|effortless(?:ly)?|cutting-edge|next-generation|world-class|game-chang(?:er|ing))\\b",
+   "min": 3
+  }
+ },
+ {
+  "id": "without-the",
+  "family": "copy",
+  "tell": "\"X, without the Y\", \"Not just X, it's Y\", \"No A. No B. Just C.\"",
+  "instead": "State the claim once, straight. Cut the half that knocks down something nobody said.",
+  "weight": 2,
+  "detect": {
+   "type": "text",
+   "pattern": "\\bwithout the (?:chaos|hassle|headaches?|complexity|noise|guesswork|stress|overhead|bloat|busywork)\\b|\\bnot just (?:an? )?[\\w -]{2,40}[,.;\\u2014-]+\\s*(?:it|this|but)|\\bno [\\w -]{2,30}\\. no [\\w -]{2,30}\\."
+  }
+ },
+ {
+  "id": "vague-heading",
+  "family": "copy",
+  "tell": "\"Everything you need to succeed\", \"Built for modern teams\", \"Ready to get started?\"",
+  "instead": "Make the heading carry the point, so a reader of headings alone gets the argument.",
+  "weight": 1,
+  "detect": {
+   "type": "text",
+   "pattern": "\\beverything you need\\b|\\bbuilt for (?:modern|the modern|teams|creators|developers|how)\\b|\\bready to (?:get started|transform|elevate|start|build|take|see)\\b|\\bhow it works\\b|\\bpowerful features\\b"
+  }
+ },
+ {
+  "id": "fake-proof",
+  "family": "copy",
+  "tell": "\"Trusted by 10,000+ teams\", 99.9% uptime, quotes from Sarah Chen.",
+  "instead": "Only proof with a name and a source. No proof yet: show the work.",
+  "weight": 3,
+  "detect": {
+   "type": "text",
+   "pattern": "\\btrusted by (?:over |more than )?(?:[\\d,.]+[km]?\\+|thousands of|teams|leading|industry)|\\bSarah (?:Chen|Johnson|Mitchell|Williams|Kim)\\b|\\b(?:Marcus|Michael) Chen\\b|\\bElena Rodriguez\\b|\\bEmma (?:Wilson|Williams|Thompson)\\b"
+  }
+ },
+ {
+  "id": "dot-and-dash-meta",
+  "family": "copy",
+  "tell": "Meta lines joined with middle dots, and labels built as a capital word, a long dash and a fragment.",
+  "instead": "Put facts in columns or a sentence. If two facts must sit together, use space.",
+  "weight": 2,
+  "detect": {
+   "type": "text",
+   "pattern": "\\s\\u00b7\\s|\\b[A-Z][A-Z ]{2,24}\\s\\u2014\\s",
+   "min": 4
+  }
+ },
+ {
+  "id": "fake-system-text",
+  "family": "copy",
+  "tell": "Invented version strings, \"SYSTEM ONLINE\", // comments, coordinates and [ BRACKETS ] as decoration.",
+  "instead": "Cut it, or show a true fact somebody would use.",
+  "weight": 3,
+  "detect": {
+   "type": "text",
+   "pattern": "\\bsystems? (?:online|operational|ready)\\b|\\ball systems (?:operational|normal)\\b|>\\s*//\\s?[A-Za-z0-9][^<\\n]{0,60}</|::\\s*ready\\b|\\b\\d{1,2}\\.\\d{2,4}\\s?\\u00b0\\s?[NS]\\b"
+  }
+ },
+ {
+  "id": "explains-the-screen",
+  "family": "copy",
+  "tell": "A grey sentence under each title saying what the screen is for: \"Manage user accounts, roles, and permissions\".",
+  "instead": "Name the thing and show it. If the screen needs explaining, change the screen.",
+  "weight": 2,
+  "detect": {
+   "type": "text",
+   "pattern": ">\\s*(?:Manage|Track|Monitor|Keep track of|An? (?:quick|complete) (?:look|overview)|Here.s (?:what|an overview))\\b[^<.]{12,90}\\.?\\s*<"
+  }
+ },
+ {
+  "id": "default-ease-300",
+  "family": "code",
+  "tell": "The same 0.3s ease and 8 or 12px radius on every selector.",
+  "instead": "Tokens named by job (press, sheet, page), and more than one of each.",
+  "weight": 1,
+  "detect": {
+   "type": "css",
+   "pattern": "transition[^;{}]{0,60}\\b0?\\.3s\\s+ease\\b",
+   "min": 5
+  }
+ },
+ {
+  "id": "generator-mark",
+  "family": "code",
+  "tell": "Left-over generator badge, title or comment.",
+  "instead": "Remove it, and set the title, icon and share picture for this page.",
+  "weight": 3,
+  "detect": {
+   "type": "html",
+   "pattern": "lovable-badge|edit with lovable|made (?:in|with) (?:bolt|lovable|v0)|generator\"\\s+content=\"(?:v0|lovable|bolt)|<title>\\s*(?:Vite \\+ React|Create Next App|Lovable App|v0 App)|gptengineer"
+  }
+ },
+ {
+  "id": "comment-every-section",
+  "family": "code",
+  "tell": "<!-- Hero Section --> above each block and class names like .hero-content, .feature-card.",
+  "instead": "Harmless, but it shows the page was planned as a kit of sections. Name parts by what they hold.",
+  "weight": 1,
+  "detect": {
+   "type": "html",
+   "pattern": "<!--\\s*(?:Hero|Features?|Testimonials?|CTA|Footer|Pricing|Stats?)(?: Section)?\\s*-->"
+  }
+ },
+ {
+  "id": "kpi-card-row",
+  "family": "dashboard",
+  "tell": "Four equal cards across the top: small grey label, big number, green \"+12.5%\", icon in the corner.",
+  "instead": "Lead with what needs a decision. Then one line of figures on a shared baseline, each against its target or last period.",
+  "weight": 3,
+  "detect": {
+   "type": "html",
+   "pattern": ">\\s*[+\\u2191\\u2193-]?\\s?\\d{1,2}(?:\\.\\d)?%\\s*(?:<|from|vs)",
+   "min": 3
+  }
+ },
+ {
+  "id": "area-chart-gradient",
+  "family": "dashboard",
+  "tell": "One smooth area chart with a colour fading to nothing, no target, no event marked.",
+  "instead": "A plain line with the end labelled, the target drawn, and the odd month named on the chart.",
+  "weight": 1,
+  "detect": {
+   "type": "html",
+   "pattern": "<linearGradient\\b[\\s\\S]{0,500}?stop-?opacity=\"?\\{?0(?:\\.0\\d*)?[\"}]"
+  }
+ },
+ {
+  "id": "badge-table",
+  "family": "dashboard",
+  "tell": "Table with capital headings, avatar, pastel role pill, dot plus status and three icon buttons on every row.",
+  "instead": "Lead with the column people scan by. Right-align figures, plain text for the normal state, actions on the row you are on.",
+  "weight": 2,
+  "detect": null
+ },
+ {
+  "id": "recent-activity-filler",
+  "family": "dashboard",
+  "tell": "A \"Recent activity\" list and \"Quick actions\" panel filling the right side.",
+  "instead": "Fill the space with the next real job, or leave it out.",
+  "weight": 2,
+  "detect": {
+   "type": "text",
+   "pattern": "\\b(?:recent activity|quick actions)\\b"
+  }
+ },
+ {
+  "id": "same-panel-size",
+  "family": "dashboard",
+  "tell": "Everything in equal panels, so the page has no first thing to look at.",
+  "instead": "One thing gets half the screen. The rest earn their size by how often they are used.",
+  "weight": 2,
+  "detect": null
+ },
+ {
+  "id": "doc-as-landing-page",
+  "family": "document",
+  "tell": "A record or memo dressed as a landing page: hero title, pills, summary cards, coloured callouts.",
+  "instead": "Set it as a document: one measure of 60 to 75 characters, a type scale of three, tables ruled only where needed.",
+  "weight": 2,
+  "detect": null
+ },
+ {
+  "id": "callout-overload",
+  "family": "document",
+  "tell": "\"Key insight\" and \"Note\" boxes every few paragraphs, with bold on every other phrase.",
+  "instead": "Put the point in the first sentence. One box a document, for the thing that would hurt if missed.",
+  "weight": 2,
+  "detect": {
+   "type": "text",
+   "pattern": "\\bkey (?:takeaways?|insights?)\\b|\\bTL;?DR\\b|\\bexecutive summary\\b"
+  }
+ },
+ {
+  "id": "preamble",
+  "family": "document",
+  "tell": "A paragraph on what the page is, who asked and when, before anything useful.",
+  "instead": "Open with the thing. Put source and status in the reply or the file.",
+  "weight": 2,
+  "detect": {
+   "type": "text",
+   "pattern": "\\bthis (?:document|page|report|deck|guide) (?:outlines|provides|explains|describes|covers|summari[sz]es)\\b|\\bprepared (?:for|by)\\b"
+  }
+ },
+ {
+  "id": "deck-three-boxes",
+  "family": "deck",
+  "tell": "Slide after slide of a title and three equal boxes with icons.",
+  "instead": "One idea a slide, in the form that proves it: a photograph, one chart, one number, a real screen.",
+  "weight": 3,
+  "detect": null
+ },
+ {
+  "id": "deck-label-title",
+  "family": "deck",
+  "tell": "Titles that name a topic (\"Market opportunity\") under a small capital label, with a page counter.",
+  "instead": "The title is the finding, as a sentence. The slide is the evidence.",
+  "weight": 2,
+  "detect": {
+   "type": "text",
+   "pattern": ">\\s*(?:market opportunity|the problem|the solution|our solution|competitive landscape|go-to-market strategy|business model)\\s*<"
+  }
+ },
+ {
+  "id": "text-collision",
+  "family": "layout",
+  "tell": "Words on top of other words, or a label the same tone as its button: chart values over a subtitle, two map labels printed on each other, dark text on a dark chip.",
+  "instead": "Look at the finished render at two widths, at full size, and fix every overlap before judging the style. Nobody looked is the clearest machine sign there is.",
+  "weight": 3,
+  "detect": null
+ },
+ {
+  "id": "hollow-panel",
+  "family": "layout",
+  "tell": "A box stretched to match its neighbour, so half of it is empty: a short note beside a long form, a control card beside a price card.",
+  "instead": "Let the box end where its content ends, or drop the box and put the content on the page. If two things must align, align their tops.",
+  "weight": 2,
+  "detect": null
+ },
+ {
+  "id": "repeating-wash",
+  "family": "colour",
+  "tell": "A coloured wash behind the page that restarts with a hard edge every screen height as you scroll.",
+  "instead": "A flat ground. If a wash is wanted, tie it to one section, or set it once with no-repeat on an element as tall as the page.",
+  "weight": 2,
+  "detect": {
+   "type": "css",
+   "pattern": "(?:^|[\\s,}])(?:html|body)\\s*\\{[^{}]{0,200}(?<!-)\\bheight\\s*:\\s*100%[\\s\\S]{0,2000}?\\bbody\\s*\\{(?![^{}]*(?:\\bfixed\\b|no-repeat))[^{}]{0,1500}?radial-gradient"
+  }
+ },
+ {
+  "id": "native-control-left",
+  "family": "component",
+  "tell": "A designed page with the browser's own blue slider, tick box or select left in it.",
+  "instead": "Draw every control the page uses, in every state, or at least give it the page's colour with accent-color and its type size.",
+  "weight": 1,
+  "detect": {
+   "type": "html",
+   "pattern": "^(?![\\s\\S]*(?:accent-color|appearance\\s*:\\s*none))[\\s\\S]*?<input\\b[^>]{0,200}type=\"?(?:range|checkbox|radio)"
+  }
+ },
+ {
+  "id": "brief-on-the-page",
+  "family": "copy",
+  "tell": "The style request printed as copy: \"Sharp corners\", \"12-column layout\", \"One color. No gradients.\", \"Hand-drawn in ink on digital paper\".",
+  "instead": "The brief stays in the brief. Every line on the page is about the reader's thing. Read each one and ask whether the customer would miss it.",
+  "weight": 3,
+  "detect": {
+   "type": "text",
+   "pattern": "\\b(?:no gradients|sharp corners|visible outlines|\\d{1,2}[- ]col(?:umn)? (?:grid|layout)|grid-native|no fluff|hand-drawn in)\\b"
+  }
+ }
+]

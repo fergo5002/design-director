@@ -1,0 +1,84 @@
+{
+ "id": "stripe-docs-pay",
+ "name": "Stripe docs, the quickstart with code beside it",
+ "url": "https://docs.stripe.com/payments/quickstart",
+ "made_by": "Stripe",
+ "kinds": [
+  "docs-site",
+  "guide"
+ ],
+ "audiences": [
+  "developer",
+  "operator"
+ ],
+ "gives": [
+  "interaction",
+  "structure",
+  "density"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Click a step on the left and its lines light up in the full file on the right while the rest dims. You never lose where a snippet belongs, which is the usual failure of instructions with code.",
+ "steal": [
+  {
+   "move": "The step you are on lights its own lines",
+   "how": "The chosen step gets a #f6fafd ground and a 3px blue left edge. In the file, its lines sit on #192652 against a #212d63 panel in full colour and all other lines fade to grey-blue. The panel scrolls to them and changes file if needed"
+  },
+  {
+   "move": "The file is always whole",
+   "how": "One dark panel about 720px wide holds the complete files in tabs (5 here), 13px Menlo with line numbers, the open tab a pale blue pill with 12px corners. Steps are 16px on a 26px line in a column of about 480px"
+  },
+  {
+   "move": "Settings in the text change the example",
+   "how": "A step has real fields in it (theme, 3 colours) and the text says the preview updates as you change them. Two selects at the top set frontend and backend (I did not change them)"
+  }
+ ],
+ "better": "Use the same link between words and thing for contracts: click a plain sentence on the left and the clause it describes lights up in the real agreement on the right, everything else dimmed. Same for a project report and its invoices.",
+ "avoid": "Four columns of chrome (tabs, tree, steps, code) is too much for anyone but a developer. Keep only the two panes. On a phone the pair does not survive, so plan a tap-to-reveal version.",
+ "basis": "1. Seen: opened three states and the highlight, scroll and file change all happen. 2. Read: Stripe's own account (stripe.com/blog/markdoc) says the docs are meant to feel like an application, not a manual. The note about a phone is my judgement.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 58,
+  "score_why": "Three columns of small text and code are right for developers and wrong for nearly every other audience.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "They see lines 19 to 31 lit inside the complete server file, so there is no guessing where the snippet goes."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "Reviewing a contract or memo needs the same pairing, claim on the left and its evidence lit on the right."
+   }
+  ],
+  "use_when": "You're explaining a long document or file and readers keep losing the place each sentence refers to.",
+  "not_for": "A founder on a phone. Tabs, tree, steps and code need about 1500px, and the paired highlight has nowhere to go.",
+  "recreate": [
+   {
+    "asset": "Plain words that light their own clause in the full agreement",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Left column about 480px of 16/26px sentences, right pane with the whole document. The chosen sentence gets a tint and a 3px left edge, its clause stays at full ink and all else drops to 45%. Scroll the clause to a third of the way down",
+    "needs": "The final agreement text, with a lawyer's yes on each plain sentence",
+    "value": 5
+   },
+   {
+    "asset": "The same pairing for a memo: a claim and the invoice lines behind it",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Each claim stores its row ids. Selecting it filters nothing: the full table stays, matched rows keep their ink and the rest fade, with a count and a total at the top. Up and down keys move between claims",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Settings inside the instructions that change the example",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Put real fields in the step (three at most) and update the preview on input with no save button. Mark the changed line for a second",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

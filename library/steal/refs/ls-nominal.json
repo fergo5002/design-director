@@ -1,0 +1,88 @@
+{
+ "id": "ls-nominal",
+ "name": "Nominal: the customer at work, then the screen in a metal frame",
+ "url": "https://nominal.io",
+ "made_by": "Nominal",
+ "kinds": [
+  "landing",
+  "product-page"
+ ],
+ "audiences": [
+  "business-buyer",
+  "developer"
+ ],
+ "gives": [
+  "imagery",
+  "structure",
+  "type",
+  "colour"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "The first screen is one photograph: an engineer with his back to us at a test bench, traces on the monitor, a small red reading on the instrument beside him. The buyer sees their own room, not a model smiling at a laptop. Below it the page turns white and ruled, and customers appear as wide black and white photographs of their machines.",
+ "steal": [
+  {
+   "move": "Photograph the work from behind, in its own light",
+   "how": "Full-bleed, about 1512 by 820px, near-monochrome, darkened towards the bottom left where the text goes. No one faces the camera. The product is visible because it is on his monitor",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Small headline, low left",
+   "how": "Muoto 40px/50px weight 400 in white, five words, two 15px lines under it, a 32px button in 12px mono capitals. All of it in the lower quarter",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Customer photographs as an accordion of strips",
+   "how": "One picture about 835px wide between slivers of 40 to 120px of the next ones, 8px apart, black and white, customer logo and place name set over the open one",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "The product screen sits in a brushed-metal field",
+   "how": "Real screen on a soft black-to-silver gradient with about 24px showing all round and a small mono caption under it ('WORKBOOKS - LAGUNA SECA STINT 7, LIVE')"
+  },
+  {
+   "move": "A ruled page with one green tick",
+   "how": "1px pale lines on a 4-column grid, square corners, greys only; the current section in the left list is marked by a 2px green bar"
+  }
+ ],
+ "better": "Shoot the customer's real room: hands taping cartons, a bakery's line, the phone with your app on it lying on a pallet. Use colour, since food has it. The strip gallery then becomes customers, each opening to one product photograph and one figure.",
+ "avoid": "The near-black grade and defence tone. The slivers are too narrow to read, so keep one picture fully open as they do. I did not test how the strips open.",
+ "basis": "Seen: looked at the hero and three sections. Measured: anatomy file. I could not confirm who designed it: a Bejamas case study names a company called Nominal but I did not match it to this site.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 44,
+  "score_why": "Showing the buyer's own bench from behind is a sound photographic rule, but the page is grey, military and ruled like every serious software site this year.",
+  "for": [
+   {
+    "who": "business-buyer",
+    "fit": 4,
+    "because": "A hardware lead sees their test bench, live traces and a named customer, not a smiling model."
+   },
+   {
+    "who": "developer",
+    "fit": 3,
+    "because": "The Laguna Seca screen shows real channels, units and times, so the product looks used."
+   }
+  ],
+  "use_when": "Writing a photo brief for a founder at work and you need to explain why nobody should face the camera.",
+  "not_for": "Consumer brand people: near-black photographs, fighter jets and tiny mono labels are far from a kitchen or a co-packer.",
+  "recreate": [
+   {
+    "asset": "Photograph of the customer working, seen from behind",
+    "made_with": "photo",
+    "effort": "days",
+    "how": "Full width at about 1512 by 820px, existing light only, screen or phone readable in frame, bottom left kept dark and empty for five words at 40px. Keep the colour, since food has it.",
+    "needs": "A real founder's workplace and a photographer",
+    "value": 4
+   },
+   {
+    "asset": "Product screen sitting in a brushed-metal field",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Soft black-to-silver gradient with slight grain, real screen inset 24px, 12px mono caption beneath saying exactly what is on it.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

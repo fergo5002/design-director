@@ -48,12 +48,23 @@ sys.path.insert(0, str(TOOLS))
 # What a run may use. --tools limits what exists, --allowedTools approves it without a prompt
 # (print mode cannot ask anyone), --disallowedTools denies the rest even inside Bash.
 ALLOWED = "Read,Write,Edit,Glob,Grep,Bash,Skill"
+def servers(config: pathlib.Path | None = None) -> list:
+    """Every MCP server set up on this machine, denied by name as well as by the wildcard."""
+    try:
+        data = json.loads((config or pathlib.Path.home() / ".claude.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    named = set(data.get("mcpServers") or {})
+    for project in (data.get("projects") or {}).values():
+        named |= set((project or {}).get("mcpServers") or {})
+    return sorted("mcp__" + re.sub(r"[^A-Za-z0-9_-]", "_", n) for n in named)
+
+
 DENIED = [
     "Bash(git push:*)", "Bash(git commit:*)", "Bash(brain:*)",
     "Bash(vercel:*)", "Bash(npx vercel:*)", "Bash(wrangler:*)", "Bash(npx wrangler:*)",
     "Bash(railway:*)", "Bash(netlify:*)", "Bash(npx netlify:*)", "Bash(gh:*)",
-    "mcp__*", "mcp__whatsapp", "mcp__workspace-mcp-personal", "mcp__workspace-mcp-arbourvilla",
-    "mcp__workspace-mcp-tighsauna", "mcp__workspace-mcp-tcd", "mcp__claude_ai_Gmail", "mcp__claude_ai_Slack",
+    "mcp__*", "mcp__claude_ai_Gmail", "mcp__claude_ai_Slack", *servers(),
     "WebFetch", "WebSearch",
 ]
 # The probe in docs/evals.md showed that --setting-sources does not stop the user CLAUDE.md

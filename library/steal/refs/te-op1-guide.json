@@ -1,0 +1,98 @@
+{
+ "id": "te-op1-guide",
+ "name": "Teenage Engineering, OP-1 user guide",
+ "url": "https://teenage.engineering/guides/op-1/original/layout",
+ "made_by": "Teenage Engineering",
+ "kinds": [
+  "docs-site",
+  "guide",
+  "explainer"
+ ],
+ "audiences": [
+  "learner",
+  "consumer",
+  "partner"
+ ],
+ "gives": [
+  "structure",
+  "imagery",
+  "colour",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The manual opens on a drawing of the machine as wide as the page. Every key is there, each family of keys has a colour and each has a number, so you find the thing in your hand first and read its name second.",
+ "steal": [
+  {
+   "move": "The map is the object",
+   "how": "Line drawing of the front panel about 1200px wide in a 1512px window, light #e9e4ea on a #4d4d4d page. All keys drawn, no photo, no shading. 19 white discs of about 24px carry numbers that match the list below"
+  },
+  {
+   "move": "Colour means family, and only on the map",
+   "how": "Five flat tints fill groups of keys: green #a0bfb0 for the encoders, blue #518bb0 for the main modes, yellow #e5c988 for T1 to T4, rose #cda1a2 for sounds 1 to 8, salmon #e9b4a2 for tape edits. Transport and arrow keys are plain greys. Nothing else in the guide itself has colour"
+  },
+  {
+   "move": "One type size for everything you read",
+   "how": "Body, chapter names and list all 27.8px at weight 100 in #b2b2b2 on a 4-column grid, titles 41.7px. Difference comes from position and numbers, not from bold",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Contents as a numbered index",
+   "how": "Chapters 1 to 16 with decimals (5.1, 5.2) in 2 columns, number and name on the same line, 1 blank line between chapters, no boxes",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "Explain a service such as a membership as one wide object: money in, limit, bookings, payments, each part tinted and numbered, each number opening its own short chapter. On the phone, let the reader tap a part instead of shrinking it.",
+ "avoid": "Thin grey type on mid grey is hard to read (about 4 to 1 at best) and the phone page is only the desktop shrunk. Use weight 400 and a darker ground.",
+ "basis": "1. Measured: 99% of the page is one typeface and 59% one size, yet the page still sorts itself. 2. Seen: the list and the drawing share the same 19 numbers, so neither needs a sentence to explain it.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 74,
+  "score_why": "A drawing of the whole machine with numbered, tinted groups is the clearest map on the shelf and pure SVG, dragged down by thin grey type on grey.",
+  "use_when": "One object or system has ten to twenty parts and people keep asking which bit does what.",
+  "not_for": "A founder on a phone: the front panel only shrinks to fit, so nineteen numbers become unreadable dots.",
+  "recreate": [
+   {
+    "asset": "A wide line drawing of the whole thing, tinted by family and numbered",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "1200px wide panel in #e9e4ea with 1px ink lines and no shading. Five flat tints for groups (#a0bfb0, #518bb0, #e5c988, #cda1a2, #e9b4a2), greys for the rest. 24px white discs overlap the top right of a part and carry the number. Point at a disc to lift its tint and list item together.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A numbered contents index with no boxes",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Two columns, number in a fixed 80px slot and name on the same line, decimals for sub-chapters, one blank line between chapters. Set it at weight 400 and 18px in dark ink, not weight 100 in grey.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Your own service built as a playable panel",
+    "made_with": "interaction",
+    "effort": "days",
+    "how": "Redraw the idea as your own device: a dial for the limit, keys for actions, a tape for payments, each working on click and moving the small screen. Model the parts as SVG groups with 1 state object.",
+    "needs": null,
+    "value": 3
+   }
+  ],
+  "for": [
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "Finds the part in the picture first, then its number, then its chapter."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Has the synth in hand and matches the key under a finger to disc 5 or disc 12."
+   },
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "Would find a tinted part on a drawing of the system quicker than in a paragraph about integrations."
+   }
+  ]
+ }
+}

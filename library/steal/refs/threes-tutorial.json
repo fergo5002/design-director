@@ -1,0 +1,95 @@
+{
+ "id": "threes-tutorial",
+ "name": "Threes, the lesson that is one sentence",
+ "url": "https://asherv.com/threes/threemails/",
+ "made_by": "Asher Vollmer and Greg Wohlwend",
+ "kinds": [
+  "game-onboarding",
+  "micro"
+ ],
+ "audiences": [
+  "player",
+  "consumer",
+  "learner"
+ ],
+ "gives": [
+  "copy",
+  "motion",
+  "interaction",
+  "idea"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "One line sits under the board: Swipe right, left, up & down. When the board moves right, the word right stays lit and the others go grey, the arrow on that side steps out and a wall grows along that edge. The instruction and the thing it describes happen in the same instant, so you have read the manual by watching it.",
+ "steal": [
+  {
+   "move": "One sentence, and the word lights when it happens",
+   "how": "Sentence in bold italic, white; on a move all words drop to about #3c3e44 except the one being done. It never changes wording or position across 4 moves"
+  },
+  {
+   "move": "Say the direction 3 ways at once",
+   "how": "The arrow on that side goes from grey to white and moves out by about a third of a tile; a 3px line grows along that edge from both corners to the middle, meaning wall; the tiles slide in 10 frames (30 ms a frame, 0.3 s)"
+  },
+  {
+   "move": "Joining is a card turning over",
+   "how": "1 and 2 slide until they overlap, then the pair narrows to a line and widens again as a white 3 in 4 frames, about 120 ms. Blue #24d2fc and pink #fc126c make white: 3 colours carry the whole rule"
+  },
+  {
+   "move": "Learn by doing, no slides between",
+   "how": "The final tutorial was planned as 'no in-between slides, all learning-by-doing and then smoothly turns into gameplay': first swipe anywhere, then use the walls, then 1 + 2 add together, then 1 + 1 will not"
+  }
+ ],
+ "better": "Give each first-run screen one sentence whose words light up as the person does them: 'Hold the key, talk, let go' for a dictation app, with hold, talk and let go lit by the real key and the real voice. Then the sentence leaves for good. It replaces 3 tooltips.",
+ "avoid": "A looping film is not the lesson; the real one responds to the hand. This GIF was the makers' web version of it.",
+ "basis": "Seen and measured: the makers' own 121 frame, 200 KB GIF. Read: their published emails, 14 months of them, including Zach Gage's remark that the real tutorial is a mode you can't lose. Apple named it iPhone game of the year 2014.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 84,
+  "score_why": "One fixed line that lights the word you are doing is the smartest teaching device on the shelf, and it is cheap; it sits under the top four because it only fits a gesture or a very short task.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Swipes right and sees right stay lit while the arrow, the wall and the tiles all say the same thing."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Learns a new gesture in one go with no tour to skip, since the sentence never moves or changes wording."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "An explainer can keep one sentence on screen and light each part as the picture does it, which shows the whole and the step together."
+   }
+  ],
+  "use_when": "A new person has one physical thing to learn: hold a key, swipe a card, drag a slider, and three tooltips are being proposed.",
+  "not_for": "Someone reading booking terms. Greying out all but one word is right for a swipe and looks like hiding on a sentence about cost.",
+  "recreate": [
+   {
+    "asset": "The sentence that lights up as you do it",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "One line of bold type. On an action every word drops to #3c3e44 and the one being done stays full white, or ink on pale grey for a light page. Drive it from the real event, then remove the line after the last word.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Two tiles that meet and turn over into their sum",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Slide for 300 ms until they overlap, narrow to a line on scaleX, swap the face, widen again: 4 frames, about 120 ms. Two colours in, one plain card out.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "An edge that draws itself as a wall when you push that way",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "A 3px line on that side grows from both corners to the middle while the arrow there steps out by a third of a tile and goes from grey to white. All three share one 300 ms clock.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "id": "basecamp-hill-chart",
+ "name": "Hill Charts: progress as a place on a hill",
+ "url": "https://basecamp.com/hill-charts",
+ "made_by": "Ryan Singer and Basecamp (37signals)",
+ "kinds": [
+  "pipeline",
+  "status",
+  "timeline",
+  "chart"
+ ],
+ "audiences": [
+  "team",
+  "learner"
+ ],
+ "gives": [
+  "idea",
+  "data",
+  "copy",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Each piece of work is a dot on one hill: climbing while there are unknowns, coming down once it is only doing. Stacked snapshots show which dot has not moved, so nobody has to report being stuck.",
+ "steal": [
+  {
+   "move": "Two halves of a curve instead of a percentage or five columns",
+   "how": "One grey line about 1.5px, a dotted vertical at the top, 'FIGURING THINGS OUT' under the left half and 'MAKING IT HAPPEN' under the right in tiny grey capitals. No numbers, no axis. Items are solid dots about 2.5% of the chart's width in four flat colours (#54a268, #c34f38, #59a7d7, #f1a64e)."
+  },
+  {
+   "move": "Labels sit on the dots and flip sides",
+   "how": "The name is plain black text joined to the dot by a grey line 1px thick and about as long as the dot is wide, to the right on the climb and to the left near the end. Finished items fade to grey text at the foot."
+  },
+  {
+   "move": "Moving it is dragging it, and saving is an update",
+   "how": "In edit the header reads 'Drag each dot to adjust its position on the chart' with Cancel at the left and 'Save this update' at the right. The curve and dots are the same as in the saved view, with 1 button to commit. Each save is kept as a dated snapshot under the person's name.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Stillness is the alarm",
+   "how": "3 snapshots stacked newest first at the same scale, each with a 1px #d9d9d9 border, the person's face, date and time. The book: a dot that does not move is 'effectively a raised hand'."
+  }
+ ],
+ "better": "For any intake pipeline, such as clinic referrals: left half 'finding out' (information arriving, questions open), right half 'getting it done' (booking, treatment). Use each case's picture as the dot, leave a faint trail of its last three positions, and place it from evidence held rather than by hand, with drag to disagree.",
+ "avoid": "It does not hold more than about ten items, and position set by hand is an opinion. Not a replacement for a queue.",
+ "basis": "Read: Shape Up chapter 13, Ryan Singer, gives the reasoning and a worked case where a stuck dot led to splitting the work. Seen: Basecamp's own snapshots, where 'Listing all folders' crosses the top between two dates.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 57,
+  "score_why": "Up for finding out and down for doing says more than a percentage and three stacked snapshots expose a stuck job; it holds about ten items, and a hill is a picture some people have to be told how to read.",
+  "for": [
+   {
+    "who": "team",
+    "fit": 5,
+    "because": "The red dot crossing the top between 5 and 11 April is a status update nobody had to write."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "A build's real state, still guessing or just finishing, shows in one glance."
+   }
+  ],
+  "use_when": "A few pieces of work are moving and people need to know which are still uncertain.",
+  "not_for": "A busy support queue: forty tickets would pile up at the foot of the hill, and a hand-placed dot is no basis for a decision.",
+  "recreate": [
+   {
+    "asset": "Hill with draggable dots",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "A 1.5px grey bell curve, dotted line at the top, two small capital labels beneath. Project the pointer onto the curve so the dot stays on it. Labels flip sides past the middle. Nudge names off the line, which theirs cross.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Stacked snapshots that show what has not moved",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Save each update with face and time, draw the last 3 at the same scale, newest on top. Better, one hill with a faint trail of the last 3 positions and a ring round any dot still for 2 weeks.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

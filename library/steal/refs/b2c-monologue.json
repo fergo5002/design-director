@@ -1,0 +1,95 @@
+{
+ "id": "b2c-monologue",
+ "name": "Monologue: a dictation app built as a piece of hardware",
+ "url": "https://every.to/source-code/how-to-design-software-with-weight",
+ "made_by": "Daniel Rodrigues and Lucas Fischer at Every, with Lucas Crespo and Naveen",
+ "kinds": [
+  "consumer-app",
+  "button",
+  "mobile",
+  "micro"
+ ],
+ "audiences": [
+  "consumer",
+  "learner"
+ ],
+ "gives": [
+  "interaction",
+  "colour",
+  "idea",
+  "structure"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "You talk to a small machine: a lit glass screen over a speaker grille, and three keys along the bottom edge that visibly sink when pushed. One teal marks live sound and the key that ends it, so nobody reads a label to know it is recording or how to stop.",
+ "steal": [
+  {
+   "move": "One colour means sound and nothing else",
+   "how": "Charcoal body #282828 to #343434, screen #131313. Teal only on the timer, the level display and the Stop key (level about #159cae, key gradient #198d9b at the top to #003f49 at the bottom). Every other key is grey, #5d5d5d top edge to #353535 face"
+  },
+  {
+   "move": "A press goes down, it does not just darken",
+   "how": "At rest a key has a lighter top edge (#5d5d5d) falling to a #353535 face. Pressed, the light edge goes, the top third drops to about #1a1a1a as if shaded by the case, the lower face stays about #303030, and the engraved icon nearly vanishes. The neighbours keep their lit edges, which is what sells the depth"
+  },
+  {
+   "move": "Voice level as a dithered tide, not equaliser bars",
+   "how": "A soft hill of teal pixels filling the lower half of the screen, solid at the base and thinning to scattered single dots at the crest, moving with the voice. Timer sits above it at roughly 40pt with an 11pt mono caps label (NOTE left, RECORDING right)"
+  },
+  {
+   "move": "Three keys fill the bottom edge",
+   "how": "Restart, Pause and Stop share the full width in 3 equal columns, each about 110pt square, label bottom centre in 11pt letterspaced mono caps, icon engraved near the top; the outer two take the corner radius of the phone"
+  },
+  {
+   "move": "Settle the control by competition",
+   "how": "8 keyboards shown side by side with the same frame, palette and punctuation row, changing only the talk control (square key, dial, split tick and cross, wide screen); the shipped one combines parts of several"
+  }
+ ],
+ "better": "For a small Mac app: keep the press physics and the single live colour, drop the 1990s costume. Shrink it to a floating pill about 200 by 44 with one real sunken key and the dithered level, and pair key-down and key-up with two different recorded clicks. Use your own colour, not teal on charcoal.",
+ "avoid": "The website (dark grey, mono body text, faint grid lines) is ordinary developer styling. Copy the recorder, not the site. The teal glow on black tips into gadget cosplay if it spreads past the screen.",
+ "basis": "Seen in the makers' own published images; colours sampled from those pixels, sizes estimated from them. Read: MacStories Selects 2026 named it Best Mac App, and the makers' write-up says the pressed state was the hardest part and that the clicks were made with a musician.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 64,
+  "score_why": "The sunk Pause key is the best pressed state in the library, and one teal for live sound is a clean rule; dark gadget styling makes it a niche steal.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Knows it's recording and which key ends it from the one colour on the machine."
+   },
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "Eight tries at one control side by side shows how to settle a design by comparing, not debating."
+   }
+  ],
+  "use_when": "A recorder, timer or media control has to feel live and be stopped without looking for a label.",
+  "not_for": "Shop or food brand pages: a charcoal device with speaker holes has nothing to do with stock, packs or money.",
+  "recreate": [
+   {
+    "asset": "Key that sinks into its case",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Rest: 1px #5d5d5d top edge into a #353535 face. Pressed: remove the edge, shade the top third to #1a1a1a, fade the icon to 30%, leave the neighbours lit. 60ms down, 140ms back.",
+    "needs": "A pair of recorded clicks, one down and one up.",
+    "value": 4
+   },
+   {
+    "asset": "Voice level as a tide of dots",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Smooth three summed sines by microphone level, fill below the curve on a 3px grid, and drop dots near the crest using an 8 by 8 Bayer threshold.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Eight versions of one control in one picture",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "Same frame, palette and neighbours eight times in a four by two grid, only the control changing, so the choice is about that alone.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

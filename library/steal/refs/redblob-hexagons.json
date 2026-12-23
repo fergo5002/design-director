@@ -1,0 +1,96 @@
+{
+ "id": "redblob-hexagons",
+ "name": "Hexagonal Grids, four versions of one answer lit at once",
+ "url": "https://www.redblobgames.com/grids/hexagons/",
+ "made_by": "Amit Patel, Red Blob Games",
+ "kinds": [
+  "explainer",
+  "guide"
+ ],
+ "audiences": [
+  "developer",
+  "player",
+  "learner"
+ ],
+ "gives": [
+  "interaction",
+  "data",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Four ways to number the same grid stand side by side with the same cell lit in each. You compare them by looking at one yellow cell four times, and the difference that takes a paragraph to say is visible at once.",
+ "steal": [
+  {
+   "move": "Light the same item in every version",
+   "how": "Four grids in a row, each about 310px wide. The chosen cell is pale yellow in all four, its column tinted green and its row tinted blue; every other cell is #f4f4f1 with a 1px grey line. Tints fade by fill-opacity over 250ms"
+  },
+  {
+   "move": "Colour one digit, not the whole label",
+   "how": "Cell labels are two numbers, about 16px sans in near black. In each cell only the part of the number that matches the lit row or column turns bold and coloured: green for column, blue for row. The formula in the text uses the same green, blue and magenta for x, z and y"
+  },
+  {
+   "move": "A choice made once changes the whole page",
+   "how": "A small pair of hexagon buttons, about 25px each, grey for flat and pink for pointy, sits at the corner of each figure and switches every figure and sentence to that orientation",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Text left, figure right, one per idea",
+   "how": "660px column of 20px/30px serif against a figure in the right half, its heading level with the figure's top; each figure has a 13px caption that says what it does, such as shoves odd rows right",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "Same sale shown four ways (bank line, invoice, shop order, internal record): point at one and the other three light. Do it to show how figures reconcile; it beats a table of matching ids.",
+ "avoid": "The red textured banner and two competing type families date it. Do not take 18 sections on one page.",
+ "basis": "Seen: seven screens. Measured: sizes, cell colour and fade time. Read: 709, 462 and 368 points on Hacker News in 2013, 2015 and 2020, and the author still updates it (April 2026). The linking on hover is read from the page's text, not tried.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 44,
+  "score_why": "Lighting the same cell in four grids at once is a fine way to compare versions; the red textured banner, mixed faces and hexagon maths have little pull beyond that subject.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "They can compare four ways to number a grid, then copy the code for the one they pick."
+   },
+   {
+    "who": "player",
+    "fit": 2,
+    "because": "Someone building a strategy map would learn how tiles work, though it is a lesson and not a game."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "They would see that one digit changes between versions, because only that digit is coloured."
+   }
+  ],
+  "use_when": "The same item appears in several systems under different names and people keep mixing them up.",
+  "not_for": "Anyone who came for one answer, since eighteen sections of grid maths follow the first figure.",
+  "recreate": [
+   {
+    "asset": "Linked highlight across four versions of one thing",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Give each copy the same id. On hover or focus tint the match pale yellow in every panel over 250ms, with row in blue and column in green, all else #f4f4f1.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Colour only the part of a label that matches",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Split the label into spans, make the matching part bold and coloured, and leave the rest in near black. In a business record that might be the amount, the date or the reference.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Hexagon map that relabels itself when you switch the numbering",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Store cells in cube coordinates and work out the shown label from the chosen system; animate the text over 200ms.",
+    "needs": null,
+    "value": 1
+   }
+  ]
+ }
+}

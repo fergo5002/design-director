@@ -1,0 +1,98 @@
+{
+ "id": "motion-sony-walkman",
+ "name": "Sony Walkman, 2026: a logo you fly through and a machine that loads its own tape",
+ "url": "https://sonywalkman.aiziza.com/",
+ "made_by": "AIZIZA (a tribute, not an official Sony site)",
+ "kinds": [
+  "scroll-story",
+  "hero-motion",
+  "launch",
+  "article"
+ ],
+ "audiences": [
+  "player",
+  "public",
+  "learner"
+ ],
+ "gives": [
+  "motion",
+  "imagery",
+  "idea",
+  "type",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Four paper-coloured blades swing open on a monkey in headphones. Then you fly through the word SONY, each letter a solid shape with old adverts reflected in it, until it lands flat on black and WALKMAN runs in on little feet. Next, the machine opens its door and takes a cassette as you scroll.",
+ "steal": [
+  {
+   "move": "A curtain of four colours opens the page",
+   "how": "From a vertical line in the middle, pairs of blades in #f4c453, #f17c5f, #e04410 and #961720 swing outward from the bottom like a book opening, each about 60 ms behind the last. The first picture shows at about 400 ms and is clear at about 900 ms; the headline then rises line by line, 3 lines in about 600 ms. It uses the graphic stripes of the product's own decade."
+  },
+  {
+   "move": "The logo is the camera move",
+   "how": "The name is solid 3D letters with the photograph behind it bent through them. Scroll pulls the camera back from inside the S to the whole word, while the photograph changes every 500 ms or so of scroll (denim, a tape, a hand, a founder). It ends face on, flat white, on black. One object is held through 6 worlds, so cuts feel like one shot."
+  },
+  {
+   "move": "The product shows how it works, tied to scroll",
+   "how": "Real blue TPS-L2 model on a plain #faf9e0 ground, about 60% of the screen height, no text. The order is door swings open, cassette comes up from below and slides in, door shuts, about 4.5 s of steady scroll. Everything about the machine stays still except the one part being explained."
+  },
+  {
+   "move": "Years as a shelf",
+   "how": "A curved row of real product photographs on white cards on #3f1a17, the year set behind them at about a third of the screen height; the digits roll as the row turns, 1979 to 1987."
+  }
+ ],
+ "better": "Make a product explainer with the cassette move: one real object (a pallet, a jar) on a plain ground, opening in steps as the reader scrolls, one part per step, with the figure for that step set large behind it. Reduced motion: four still pictures, one a step.",
+ "avoid": "The number of tricks. Burning paper, pixel melt, TV static and drifting tiles all in one page is a showreel; take one. It was still loading after 9 s when captured (on a busy Mac), and there is a small photosensitivity warning because of the flicker.",
+ "basis": "Seen: live page captured at 9 stops and the GSAP film cut into frames. Measured: times off the film, colours off the frames. Read: GSAP site of the week, December 2026. Its scripts mention prefers-reduced-motion; what it does then was not checked.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 47,
+  "score_why": "The tape loading itself on a plain ground is a superb way to explain a machine; it is buried in fire, static and pixel melt, a showreel that hides its best idea.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Drives a camera through giant letters and watches the machine answer the scroll."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Remembers a 1979 object as a thing with a door, a tape and a decade of its own."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "Would learn any machine from the cassette part alone, one moving piece at a time."
+   }
+  ],
+  "use_when": "You must explain how an object works and can show it with every part still except one.",
+  "not_for": "A brand founder or a slow phone: it was still loading after nine seconds and carries a flicker warning.",
+  "recreate": [
+   {
+    "asset": "Machine that opens and loads itself on scroll",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Model one object in Blender with the moving part separate. Four beats: door opens, part rises, slides in, door shuts. Export 90 to 120 frames or a small glTF and tie it to scroll. Object 60% of screen height, one flat ground, no text.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Four-blade colour curtain",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Pairs of blades swing outward from the middle line, pivoting at the top, each 60ms behind the last. Picture clear by 900ms. Take the four colours from the product's own stripes.",
+    "needs": null,
+    "value": 2
+   },
+   {
+    "asset": "Year shelf with rolling digits",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Product cards on a gentle arc using rotateY and translateZ. The year sits behind at a third of the screen height and its digits roll as the arc turns.",
+    "needs": "A run of real product photographs through the years",
+    "value": 2
+   }
+  ]
+ }
+}

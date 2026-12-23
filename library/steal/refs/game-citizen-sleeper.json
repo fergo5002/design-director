@@ -1,0 +1,105 @@
+{
+ "id": "game-citizen-sleeper",
+ "name": "Citizen Sleeper, the odds before the click",
+ "url": "https://store.steampowered.com/app/1578650/",
+ "made_by": "Jump Over the Age (Gareth Damian Martin)",
+ "kinds": [
+  "hud",
+  "game-menu",
+  "button",
+  "card"
+ ],
+ "audiences": [
+  "player",
+  "operator",
+  "brand-founder"
+ ],
+ "gives": [
+  "interaction",
+  "copy",
+  "data",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Each day you wake with a few dice, and that is what you have. You put one into a job, and before you press anything the card tells you the chance it goes well, does nothing or hurts you.",
+ "steal": [
+  {
+   "move": "The button says what is missing, then what it will do",
+   "how": "The same 514x25 bar under each card reads INPUT DICE as an outline while the slot is empty, and becomes solid white START ACTION once a die is in. One control, 2 states, no disabled grey and no error"
+  },
+  {
+   "move": "Odds in 3 lines at the point of choice",
+   "how": "Beside the slot: 25% POS in yellow, 50% NEU in white, 25% NEG in red, about 17px on 22px lines, with DANGER or RISKY boxed under the slot. They appear when the die goes in and change with the die"
+  },
+  {
+   "move": "Your resources are in the middle at the top",
+   "how": "5 slots of 63px joined to a segmented condition bar with a one-word state above (STABLE, FADING, FLICKERING, BREAKING). Spent dice leave an empty hexagon, so today's remaining effort is always in view"
+  },
+  {
+   "move": "Cards are tied to the thing they are about",
+   "how": "A 2px white line with one 45 degree corner runs from each card to a small ring on the exact part of the ship. The card stays put and readable while the picture carries the place"
+  }
+ ],
+ "better": "A submit button that reads 'Add a delivery address' until it has one, then 'Place order': the button is the checklist. In a review tool, put the likely outcomes and their shares beside the approve button. Leader lines from notes to the exact part of a real pack photograph for a product page.",
+ "avoid": "Thin white lines, capitals and red glows on black are the dark developer look. Take the behaviour and set it on a light page.",
+ "basis": "Seen and measured on store screenshots. The maker did the writing, 3D art and interface alone and rolls all the day's dice at the start so you wake knowing how little you can manage (Game Developer, read). The +1 and 0 boxes show the odds shift with skill (seen).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 62,
+  "score_why": "The bar that says Input Dice until it can say Start Action is a button worth copying; the thin white capitals over black space with red glows are a stock techy look.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Sees 25, 50 and 25 per cent beside the slot before spending a die, so a bad day is a bet they chose."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Gets the likely outcomes at the point of approval, and a button that names the missing piece."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 2,
+    "because": "Only the button serves them: Add a delivery address is clearer than a grey Submit."
+   }
+  ],
+  "use_when": "A main button is disabled and people don't know why, or notes need pinning to exact parts of a picture.",
+  "not_for": "A consumer brand's page. Capitals, hairlines and boxed labels such as RISKY look like a spaceship's warning panel.",
+  "recreate": [
+   {
+    "asset": "One button that asks for what is missing, then offers the action",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Outline bar reading Add a delivery address, which opens that very step when pressed. Once done it turns solid and reads Send for review. Same size and place in both states, and never greyed out.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Leader lines from a note to the exact part of an object",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "2px line with a single 45 degree corner, ending in a 20px ring on the part. Fix the note and compute the line on resize. Draw it in over 400 ms, ring last.",
+    "needs": "A real product photograph, cut out and large.",
+    "value": 4
+   },
+   {
+    "asset": "Likely outcomes in three short lines beside the choice",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Share first, then a plain word: 70% arrive early. 17px on 22px lines, updating as the input changes. Write the word out in full, since POS and NEG need decoding.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "The day's effort as slots across the top that empty as you spend",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Five 63px slots with a segmented bar joined on top and a one-word state. A used one leaves its empty outline, so what is gone stays visible.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

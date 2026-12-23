@@ -1,0 +1,100 @@
+{
+ "id": "aw-daylight",
+ "name": "Daylight Computer: the product on a lawn, day into night",
+ "url": "https://daylightcomputer.com",
+ "made_by": "basement.studio",
+ "kinds": [
+  "product-page",
+  "landing",
+  "launch"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "imagery",
+  "idea",
+  "motion"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The tablet lies in real grass with leaf shadow crossing it. One scroll and the same lawn is at night with the screen glowing amber, so you understand the screen before reading a line about it.",
+ "steal": [
+  {
+   "move": "Two photographs, one position",
+   "how": "The object is tilted about 14 degrees, about 500px wide in a 1474px frame with a 24px radius, and stays put to the pixel. Between shots only the light and the flower drawn on the screen change: warm sun and beige screen, then blue dusk and an amber screen (about #b06c09 to #b9790d). Headline and buttons do not move",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "One accent taken from the product",
+   "how": "Orange #ff9d00 is the night screen's own colour and appears only on Order now (twice), the play triangle and 2px outlines. Text on it is near black #18190f",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The shadow keeps going after the picture ends",
+   "how": "The white page below has the same blurred leaf and blind shadows across it, light grey on #ffffff at about 10 to 20% strength with edges blurred 30px or more, so the pages after the hero feel lit by the same window"
+  },
+  {
+   "move": "Stock and delivery next to the button",
+   "how": "A line at 12.8px directly over the 323 by 66px button: In stock, ships in 3-5 business days. The two questions that stop a buyer, answered where the hand is",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Before and after for a consumer brand: the same shelf empty and then full, or the same warehouse in January and in December, shot from one tripod and cross-faded on scroll. The change in the picture is the pitch and the line under it is the figure.",
+ "avoid": "4 floating boxes compete with the object on the first screen (menu, kids offer, video, newsletter). Keep one at most. The thin serif headline is theirs.",
+ "basis": "Seen and measured here. Read: basement.studio's case study lists Awwwards and FWA Site of the Day; a Daylight engineer there reports 300,000 visits and nearly selling out five batches.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 67,
+  "score_why": "The same tablet in the same grass going from sun to amber night explains the screen without a word, though four floating boxes crowd it and it rests on two perfect photographs.",
+  "use_when": "The pitch is a change of state and you can photograph both ends from one spot.",
+  "not_for": "A complex service: the trick needs a before and after you can see, and a fairer booking policy has no picture.",
+  "recreate": [
+   {
+    "asset": "Two photographs from one tripod, cross-faded by scroll",
+    "made_with": "photo",
+    "effort": "hours",
+    "how": "Sticky full-screen frame, second image's opacity tied to scroll over about 60vh, headline and button fixed to the pixel. Align the pair on three points before export. 24px radius frame, 16px from the window edge.",
+    "needs": "Two real photographs from a locked-off tripod. Blender can stage a modelled object instead.",
+    "value": 4
+   },
+   {
+    "asset": "Window shadow that falls across the white page",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Blurred slats and leaves as a multiply layer, light grey at 10 to 20% on white, blur 30px or more, drifting 10px over 12 seconds. Continue the same angle of light through every section.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Sentence that inks in as you scroll",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Split a 61px line into letters, opacity from .1 to 1 across the scroll of one screen, with one word in a second colour carrying a footnote number.",
+    "needs": null,
+    "value": 2
+   },
+   {
+    "asset": "The buyer's last doubt answered on top of the button",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "One 13px line directly over the main button, as Daylight does with stock and shipping. Say who will contact the visitor and when, over a 66px high button.",
+    "needs": null,
+    "value": 4
+   }
+  ],
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Understands a screen that turns amber at night by watching the day end around it."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Would read an empty shelf turning full in the same frame just as quickly."
+   }
+  ]
+ }
+}

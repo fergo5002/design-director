@@ -1,0 +1,90 @@
+{
+ "id": "b2c-blinkist-trial",
+ "name": "Blinkist: the trial drawn as three dates",
+ "url": "https://onboardme.substack.com/p/why-most-free-trials-fail-and-how-blinkist-gets-it-right",
+ "made_by": "Blinkist",
+ "kinds": [
+  "pricing",
+  "onboarding",
+  "stepper",
+  "consumer-app"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "structure",
+  "copy",
+  "idea"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "The fear with a free trial is forgetting to cancel. This screen answers it with a dated line: starts today, we email you on the 12th, you pay on the 14th. The catch is shown, so it stops being a catch.",
+ "steal": [
+  {
+   "move": "Put the charge on a calendar",
+   "how": "3 stops down one vertical line: Today, Free trial starts; 12 Jan, Email reminder; 14 Jan, Become a member. Real dates, not Day 5. Each stop is a bold line and one grey line, the part already done coloured green and the rest pale grey"
+  },
+  {
+   "move": "Promise the reminder before asking for money",
+   "how": "The reminder comes 2 days before the charge and sits in the middle of the line, the same size as the other two stops"
+  },
+  {
+   "move": "Price in full, then per week",
+   "how": "7 days free, then 109.99 euro per year in regular weight; under it Only 2.11 euro a week in bold; then one full-width green button that says what happens: Start your free 7-day trial"
+  },
+  {
+   "move": "The offer comes after the no",
+   "how": "Closing the first plan screen (2 plans, bullet list) opens this one, headed Skeptical? Try it free for 7 days. The objection is the headline"
+  }
+ ],
+ "better": "For any instalment or renewal screen: order today, first payment on a named date, paid off by a named date, with the amounts on the line and a text the day before. Draw the line as wide as the time it covers, so 2 days looks like 2 days.",
+ "avoid": "Emoji as bullets, a crossed-out price and a second screen after the close button that some will read as nagging. The look is plain; take the structure.",
+ "basis": "Seen: screens published in a teardown, not captured from the app. Read: that and other write-ups report more trial starts, more people allowing notifications and 55% fewer complaints; those figures are second-hand.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 71,
+  "score_why": "The dated line answers the exact fear and carries straight over to any instalment plan; the emoji, struck-out price and plain look stop it going higher.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Someone afraid of a forgotten subscription sees 12 Jan for the reminder and 14 Jan for the charge before they tap."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "The same three stops with order, first payment and final dates answer whether someone can carry the payments."
+   }
+  ],
+  "use_when": "A person is about to agree to a future payment and the date it leaves their account is in the small print.",
+  "not_for": "An operator reviewing many accounts. Three tall stops for one account waste the screen when they need dates in columns.",
+  "recreate": [
+   {
+    "asset": "A payment line with real dates and amounts, drawn to the scale of the time it covers",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Vertical line, spacing set by days so 2 days looks like 2 days. 4 stops: plan starts, reminder 2 days before, first payment, paid off. Bold date and amount, one short line each, the part already passed filled in",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A reminder given the same size as the charge",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Write the notice as 1 dated stop, not a footnote: the day, then what gets sent. Only publish it if the reminder is actually switched on",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A button that says exactly what the tap does, under the full price",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Total cost in dollars first, the smaller unit second, then one full-width button naming the action and the amount",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

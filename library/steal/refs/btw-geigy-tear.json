@@ -1,0 +1,97 @@
+{
+ "id": "btw-geigy-tear",
+ "name": "Geigy, opening the box breaks the chain",
+ "url": "https://a-g-i.org/design/pertofran",
+ "made_by": "Max Schmid and the Geigy studio, Basel (Pertofran box, 1960s; Insidon brochure, 1965)",
+ "kinds": [
+  "packaging",
+  "micro",
+  "reward",
+  "identity"
+ ],
+ "audiences": [
+  "brand-founder",
+  "player",
+  "consumer"
+ ],
+ "gives": [
+  "idea",
+  "interaction",
+  "imagery",
+  "colour"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A ball and chain runs round a box of antidepressants. The tear strip goes through a link, so getting at the pills is the moment the chain breaks. The thing you had to do anyway becomes the message.",
+ "steal": [
+  {
+   "move": "Put the meaning in the action people must take",
+   "how": "The tear strip crosses the picture at its weakest link, half way up the box (about 50% of the height, strip about 5%). Before you pull, the picture is whole; after, it can't be put back"
+  },
+  {
+   "move": "One black drawing that ignores the edges",
+   "how": "Solid black on white, no grey. The ball straddles the corner fold at about 37% of the box height; the chain runs off two faces so you turn the box to follow it"
+  },
+  {
+   "move": "The name is small and turned",
+   "how": "Pertofran and Geigy in one size of plain grotesque, turned 90 degrees along the fold, about 1/12 of the face width tall. The picture sells, the name only identifies"
+  },
+  {
+   "move": "A figure built from flat patches with a hole for the words",
+   "how": "Insidon: a body made of about 25 curved cells in 7 inks (#01758c, #039c83, #e94b3a, #f59519, #9b4b1f, #635e42, #f69f11) on a grey #696061. One cell is left the colour of the ground and the text sits there: product name about 3 times the caption size"
+  }
+ ],
+ "better": "Give a product's one big moment this treatment. To confirm a booking the guest slides a strip across the card, and the strip was holding shut the thing they wanted: the room, the table, the ticket. Follow the finger one to one, let it tear at about 60% of the way with a haptic tick, and leave the torn edge visible afterwards as the receipt.",
+ "avoid": "Once, for a real commitment. As a gimmick on every button it is tiresome. Always keep a plain button for keyboards and screen readers.",
+ "basis": "Seen. Hamish Thompson in Eye explains that tearing the perforated strip breaks the links, symbolising liberation; the box is also shown by the Alliance Graphique Internationale (read). Eye dates the box 1962 and other sources 1965. Who drew the Insidon figure is not settled: Nelly Rudin did the campaign's launch card.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 83,
+  "score_why": "Opening the box breaks the chain, and you get it with no caption. It misses the top because a product rarely has more than one such moment to spend it on.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "They know tear strips from their own boxes, so sliding one to take the money needs no instructions."
+   },
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "The thing you must do anyway changes the picture for good, which is feedback without a word."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "The chain snaps under your thumb and you feel what the product is meant to do."
+   }
+  ],
+  "use_when": "There is one action that matters, signing, accepting, opening, and it is currently a button like any other.",
+  "not_for": "Anything done more than once a week. A staff member approving thirty orders would hate the strip by the third.",
+  "recreate": [
+   {
+    "asset": "A tear strip you pull across to accept",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "SVG strip with a zigzag edge, 5% of the card's height, set at the picture's halfway line. Follow the pointer one to one, let go past 60%, else spring back in 200ms. Leave the ragged edge on the card afterwards. Keep a real button for keyboards.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A thick black drawing that wraps round the corner of a box",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Draw one chain or ribbon in flat black across two faces as a single texture, so it only joins up at the corner. White matt box in Blender, one soft light, pale blue-grey sweep. The name sits small and turned 90 degrees.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A figure made of flat curved cells with one left empty for words",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "About 25 cells cut by crossing arcs in 7 inks on #696061. Leave one cell the ground's colour and set the name there, 3 times the caption's size.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

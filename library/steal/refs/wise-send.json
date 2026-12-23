@@ -1,0 +1,81 @@
+{
+ "id": "wise-send",
+ "name": "Wise, send money with the price in the open",
+ "url": "https://apps.apple.com/us/app/wise-global-money-transfer/id612261027",
+ "made_by": "Wise in-house design with Ragged Edge (2023 rebrand)",
+ "kinds": [
+  "mobile",
+  "consumer-app",
+  "money",
+  "application",
+  "field"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "type",
+  "copy",
+  "structure",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The amount the other person receives is the biggest thing on the card, and the fee is stated in dollars above the button. You know the true cost before your thumb is anywhere near Send.",
+ "steal": [
+  {
+   "move": "The figure that matters to them is the largest",
+   "how": "two stacked amounts in the same very heavy face, dark green #173300: what you send small, what arrives about 1.5 times taller; both can be edited and each carries a currency pill with a round flag on the left. Label above says \"Recipient gets exactly\""
+  },
+  {
+   "move": "When, then what it costs, then the button",
+   "how": "2 rows split by hairlines, each a round-framed icon and one phrase: \"Arrives in seconds\", \"Total fees 2.27 USD, included in USD amount\"; then one full-width pill in #9fe970 with dark green text. The rate lock sits as a small pill top right (\"Guaranteed 24H\")"
+  },
+  {
+   "move": "Two greens do everything",
+   "how": "#173300 ground with #9fe970 type, or the reverse; headline in capitals, very heavy, lines set so tight they almost touch",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "For a payment card: \"You pay\" small, \"They receive\" large, then two rows, \"Arrives tomorrow by 5pm\" and \"Costs $18 in total\", then the button. Money, never a rate on its own. Editing either amount moves the other.",
+ "avoid": "Their posters with smiling people behind floating cards are a stock formula to avoid. The green pair is well known: use your own two colours.",
+ "basis": "seen: the maker's App Store screenshots looked at full size on 2026-12-23; measured: sizes and colours read off those pixels, scaled to a 393pt wide phone. read: Ragged Edge lists the Wise app as Highly Commended for app design at the Design Week Awards 2023; Wise's own Medium piece says the calculator was designed with 27 interactive states. Phone sizes not given because the card is shown out of a phone.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 75,
+  "score_why": "Arriving amount biggest and fee in dollars above the button is the rule any money card needs; one good card surrounded by posters of smiling people keeps it in the seventies.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Sees that exactly 500 euro lands and that 2.27 dollars is the whole fee, before the button."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "The same order for any quote answers what arrives, when and what it costs in three glances."
+   }
+  ],
+  "use_when": "A confirm card has several figures and people keep missing what it costs or what arrives.",
+  "not_for": "Someone comparing providers over months: a single card with one fee shows no payment dates and no schedule.",
+  "recreate": [
+   {
+    "asset": "Two linked amounts, the one that matters larger",
+    "made_with": "type",
+    "effort": "hours",
+    "how": "Very heavy digits, what arrives about 1.5 times the size of what you send, a grey pill with a round mark on the left of each. Editing either recalculates the other and keeps the caret where it was.",
+    "needs": "A very heavy sans for the digits; theirs is Wise Sans, Inter at 900 does the job.",
+    "value": 5
+   },
+   {
+    "asset": "When and cost rows above the button",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Two rows split by hairlines, a 28px outlined round icon and one phrase each, then a full-width pill. Print the fee in money and say if it's included.",
+    "needs": null,
+    "value": 5
+   }
+  ]
+ }
+}

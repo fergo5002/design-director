@@ -1,0 +1,85 @@
+{
+ "id": "prose-consultation",
+ "name": "Prose: a questionnaire that opens like a visit",
+ "url": "https://prose.com/consultation/haircare",
+ "made_by": "Prose",
+ "kinds": [
+  "onboarding",
+  "application",
+  "shop"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "imagery",
+  "copy",
+  "type",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Before 25 questions the visitor sees what they are for: two wet bottles, foam still running, with a stranger's name printed on the label. The page then says how it will go, offers one dark button, and lets anyone who stopped before pick up where they were.",
+ "steal": [
+  {
+   "move": "Show the finished thing with a name on it",
+   "how": "Full-width photograph, bottles at about 40% of the width and nearly full height, label reads 'Custom Shampoo for Dreya'. Real foam and water, warm beige ground sampled into the page so the picture has no edge",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "It is a consultation, not a form",
+   "how": "H1 40px/44px Saol weight 300, -1.2px tracking, #323429, 430px wide, one word in italics (hair) to say which consultation; 14px body; 51 words on the whole first screen",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Come back door as wide as the front door",
+   "how": "'Already gave us your email?' then a second 327 by 48px button, radius 60px, 1px #323429 outline, 12px mono capitals. BEGIN is the same size filled #323429. Hover turns both to #4d523c in 0.3s. 'Save + exit' already sits in the header on this first screen"
+  },
+  {
+   "move": "On phone the words come first and the picture is the floor",
+   "how": "H1 drops to 32px, both buttons fill the width, the bottles stand at the bottom of the screen",
+   "shot": "phone.jpg"
+  }
+ ],
+ "better": "Open a long sign-up with one real example of what it leads to, shot this well, with its line on the page: a named customer and what they got, with permission. Say the true length up front (8 questions, about 6 minutes) and put Resume beside Start, because people do this between other things.",
+ "avoid": "The 70% off strip above it undoes the calm. Default browser focus ring on a custom button. Only the opening was seen, not the questions. Beige with a light serif and one italic word is an overused look: take the photograph, the name on the label and the two equal doors, and set the words in your own type.",
+ "basis": "Seen and measured live at both sizes 2026-12-23. Read: co-founder Paul Michaux calls the consultation 'useful friction' and says it is kept although the company would sell more without it; 25 questions, over 3 million completed (Skio interview).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 49,
+  "score_why": "The wet bottle with a stranger's name on it makes a long quiz feel worth it; beige, thin serif and one italic word is an overused look.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Sees a shampoo labelled for Dreya and wants one labelled for them."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 2,
+    "because": "Would admire the product shot, but the soft copy delays the answer they came for."
+   }
+  ],
+  "use_when": "A long set of questions needs a reason to start, and there's a finished thing you can show.",
+  "not_for": "People who want a figure first: 'We're excited to get started' and no length given wastes their time.",
+  "recreate": [
+   {
+    "asset": "Start and resume doors of equal size",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Two 327 by 48px pills, one filled and one outlined, with 'Already started?' between them; Save and exit sits in the header from the first screen.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Finished product carrying the customer's name",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Model one bottle or box in Blender, map the label from an HTML canvas so the typed name prints on it, soft side light on a ground sampled into the page.",
+    "needs": "Wet foam and glass this real needs a photograph; a dry box is within reach.",
+    "value": 3
+   }
+  ]
+ }
+}

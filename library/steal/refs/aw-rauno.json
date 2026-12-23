@@ -1,0 +1,93 @@
+{
+ "id": "aw-rauno",
+ "name": "Rauno Freiberg: home page as a strip of posters",
+ "url": "https://rauno.me",
+ "made_by": "Rauno Freiberg",
+ "kinds": [
+  "portfolio",
+  "about"
+ ],
+ "audiences": [
+  "developer",
+  "public"
+ ],
+ "gives": [
+  "type",
+  "structure",
+  "colour",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "His one-sentence biography is set as a poster with a pure yellow disc, and the rest of the site is more posters in a row to the right. A strip of ticks at the top shows where you are, and turning the page is the whole navigation.",
+ "steal": [
+  {
+   "move": "A sentence set as a poster",
+   "how": "6 short lines at about 67px on 82px, weight 500, #171717 on white. Every second line is indented 50px, so the sentence steps in and out. A #ffff02 circle as tall as the card (578px) touches its right edge and runs behind the words",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Vertical scroll moves a strip sideways",
+   "how": "White cards 964 by 578px on #ededed, 32px apart, the next one cut off by the page edge. The sticky strip shrinks as you go: cards are 964px wide at the start and about 720px by the third, as if the camera backs away. A 20px cross stays fixed at the centre of the page",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "A minimap of ticks",
+   "how": "Centred 64px from the top: 16 lines, 18px tall, 1px, 10px apart in mid grey, with an outlined box 30 by 18px over the ticks in view that slides as you scroll",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Each door is one word too big for its frame",
+   "how": "Section names in black at 720px, cropped by the card on 2 or 3 sides, label repeated at 14px in #6f6f6f above the card so it is still findable",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "Use the strip for a product range or a deck in the browser: one product a card, name cropped huge, tick minimap on top. Add what he leaves out: arrow keys, a click on any tick, and a plain stacked list under 700px.",
+ "avoid": "The words D and oj say nothing on their own; a stranger cannot tell what is behind a card. Keep real names readable for anyone who is not already a fan.",
+ "basis": "Seen and measured. Read: he is a staff design engineer at Vercel and worked on the Arc browser; Benji Taylor, head of design at X, calls him one of the best in the world at what he does.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 41,
+  "score_why": "The yellow disc behind one stepped sentence is a lovely poster, but the strip hides what each card holds and only people who already know him will keep going.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "Other interface people enjoy finding the tick minimap and the fixed cross, and that is the point of the page."
+   },
+   {
+    "who": "public",
+    "fit": 2,
+    "because": "The first card tells a stranger who he is and where he works in one sentence, though the cards after it do not explain themselves."
+   }
+  ],
+  "use_when": "You're making a personal site, or a browser deck where each slide is a poster and you need to show position without page numbers.",
+  "not_for": "A clinic patient or shop customer. A cropped D and a pixel hand tell them nothing about a service, and the page scrolls sideways when they expect down.",
+  "recreate": [
+   {
+    "asset": "A one-sentence poster with every second line stepped in and a flat disc running behind the words",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "White card 964 by 578px on #ededed. Six lines at 67/82px weight 500, alternate lines indented 50px. One circle the full card height touching the right edge, in your brand colour",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A tick minimap with an outlined box that slides to the card in view",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "16 ticks, 1px by 18px, 10px apart, centred 64px from the top. A 30 by 18px outlined box tracks scroll position. Make each tick clickable with a 24px hit area",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A sideways strip driven by vertical scroll, with the cards shrinking as you travel",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Sticky viewport, translateX from scroll progress, card width easing from 964 to 720px by the third card. Add arrow keys and a stacked list under 700px",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "id": "deck-evans-questions",
+ "name": "AI Questions, Benedict Evans's November 2026 deck",
+ "url": "https://www.ben-evans.com/s/2026-11-AI-Questions.pdf",
+ "made_by": "Benedict Evans",
+ "kinds": [
+  "deck",
+  "report",
+  "chart"
+ ],
+ "audiences": [
+  "investor",
+  "partner",
+  "team"
+ ],
+ "gives": [
+  "structure",
+  "data",
+  "type",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Eighty-six slides with one layout, so all the attention goes to the chart. The plain title says what to see, the line under it says why, and red is mostly the thing being talked about: four grey cash flow lines wobble along and the fifth, in red, goes through the roof.",
+ "steal": [
+  {
+   "move": "One layout strong enough for 80 slides",
+   "how": "1920 by 1080. Grey #F1F1F1 bands top and bottom, white band between holding the chart from about 20% to 87% of the height. Title 54px-class serif at x 394, y 51; one-line reason at about 25px, y 139; chart title at about 21px bold sans. Everything aligns on x 394; the left margin holds only the key."
+  },
+  {
+   "move": "Red is the subject, grey is the rest of the world",
+   "how": "#E74A41 for the series in question, #535353 for others, tints of the red for parts of a stack (slide 11 gives three companies red or a red tint and leaves Meta grey, with no reason given). The only other hue is a dark teal ground on the section dividers."
+  },
+  {
+   "move": "Five small charts on one scale",
+   "how": "Five companies side by side, one shared vertical axis (-50 to 150), faint lines broken between panels, 4 in dark grey and the outlier in red. Names beneath, no key."
+  },
+  {
+   "move": "Show history as the same curve repeated",
+   "how": "5 equal columns, each with one S curve starting a little higher than the last. Four are solid grey with names below; the fifth is red and dotted because it has not happened yet."
+  }
+ ],
+ "better": "Take the fixed frame and the single-colour rule for regular update decks, set in your own face, and label lines at their ends so the key in the margin goes. Add a real photograph every fifth slide as he does once with the Apple II.",
+ "avoid": "The grey circles with four lines of text inside are bullet points in disguise, and there are too many of them. The key sits a long way from the lines.",
+ "basis": "Seen: first 49 slides, nine opened large. Measured: text positions and colours from the PDF. Read: his 2014 edition was reported downloaded 100,000 times in days, and his archive runs back to 2013.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 63,
+  "score_why": "The best plain frame for eighty charts, with sources in the footer that survive a hard question; it is grey and bookish, so it teaches discipline and not a look.",
+  "for": [
+   {
+    "who": "investor",
+    "fit": 5,
+    "because": "Finds the title, the one red line and the source in the same place on every slide."
+   },
+   {
+    "who": "partner",
+    "fit": 4,
+    "because": "Can check how a figure was defined from the footnote without asking the author."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "Can add a chart to the deck without designing anything."
+   }
+  ],
+  "use_when": "You are sending a pack of ten or more charts that has to stand up without a speaker.",
+  "not_for": "A brand founder or a stage: grey bands and small text look like a bank's research note.",
+  "recreate": [
+   {
+    "asset": "Chart frame that holds for eighty slides",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "1920 by 1080. Title 54px at x 394, y 51. One-line reason 25px at y 139. Chart from 20% to 87% of the height. Source and definition in the foot at 20px. Everything on x 394. Swap the grey bands for white and use your own face.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Row of small charts on one scale",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Four to six panels side by side sharing one vertical axis, faint lines broken between them. Everyone in a muted tone, the subject in full colour. Names beneath and no key.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "History as one curve repeated",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Five equal columns, each with the same S curve starting a little higher than the last. The final one is coloured and dotted, because it has not happened yet.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

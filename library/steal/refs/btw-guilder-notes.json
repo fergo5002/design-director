@@ -1,0 +1,101 @@
+{
+ "id": "btw-guilder-notes",
+ "name": "Dutch guilder notes, Oxenaar's first series",
+ "url": "https://a-g-i.org/design/dutch-banknotes",
+ "made_by": "Ootje Oxenaar for De Nederlandsche Bank, 1966 to 1973",
+ "kinds": [
+  "identity",
+  "card",
+  "money",
+  "statement"
+ ],
+ "audiences": [
+  "brand-founder",
+  "investor",
+  "consumer"
+ ],
+ "gives": [
+  "type",
+  "colour",
+  "structure",
+  "imagery"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The number is the largest thing on the note, said twice, in the kind of plain bold letters you would find on a poster. One upright band of colour runs through a face with an expression. It is money, it is hard to forge, and it is cheerful.",
+ "steal": [
+  {
+   "move": "Say the amount twice, in two corners",
+   "how": "On the 768 x 402 scan the figure is about 96px tall top left (24% of the height), and again bottom right at the same size. The amount in words runs beside the second at about half that, in heavy capitals, set tight"
+  },
+  {
+   "move": "One hue a denomination, and one band across it",
+   "how": "5 is green, 10 blue, 25 red, 1000 dark green. Inside each, a vertical band from 55% to 82% of the width fades from a light tint to a deeper one (#849cce to #6071a9 on the ten) behind the portrait. The left fifth stays empty paper, about #f9faf3"
+  },
+  {
+   "move": "Fine line patterns carry the value, not decoration",
+   "how": "Two overlapping sets of about 20 concentric circles in 1px line on the ten, crossed diagonals on the five, a woven diamond on the twenty-five. Same rectangle, same line weight, different geometry for each"
+  },
+  {
+   "move": "A frame made of two rules and a left edge",
+   "how": "Three full-width 2px rules; every line of text starts on the same edge at 22% in. The big figure hangs outside that edge in the margin"
+  },
+  {
+   "move": "A mark you can tell without reading",
+   "how": "Dots bottom left, made to be felt: 3 on the ten, 2 on the twenty-five, each about 27px across on a 768px note"
+  }
+ ],
+ "better": "Make each gift card a shop sells its own note: amount in the corner twice, the thing it is likely to buy photographed where the face is, one band in the shop's colour, and a line pattern generated from the order so no two match. It lives as the card in the app, the PDF receipt and the email header, and on screen it can tilt to show the pattern shift.",
+ "avoid": "Do not imitate real currency or add guilloche to make a page look official. No crest, no gradient behind everything: here it is one band. A page dressed as a banknote reads as fake: take the scale of the figure and the one band, never the costume.",
+ "basis": "Seen, and sizes measured on the scans; the pictures are only 768 to 848px wide, so line counts are approximate. Background read: the Alliance Graphique Internationale page on his two series, and a search summary of a 1985 poll on the later Sunflower note (not the poll itself).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 85,
+  "score_why": "Cheerful and exact, but a banknote look turns into costume easily, so it needs care and can't sit in the nineties.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Gets an amount said twice, in a colour of its own, on something that feels like money and not like a bank's web page."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "A line pattern grown from real data on each item shows the data and the product in one picture."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "Would know the blue ten from the red twenty-five across a shop counter, by colour alone."
+   }
+  ],
+  "use_when": "An amount of money has to feel like an object: a deposit, a receipt, a gift card, a payout.",
+  "not_for": "A screen that lists forty payments. The portrait, band and rosette need about 700px of width, and at row height they become dirt.",
+  "recreate": [
+   {
+    "asset": "A value note with the amount in two corners and one band of colour",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Ratio 768 by 402. Amount at 24% of the height, top left and bottom right. Every other line of text starts 22% in, between 2px rules. One vertical band from 55% to 82% of the width fades light to deep in the brand's hue.",
+    "needs": "A cut-out photo of the customer's product where the portrait was",
+    "value": 5
+   },
+   {
+    "asset": "A fine line rosette generated from a shop's sales",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Two sets of about 20 concentric rings in 1px strokes, offset sideways so they cross. Push each ring's radius by one week of sales, up to 6%. Same rectangle and stroke for every brand, different geometry.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Dots that count, so you can tell notes apart without reading",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "27px dots at the bottom left on a 768px note, one per purchase this year. Fill them with fine crossed lines, not flat colour.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

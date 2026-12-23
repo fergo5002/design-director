@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales waves</title>
+<style>
+@font-face { font-family: Outfit; src: url(Outfit.woff2) format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { font: 700 26px/1.15 Outfit, system-ui, sans-serif; font-variant-numeric: tabular-nums; --edge: clamp(20px, 3.2vw, 48px); --bright: #fff; --deep: #000; }
+#picture, #plain { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#picture { cursor: crosshair; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+#picture:focus { outline: 0; }
+#picture:focus-visible { outline: 4px solid var(--over-top); outline-offset: -10px; }
+.name, .fact, .week { position: absolute; pointer-events: none; }
+.name { left: var(--edge); top: calc(var(--edge) * .6); color: var(--over-top); font-weight: 800; line-height: .95; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; padding-bottom: .08em; }
+.fact { bottom: calc(var(--edge) * .8); color: var(--over-foot); font-size: clamp(22px, 2.9vw, 42px); letter-spacing: -.015em; white-space: nowrap; }
+.fact.left { left: var(--edge); } .fact.right { right: var(--edge); }
+.week { left: 0; bottom: calc(var(--edge) * .8); color: var(--over-foot); font-size: clamp(22px, 2.9vw, 42px); letter-spacing: -.015em; white-space: pre; }
+.touching .fact { opacity: 0; } .week { opacity: 0; } .touching .week { opacity: 1; }
+
+.brands { position: absolute; right: var(--edge); top: var(--edge); display: flex; gap: 10px; align-items: center; }
+.brands button { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: linear-gradient(var(--a) 50%, var(--b) 50%); box-shadow: 0 0 0 2px var(--over-top); transition: scale .2s cubic-bezier(.2, 1.6, .4, 1); -webkit-tap-highlight-color: transparent; }
+.brands [aria-checked=true] { scale: 1.22; margin: 0 5px; }
+.brands button:active { scale: .92; }
+.brands button:focus-visible, .open:focus-visible { outline: 3px solid var(--over-top); outline-offset: 5px; }
+.brands .open { background: var(--over-top); color: var(--top); display: grid; place-items: center; margin-left: 14px; border-radius: 16px; }
+
+.panel { position: absolute; right: var(--edge); top: calc(var(--edge) + 66px); width: 340px; padding: 14px; border-radius: 26px; border: 0; margin: 0; inset-inline-start: auto; background: #14110f; color: #fff; display: grid; gap: 8px; transform-origin: calc(100% - 24px) 0; transition: opacity .16s, scale .22s cubic-bezier(.2, .9, .3, 1.1), visibility .22s; }
+.panel:not(.on) { opacity: 0; scale: .9; visibility: hidden; }
+.setting { position: relative; display: block; height: 58px; border-radius: 14px; overflow: hidden; background: #37312d; font-size: 19px; }
+.setting input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.setting span { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; pointer-events: none; }
+.setting .full { background: var(--bright); color: #14110f; clip-path: inset(0 calc(100% - var(--full)) 0 0); }
+.setting:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+.saves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.saves button { height: 54px; border: 0; border-radius: 14px; background: #fff; color: #14110f; font: inherit; font-size: 18px; cursor: pointer; }
+.saves button:hover { background: var(--bright); } .saves button:active { scale: .97; } .saves button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .brands { left: var(--edge); right: var(--edge); } .brands .open { margin-left: auto; }
+  .name { top: calc(var(--edge) + 68px); }
+  .panel { left: var(--edge); width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { *, .panel { transition: none !important; } }
+</style>
+
+<canvas id="picture" role="slider" tabindex="0" aria-label="A year of sales, week by week" aria-valuemin="1" aria-valuemax="52"></canvas>
+<h1 class="name" id="name"></h1>
+<p class="fact left" id="month"></p>
+<p class="fact right" id="change"></p>
+<p class="week" id="week" aria-live="polite"></p>
+<div class="brands"><span id="brands" role="radiogroup" aria-label="Brand" style="display:contents"></span>
+  <button class="open" id="open" aria-label="Sales settings" aria-expanded="false" aria-controls="panel"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 8h20M3 18h20"/><circle cx="9" cy="8" r="3.500" fill="currentColor"/><circle cx="17" cy="18" r="3.500" fill="currentColor"/></svg></button></div>
+<div class="panel" id="panel" role="group" aria-label="Sales settings"><div id="settings" style="display:contents"></div><div class="saves"><button id="card">Share card</button><button id="banner">Banner</button></div></div>
+
+<script>
+const waves = {
+  brands: [       // id is the seed, so a brand's picture never changes by itself. busy: [week, how much above usual, how many weeks wide]
+    { id: 'ona', name: 'Ona Velt', ground: '#ff6656', wave: '#c3dbab', month: 172100, growth: 18, season: 62, channels: 4, busy: [[6, .5, 3], [22, .35, 4], [36, .45, 3], [47, 1.5, 2.6]] },
+    { id: 'quillfin', name: 'Quillfin', ground: '#ff7a1c', wave: '#ffefcf', month: 418600, growth: 34, season: 70, channels: 7, busy: [[5, 1.1, 1.4], [26, 1.25, 3], [35, .5, 1.6], [47, .6, 2.2]] },
+    { id: 'hobbenly', name: 'Hobbenly', ground: '#1936c4', wave: '#ffb0cf', month: 96400, growth: -6, season: 48, channels: 2, busy: [[2, 1.6, 3], [36, .55, 4], [47, .9, 1.6]] },
+    { id: 'marrok', name: 'Little Marrok', ground: '#0c4a2b', wave: '#c9f23c', month: 254800, growth: 52, season: 36, channels: 5, busy: [[3, .7, 4], [16, .6, 3], [40, .8, 6]] },
+  ],
+  settings: [
+    { key: 'month', name: 'Sales', min: 0, max: 1000000, step: 100, say: n => '$' + n.toLocaleString('en-US') + ' a month' },       // how many bands
+    { key: 'growth', name: 'Growth', min: -50, max: 100, step: 1, say: n => n ? (n > 0 ? 'Up ' : 'Down ') + Math.abs(n) + '%' : 'Level' },   // bands tighten to the right
+    { key: 'season', name: 'Season', min: 0, max: 100, step: 1, say: n => n < 1 ? 'Steady' : n < 34 ? 'Gentle' : n < 67 ? 'Busy spells' : 'Big peaks' },   // wave height
+    { key: 'channels', name: 'Channels', min: 1, max: 8, step: 1, say: n => n === 1 ? '1 place' : n + ' places' },                   // how rough the edges are
+  ],
+  firstWeek: '2025-12-29', change: 900, drift: 40,          // a Monday; milliseconds; seconds a cycle
+  soft: .05, grain: .1,
+};
+
+const VERTEX = `#version 300 es
+in vec2 at; void main() { gl_Position = vec4(at, 0., 1.); }`;
+const FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 size; uniform vec3 ground, wave; uniform float weeks[52];
+uniform float bands, tight, rough, seed, turn, top, foot, soft, grain, touch, touched, unit;
+out vec4 ink;
+float dice(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(float x) { float i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(dice(vec2(i, seed)), dice(vec2(i + 1., seed)), f) * 2. - 1.; }
+float sold(float x) {                                       // the year, joined up smoothly
+  float w = clamp(x * 52. - .5, 0., 51.); int i = int(w); float f = fract(w); f = f * f * (3. - 2. * f);
+  return mix(weeks[i], weeks[min(i + 1, 51)], f);
+}
+float hill(float x, float near) { float d = .022 * near; return (sold(x) * 2. + sold(x - d) + sold(x + d)) * .25; }
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, gl_FragCoord.y) / size;     // y up
+  float room = 1. - top - foot, y = (p.y - foot) / room;    // 0 at the foot, 1 under the name
+  float away = 1. - touched * smoothstep(.055, .012, abs(p.x - touch)), blur = soft * mix(.07, 1., away);      // the week you touch comes into focus
+  float squeeze = 1. + max(tight, 0.) * p.x + max(-tight, 0.) * (1. - p.x), gap = 1. / (bands + .25);     // never past the name
+  float base = .018 * sin(p.x * 5.1 + seed + turn) + .014 * sin(p.x * 9.7 - seed * 2. - turn);
+  float edges = rough * (.8 * sin(p.x * size.x / unit * .055 + seed) + .5 * noise(p.x * size.x / unit * .016));
+  float on = smoothstep(blur, -blur, y + base * .5);        // the floor the facts stand on
+  for (float i = 0.; i < 6.; i++) {
+    if (i >= ceil(bands)) break;
+    float here = clamp(bands - i, 0., 1.);                  // a band on its way in is thin
+    float low = (i + .3) * gap / squeeze + base, high = low + gap * here * (.2 + .6 * hill(p.x, away)) / squeeze + edges * here;
+    if (i < .5) low = -1.;                                  // the first band grows out of the floor
+    on = max(on, smoothstep(low - blur, low + blur, y) * smoothstep(high + blur, high - blur, y) * smoothstep(0., .1, here));
+  }
+  vec3 c = sqrt(mix(ground * ground, wave * wave, on));     // mixed as light, so the edges stay bright
+  c += (dice(gl_FragCoord.xy * .37 + seed) - .5) * grain * mix(.35, 1., 4. * on * (1. - on));
+  ink = vec4(c, 1.);
+}`;
+
+const $ = id => document.getElementById(id), root = document.body, still = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, soft = x => x * x * (3 - 2 * x);
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+const seedOf = id => [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 7) / 100;
+let brand = structuredClone(waves.brands[0]);
+
+// ---- 52 weeks from the four settings. They always add up to twelve of the months shown.
+function yearOf(b) {
+  const s = seedOf(b.id), shape = Array.from({ length: 52 }, (_, w) => {
+    const busy = b.busy.reduce((sum, [at, more, wide]) => sum + more * Math.exp(-(((w - at) / wide) ** 2)), 0);
+    return Math.max(.05, (1 + busy * b.season / 60 + .05 * Math.sin(w * 2.3 + s) + .04 * Math.sin(w * 5.1 + s * 3)) * (1 + b.growth / 100 * (w / 51 - .5) * .7));
+  }), total = shape.reduce((a, n) => a + n);
+  return shape.map(n => n / total);
+}
+const dollars = (b, w) => yearOf(b)[w] * b.month * 12;
+function look(b) {                               // everything the picture needs, as numbers that can slide
+  const year = yearOf(b), narrow = innerWidth < 760;
+  return {
+    ground: rgb(b.ground), wave: rgb(b.wave), weeks: year.map(n => clamp((n * 52 - .5) * .66)),
+    bands: b.month ? Math.min(narrow ? 3 : 5, Math.round(2.4 + b.month / 250000)) : 0, tight: b.growth / 100 * .8, rough: (b.channels - 1) * .002, seed: seedOf(b.id),
+  };
+}
+const between = (a, b, t) => Object.fromEntries(Object.keys(a).map(k => [k, Array.isArray(a[k]) ? a[k].map((n, i) => mix(n, b[k][i], t)) : mix(a[k], b[k], t)]));
+
+// ---- drawing
+const canvas = $('picture'), gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
+let where, now, from, to = null, began = 0, turn = 0, touch = null, touched = 0, frame = 0, last = 0, seen = true, top_ = .3, foot = .14, half = false;
+if (gl) {
+  const program = gl.createProgram();
+  for (const [kind, code] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) { const s = gl.createShader(kind); gl.shaderSource(s, code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(program, s); }
+  gl.linkProgram(program); gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(program, 0, 'at'); gl.vertexAttribPointer(gl.getAttribLocation(program, 'at'), 2, gl.FLOAT, false, 0, 0);
+  where = name => gl.getUniformLocation(program, name);
+}
+function paint(w = canvas.width, h = canvas.height, top = top_, floor = foot, unit = devicePixelRatio || 1) {
+  if (!gl) return paintPlain();
+  gl.viewport(0, 0, w, h); gl.uniform2f(where('size'), w, h);
+  gl.uniform3fv(where('ground'), now.ground); gl.uniform3fv(where('wave'), now.wave); gl.uniform1fv(where('weeks'), now.weeks);
+  const numbers = { bands: now.bands, tight: now.tight, rough: now.rough, seed: now.seed, turn: turn * Math.PI * 2, top, foot: floor, soft: waves.soft * Math.min(1, w / h * 1.3), grain: waves.grain, touch: touch ?? 0, touched, unit };
+  for (const k in numbers) gl.uniform1f(where(k), numbers[k]);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+// No WebGL: the same bands as blurred shapes
+function paintPlain() {
+  const colour = c => `rgb(${c.map(n => Math.round(n * 255))})`, room = 1 - top_ - foot, gap = 1 / (now.bands + .25), y = v => ((1 - foot - v * room) * 100).toFixed(2);
+  let d = `M-10 ${y(0)}H110V120H-10Z`;
+  for (let i = 0; i < Math.ceil(now.bands); i++) {
+    const xs = [-5, ...now.weeks.map((_, w) => (w + .5) / .52), 105], low = i ? (i + .3) * gap : 0, here = Math.min(1, now.bands - i);
+    d += 'M' + xs.map((x, n) => `${x} ${y((i + .3) * gap + gap * here * (.2 + .6 * now.weeks[clamp(n - 1, 0, 51)]))}`).join('L') + `L105 ${y(low)}H-5Z`;
+  }
+  let svg = $('plain'); if (!svg) { canvas.insertAdjacentHTML('beforebegin', '<svg id="plain" viewBox="0 0 100 100" preserveAspectRatio="none"><filter id="b"><feGaussianBlur stdDeviation=".8 1.6"/></filter><rect width="100" height="100"/><path filter="url(#b)"/></svg>'); svg = $('plain'); }
+  svg.querySelector('rect').setAttribute('fill', colour(now.ground)); const path = svg.querySelector('path'); path.setAttribute('fill', colour(now.wave)); path.setAttribute('d', d);
+}
+
+function wake() { if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); } }
+function step(t) {
+  frame = 0; const dt = Math.min(.05, (t - last) / 1000); last = t;
+  if (to) { const k = clamp((t - began) / waves.change); now = between(from, to, soft(k)); if (k === 1) to = null; colourText(); }
+  const goal = touch === null ? 0 : 1; touched = Math.abs(goal - touched) < .01 || still.matches ? goal : mix(touched, goal, 1 - Math.exp(-dt * 14));
+  if (!still.matches) turn = (turn + dt / waves.drift) % 1;
+  half = !half; if (to || touched || half) paint();          // resting drift needs only every other frame
+  if (seen && !document.hidden && gl && !still.matches || to || touched !== goal) frame = requestAnimationFrame(step);
+}
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(canvas);
+document.addEventListener('visibilitychange', wake);
+
+// ---- words
+const bright = c => { const [r, g, b] = c.map(n => n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+const contrast = (a, b) => { const [x, y] = [bright(a), bright(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+// On a colour: the other colour if it can be read, else the nearer of near black and white
+function readable(on, other) {
+  if (contrast(on, other) >= 4.8) return other;
+  const dark = [.08, .05, .04], white = [1, 1, 1]; return contrast(on, dark) >= contrast(on, white) ? dark : white;
+}
+const css = c => `rgb(${c.map(n => Math.round(n * 255))})`;
+function colourText(at = to || now) {
+  root.style.setProperty('--over-top', css(readable(at.ground, at.wave))); root.style.setProperty('--over-foot', css(readable(at.wave, at.ground)));
+  root.style.setProperty('--top', css(at.ground)); root.style.setProperty('--bright', css(bright(at.wave) > .3 ? at.wave : at.ground));
+}
+const ruler = document.createElement('canvas').getContext('2d');
+const setFont = (pen, px, weight = 800) => { pen.font = `${weight} ${px}px Outfit`; pen.letterSpacing = px * (weight > 700 ? -.035 : -.015) + 'px'; };
+// The biggest size at which the name fits the width, on up to three lines
+function fitName(text, width, biggest, tallest) {
+  const words = text.trim().split(/\s+/);
+  for (let px = biggest; ; px -= 2) {
+    setFont(ruler, px); const lines = [''];
+    for (const w of words) { const next = (lines.at(-1) + ' ' + w).trim(); if (ruler.measureText(next).width <= width) lines[lines.length - 1] = next; else lines.push(w); }
+    const good = lines.filter(Boolean); if (px <= 24 || good.length * px * .95 <= tallest && good.length <= 3 && good.every(l => ruler.measureText(l).width <= width)) return { px, lines: good };
+  }
+}
+function write() {
+  const narrow = innerWidth < 760, edge = parseFloat(getComputedStyle($('name')).left), width = narrow ? innerWidth - edge * 2 : innerWidth - edge * 2 - 400;
+  const fit = fitName(brand.name, width, narrow ? 96 : Math.min(innerWidth * .15, 230), innerHeight * .3);
+  $('name').style.fontSize = fit.px + 'px'; $('name').innerHTML = ''; fit.lines.forEach((l, i) => $('name').append(...(i ? [document.createElement('br')] : []), l));
+  $('month').textContent = waves.settings[0].say(brand.month); $('change').textContent = waves.settings[1].say(brand.growth);
+  $('month').style.fontSize = narrow && brand.month > 999999 ? '19px' : '';
+  top_ = ($('name').offsetTop + $('name').offsetHeight) / innerHeight; foot = (innerHeight - $('month').offsetTop) / innerHeight;
+}
+function change(next, quick) {
+  brand = next; write(); from = now || look(brand); to = look(brand); began = performance.now();
+  if (quick || still.matches || !now) { now = to; to = null; colourText(); paint(); wake(); } else { colourText(to); wake(); }
+  showSettings(); say();
+}
+
+// ---- touching a week
+const day = w => new Date(Date.parse(waves.firstWeek + 'T12:00') + w * 6048e5).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+function say() {
+  if (touch === null) return;
+  const w = clamp(Math.floor(touch * 52), 0, 51), text = `${day(w)}   $${Math.round(dollars(brand, w)).toLocaleString('en-US')}`, el = $('week');
+  el.textContent = text; canvas.setAttribute('aria-valuenow', w + 1); canvas.setAttribute('aria-valuetext', 'Week of ' + text);
+  const edge = $('name').offsetLeft; el.style.translate = clamp(touch * innerWidth - el.offsetWidth / 2, edge, innerWidth - edge - el.offsetWidth) + 'px 0';
+}
+function point(x) { touch = x === null ? null : clamp((Math.floor(clamp(x, 0, .9999) * 52) + .5) / 52); root.classList.toggle('touching', x !== null); say(); wake(); }
+canvas.addEventListener('pointermove', e => point(e.clientX / innerWidth)); canvas.addEventListener('pointerdown', e => { closePanel(); point(e.clientX / innerWidth); });
+canvas.addEventListener('pointerleave', () => point(null)); canvas.addEventListener('pointercancel', () => point(null)); canvas.addEventListener('blur', () => point(null));
+canvas.addEventListener('keydown', e => {
+  const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 4, PageDown: -4, Home: -99, End: 99 }[e.key]; if (e.key === 'Escape') return point(null); if (!by) return;
+  e.preventDefault(); point(touch === null ? 47.5 / 52 : clamp(touch + by / 52, .001, .999));
+});
+
+// ---- choosing a brand, and the settings
+$('brands').innerHTML = waves.brands.map(b => `<button role="radio" aria-label="${b.name}" title="${b.name}" style="--a:${b.ground};--b:${b.wave}"></button>`).join('');
+const chips = [...$('brands').children];
+function choose(n) { chips.forEach((c, i) => { c.setAttribute('aria-checked', i === n); c.tabIndex = i === n ? 0 : -1; }); change(structuredClone(waves.brands[n])); }
+chips.forEach((c, n) => { c.onclick = () => choose(n); c.onkeydown = e => { const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (by) { e.preventDefault(); const to = (n + by + chips.length) % chips.length; choose(to); chips[to].focus(); } }; });
+
+$('settings').innerHTML = waves.settings.map(s => `<label class="setting"><input type="range" aria-label="${s.name}" min="${s.min}" max="${s.max}" step="${s.step}"><span><b>${s.name}</b><i style="font-style:normal"></i></span><span class="full" aria-hidden="true"><b>${s.name}</b><i style="font-style:normal"></i></span></label>`).join('');
+const rows = [...$('settings').children];
+function showSettings() {
+  waves.settings.forEach((s, i) => {
+    const input = rows[i].querySelector('input'), text = s.key === 'month' ? '$' + brand.month.toLocaleString('en-US') : s.say(brand[s.key]);
+    input.value = brand[s.key]; input.setAttribute('aria-valuetext', text); rows[i].style.setProperty('--full', clamp((brand[s.key] - s.min) / (s.max - s.min)) * 100 + '%');
+    rows[i].querySelectorAll('i').forEach(el => el.textContent = text);
+  });
+}
+rows.forEach((row, i) => row.querySelector('input').oninput = e => change({ ...brand, [waves.settings[i].key]: +e.target.value }, true));
+const togglePanel = on => { $('panel').classList.toggle('on', on); $('open').setAttribute('aria-expanded', on); }, closePanel = () => togglePanel(false);
+$('open').onclick = () => togglePanel(!$('panel').classList.contains('on'));
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('panel').classList.contains('on')) { closePanel(); $('open').focus(); } });
+
+// ---- a PNG at any size: the same picture, with the words drawn on
+function save(w, h) {
+  const card = document.createElement('canvas'), pen = card.getContext('2d'), edge = h * .07, size = h * .075; card.width = w; card.height = h;
+  const fit = fitName(brand.name, w - edge * 2, h * .3, h * .4), top = (edge * .7 + fit.lines.length * fit.px * .95 + fit.px * .1) / h, floor = (edge + size * 1.05) / h;
+  const was = [canvas.width, canvas.height, touched]; touched = 0;
+  if (gl) { canvas.width = w; canvas.height = h; paint(w, h, top, floor, h / 630); pen.drawImage(canvas, 0, 0); [canvas.width, canvas.height, touched] = was; paint(); }
+  pen.fillStyle = css(readable(now.ground, now.wave)); setFont(pen, fit.px); fit.lines.forEach((l, i) => pen.fillText(l, edge, edge * .7 + fit.px * (.8 + i * .95)));
+  pen.fillStyle = css(readable(now.wave, now.ground)); setFont(pen, size, 700); pen.fillText($('month').textContent, edge, h - edge); pen.textAlign = 'right'; pen.fillText($('change').textContent, w - edge, h - edge);
+  card.toBlob(b => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: `${brand.id}-${w}x${h}.png` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
+}
+$('card').onclick = () => save(1200, 630); $('banner').onclick = () => save(2400, 800);
+
+function measure() { const sharp = Math.min(devicePixelRatio || 1, 2); canvas.width = innerWidth * sharp; canvas.height = innerHeight * sharp; if (now) change(brand, true); }
+addEventListener('resize', measure);
+document.fonts.load('800 80px Outfit').then(() => { measure(); choose(0); });
+</script>
+</html>

@@ -1,0 +1,83 @@
+{
+ "id": "deck-victor-one-square",
+ "name": "One square is the whole budget",
+ "url": "https://worrydream.com/ClimateChange/",
+ "made_by": "Bret Victor, What Can a Technologist Do About Climate Change?",
+ "kinds": [
+  "deck",
+  "explainer",
+  "chart",
+  "stat"
+ ],
+ "audiences": [
+  "investor",
+  "learner",
+  "brand-founder"
+ ],
+ "gives": [
+  "data",
+  "idea"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A field of blue squares fills the column: military spending. Under it, two and a half rows: venture capital. Then seven squares. Then one, which is the entire budget for new energy ideas. The unit was chosen so the subject of the argument is exactly one square, and you feel how small it is before you read a figure.",
+ "steal": [
+  {
+   "move": "Make the thing you are arguing about the unit",
+   "how": "1 square is the $280m budget. $610bn is then about 2,180 squares, $48bn about 171, $2bn is 7, the subject is 1. Pick the unit last, by dividing everything by your subject."
+  },
+  {
+   "move": "Same square, same grid, same left edge",
+   "how": "4px squares on a 6px pitch, 73 to a row, one flat sky blue (#65D5F8), white ground, no axis, border or key. Only the count changes, so nothing competes with it."
+  },
+  {
+   "move": "Name and figure in one plain line under each block",
+   "how": "Caption gives the thing and the amount ('U.S. venture capital investment per year $48 billion') with the source linked beside it. Order runs largest to smallest and ends on the one square."
+  }
+ ],
+ "better": "Give each comparison its own slide and let the blocks shrink one click at a time. For instance, one square is one school's library budget against all district spending, or one unit is one real jar photographed from above.",
+ "avoid": "The page itself is long and plain; take the picture, not the layout. Below one square he falls to a speck, so stop at one.",
+ "basis": "Seen and measured: the original images are 438px wide and the counts match the dollar figures when divided. Read: the essay prints each source beside its figure.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 82,
+  "score_why": "The last lone square is a great beat, but with no labels the slide means nothing until someone speaks.",
+  "for": [
+   {
+    "who": "investor",
+    "fit": 5,
+    "because": "Feels the gap between the two amounts before reading a figure."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "Holds four sizes at once with no axis, key or sum to do."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Can see a fee as a few squares under the block of money it brings in."
+   }
+  ],
+  "use_when": "The argument is that one amount is tiny or huge beside another, and the ratio runs to the hundreds.",
+  "not_for": "Amounts within three times of each other: nobody can tell 40 squares from 55, so use bars.",
+  "recreate": [
+   {
+    "asset": "Same-square size comparison",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Divide every amount by the subject so the subject is one square. 4px squares on a 6px pitch, 73 to a row, scaled three or four times for a slide. One flat colour, white ground, one left edge, largest block first. Name and amount in one line under each.",
+    "needs": "A sourced figure for each block",
+    "value": 5
+   },
+   {
+    "asset": "Field that shrinks to one square",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Start with about 2,000 squares filling the slide. Each click empties the field from the bottom row up in 700ms to the next amount, 171, then 7, then 1. Leave the last square alone for a beat before its label.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

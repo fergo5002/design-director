@@ -1,0 +1,100 @@
+{
+ "id": "aw-truus",
+ "name": "Truus: letters that fall into line",
+ "url": "https://truus.co",
+ "made_by": "Jordan Gilroy (design) and Dennis Snellenberg (code) for Truus",
+ "kinds": [
+  "landing",
+  "about",
+  "portfolio"
+ ],
+ "audiences": [
+  "business-buyer",
+  "public",
+  "consumer"
+ ],
+ "gives": [
+  "motion",
+  "type",
+  "interaction",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A sentence too long for the page slides left as you scroll, and each letter drops in from the lower right, tips, and settles on the line. Stickers of a thumb and a cursor sit on top. An ad agency shows it is fun before saying so.",
+ "steal": [
+  {
+   "move": "The sentence arrives a letter at a time, on scroll",
+   "how": "One line at about 134px, Epilogue 900, -2.7px spacing, black on #f0ebe6, wider than the page and pinned while it moves left. The last 5 or 6 letters are still landing: the furthest is about 180px low and turned about 20 degrees, the next less, then a slight overshoot above the line, then flat. Position is tied to scroll, so going back lifts them off again",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Stickers on the words, not beside them",
+   "how": "Hand-drawn line icons about 100px high with a thick pale outline of their own colour (wine on lime, blue on pink), overlapping a letter by about a third, moving with the line",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Two voices in one headline",
+   "how": "100.8px: Epilogue 900 for the plain words, Lora italic 400 at the same size for the one word that turns the sentence (advertising, from TV to TikTok), one word ringed or underlined by a single drawn stroke",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Three things in the header",
+   "how": "3 items, no menu, 26px in from the edges: Work on a burst at the left, the script name in the middle, a WhatsApp icon at the right. The contact is the app they answer on",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "Use the falling line once, for the one sentence on the site that matters, and let the stickers be real things from the brands (a lid, a label, a crisp). Split letters for sight only and keep the whole sentence as one label for screen readers; with reduced motion show it set.",
+ "avoid": "The warm beige ground and the bold sans with one serif italic word are now everywhere; take the motion and the stickers, not that pairing. One use a page.",
+ "basis": "Seen and measured here (sizes, weights, colours; the fall is read off frames). Awwwards Site of the Day, 9 September 2025. Osmo sells a falling-letters recipe of the same family, so practitioners reach for it.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 60,
+  "score_why": "The letters dropping onto the line are a joy once, but the beige ground with one italic serif word is a stock look and the first screen is an actor's sad face.",
+  "for": [
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "A marketing lead sees the agency can be funny and gets WhatsApp as the contact, not a form."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Scrolls back and forth just to watch the letters fall and lift again."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "Reads one short sentence at speech pace, with stickers for company."
+   }
+  ],
+  "use_when": "One sentence deserves the whole screen and you want the reader to pull it in by hand.",
+  "not_for": "A page someone needs answers from: the sentence can't be read at a glance and only a few words show at a time.",
+  "recreate": [
+   {
+    "asset": "Sentence whose letters drop into line as you scroll",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "One 134px line at weight 900, pinned, moving left with scroll. The last 6 letters start up to 180px low and 20 degrees turned, pass 6% above the line, then settle. Tied to scroll both ways. Set flat for reduced motion.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Line-drawn stickers sitting on the words",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "100px line drawings, one dark ink, thick pale outline of a second colour made with a wide stroke behind. Overlap a letter by a third and move with it.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Hand-drawn ring round one word",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "One loose ellipse path that passes itself at the end, 3px stroke, drawn on over .6s with dash offset. One a page.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

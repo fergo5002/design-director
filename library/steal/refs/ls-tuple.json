@@ -1,0 +1,94 @@
+{
+ "id": "ls-tuple",
+ "name": "Tuple: drag the line to see what the other person sees",
+ "url": "https://tuple.app",
+ "made_by": "Tuple",
+ "kinds": [
+  "landing",
+  "product-page"
+ ],
+ "audiences": [
+  "developer",
+  "brand-founder",
+  "partner"
+ ],
+ "gives": [
+  "interaction",
+  "idea",
+  "copy"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "To explain that private windows are hidden while you share a screen, Tuple shows one desktop cut by a line you can drag: your view on the left, your teammate's on the right, with the chat window turned to frosted glass exactly where it crosses. The worry (will they see my messages) is answered by the reader's own hand.",
+ "steal": [
+  {
+   "move": "One picture, two truths, one handle",
+   "how": "Two full screenshots of the same desktop, 1152px wide, stacked and clipped at a 4px white line. Round white handle about 52px with a pale ring and a two-way arrow, a black tag under it saying 'Drag to compare'"
+  },
+  {
+   "move": "Name the two sides by person",
+   "how": "2 small tags, one in each top corner of the 1152px picture: 'You see' and 'Your teammate sees'. No 'before' and 'after'"
+  },
+  {
+   "move": "The line moves before you touch it",
+   "how": "The two captures, taken with no pointer on it, caught the line at about 38% and at 50% of the width, so it seems to drift on its own. At 50% it cuts the chat window about 10% of the way in and sliced faces show there is something to find"
+  },
+  {
+   "move": "The hidden state explains itself",
+   "how": "Frosted panel with the app's small mark and 'Hidden by Tuple's App Veil' in the centre, about 14px"
+  }
+ ],
+ "better": "Use this to answer 'what can you see of my data?': one screen, left what the customer sees, right what the staff see, with everything they can't read frosted. Make the handle work with arrow keys, and stop any drift for good once a person takes hold.",
+ "avoid": "The rest of the page is a plain centred software page with a card grid. The slider only earns its place where two people really see different things.",
+ "basis": "Seen: looked at the comparison at full size and in the page. Measured: sizes from the 1152px capture. The handle was not dragged in the capture. Second reason: it settles a real objection to screen sharing in one gesture; I have no outside source praising it.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 72,
+  "score_why": "The drag handle is worth having, but the rest is a plain software page with a code editor in it.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "Sees a real editor with the private chat frosted at the exact line, so there is nothing to take on trust."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "The same slider would show what a clinic reads in a patient's record and what it never sees, by their own hand."
+   },
+   {
+    "who": "partner",
+    "fit": 4,
+    "because": "A bank's security reviewer can check the two views against each other in one picture."
+   }
+  ],
+  "use_when": "Two people see the same screen differently and the reader is worried about which bits the other one gets.",
+  "not_for": "Plain before-and-after bragging: if both sides aren't true at the same moment, the handle is a toy.",
+  "recreate": [
+   {
+    "asset": "One screen, two views, split by a handle you drag",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Stack two identical layouts, clip the top one with clip-path at the pointer. 4px white line, 52px round handle, tag under it. Range input underneath so arrow keys work. Drift between 38% and 50% until touched, then never again.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Frosted window that says why it is hidden",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Backdrop blur about 40px over the real panel with a grey tint, a small mark and one 14px line in the centre naming who can't see it. Real blur, so sliced content shows at the edge.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Corner tags that name the person, not the state",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "2 small tags in the top corners, 'You see' and 'They see', dark for the reader and in the accent for the other side.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

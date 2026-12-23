@@ -1,0 +1,89 @@
+{
+ "id": "burn-rate-hot-sauce",
+ "name": "Burn Rate, a finance company's hot sauce labelled with a $100 bill",
+ "url": "https://thedieline.com/the-hot-sauce-thats-literally-wrapped-in-money/",
+ "made_by": "Runway in-house (Amy Devereux, head of brand design) with Onima Pantry",
+ "kinds": [
+  "packaging",
+  "email"
+ ],
+ "audiences": [
+  "brand-founder",
+  "investor",
+  "business-buyer"
+ ],
+ "gives": [
+  "idea",
+  "copy",
+  "imagery",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A finance software firm wanted founders to talk about it, so it made a good hot sauce, named it after the number founders fear and used a real $100 bill as the label. You peel it off and keep it. The joke lands because everything else is dressed like old whisky.",
+ "steal": [
+  {
+   "move": "Make the finance word an object the customer already loves",
+   "how": "'burn rate' becomes a 148ml bottle of koji habanero sauce at $13.99 with a real $100 note around it, held by glue that dissolves so the note can be kept. One idea, told in one photograph",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Straight face, dry joke",
+   "how": "off-white perforated label, gold foil capitals stacked in 2 lines, 3 small lines of facts, a hand-numbered edition (of 200 in the picture), no cartoon flame. The makers say the humour was kept to the copy"
+  },
+  {
+   "move": "One dark ground from box to lining",
+   "how": "deep green box, about #124c44 lit and #031911 in shadow, tone-on-tone line pattern inside, the amber sauce as the only warm thing in the frame"
+  },
+  {
+   "move": "Let the hand show the use",
+   "how": "the reveal picture is 2 hands peeling the note from the bottle against a plain plaster wall; no caption needed",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "This is a software or services firm speaking the language of packaged goods. Better still if a customer makes it: a run of their own product, made with the help of the service, whose label states what that run cost and earned. The gift is then proof as well as a joke.",
+ "avoid": "Real currency on a product had to go through lawyers, by their own account; do not copy that part. Do not make the joke at the founder's expense.",
+ "basis": "Seen on the pictures 2026-12-23. First place, in-house, Dieline Awards 2026 (read). Runway's head of brand design explains the choices in Dieline's piece (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 74,
+  "score_why": "The closest anyone has come to a finance firm speaking to founders in their own language. Marked down because it is one stunt that lives on a real product and good photography.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "A money company made a proper sauce and put the number they dread on the label, so it knows their world."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "A numbered bottle on a desk is remembered long after the deck is closed."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "The peeled $100 note makes a dull software name worth telling a colleague about."
+   }
+  ],
+  "use_when": "You need a gift, a launch or an event piece that a founder would keep and talk about.",
+  "not_for": "A customer who has just been turned down or is short of cash. A joke about burn rate from a finance firm lands as a jab.",
+  "recreate": [
+   {
+    "asset": "A bottle whose label peels back to show something underneath",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Blender: 148ml bottle, sauce with amber scattering, label as a cloth-bent plane that lifts from one edge. Plain plaster wall behind. Put a printed statement of the run underneath, never currency.",
+    "needs": "A real customer's product and a photographer for the hands",
+    "value": 2
+   },
+   {
+    "asset": "Stacked gold foil capitals on a perforated paper label",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Off-white label with a scalloped edge, two lines of high-contrast display capitals locked tight, three small fact lines and a handwritten number of the edition. Foil as a three-stop gradient that shifts on tilt.",
+    "needs": "A licensed high-contrast display serif",
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "id": "pd-crossfilter",
+ "name": "Crossfilter: every chart is also the filter",
+ "url": "https://square.github.io/crossfilter/",
+ "made_by": "Mike Bostock and Jason Davies for Square",
+ "kinds": [
+  "filter",
+  "chart",
+  "explorer",
+  "data-table"
+ ],
+ "audiences": [
+  "operator",
+  "developer"
+ ],
+ "gives": [
+  "interaction",
+  "data",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "There is no filter form. You drag across the bars you care about and the other charts, the count and the list under them all redraw while your finger is still moving, so asking a question and seeing the answer are one gesture.",
+ "steal": [
+  {
+   "move": "Brush the chart to filter everything else",
+   "how": "3 small histograms (260, 230 and 420px wide) over one 920px timeline, 100px or so of bars each. A drag paints a window at 12.5% steel blue with a small #eee handle with #666 outline at each side; every other chart recounts on each move, not on release"
+  },
+  {
+   "move": "Keep what was excluded in grey",
+   "how": "Each chart draws the same bars twice: a #cccccc background path for the full set and a steelblue #4682b4 path clipped to the window, so you see what you cut as well as what is left"
+  },
+  {
+   "move": "Reset only appears where there is something to reset",
+   "how": "The chart's plain title gets a small #ccc word, reset, beside it once it has a window, and loses it when cleared"
+  },
+  {
+   "move": "One sentence keeps the count honest",
+   "how": "71,818 of 231,083 flights selected, 12px, right-aligned over the list; the list shows only a short sample grouped by date"
+  },
+  {
+   "move": "Questions written as links that set the filters",
+   "how": "The intro asks things like What happened on January 12? and each linked phrase sets the windows for you"
+  }
+ ],
+ "better": "For a transaction or order log: amount, day and category as three brushable strips above the table. Snap the window to whole weeks, add arrow keys and typed ends, show each window as a removable chip, and let people save one as a named question. Keep every redraw under 30ms.",
+ "avoid": "The page's own look is 2012 demo dress: red warning text, Helvetica, 10px axis labels. Take the behaviour. The library is no longer maintained by Square (a community fork is).",
+ "basis": "Seen, with a filter applied, and measured from the page's own CSS and script. Read: the page says Square built it for merchants' payment history and claims under 30ms on a million records. Apache-2.0.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 59,
+  "score_why": "Dragging across one chart to redraw all the others is still the fastest way to ask a question; the page is 2012 blue bars and looks dated.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "Drags over February and watches time, delay and distance answer at once."
+   },
+   {
+    "who": "developer",
+    "fit": 3,
+    "because": "The indexing idea explains how 231,083 rows can redraw during a drag."
+   }
+  ],
+  "use_when": "An analyst is hunting for a pattern in thousands of rows and does not yet know the question.",
+  "not_for": "Founders or a quick glance: nothing on the charts says they can be dragged.",
+  "recreate": [
+   {
+    "asset": "Linked brushable strips",
+    "made_with": "svg",
+    "effort": "days",
+    "how": "Three small charts, each drawn twice: full set in pale grey, selected in colour clipped to the window. Window at 12% tint with a gripped handle each side. Index in typed arrays, keep each redraw under 30ms, snap to whole weeks, add typed ends.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Honest count over the list",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "One right-aligned line, '71 of 231 payments, $84,200 selected', updating as you drag, with 'reset' appearing beside a chart's title only once it has a window.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

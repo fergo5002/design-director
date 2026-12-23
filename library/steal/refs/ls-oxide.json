@@ -1,0 +1,98 @@
+{
+ "id": "ls-oxide",
+ "name": "Oxide: the machine stands on the page, labelled like a figure",
+ "url": "https://oxide.computer",
+ "made_by": "Oxide; identity by Pentagram with Ben Leonard, who then joined Oxide",
+ "kinds": [
+  "landing",
+  "product-page"
+ ],
+ "audiences": [
+  "developer",
+  "business-buyer"
+ ],
+ "gives": [
+  "imagery",
+  "structure",
+  "type",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A server rack fills the right of the screen at close to full height, lit from one side, its green drive lights the only colour on the page. A thin line runs from a small terminal to the rack, so the software and the object are visibly one product. The headline sits low left and has eight words.",
+ "steal": [
+  {
+   "move": "One real object, cropped by the fold, with a figure number",
+   "how": "Rack about 530 by 620px at the right edge, base running past the bottom. Above it a small tag 'FIG. 1' in a 1px box, then 'OXIDE CLOUD COMPUTER' in GT America Mono about 11px capitals",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The accent comes out of the object",
+   "how": "Green oklch(0.77 0.19 164) is the drive lights, the logo, the active tab and the one main button (dark green fill oklch(0.24 0.07 184), green text). Everything else is grey on oklch(0.16 0.01 260)",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Low headline, light weight",
+   "how": "Suisse Intl 65px/65px weight 400, -1.6px tracking, 720px box, starting 40px from the left edge; 33 words in all on the first screen",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Two-tone paragraphs as section heads",
+   "how": "36px/42px, key phrases at 90% lightness and the rest at 61%, no separate subhead",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "A leader line from control to object",
+   "how": "1px grey line leaves the terminal panel, bends once at 45 degrees and meets the rack at mid height",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Do it on a pale cool ground with a pallet or a case of product in the rack's place, and 'FIG. 1' naming the brand and the order. The leader line runs from the Order button to the pallet. Take the single accent from the packaging.",
+ "avoid": "The dark developer ground works here only because the object is itself black metal. Small mono grey text at 11 to 12px is a third of the page.",
+ "basis": "Read: Pentagram's own project page says the terminal and ASCII language runs from the site to the product. Seen and measured: colour, type and layout from the capture.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 44,
+  "score_why": "The labelled rack is a strong way to show an object, but the near-black page with small grey mono text is a hard-to-read developer look.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "The terminal wired to the rack tells them the hardware has a proper command line before they read a word."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 4,
+    "because": "Someone defending a big hardware purchase sees the actual machine, named FIG. 1, instead of a cloud diagram."
+   }
+  ],
+  "use_when": "One physical object is the product and you want it to stand on the page with a label and a line to its control.",
+  "not_for": "A brand founder. Black ground, a command prompt and 11px grey capitals say this was built for engineers.",
+  "recreate": [
+   {
+    "asset": "A figure tag and a leader line joining a control to the object it affects",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "1px line from the panel edge, one 45 degree bend, ending at the object's mid height. Tag is FIG. 1 in a 1px box, then the name. Draw the line in over 500ms when the control is used. Set the label at 13px or more",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A loaded pallet standing at the right edge and running past the fold",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Blender: wooden pallet, 40 cartons, stretch wrap, one side light. Render about 530 by 620px on transparent, base cropped by the page. Take the page's one accent from the carton print",
+    "needs": "A real brand's carton artwork",
+    "value": 4
+   },
+   {
+    "asset": "A two-strength paragraph that replaces heading and subheading",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "36/42px, key phrases in full ink and the rest at about 60% strength, 900px wide. Keep the pale part above 4.5:1",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "id": "aw-slosh",
+ "name": "Slosh Seltzer: every flavour is a two-colour world",
+ "url": "https://www.awwwards.com/the-story-of-slosh.html",
+ "made_by": "Active Theory",
+ "kinds": [
+  "product-page",
+  "launch",
+  "packaging"
+ ],
+ "audiences": [
+  "consumer",
+  "player",
+  "brand-founder"
+ ],
+ "gives": [
+  "colour",
+  "type",
+  "imagery",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The brand name runs edge to edge in bands, each band one flat colour with the letters in another, and a wet can lies across them. Point at a band and it ripples like liquid. It is as loud as a drinks fridge and you can still read it.",
+ "steal": [
+  {
+   "move": "Two flat colours a flavour, and nothing else",
+   "how": "Orange on yellow, pink #f6adfe on green (#0dac58), pink on red #e70031, cream on blue. The can wears the same pair as its band. No gradient, no third colour inside a band"
+  },
+  {
+   "move": "One word, one typeface, as tall as its band",
+   "how": "Tight condensed capitals at about 90% of the band's height, the bands stacked with no gap and the name cut off at both edges. 3 to 4 bands fill the screen, so the type is the pattern"
+  },
+  {
+   "move": "The can splits the name",
+   "how": "On the opening screen SLOSH sits high left and SELTZER low right, with the can between and in front, tilted, hiding part of both. Small stickers and one line on a curve fill the corners: a burst with 100% good times, 4 flavors in a ring"
+  },
+  {
+   "move": "A way past the game",
+   "how": "The flavour picker is 6 cups you shoot a ball into, and under it, always there: Not feeling the game? and a See flavors button about 32px high"
+  }
+ ],
+ "better": "A customer story page can take its two colours and its pack from the customer's brand, so each story looks like that brand and not like the host site. Drive the pair from two values per brand and check contrast for each before it ships.",
+ "avoid": "One such page is fun; a site of them is tiring. Keep it off anything where a founder reads terms.",
+ "basis": "Read: Active Theory's own account says they went maximal because taste cannot be shown on a screen, and swapped hand drawing for 3D because it suited the team. Awwwards Site of the Day, June 2024. Pictures here are frames from the maker's recordings on Awwwards (the live page is WebGL and did not render in our capture), so sizes are read off a 1600 by 1200 frame, not the CSS.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 69,
+  "score_why": "Loud bands of colour with the can in the middle: simple, and hard to forget.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Picks a colour, gets a wet can and strawberries, and can skip the cup game for a plain 'see flavors' button."
+   },
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Throws a ball at coloured cups and watches the bands ripple under the pointer."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Admires the nerve of one word in four colour pairs, and may want it for their own launch, not from their accountant."
+   }
+  ],
+  "use_when": "One brand with several flavours needs a page or a social set where colour alone does the sorting.",
+  "not_for": "Terms, dashboards or a full site: bands of moving pink on red are tiring by the second screen.",
+  "recreate": [
+   {
+    "asset": "Brand name stacked in full-width colour bands",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Condensed capitals at 90% of the band's height, 3 to 4 bands a screen, no gaps, cropped both sides. Two colours a band. Check contrast; pink on red is weak.",
+    "needs": "A tight condensed face; an open one such as Anton gets close",
+    "value": 4
+   },
+   {
+    "asset": "Type that ripples like liquid under the pointer",
+    "made_with": "webgl",
+    "effort": "hours",
+    "how": "Draw the bands to a texture, offset the lookup by a decaying ripple map fed by pointer speed, up to about 30px, settling in 1 second. Flat still for reduced motion.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Wet can lying across the words",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Blender can with a wrapped label, normal-mapped droplets, one soft highlight along its length, transparent film or PNG so it sits over live type.",
+    "needs": "The customer's flat label artwork",
+    "value": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "id": "who-gives-a-crap",
+ "name": "Who Gives A Crap, a total that turns like a meter",
+ "url": "https://us.whogivesacrap.org",
+ "made_by": "In-house; pack refresh by Lyon & Lyon",
+ "kinds": [
+  "shop",
+  "landing",
+  "stat",
+  "stepper"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "data",
+  "copy",
+  "colour",
+  "interaction",
+  "structure"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "Toilet paper is wrapped like a present and held in a dressing gown. Halfway down, the money given away stands on a tilted plaque with its last digits still rolling, so the good they do is something you watch happen.",
+ "steal": [
+  {
+   "move": "The total is a mechanical counter",
+   "how": "cream digits about 100px tall in the brand's black italic on a plum plaque about 720px wide, 16px radius, turned about minus 3 degrees. The digits are strips caught between two values, the later ones moving more. Below, bigger than any sentence: 'donated to date'",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Subscribing starts as a choice between two things",
+   "how": "a white card laid over the photo: 4 short promises on the left, on the right 'Choose your fighter' with 2 product tiles, a 4px progress line above showing the steps to come, and the next button grey (#f2f2f2) until one is picked",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Sections meet on a wave cut from the pack",
+   "how": "the pale blue #9ce4e7 block ends in scallops about 240px wide and 45px deep, the same curve as the drips on the wrapper, with the next photo showing through",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One ink for everything",
+   "how": "#003b4a carries text, buttons and cart (90% of the characters measured); the fields change (blue, pink #ff9dd1, cream) and the ink does not",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Headlines that are puns with a job",
+   "how": "'Our subscriptions are as regular as you are' at about 50px: the joke is also the benefit",
+   "shot": "scroll-1.jpg"
+  }
+ ],
+ "better": "Any service may have a better number for this, such as meals served or trees planted, ticking when an order is filled. Roll only the digits that changed, settle in under 900ms, and stop, with the still figure for anyone who asks for less motion. Use the 2-tile first question to open onboarding.",
+ "avoid": "Charity photographs in a carousel, video tiles with play buttons, and a counter that runs on a timer and not on real events; I could not tell which theirs is.",
+ "basis": "Seen and measured 2026-12-23. Design Week covered the Lyon & Lyon refresh and its refusal of soft eco clichés (read); Causeartist reports the 50% of profits pledge behind the counter (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 58,
+  "score_why": "The tilted plaque with digits caught mid-roll is a joyful way to show a total, but the discount hero and charity carousel are ordinary shop furniture.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "The two rolls under Choose your fighter let them start a subscription by picking a wrapper, not reading plans."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "They see a dull product sold with real wit, and a running total that proves the promise on the pack."
+   }
+  ],
+  "use_when": "You have one total that grows and it deserves to be watched, not set in a row of three statistics.",
+  "not_for": "A lawyer or auditor checking you. Pink fields, puns and a wobbling number make a figure look like a party, when they need it to look exact.",
+  "recreate": [
+   {
+    "asset": "A running total on a tilted plaque with digits that roll",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Plaque about 720px wide, 16px radius, turned -3 degrees. Each digit is a 0 to 9 strip in a masked window at about 100px tall. Roll only the digits that changed, settle under 900ms, then stop",
+    "needs": "A real total from your own records",
+    "value": 4
+   },
+   {
+    "asset": "A first question answered by picking between two products",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Two 298px tiles with a picture, a name and one line, a 4px progress line above, and the next button disabled until one is picked. For a clinic, say: first visit, or follow-up",
+    "needs": "Two real product pictures",
+    "value": 4
+   },
+   {
+    "asset": "A section edge cut from the wave on the pack",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "One repeating scallop about 240px wide and 45px deep as a mask on the section's foot, with the next photograph showing through. Take the curve from a customer's label",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

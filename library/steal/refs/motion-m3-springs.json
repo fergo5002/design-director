@@ -1,0 +1,68 @@
+{
+ "id": "motion-m3-springs",
+ "name": "Material 3 motion: things that move may bounce, things that fade may not",
+ "url": "https://m3.material.io/styles/motion/overview/how-it-works",
+ "made_by": "Google Material Design",
+ "kinds": [
+  "micro",
+  "transition",
+  "mobile"
+ ],
+ "audiences": [
+  "developer",
+  "player"
+ ],
+ "gives": [
+  "motion",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Two families of spring. Position, size and corner radius run on one that can pass the mark and come back; colour and opacity run on one that cannot. That single split is why a sheet can feel alive while its fade never flickers.",
+ "steal": [
+  {
+   "move": "Position springs, two moods",
+   "how": "Expressive (consumer apps, play): fast 0.6 damping and 800 stiffness, default 0.8 and 380, slow 0.8 and 200. Standard (work tools): 0.9 damping with 1400, 700 and 300. With mass 1, expressive fast goes 9.5% past and is within 1% at 222 ms; standard default passes by 0.2% and is there at 194 ms."
+  },
+  {
+   "move": "Colour and opacity never pass the mark",
+   "how": "Damping 1.0 in both moods: stiffness 3800, 1600 and 800, within 1% at 108, 166 and 235 ms. A fade that overshoots shows as a flash."
+  },
+  {
+   "move": "Pick speed by how much of the screen moves (a rule of thumb)",
+   "how": "A suggested way of using the 3 speeds, not checked against Google's guidance: fast (within 1% at 138 ms standard, 222 ms expressive) for a switch, button or chip; default (194 or 326 ms) for a sheet or menu; slow (297 or 450 ms) for a full-screen change."
+  }
+ ],
+ "better": "Set mood by audience: staff tools and money screens on standard, consumer apps and games on expressive, one switch for the lot. Springs keep the speed of the hand, so use them wherever a person can grab the thing mid-flight; use a plain curve for a hover. Reduced motion: keep the colour set, drop the position set to a cut.",
+ "avoid": "The look of the site, its lilac and lime. Bounce on a figure, an error or anything to do with money.",
+ "basis": "Read: the numbers are the constants in Android's own Compose code (ExpressiveMotionTokens and StandardMotionTokens). Measured: overshoot and settling worked out from them with mass 1, and springs.jpg drawn from that. The speed-by-size rule is a suggestion: a search on 23 December 2026 did not confirm it in Google's guidance.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 36,
+  "score_why": "One rule is worth keeping, that things which move may bounce and things which fade may not; the pictures are plain line graphs, and Google's page is lilac and lime.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "Gets damping and stiffness pairs that already ship on Android."
+   },
+   {
+    "who": "player",
+    "fit": 2,
+    "because": "Feels a sheet stretch past its mark when flicked, if a game uses the lively set."
+   }
+  ],
+  "use_when": "You are tuning something a finger can grab and throw, and a fixed curve feels dead.",
+  "not_for": "Anyone after a visual idea, and any figure or error: a price that overshoots by 9.5% shows a wrong price.",
+  "recreate": [
+   {
+    "asset": "Two-mood spring presets",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Calm: damping 0.9, stiffness 1400, 700 and 300. Lively: 0.6 with 800, then 0.8 with 380 and 200. Colour and opacity always damping 1.0 at 3800, 1600 and 800. Mass 1. Pick the mood once per product.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

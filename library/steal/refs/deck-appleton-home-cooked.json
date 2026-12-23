@@ -1,0 +1,88 @@
+{
+ "id": "deck-appleton-home-cooked",
+ "name": "Home-Cooked Software and Barefoot Developers",
+ "url": "https://maggieappleton.com/home-cooked-software",
+ "made_by": "Maggie Appleton, for Local-First Conference, Berlin, 2024",
+ "kinds": [
+  "deck",
+  "explainer",
+  "article"
+ ],
+ "audiences": [
+  "public",
+  "team",
+  "learner"
+ ],
+ "gives": [
+  "idea",
+  "imagery",
+  "colour",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A home-made cake with a slice out of it, then a three-tier wedding cake: two pictures and you hold the whole argument about small software and big software. Later slides bring the same two cakes back, so the point is recalled without being said again.",
+ "steal": [
+  {
+   "move": "Choose one everyday pair and reuse it all talk",
+   "how": "Two drawings in one cream tint on a #E76531 field, each about 25 to 45% of slide height, alone under a 2-word italic title. Next click surrounds the same drawing with 4 to 6 short traits. Forty slides later both return together for the conclusion."
+  },
+  {
+   "move": "Ground tells you what kind of slide this is",
+   "how": "Three grounds: orange #E76531 for a claim, cream #FFF6E9 for a diagram, dark maroon #340805 for a turn in the argument. One serif in italic for claims, hand lettering only inside drawings."
+  },
+  {
+   "move": "A crowd drawn as a crowd",
+   "how": "Two groups on one arrow: about 15 small figures at one end, 3 at the other, hand-lettered names over them. The next click opens a gap in the middle and stands a new group in it."
+  },
+  {
+   "move": "Empty axes, then fill the interesting corner last",
+   "how": "Axis ends carry jokes a person would say (billion $ unicorn, sink hole). 4 clicks: axes, the crowded block in orange, the failures in pale pink, then the opportunity in the lighter orange where nobody is."
+  }
+ ],
+ "better": "Pick a pair from a founder's own kitchen: a jar on a market stall and the same jar on a supermarket pallet. Use photographs of real product instead of drawings, on a cooler or stronger ground than cream.",
+ "avoid": "Do not take the cream slides with a serif as a default look. The bullet slides and pasted tweets are the weak ones.",
+ "basis": "Seen: all 90 slides. Read: she publishes every slide with its transcript and is regularly interviewed on how she builds visual metaphors, for example by Kent C. Dodds and The Pragmatic Engineer.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 54,
+  "score_why": "Two cakes carry the whole argument and come back forty slides later; the soft serif, cream slides and hand lettering are a style of their own that will not suit every product.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "Keeps the home cake and the wedding cake in mind long after the software talk is over."
+   },
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "Learns to pick one everyday pair and reuse it, rather than a new picture a slide."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "Gets the idea in two pictures, even with the cream left out."
+   }
+  ],
+  "use_when": "The talk rests on one contrast and you can name an everyday thing for each side.",
+  "not_for": "An investor pack read alone: a cake standing for software takes the speaker's words to decode.",
+  "recreate": [
+   {
+    "asset": "One pair of pictures reused all talk",
+    "made_with": "writing",
+    "effort": "hours",
+    "how": "Two slides, same ground, same place, two words over each. Next click puts 4 to 6 short traits round the same picture. Bring both back side by side at the end. Use a real product at two sizes of business, not a drawing.",
+    "needs": "Two photographs of the same real product",
+    "value": 3
+   },
+   {
+    "asset": "Axes filled one block at a time",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Axis ends worded as a person would say them. Click 1 axes, 2 the crowded block in full colour, 3 the failures in a pale tint, 4 the open space where nobody is, in a second strong colour.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

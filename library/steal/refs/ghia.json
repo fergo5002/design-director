@@ -1,0 +1,105 @@
+{
+ "id": "ghia",
+ "name": "Ghia home, a drinks shop built out of its own label",
+ "url": "https://drinkghia.com",
+ "made_by": "Identity by Perron-Roettinger for Melanie Masarin; site studio not found",
+ "kinds": [
+  "shop",
+  "landing",
+  "packaging",
+  "type"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "type",
+  "colour",
+  "structure",
+  "imagery",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "One bottle on a glass stand, lit like a film still against wine red, beside a clear bottle that wears an orange for a hat: you want the drink before you know what it is. Then the shapes of the label itself (triangle, ellipse, lozenge) turn into the logo, the buy panels and the carousel arrows, so the page feels poured from the bottle.",
+ "steal": [
+  {
+   "move": "The buy panel is cut to the shape of the label",
+   "how": "two white shapes stacked and overlapped by about 50px to make an 8: ellipses about 535 by 290px (one pair swaps the top for a hexagon) over a full-bleed macro photo. Inside: a flag tag, name in condensed serif caps, a ruled 2-cell row with the price, thumbnails, one #cf365b button about 255px wide"
+  },
+  {
+   "move": "Flavours stacked like cards in a drawer",
+   "how": "a 648px column of full-width strips, each one flavour's flat colour (green, red, yellow, wine), about 116px showing and one open at 220px with a row of 6 drawn fruit slices. The can sits in the centre of every strip, half hidden by the next one's edge"
+  },
+  {
+   "move": "The category menu is set as a sentence of huge words",
+   "how": "6 names in FHA Condensed French capitals about 67px tall in #651c32 on #fef6ee, centred over 3 lines. Each has a flat cut-paper object in front (bottle, can, tower of glasses) and 3 short lines of 14px caps after it"
+  },
+  {
+   "move": "One lighting rig for the whole range",
+   "how": "every pack shot is on black with the same rim light at one scale, 4 across, square-cornered, caption outside; colour comes only from the liquid",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Small parts take the house shape",
+   "how": "carousel arrows sit in 36px white diamonds, slide dots are diamonds, tags are yellow ribbons with a notched end, filter chips are 28px high with a 2px radius"
+  }
+ ],
+ "better": "Take the idea, not the ellipse: derive panel shapes from the product's own label (trace its die line and cut the offer panel to it). A drawn line per flavour also works as a card stack: each product line a strip in its colour, height set by its sales, opening on tap.",
+ "avoid": "The cream ground under the lower half (#fef6ee) with a serif is the one weak, overused choice here; keep the wine field. 9 to 13px captions are too small.",
+ "basis": "Seen and measured 2026-12-23. BP&O reviewed the Perron-Roettinger identity and names its sources, European car emblems, Euro-disco and hand-painted signs (read). Ghia's Le Spritz won a merit in the 2026 Dieline awards (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 75,
+  "score_why": "The label's own shapes become the logo, the buy panels and the arrows, which is the clearest lesson here in building a site out of a pack; the cream ground and small captions cost it.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "This is how good their own shop could look, so borrowing its confidence with product shots shows an understanding of their world."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "The bottle against wine red makes them want a drink, and the flavour strips let them choose by colour."
+   }
+  ],
+  "use_when": "You're designing a page around one brand and need its panels, tags and buttons to come from the pack and not from a kit.",
+  "not_for": "An analyst or a lawyer. Condensed capitals inside overlapping ellipses make terms slow to read and impossible to compare.",
+  "recreate": [
+   {
+    "asset": "Flavour strips stacked like cards in a drawer, each opening on its product",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "648px column, each strip one flat colour with 116px showing and the open one at 220px. A cut-out pack in the centre is half covered by the next strip's edge. Height can also be set by each line's sales",
+    "needs": "Cut-out pack photographs from the brand",
+    "value": 4
+   },
+   {
+    "asset": "An offer panel cut to the outline of a customer's label",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Trace the label's die line and use it as a clip path about 535px wide over a full-bleed macro photo. Inside: a tag, a name, a two-cell ruled row with the price, one button",
+    "needs": "The brand's label artwork and a macro photograph",
+    "value": 3
+   },
+   {
+    "asset": "One lighting rig for every pack in a range",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Black ground, a rim light each side and a soft top light, one camera and one scale. Swap only the pack model, export 4 across with captions outside the frame",
+    "needs": "Label artwork supplied by each brand",
+    "value": 4
+   },
+   {
+    "asset": "A ribbon tag with a notched end",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Yellow label about 25px high, clip-path cutting a zigzag into the right edge, 12px dark text. Use one per panel",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "id": "lupi-deloitte-one-pager",
+ "name": "Deloitte Insights by Giorgia Lupi: the tall one-pager ruled like a ledger",
+ "url": "https://www.pentagram.com/work/deloitte-insights/story",
+ "made_by": "Pentagram, Giorgia Lupi and team (Phillip Cox, Ed Ryan, Ting Fang Cheng, Gabrielle Merite, Sarah Kay Miller)",
+ "kinds": [
+  "one-pager",
+  "report",
+  "chart"
+ ],
+ "audiences": [
+  "partner",
+  "investor",
+  "learner"
+ ],
+ "gives": [
+  "structure",
+  "data",
+  "type",
+  "density"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A strip of one photograph, a title as black as a headline, then short sentences that run on from each other with one drawing under each. You scroll it like a story: it will keep growing..., ...and without change it will keep releasing carbon. Thick rules say new chapter and thin rules say same chapter.",
+ "steal": [
+  {
+   "move": "Two rule weights carry the whole hierarchy",
+   "how": "In a 614-unit-wide column: 7-unit solid black rule opens a chapter, 1-unit rule separates the evidence inside it. Text column inset about 52 units each side with a 1-unit vertical line running the full height about 35 units from each edge"
+  },
+  {
+   "move": "Headings are one sentence broken across the page",
+   "how": "Heavy condensed sans about 24 units on a 26 line, each a full claim, joined by dots: \"...projected to keep growing...\" then \"... and without decarbonization, it will keep releasing\". Title in the same face at about 80, line height 0.92; standfirst in a serif italic about 24"
+  },
+  {
+   "move": "A different small drawing for each number",
+   "how": "10 x 10 dots for a share (70 black, 30 grey), a filled square inside an outlined square for before and after, 7 of 10 circles, 3 bars filled, outlined and black, a pie allowed to break through the rule above. Never the same chart twice running"
+  },
+  {
+   "move": "Big figure in grey, its meaning in black",
+   "how": "Figure at about 65 units heavy in mid grey, the line under it 13 bold black; a 1-unit vertical rule, then an italic aside about 11. The words beat the number, which stops it reading as a stat card"
+  },
+  {
+   "move": "Everything sits on ledger lines",
+   "how": "Chart ground #f3f3f3 with faint horizontal lines at an even pitch; figure label, title and subtitle all land their baselines on them (title 2 pitches a line, subtitle 1). Taken from old tax ledgers"
+  },
+  {
+   "move": "Green means look here",
+   "how": "Black, white, two greys and one green #86bb27 for emphasis, with light blue pull quotes and several blues in some charts. In a chart with 12 to 40 marks only the one under discussion is green"
+  }
+ ],
+ "better": "A one-pager on this skeleton: a strip of the real product (granola, cans) in one ink at the top, 5 run-on claims, 5 different drawings made from the reader's own data, ending on one black block with the ask and a named person. On screen the drawings fill as they arrive, once, 400ms.",
+ "avoid": "The 11-unit italic asides are too small to read on a phone. The grey laptop photo at the top of the second sheet is stock and it shows. Lighter version: keep to 5 or 6 claims.",
+ "basis": "Seen and measured on the image from the studio's own case study at 2000px wide; units are pixels of that image as displayed at 1736. Pentagram's write-up (read) says the ledger grid was chosen for rigour, order and confidence and that they built more than 20 templates from it, so it survived use by non-designers.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 70,
+  "score_why": "Two rule weights and a different small drawing for each claim make a tall page anyone can follow; the tiny italics and the stock laptop strip are obvious faults.",
+  "for": [
+   {
+    "who": "partner",
+    "fit": 5,
+    "because": "They get five short claims, each with its proof drawn below, ending on a black block that says what is wanted."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "The sentences run on from each other, so a skim of the bold lines still gives the story."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "Could see how one page can hold ten facts without a card in it."
+   }
+  ],
+  "use_when": "You have five or six facts for an outside reader and one page to land them on.",
+  "not_for": "A live staff screen, because each number gets its own drawing and nobody could compare this week with last.",
+  "recreate": [
+   {
+    "asset": "Ruled one-page skeleton with thick rules for chapters and thin ones for evidence",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "614px column, 7px solid black rule to open a chapter, 1px rule inside it, a 1px vertical 35px in from each edge. Headings 24px on 26 in a heavy condensed face, each a claim running on to the next.",
+    "needs": "A heavy condensed sans; a free one will do.",
+    "value": 4
+   },
+   {
+    "asset": "Set of small one-fact drawings: dot field, square in a square, seven of ten circles, three bars",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Each takes a value and a total and fits 160 x 120px. Dot field 10 x 10 at 8px; nested squares scaled by area, not by side; one accent only on the part that matters. Never use the same one twice running.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Big quiet figure with its meaning in bold below, split from an aside by a hairline",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Figure 65px heavy, meaning 15px bold black, 1px vertical rule, aside 14px and not their 11. Use a pale tint of your accent for the figure, since mid grey looks washed out.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Paired bubble rows joined by thin lines, black above and green below",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "2 rows of circles sized by area on a shared time axis, hairlines joining each pair so the slant shows the gap in Women remain behind in tech. A business version would pair sales with cash received.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "id": "owid-grapher",
+ "name": "Our World in Data Grapher",
+ "url": "https://ourworldindata.org/grapher/life-expectancy",
+ "made_by": "Our World in Data (Marwa Boukarim, Christian Swinehart, Sophia Mersmann)",
+ "kinds": [
+  "chart",
+  "explorer",
+  "tabs",
+  "report"
+ ],
+ "audiences": [
+  "public",
+  "operator",
+  "investor"
+ ],
+ "gives": [
+  "data",
+  "structure",
+  "interaction",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The lines are named at their ends in their own colour, so there is no key to look up, and the list you pick countries from already shows each one's value as a bar, so you choose from knowledge and not from a list of names.",
+ "steal": [
+  {
+   "move": "Name lines at their ends, untangled",
+   "how": "Labels at 12 to 13px in the line colour, 17px apart, in the order the lines finish. Where ends collide, a 1px grey elbow runs from line to label. Lines 1.5px with a small dot at each real observation, so sparse early data looks sparse."
+  },
+  {
+   "move": "The picker is a chart",
+   "how": "Rows 34px: checkbox, name, value right-aligned at 14px, with the row itself filled #ebeef2 to the length of its value. Chosen items are held in their own group at the top with a Clear link; the other 265 below can be sorted by the same measure."
+  },
+  {
+   "move": "One dataset, four views, same frame",
+   "how": "Table, Map, Line, Bar as a joined strip: 28px high, 13px medium, icon and word, 1px outline. Off is #767676 on white, hover #f2f2f2, on is #dbe5f0 with #1d3d63 text. Title, axis area and picker do not move."
+  },
+  {
+   "move": "Units on the axis, once and in words",
+   "how": "\"80 years, 70 years\": dashed grid lines in light grey, solid baseline, first and last year always labelled."
+  }
+ ],
+ "better": "For any comparison: pick items from a list that already shows each one's monthly figure as the row fill, keep your own item solid and the rest at 35%, and label line ends with each item's mark. Let Line, Bar and Table swap in place with a 200ms morph.",
+ "avoid": "The serif title with a two-line definition beneath it on every chart; the full-width yellow cookie block.",
+ "basis": "Seen and measured. Read: the makers' own piece of 18 October 2023, Redesigning our interactive data visualizations, sets out the view switch, table contrast and full-screen changes and why.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 64,
+  "score_why": "Names at the line ends and a picker with each value drawn in its row are both worth taking; the serif title, definition and cookie block make a wordy page.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Finds Africa's line by its name at the end, with no key to match."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Chooses which brands to compare from a list that already shows how big each one is."
+   },
+   {
+    "who": "investor",
+    "fit": 2,
+    "because": "Line, bar and table of one dataset let a doubter check the figure in the same place."
+   }
+  ],
+  "use_when": "Comparing up to six lines chosen by the reader from a long list.",
+  "not_for": "A founder looking at one brand: the picker, the sort menu and the four views are all overhead.",
+  "recreate": [
+   {
+    "asset": "Line names untangled at the right edge",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Sort by last value, push labels at least 17px apart, join any that moved with a 1px grey elbow. 13px in the line's colour. Lines under focus at full strength, others 35%.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Picker whose rows are bars",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "34px rows: checkbox, name, right-aligned value, and a pale ground filled to the value's share. Chosen rows gather at the top with a Clear link.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

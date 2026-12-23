@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One bank line, start to finish</title>
+<style>
+  @font-face { font-family: Schibsted; src: url(Schibsted.woff2) format("woff2"); font-weight: 400 900; font-display: block; }
+  :root { --ink: #0d1e35; --good: #1baf7a; --good-text: #0c7a4d; --bad-text: #b8291f; --out: cubic-bezier(.2, .8, .2, 1); --move: .4s; --type: clamp(22px, 1.46vw, 38px); --card: clamp(148px, 9.8vw, 250px); --big: 1.26; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 500 17px/1.3 Schibsted, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  #film { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; height: 100svh; min-height: 600px; overflow: clip; padding: 32px 24px 40px; background: var(--tint); transition: background .5s; }
+  #tabs { display: flex; align-items: center; gap: 6px; touch-action: none; }
+  #tabs button { height: 40px; padding: 0 17px; border-radius: 12px; background: color-mix(in srgb, var(--hue) 13%, var(--own)); color: color-mix(in srgb, var(--hue) 82%, #000); font-weight: 650; white-space: nowrap; transition: background .12s, transform .2s var(--out); }
+  #tabs button:hover { background: color-mix(in srgb, var(--hue) 22%, var(--own)); } #tabs button:active { transform: scale(.96); }
+  #tabs button[aria-current] { background: var(--hue); color: #fff; } #tabs button b { display: none; font-weight: 700; }
+  #tabs svg { flex: none; opacity: .5; }
+
+  /* The scene. It holds .s2 once stage 2 is reached, .s3 once stage 3 is, and so on, so going back plays every move in reverse. */
+  .scene { position: relative; width: min(max(920px, 61vw), 100%); height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+  .pair { grid-area: 1 / 1; position: relative; transition: transform var(--move) var(--out), opacity .16s; transform: translateY(0); } .s5 .pair { transform: translateY(calc(var(--card) / -2)); } .s6 .pair { opacity: 0; }
+  .card { position: relative; height: var(--card); padding: 0 36px; border-radius: 22px; background: #fff; box-shadow: 0 1px 2px rgb(13 30 53 / .06), 0 18px 44px -14px rgb(13 30 53 / .2); transition: transform var(--move) var(--out), border-radius .2s .2s, opacity .2s; }
+  .fields { height: 100%; display: grid; grid-template: "date name amount account" / 1.1fr 2.3fr 1.35fr .75fr; align-items: center; gap: 0 24px; }
+  .field { position: relative; min-width: 0; } .field > small { display: block; margin-bottom: 7px; font-size: 16px; color: #4b5a70; opacity: 0; transition: opacity .25s; } .s2 .field > small { opacity: 1; }
+  .piece { position: relative; display: grid; grid-template-columns: minmax(0, max-content); height: 1.5em; transform-origin: 0 0; font: 500 var(--type)/1.5 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0; white-space: nowrap; transition: transform var(--move) var(--out); }
+  .film .scene:not(.s2) .piece { transform: translate(var(--dx, 0), var(--dy, 0)) scale(var(--big)); }
+  .field:nth-child(2) .piece { transition-delay: .03s; } .field:nth-child(3) .piece { transition-delay: .06s; } .field:nth-child(4) .piece { transition-delay: .09s; }
+  .raw { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 4px .65em; margin: 0; padding: 0 20px; font: 500 calc(var(--type) * var(--big))/1.5 ui-monospace, "SF Mono", Menlo, monospace; visibility: hidden; } .raw span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .old, .new { grid-area: 1 / 1; min-width: 0; max-width: 100%; } .tidy { font: 650 calc(var(--type) + 1px)/1.4 Schibsted, sans-serif; letter-spacing: -.01em; }
+  .name .old, .name .new span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; } .name .new { display: flex; align-items: center; gap: 11px; } .name img { width: 30px; height: 34px; flex: none; }
+  .bank :is(.date, .account) .old { transition: opacity .15s; } .bank :is(.date, .account) .new { opacity: 0; transition: opacity .25s; } .s4 .bank :is(.date, .account) .old { opacity: 0; } .s4 .bank :is(.date, .account) .new { opacity: 1; }
+  .name .old { transition: opacity .15s; } .s4 .name .old { opacity: 0; } .name .new span { opacity: 0; transition: opacity .25s; } .s4 .name .new span { opacity: 1; }
+  .name img { opacity: 0; transform: translateY(-110px); transition: transform var(--move) cubic-bezier(.3, 1.35, .5, 1), opacity .12s; } .s4 .name img { opacity: 1; transform: none; }
+  .amount { justify-self: start; } [data-slot=amount] { color: var(--bad-text); }
+  .amount .piece { perspective: 400px; } .amount .old, .amount .new { backface-visibility: hidden; transition: transform var(--move) var(--out); } .amount .old { color: var(--bad-text); } .amount .new { color: var(--good-text); transform: rotateX(-180deg); }
+  .s3 .amount .old { transform: rotateX(180deg); } .s3 .amount .new { transform: none; }
+  .amount::before { content: ""; position: absolute; inset: -14px -16px; border: 1.5px solid var(--good); border-radius: 14px; opacity: 0; transform: scale(1.12); transition: opacity .2s, transform var(--move) var(--out); } .s3:not(.s4) .amount::before { opacity: 1; transform: none; }
+
+  .shop { position: absolute; top: 100%; left: 0; right: 0; background: #f0f8ea; transform: translateX(calc(50vw + 100%)); opacity: 0; } .s5 .shop { transform: none; opacity: 1; }
+  .s5 .bank { border-radius: 22px 22px 0 0; } .s5 .shop { border-radius: 0 0 22px 22px; }
+  .shop .field { font-size: calc(var(--type) + 1px); white-space: nowrap; } .shop .tidy { display: flex; align-items: center; gap: 11px; } .shop .name img { opacity: 1; transform: none; transition: none; } .shop .amount { color: var(--good-text); } .shop .amount::before { display: none; }
+  .shop .field > small { opacity: 1; }
+  .clasp { position: absolute; z-index: 1; left: 0; top: 100%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: var(--good); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 5px #fff; transform: scale(0); transition: transform .12s; } .s5 .clasp { transform: none; transition: transform .3s .32s cubic-bezier(.3, 1.6, .5, 1); }
+
+  .week { grid-area: 1 / 1; align-self: center; height: min(100% - 40px, max(440px, 48vh)); display: flex; align-items: stretch; gap: clamp(8px, 1.6vw, 22px); opacity: 0; transition: opacity .25s; } .s6 .week { opacity: 1; }
+  .bar { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 16px; color: #3d4c62; } .bar i { display: block; border-radius: 8px; background: #a5e0c8; } .bar span { padding-top: 10px; white-space: nowrap; }
+  .bar.now { color: var(--ink); font-weight: 700; } .bar.now i { border-radius: 0 0 8px 8px; } .bar .top { border-radius: 8px 8px 0 0; background: var(--good); margin-bottom: 2px; }
+  .bar strong { align-self: center; margin-bottom: 8px; font-size: clamp(20px, 2vw, 28px); letter-spacing: -.02em; white-space: nowrap; } .film .bar strong { opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .3s var(--out); } .film .s6 .bar strong { opacity: 1; transform: none; transition-delay: .4s; }
+  .film .bar .top { visibility: hidden; }
+  .block { position: absolute; left: var(--fx); top: var(--fy); width: var(--fw); height: var(--fh); border-radius: 22px; background: var(--good); opacity: 0; transition: left .5s var(--out), top .5s var(--out), width .5s var(--out), height .5s var(--out), border-radius .5s, opacity .14s .36s; }
+  .s6 .block { left: var(--tx); top: var(--ty); width: var(--tw); height: var(--th); border-radius: 8px 8px 0 0; opacity: 1; transition-delay: .1s, .1s, .1s, .1s, .1s, 0s; }
+
+  #line { margin: 0 0 26px; min-height: 1.25em; font-size: clamp(24px, 2.5vw, 62px); font-weight: 650; line-height: 1.25; letter-spacing: -.022em; text-align: center; text-wrap: balance; }
+  #line.swap { animation: swap .35s var(--out); } @keyframes swap { from { opacity: 0; transform: translateY(8px); } }
+  #go { display: flex; align-items: center; gap: 18px; padding-right: 66px; }
+  #back { width: 48px; height: 48px; border-radius: 50%; color: var(--hue); transition: background .2s, opacity .2s; } #back:hover { background: rgb(255 255 255 / .8); } #back:disabled { opacity: 0; } #back svg, #next svg { display: block; margin: auto; }
+  #next { position: relative; width: 76px; height: 76px; border-radius: 50%; background: var(--hue); color: #fff; transition: background .4s, transform .24s var(--out); } #next:hover { transform: scale(1.05); } #next:active { transform: scale(.95); }
+  #next .again, .end #next .on { display: none; } .end #next .again { display: block; }
+  #next .ring { position: absolute; inset: -7px; width: 90px; height: 90px; fill: none; stroke: var(--hue); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transform: rotate(-90deg); opacity: 0; } .auto #next .ring { opacity: 1; animation: ring var(--hold) linear; } @keyframes ring { to { stroke-dashoffset: 0; } }
+
+  /* The still version: six cards down a numbered rail, for print and for anyone who has asked for less motion. */
+  #rail { display: none; list-style: none; max-width: 1080px; margin: 0 auto; padding: 40px 24px 60px; }
+  #rail li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 26px; padding-bottom: 44px; position: relative; break-inside: avoid; } #rail li:not(:last-child)::before { content: ""; position: absolute; left: 27px; top: 56px; bottom: 0; width: 2px; background: #d6dfea; }
+  #rail li > b { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--hue); color: #fff; font-size: 23px; } #rail li > p { margin: 12px 0 18px; font-size: 24px; font-weight: 650; letter-spacing: -.015em; }
+  #rail .stand { grid-column: 2; padding: 26px; border-radius: 22px; background: var(--own); } #rail .scene { width: 100%; height: auto; } #rail .scene.s6 { height: 300px; } #rail .scene * { transition: none; }
+  #rail .pair { transform: none; } #rail .card { box-shadow: none; } #rail .s5 .shop { position: relative; } #rail .scene:not(.s5) .shop, #rail .block, #rail .s6 .pair, #rail .scene:not(.s6) .week { display: none; } #rail .week { height: 100%; } #rail .clasp { left: calc((100% - 144px) * .618 + 146px); }
+  #rail .scene:not(.s2) .raw { visibility: visible; } #rail .scene:not(.s2) .fields { visibility: hidden; }
+
+  .held * { transition: none !important; }
+  @media (max-width: 999px) {
+    #film { padding: 18px 16px 24px; } #tabs svg { display: none; } #tabs button b { display: inline; } #tabs button span { display: none; } #tabs button[aria-current] span { display: inline; } #tabs button[aria-current] b { display: none; }
+    .card { padding: 0 20px; } .field.date, .field.account { width: 98px; } .fields { grid-template: "name account" "amount date" / minmax(0, 1fr) auto; align-content: center; gap: 18px 12px; } .date { grid-area: date; } .name { grid-area: name; } .amount { grid-area: amount; } .account { grid-area: account; }
+    .field > small { margin-bottom: 2px; } .clasp { width: 38px; height: 38px; margin: -19px; } .amount::before { inset: -7px -11px; } :root { --type: 16px; --card: 178px; --big: 1; } .name img { width: 23px; height: 26px; } .name .new, .shop .tidy { gap: 8px; } .bar { font-size: 13px; } .bar strong { align-self: flex-end; } .bar:nth-child(even) span { visibility: hidden; }
+    #line { min-height: 2.5em; margin-bottom: 18px; } #rail { padding: 20px 16px 40px; } #rail li { grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; } #rail li > b { width: 40px; height: 40px; font-size: 18px; } #rail li:not(:last-child)::before { left: 19px; top: 40px; } #rail li > p { margin: 6px 0 14px; font-size: 21px; } #rail .stand { grid-column: 1 / -1; position: relative; padding: 12px; } #rail .clasp { left: 74px; }
+  }
+  @media (max-width: 699px) { #tabs button { height: 44px; min-width: 40px; padding: 0 10px; } #tabs { gap: 5px; } }
+  @media (prefers-reduced-motion: reduce) { #film { display: none; } #rail { display: block; } }
+  @media print { #film { display: none; } #rail { display: block; } body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+
+<main>
+  <div id="film" class="film">
+    <nav id="tabs" aria-label="Stages"></nav>
+    <div class="scene" id="scene"></div>
+    <p id="line" aria-live="polite"></p>
+    <div id="go">
+      <button id="back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11H4M10 5l-6 6 6 6"/></svg></button>
+      <button id="next" aria-label="Next"><svg class="ring" viewBox="0 0 90 90"><circle pathLength="1" cx="45" cy="45" r="43"/></svg>
+        <svg class="on" width="30" height="30" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"/></svg>
+        <svg class="again" width="30" height="30" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a7 7 0 1 0 2.2-5.1L3.5 8.4M3.5 3.6v4.8h4.8"/></svg></button>
+    </div>
+  </div>
+  <ol id="rail"></ol>
+</main>
+
+<script>
+const S = {
+  raw: { date: '2026-12-18', name: 'SHOPIFY* PAYOUT 8841', amount: '-4557.20', account: '..2210' },     // as the bank sends it
+  read: { date: '18 Dec', account: '2210', name: 'Shopify payout', amount: '+$4,557.20', logo: 'data:image/svg+xml,' + encodeURIComponent('<svg viewBox="0 0 24 27" xmlns="http://www.w3.org/2000/svg"><path fill="#1baf7a" d="M3 8h18l2 18H1z"/><path fill="none" stroke="#0c7a4d" stroke-width="2.2" stroke-linecap="round" d="M7.500 12V6.500a4.500 4.500 0 0 1 9 0V12"/></svg>') },
+  shop: { date: '18 Dec', name: 'Payout 8841', amount: '+$4,557.20', orders: '43' },
+  weeks: [['2 Nov', 8100], ['9 Nov', 9700], ['16 Nov', 8800], ['23 Nov', 16900], ['30 Nov', 14200], ['7 Dec', 11300], ['14 Dec', 9120]], adds: 4557.2,   // the line lands on the last one
+  hold: 1600,
+  // tint is the ground, hue is the button and the words on it
+  stages: [
+    { name: 'Arrives', tint: '#e6eef8', hue: '#1d5796', line: 'The bank sends one line, just like this.' },
+    { name: 'Read', tint: '#fbe9df', hue: '#a8481a', line: 'Harbour splits it into four pieces.' },
+    { name: 'Sign fixed', tint: '#dff3ec', hue: '#0b7058', line: 'Banks send money in as a minus. Harbour turns it round.' },
+    { name: 'Named', tint: '#ece6fb', hue: '#5f3fb0', line: 'Now anyone can read it.' },
+    { name: 'Matched', tint: '#fdf0c8', hue: '#86600a', line: 'The shop says it paid out the same amount.' },
+    { name: 'Counted once', tint: '#dbe9fc', hue: '#2f4fd6', line: 'Two records, one payment, counted once.' },
+  ],
+};
+
+const $ = (q, el = document) => el.querySelector(q), all = (q, el = document) => [...el.querySelectorAll(q)];
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), dollars = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const colours = (s) => `--own:${s.tint};--hue:${s.hue}`;
+const two = (was, is) => `<span class="old">${esc(was)}</span><span class="new">${is}</span>`;
+
+function scene() {
+  const r = S.raw, top = Math.max(...S.weeks.map((w) => w[1]), S.weeks.at(-1)[1] + S.adds, 1), high = (n) => `height:${78 * n / top}%`;
+  const field = (k, label, inside) => `<div class="field ${k}"><small>${label}</small>${inside}</div>`, piece = (k, inside) => `<span class="piece" data-piece="${k}">${inside}</span>`;
+  return `<div class="week" aria-hidden="true">${S.weeks.map(([d, n], i) => i < S.weeks.length - 1 ? `<div class="bar"><i style="${high(n)}"></i><span>${d}</span></div>`
+      : `<div class="bar now"><strong>${dollars(n + S.adds)}</strong><i class="top" style="${high(S.adds)}"></i><i style="${high(n)}"></i><span>${d}</span></div>`).join('')}</div>
+    <div class="pair">
+      <div class="card bank"><p class="raw" aria-hidden="true">${Object.entries(r).map(([k, v]) => `<span data-slot="${k}">${esc(v)}</span>`).join('')}</p>
+        <div class="fields">${field('date', 'Date', piece('date', two(r.date, `<span class="tidy">${esc(S.read.date)}</span>`)))}${field('name', 'Name', piece('name', two(r.name, `<img src="${S.read.logo}" alt=""><span class="tidy">${esc(S.read.name)}</span>`)))}${field('amount', 'Amount', piece('amount', two(r.amount, `<span class="tidy">${esc(S.read.amount)}</span>`)))}${field('account', 'Account', piece('account', two(r.account, `<span class="tidy">${esc(S.read.account)}</span>`)))}</div>
+        <span class="clasp"><svg width="24" height="24" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l4.5 4.5 8.5-10"/></svg></span></div>
+      <div class="card shop" aria-hidden="true"><div class="fields">${field('date', 'Paid out', `<span class="tidy">${S.shop.date}</span>`)}${field('name', 'Shop', `<span class="tidy"><img src="${S.read.logo}" alt="">${esc(S.shop.name)}</span>`)}${field('amount', 'Amount', `<span class="tidy">${esc(S.shop.amount)}</span>`)}${field('account', 'Orders', `<span class="tidy">${S.shop.orders}</span>`)}</div></div>
+    </div><div class="block"></div>`;
+}
+const reach = (el, n) => { for (let i = 2; i <= S.stages.length; i++) el.classList.toggle('s' + i, i <= n); };
+
+const arrow = '<svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M10 2l4 4-4 4"/></svg>';
+$('#tabs').innerHTML = S.stages.map((s, i) => `<button data-to="${i + 1}" aria-label="${s.name}" style="${colours(s)}"><b>${i + 1}</b><span>${s.name}</span></button>`).join(arrow);
+$('#scene').innerHTML = scene();
+$('#rail').innerHTML = S.stages.map((s, i) => `<li style="${colours(s)}"><b>${i + 1}</b><p>${s.line}</p><div class="stand"><div class="scene">${scene()}</div></div></li>`).join('');
+all('#rail .scene').forEach((el, i) => reach(el, i + 1));
+
+// Where each piece sits in the raw line, where the pair is, and where it must land. Read off the page, so any width works.
+function measure() {
+  const film = $('#film'), room = $('#scene'), was = room.className; if (!film.offsetWidth) return;
+  film.classList.add('held'); room.className = 'scene s2';
+  const o = room.getBoundingClientRect(), put = (k, v) => room.style.setProperty(k, v + 'px');
+  all('[data-piece]', room).forEach((p) => { const a = p.getBoundingClientRect(), b = $(`[data-slot="${p.dataset.piece}"]`, room).getBoundingClientRect(); p.style.setProperty('--dx', b.x - a.x + 'px'); p.style.setProperty('--dy', b.y - a.y + 'px'); });
+  room.className = 'scene s2 s3 s4 s5';
+  const bank = $('.bank', room).getBoundingClientRect(), shop = $('.shop', room).getBoundingClientRect(), top = $('.top', room).getBoundingClientRect(), amount = $('.shop .amount .tidy', room).getBoundingClientRect();
+  put('--fx', bank.x - o.x); put('--fy', bank.y - o.y); put('--fw', bank.width); put('--fh', shop.bottom - bank.y);
+  put('--tx', top.x - o.x); put('--ty', top.y - o.y); put('--tw', top.width); put('--th', top.height);
+  $('.clasp', room).style.left = amount.x + amount.width / 2 - bank.x + 'px';
+  room.className = was; room.getBoundingClientRect(); film.classList.remove('held');
+}
+
+let at = 0, timer = 0;
+function show(n) {
+  n = Math.max(1, Math.min(S.stages.length, n)); if (n === at) return; at = n;
+  const s = S.stages[n - 1], film = $('#film');
+  reach($('#scene'), n); film.style.setProperty('--tint', s.tint); film.style.setProperty('--hue', s.hue);
+  all('#tabs button').forEach((b, i) => b.toggleAttribute('aria-current', i === n - 1));
+  const line = $('#line'); line.textContent = s.line; line.classList.remove('swap'); line.getBoundingClientRect(); line.classList.add('swap');
+  $('#back').disabled = n === 1; film.classList.toggle('end', n === S.stages.length); $('#next').setAttribute('aria-label', n === S.stages.length ? 'Start again' : 'Next');
+}
+function play() { $('#film').classList.remove('auto'); $('#film').getBoundingClientRect(); if (at >= S.stages.length) return; $('#film').classList.add('auto'); timer = setTimeout(() => { show(at + 1); play(); }, S.hold); }
+function stop() { clearTimeout(timer); $('#film').classList.remove('auto'); }
+const next = () => show(at === S.stages.length ? 1 : at + 1);
+
+$('#next').addEventListener('click', next); $('#back').addEventListener('click', () => show(at - 1));
+addEventListener('pointerdown', stop);
+$('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) show(+b.dataset.to); });
+$('#tabs').addEventListener('pointermove', (e) => { if (!e.buttons) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-to]'); if (b) show(+b.dataset.to); });   // the tabs are the scrubber: drag along them
+addEventListener('keydown', (e) => {
+  stop(); const to = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 1, End: S.stages.length }[e.key];
+  if (to) { e.preventDefault(); show(to); }
+});
+
+$('#film').style.setProperty('--hold', S.hold + 'ms');
+document.fonts.ready.then(() => { measure(); show(1); play(); new ResizeObserver(measure).observe($('#scene')); });
+</script>
+</html>

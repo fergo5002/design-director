@@ -1,0 +1,99 @@
+{
+ "id": "ramp-exception-in-the-line",
+ "name": "Ramp: exceptions, verdicts, deadlines and policy as objects",
+ "url": "https://ramp.com/_next/static/immutable/media/procurement-invoice-match.2rax9c22hes8q.webp",
+ "made_by": "Ramp",
+ "kinds": [
+  "queue",
+  "rules",
+  "table",
+  "status"
+ ],
+ "audiences": [
+  "operator",
+  "team"
+ ],
+ "gives": [
+  "structure",
+  "colour",
+  "copy",
+  "data"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The mismatch opens inside the invoice line it belongs to, with the three numbers that prove it. The reviewer does not have to hold a figure in their head while looking for its pair.",
+ "steal": [
+  {
+   "move": "Open the exception inside the row that caused it",
+   "how": "The offending line gets a 1 to 2px orange outline (#eb6319) with about 12px corners that wraps the row and a pale panel under it (#f7e5d9). The panel has one title, 'Line item exceeds PO amount', and three label-over-value pairs: Purchase order, Current bill, Overbilling. Only the third is orange. Clean lines keep a grey outline and say nothing."
+  },
+  {
+   "move": "Name the verdict, then the reason, in one ink",
+   "how": "Three outcomes: 'Request repayment' in rust #b74019, 'Review recommended' in ochre #88662d, 'Approval recommended' in green #27753d. Title in bold, one line of reason with name and amount in the same colour, on white with a 1px grey border and about 16px corners. Coloured type on white, no filled alert box."
+  },
+  {
+   "move": "Deadline as words over a bar",
+   "how": "In the table the 'Days remaining' cell is a grey line ('35 until contract end', '15 until last day terminate', '2 days past expiration') above a thin rounded track. Green #5ab56f, then yellow #d6ca68, then orange #ea6517. It names which deadline it is as well as how long."
+  },
+  {
+   "move": "A policy reads like a card for the thing it governs",
+   "how": "'Domestic Travel' holds three boxes: Amount $5,000, Allowed categories as removable chips (Flights, Hotels), Submission requirements as chips (Receipt, Memo). Label small and grey inside the box above its value. That is the whole rule."
+  }
+ ],
+ "better": "In an invoice or claims review: put the two records that disagree side by side inside the opened row, with the gap drawn as the difference between two bars rather than a third number. Policy rules become the same three-box card, each showing how many cases pass it today.",
+ "avoid": "The invoice picture doesn't show how its figures reach the overbilled amount: yours should. The renewals bar for a contract already 2 days past is not full: an overdue bar should reach the end. The cursor and stacked-card staging are advert dressing.",
+ "basis": "Seen: product pictures on Ramp's procurement and expense pages, values sampled from the files. Second reason, seen: one pattern (short verdict, reason, numbers) holds across four different jobs in the same product.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 85,
+  "score_why": "The mismatch opens inside the invoice line that caused it with its three numbers, which is what checking work needs; it is a set of advert stills, and its sum isn't shown, so it stays below work seen running.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "The order, the bill and the difference sit together, so nobody carries a figure in their head to another tab."
+   },
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "'Approval recommended' or 'Request repayment' with one line of reason lets a colleague act on someone else's check."
+   }
+  ],
+  "use_when": "Two records disagree and a person has to rule on it.",
+  "not_for": "A brand founder: orange outlines and 'overbilling' language would make a routine question feel like an accusation.",
+  "recreate": [
+   {
+    "asset": "Row that opens its own exception",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "1.5px #eb6319 outline with 12px corners grows round the row and a #f7e5d9 panel in 200ms. One title and three label-over-value pairs, only the difference in orange. Compute the difference from the two figures shown, never type it.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Verdict in one ink",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Title 18px bold and one 14px line of reason in the same colour on white: rust #b74019, ochre #88662d, green #27753d, 1px grey border, 16px corners. No filled alert box.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Deadline as words over a bar",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Grey 13px line that names the deadline, such as '15 until line review', over a 6px round track in green, yellow or orange by days left. Fill it completely once the date has passed, which theirs does not.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Policy card in three boxes",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Title with an icon, then Amount, Allowed and Needed as outlined boxes, 12px grey label inside above a value or removable chips. Leave out the suitcase photograph.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "id": "motion-sugar-rush",
+ "name": "Sugar Rush: throw the card and the whole room changes flavour",
+ "url": "https://motion.dev/examples/react-gallery-ice-lollies",
+ "made_by": "Matt Perry, Motion",
+ "kinds": [
+  "hero-motion",
+  "transition",
+  "consumer-app",
+  "product-page"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder",
+  "player"
+ ],
+ "gives": [
+  "motion",
+  "colour",
+  "imagery",
+  "interaction",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "One ice lolly on a card, one flat colour behind it and its name in letters that run the width of the screen. You drag the card off, it tilts and goes to glass under your finger, and the colour and the name turn over to the next flavour.",
+ "steal": [
+  {
+   "move": "One product, one colour, one huge word",
+   "how": "Ground is a single flat colour for each flavour, not always the product's own (the yellow sits behind a watermelon lolly) (#fa8480 strawberry, #fae991 blue spiral). Name in white rounded heavy type, letters about 18% of the screen height, across about 78% of the width, sitting behind the card. Card is about 24% of the width at a 2:3 shape, 4px white edge, about 14px corners, with 3 cards peeping about 4px each above it."
+  },
+  {
+   "move": "The card tilts and turns to glass as you pull it",
+   "how": "It follows the finger 1 to 1, turns up to about 8 degrees anticlockwise as it goes left, and its picture fades while the white edge stays, so you see the next card and the word through it before you have let go."
+  },
+  {
+   "move": "The room changes after the hand, not with it",
+   "how": "Ground colour and name wait until the card is let go, then cross-fade over about 450 ms: the old word drifts up and out, the new one rises from about 60px below. The next product was already sharp under the card, so the hand never waits."
+  }
+ ],
+ "better": "A studio's page made of its clients: one pouch, one tin, one bottle, each with its own pack colour and name, and one line under it of what the project did. Thrown by the visitor, not on a timer. Add arrow keys and real Back and Next buttons of 44px. Reduced motion: no tilt, 150 ms cross-fade.",
+ "avoid": "Changing colour on every small drag, which flickers if somebody plays with it. Keep type on the ground to white or near-black after checking contrast; white on the pale yellow fails for small text.",
+ "basis": "Seen: frames cut from the maker's recording, and the public page. Measured: colours, sizes and times off a 960 x 600 film, so sizes are shares of the screen, not CSS. It combines one real object, one saturated field and huge type.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 83,
+  "score_why": "One real product, one saturated colour and one huge word make a bold, simple screen, and throwing the card is fun; it stays under the best because the photographs do the selling.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Throws a lolly off the stack and the whole room turns to the next flavour."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Sees brands like theirs treated as the star, each filling a page in its own pack colour."
+   },
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "The card follows the finger, tilts eight degrees and turns to glass before it is let go."
+   }
+  ],
+  "use_when": "You have three to eight products, brands or people to show and each has its own colour.",
+  "not_for": "Someone comparing terms: one item a screen means they cannot hold two side by side.",
+  "recreate": [
+   {
+    "asset": "Throwable product stack that recolours the room",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Card 24% of the width at 2:3, 4px white edge, 14px corners, three more peeping 4px above. Drag 1 to 1, tilt to 8 degrees, picture fades and edge stays. On release the ground and name cross-fade over 450ms. Add arrow keys and 44px Back and Next.",
+    "needs": "Cut-out photographs of real products, one lighting set-up for all",
+    "value": 5
+   },
+   {
+    "asset": "Giant name behind the product",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Heavy rounded white letters 18% of screen height across 78% of the width, a soft shadow under them, the card covering the middle two or three. Pull the ground from the pack. Check contrast: white fails on the pale yellow.",
+    "needs": "A fat rounded display typeface with a web licence",
+    "value": 4
+   }
+  ]
+ }
+}

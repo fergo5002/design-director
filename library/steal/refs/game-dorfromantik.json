@@ -1,0 +1,100 @@
+{
+ "id": "game-dorfromantik",
+ "name": "Dorfromantik, what is left is a pile you can see",
+ "url": "https://store.steampowered.com/app/1455840/",
+ "made_by": "Toukana Interactive",
+ "kinds": [
+  "hud",
+  "stat",
+  "game-feel"
+ ],
+ "audiences": [
+  "player",
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "data",
+  "idea",
+  "structure",
+  "colour"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The tiles you have left are a real stack in the corner, cut from the same wood and grass as the board, with the next one lifted off the top. You feel yourself running out long before you read the number beside it.",
+ "steal": [
+  {
+   "move": "The counter is the material",
+   "how": "A stack about 205px wide stands in the bottom right corner and runs off the foot of the screen; at 79 tiles it rises to y 850 of 1080 and at 9 the edges can be counted. The next 2 tiles float above with a 10 to 20px gap, in the order they will come"
+  },
+  {
+   "move": "The number changes colour once",
+   "how": "A 118px white hexagon with a 45px black numeral. At 10 left it is still white; at 9 it has turned #e27560 with a white numeral. No motion, no message, one change at one threshold"
+  },
+  {
+   "move": "Places to act are lighter than the ground",
+   "how": "Every free position shows as a flat hexagon in #e6cdc8 on a #deb2a7 ground, about 20 lightness steps apart, so the edge of the board is also the list of moves"
+  },
+  {
+   "move": "Goals pinned to the place",
+   "how": "A 42px white tag with a tree or house and a count (90+, 42+) stands on the forest it is about. There is no list of goals anywhere"
+  },
+  {
+   "move": "Four corners, bare middle",
+   "how": "Menu top left, score and 2 or 3 progress rings of 75px top right, undo and stack bottom right. About 90% of the screen is the board"
+  }
+ ],
+ "better": "Stock or allowance left, shown as real units, such as a cafe's own cases on a pallet: the pile goes down as they are used and comes back on restock, with the figure beside it and one colour change when it runs low. Photographed or rendered from the real packaging.",
+ "avoid": "The pastel haze and miniature village are its own style; a small isometric town on a business page would be stock illustration.",
+ "basis": "Seen and measured, comparing 3 store screenshots at 79, 10 and 9 tiles left. Best Debut and Best Game Design at the German Computer Game Awards (interview at Galaxus, read as a search extract). The studio says its test phrase is 'this is creating too much visual noise' and that it reads value first, colour second (80 Level, read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 82,
+  "score_why": "A pile you can see going down is a picture any brand founder understands, and it could be made of their own stock; it needs real packaging to work, which keeps it out of the top five.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Feels the tiles running out from the shrinking pile in the corner, well before reading 9 in the orange hexagon."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Knows a pallet of their own cases by sight, so what is left needs no chart and no decoding."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "A subscription or a box of refills can be shown as the actual things left, with one colour change when it is time to reorder."
+   }
+  ],
+  "use_when": "You have to show how much is left of something and a progress bar feels dead: holiday days, stock, credits in a plan, sessions.",
+  "not_for": "An analyst comparing forty accounts. A drawn pile is lovely for one and useless in a table, where they need the figure and the share.",
+  "recreate": [
+   {
+    "asset": "A pallet of real product cases that goes down as they are used",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Model one case in Blender, wrap it with the brand's label, stack in rows of 6 and render each level from one fixed camera on a clear ground. Swap levels with a 200 ms drop of the top case. Lift the next case 15px above the pile, as the game does.",
+    "needs": "A real brand's packaging artwork and their permission. A blank box kills it.",
+    "value": 5
+   },
+   {
+    "asset": "A count badge that changes once, at one threshold",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "118px hexagon or your own shape, white with dark 45px numerals; at 9 it flips to #e27560 with white numerals. No pulse, no message, no second warning colour.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Open places to act, shown as paler empty shapes",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Fill each free slot with the ground colour raised about 20 points in lightness, no outline and no plus sign. The slots hug the edge of what already exists, so the next move is obvious.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

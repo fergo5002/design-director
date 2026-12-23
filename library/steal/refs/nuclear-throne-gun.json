@@ -1,0 +1,86 @@
+{
+ "id": "nuclear-throne-gun",
+ "name": "Nuclear Throne, what one shot does",
+ "url": "https://store.steampowered.com/app/242680/Nuclear_Throne/",
+ "made_by": "Vlambeer: Jan Willem Nijman, Rami Ismail and team",
+ "kinds": [
+  "game-feel",
+  "micro"
+ ],
+ "audiences": [
+  "player"
+ ],
+ "gives": [
+  "motion",
+  "interaction",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Every shot starts as a white ball as big as the person firing it, and the room never tidies up: shells, scorch and bodies stay where they fell. You can read the last minute of the fight on the floor.",
+ "steal": [
+  {
+   "move": "Draw the first frame far too big",
+   "how": "Frame 1 of a bullet is a round white core in a yellow halo, for the heavy gun about twice the character's width; frame 2 it stretches along its path; frame 3 it is the real, smaller bolt. 3 frames at 30 fps, 0.1 s"
+  },
+  {
+   "move": "White means hit",
+   "how": "The struck body turns solid white for 2 frames (about 66 ms), outline and all, then goes back to its colours or drops as a corpse and slides about its own length away from the shot"
+  },
+  {
+   "move": "The world remembers",
+   "how": "1 shell jumps up from the gun with every shot (8 shots in 8 frames here) and they land and stay. So do black scorch bursts, green spill and bodies, all in colours darker than anything alive so they never confuse"
+  },
+  {
+   "move": "The view belongs to the gun",
+   "how": "The frame leans towards the crosshair, so the shooter sits off centre, and the shake goes opposite to the shot. Labels such as MAX SHELLS are 1 line of white pixel capitals at the spot where it happened, never in a corner"
+  },
+  {
+   "move": "Shake from one number, squared",
+   "how": "Recipe from Squirrel Eiserloh's GDC 2016 slides, not this game's code: keep trauma between 0 and 1; a knock adds 0.2, a serious one 0.5; it falls in a straight line over time. shake = trauma squared or cubed (cubed: 0.3, 0.6, 0.9 give 3%, 22%, 73%). offsetX, offsetY and angle = their maximum x shake x smooth Perlin noise with 3 seeds, never random numbers. Apply it to a copy of the camera; set the maximum to 0 for reduced motion."
+  }
+ ],
+ "better": "Permanence is the move to carry into other work: let a finished day leave traces, such as each completed task settling as a mark on the day's line. For a hit in a game: 2 white frames plus a body slide first, and add shake last, because the first two carry most of it.",
+ "avoid": "Full screen flashes for people sensitive to light: offer shake and flash settings on the first menu. Shaking an interface is not juice.",
+ "basis": "Measured from Vlambeer's own 30 fps Steam gameplay trailer. Read: Nijman's talk The Art of Screenshake builds a dull shooter up through 30 small changes, and Game Developer's report quotes shaking the screen slightly opposite to the gunfire. The talk itself could not be opened here, so these numbers are the game's, not the talk's. The shake recipe is read from Eiserloh's slides: http://www.mathforgameprogrammers.com/gdc2016/GDC2016_Eiserloh_Squirrel_JuicingYourCameras.pdf",
+ "added": "2026-12-23",
+ "place": {
+  "score": 48,
+  "score_why": "Its three-frame bullet and two white frames on a hit are the right recipe for impact, but the picture is brown pixel chaos and nothing beyond an action game can use it.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Feels each shot from a muzzle ball twice their own size, and reads the last minute from the shells on the floor."
+   }
+  ],
+  "use_when": "A hit in your game has the right physics and no weight.",
+  "not_for": "Anyone using an app. Shaking and flashing an interface reads as a fault, and full flashes can harm people sensitive to light.",
+  "recreate": [
+   {
+    "asset": "A shot drawn far too big for its first frame",
+    "made_with": "canvas",
+    "effort": "minutes",
+    "how": "Frame 1 a round white core in a yellow halo at twice the body's width, frame 2 stretched along the path, frame 3 the real bolt. All within 0.1 s.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Screen shake from one number, squared",
+    "made_with": "canvas",
+    "effort": "minutes",
+    "how": "Hold trauma from 0 to 1, add 0.2 for a knock and 0.5 for a blow, fall in a straight line. Offset and angle are their maximum times trauma squared times smooth noise. Zero it for reduced motion.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Marks that stay on the floor",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Stamp shells, scuffs and scorch onto 1 off-screen layer in tones darker than anything alive, so a long match costs no more to draw than a short one.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

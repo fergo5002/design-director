@@ -1,0 +1,86 @@
+{
+ "id": "mercury-insights-still-life",
+ "name": "Mercury Insights, a business painted as a still life",
+ "url": "https://mercury.com/blog/insights-financial-data-art",
+ "made_by": "Sarah Mohammadi (art direction, Mercury) and Andreion de Castro (generative artist)",
+ "kinds": [
+  "chart",
+  "report",
+  "statement",
+  "landing",
+  "identity"
+ ],
+ "audiences": [
+  "brand-founder",
+  "public",
+  "investor"
+ ],
+ "gives": [
+  "idea",
+  "imagery",
+  "data",
+  "colour"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A company's transactions are drawn as a 17th-century table of flowers, fruit and a lobster made of dots. A new company is a scatter you can barely read; a busy one fills in until you can see the peel on the fruit. You want to see what yours looks like.",
+ "steal": [
+  {
+   "move": "Amount of data decides how finished the picture is",
+   "how": "one fixed composition at 16:9 drawn in square dots on a near-black #171722. Few transactions = sparse specks in the outline of the vase; more = the same objects at full density. Compare still 1 and still 3: same arrangement, different number of dots"
+  },
+  {
+   "move": "Each object stands for one fact",
+   "how": "a swap list of 1 object per fact: lobster when travel is the top spend, globe for international payments, laptop, martini, handbag and stack of notes for others. Objects have fixed places on the table so any mix still composes, then a designer nudges them by hand"
+  },
+  {
+   "move": "Old-master light keeps many colours calm",
+   "how": "over 80% of the frame stays dark (#171722, #161518); warm reds #aa4236, straw #9d8f58 and bone #dbd3c3 only where the light falls from the upper left, and no outlines or labels on the picture"
+  }
+ ],
+ "better": "For a food business the table is laid with its own goods: the granola bag, the retailer's crate, the cases on order, on a light ground with real photography instead of dots. One picture a year, sent as the owner's annual statement, with a caption naming each object and its figure.",
+ "avoid": "The dark dotted look on an everyday screen: it is a campaign piece, and dark glow tires quickly in daily use. Never let the picture be the only place a figure appears.",
+ "basis": "Seen: four stills from the maker. Read: Sarah Mohammadi's own write-up explains the object mapping, the fixed canvas and the hand adjustment. It names no numbers for dot counts, so density is described by eye and colours are sampled.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 72,
+  "score_why": "A company's spending painted as a feast that fills in as it grows is the best idea here about making data a gift; it is dark, costly and once a year.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "A portrait of their own year, with objects they recognise, is something they would post."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "The lobster in dots makes people ask what a finance company is doing painting."
+   },
+   {
+    "who": "investor",
+    "fit": 2,
+    "because": "A sparse picture beside a full one shows a customer growing, though it proves nothing by itself."
+   }
+  ],
+  "use_when": "Planning a yearly gift, a campaign or a cover picture made from a customer's own data.",
+  "not_for": "Everyday screens or anyone needing a figure: no number can be read off the vase.",
+  "recreate": [
+   {
+    "asset": "Still life drawn in coloured dots",
+    "made_with": "webgl",
+    "effort": "days",
+    "how": "Model and light a table scene in Blender, one soft light from upper left, render to 1400px. Sample it on a 5px grid, draw square 3px dots with chance set by brightness, limit to about eight colours. Raise the dot count from 6% to 100% with the data.",
+    "needs": "Model the objects yourself; the real wow needs the customer's own products.",
+    "value": 3
+   },
+   {
+    "asset": "Table that lays itself with one object per fact",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Fixed camera and a dozen named places on the table. Each fact picks an object for its place, so any mix still balances. Render objects separately with shadows and layer them.",
+    "needs": "Pack artwork or photographs from the brand, with permission.",
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "id": "pc-connectkit",
+ "name": "ConnectKit: one small dialog that reshapes for each step",
+ "url": "https://docs.family.co/connectkit/try-it-out",
+ "made_by": "Family (Lochie Axon, Benji Taylor and team)",
+ "kinds": [
+  "dialog",
+  "transition",
+  "sign-in",
+  "micro"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "interaction",
+  "motion",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A card opens with four choices. Pick one and the card does not close and reopen: it changes width and height round the next thing while the old contents fade off and the new ones come up through them. It feels like one object thinking.",
+ "steal": [
+  {
+   "move": "Size the card to its contents, and move the size",
+   "how": "Each step is measured and set as --width and --height; the white ground follows in 200ms ease. First step about 360 x 468px, the next about 343 x 500px, 20px radius, 24px side padding, page dimmed to a cool grey. Text never stretches because only the ground resizes"
+  },
+  {
+   "move": "Old out and new in, overlapped",
+   "how": "Content fades: old out over .22s, new in over .165s after a .055s wait, both cubic-bezier(.26,.08,.25,1). Going deeper, pages grow in from .85; going back, they shrink in from above 1, so direction is felt"
+  },
+  {
+   "move": "The frame never moves",
+   "how": "Title centred at the top, X always top right (32px target, scale .9 on press), and the left corner holds help on step 1 and a back arrow afterwards. 3 fixed points while all else changes"
+  },
+  {
+   "move": "Choices as big rows with the picture on the right",
+   "how": "64px rows, 12px apart, about 16px radius, #f7f8fa fill, 17px semibold name left, 32px app icon right. The quiet way out ('I don't have a wallet') is plain grey text at the foot"
+  },
+  {
+   "move": "On a phone it is a sheet",
+   "how": "Slides up in .3s cubic-bezier(.15,1.15,.6,1), a curve that slightly overshoots; leaves in .13s. No resizing there: height changes at once"
+  }
+ ],
+ "better": "For connecting a calendar, a shop and an accounts package, use one such card. The left corner carries back, the row you chose flies its logo to the middle while it connects, and the finished card shows the first real thing read ('October orders, 1,204'), then closes into the row that is now ticked.",
+ "avoid": "Do not put more than 4 rows or any long form in it. Block clicks while it changes, as they do, or people hit what just arrived. The blue lead button and its picture row do not quite line up in width on their page (312 and 318px).",
+ "basis": "Seen live in four steps 2026-12-23, sizes read off the pictures. Read: Modal styles and variants in family/connectkit, BSD 2-Clause licence, 1.1k stars. The motion was read, not watched. Second reason: it is the web version of the tray system already graded S here (family-tray), written by the same people, with the timings that essay leaves out.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 81,
+  "score_why": "The box that resizes is well made, but the look is a standard sign in card.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Four big rows with a logo at the right, then the same card becomes the next step, so linking a bank never feels like leaving."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "The title, the cross and the back arrow hold still while everything else changes, so nobody gets lost."
+   }
+  ],
+  "use_when": "A short job with two to four steps that would otherwise open a new page or a pop-up on a pop-up.",
+  "not_for": "Long forms or side-by-side choices: a card about 360px wide holds four rows and no more.",
+  "recreate": [
+   {
+    "asset": "Card that resizes round its contents",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Measure each step off screen, set width and height as variables, move only the white ground over 200ms ease. Old content out in 220ms; new in over 165ms after 55ms. Deeper pages grow from .85, going back shrinks from above 1. Block clicks until it settles.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Choice rows with the logo at the right",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "64px rows, 12px apart, 16px radius, #f7f8fa ground, 17px semibold name on the left, 32px app icon on the right, plain grey way out at the foot.",
+    "needs": "The real logos of the services being connected, used under their brand rules.",
+    "value": 5
+   },
+   {
+    "asset": "Logo that flies from the row to the middle",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Record the 32px icon's box, render it at 72px in the next step, and move between them over 300ms while a ring draws round it. Finish by landing it back in the ticked row.",
+    "needs": "The provider's logo.",
+    "value": 3
+   }
+  ]
+ }
+}

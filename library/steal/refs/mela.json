@@ -1,0 +1,88 @@
+{
+ "id": "mela",
+ "name": "Mela, recipe and cook mode",
+ "url": "https://apps.apple.com/us/app/mela-recipe-manager/id1548466041",
+ "made_by": "Silvio Rizzi (also Reeder)",
+ "kinds": [
+  "mobile",
+  "consumer-app",
+  "stepper",
+  "list-row",
+  "record"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "imagery",
+  "type",
+  "structure",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The recipe opens on one pie, cut out on white with its own shadow, then its name. In cook mode every step except the one you are doing fades almost to nothing, so you can find your place from across the kitchen with wet hands.",
+ "steal": [
+  {
+   "move": "One real thing on white, then its name",
+   "how": "the dish photographed from above, cut out with a soft natural shadow, about 270pt across on a 393pt screen and centred; then the title in a heavy serif, cap height about 20pt, in #404040, left aligned; then 3 small facts split by hairlines"
+  },
+  {
+   "move": "Dim everything but now",
+   "how": "all steps stay on the page in one size with 38pt between lines (text about 20pt); the current step is #373737 and its neighbours #d3d3d3. No box, no highlight, no progress bar, and only 2 grey round buttons on the screen"
+  },
+  {
+   "move": "Second line in the accent carries the quantity",
+   "how": "rows 61pt high with a hairline between: item in dark ink, italic grey for the qualifier (\"dried\"), quantity under it in the red #cd5e4b to #dd5f50. A done row turns grey, its 21pt circle fills red with a white tick, and the quantity loses its colour too"
+  }
+ ],
+ "better": "For any onboarding: all steps on one page at reading size, only the live one dark, the finished ones showing the answer given. On a product's record page put the actual product, cut out with a real shadow, 270pt wide, before any figure.",
+ "avoid": "Faded steps at #d3d3d3 fail contrast, so make them tappable and let them darken on scroll or focus. Don't borrow the serif by default: editorial serifs on cream rarely suit a working product.",
+ "basis": "seen: the maker's App Store screenshots looked at full size on 2026-12-23; measured: sizes and colours read off those pixels, scaled to a 393pt wide phone. read: MacStories (John Voorhees) reviewed it as elegant and innovative and says the focused cook mode text is much easier to read while cooking.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 60,
+  "score_why": "One real pie on white and a cook mode that dims all but the current step are clean single ideas; the serif and the coral posters are much weaker.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Finds step two from across the kitchen because everything else has gone pale."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "A product cut out on white with its own shadow is how they'd want their jar shown."
+   }
+  ],
+  "use_when": "Steps must stay on one page but only one matters now, or a record needs to open on the real thing.",
+  "not_for": "Staff scanning a file: fading nine tenths of the text to #d3d3d3 hides what they came to check.",
+  "recreate": [
+   {
+    "asset": "Reading mode that dims all but now",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "All steps at 20pt with 38pt line pitch; IntersectionObserver marks the middle one #373737 and fades the rest over 250ms to about #8a8a8a, not their #d3d3d3, and tapping one makes it current.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Cut-out product with a natural shadow",
+    "made_with": "photo",
+    "effort": "hours",
+    "how": "Overhead shot, background removed, a separate multiply shadow layer offset down and left at 20px blur, shown 270pt wide on pure white.",
+    "needs": "A real overhead photograph of a customer's product.",
+    "value": 5
+   },
+   {
+    "asset": "List row with the amount in the accent",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "61pt rows, name in dark ink, quantity under it in the accent; ticking fills the circle and greys both lines.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

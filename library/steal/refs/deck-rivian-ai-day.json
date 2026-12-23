@@ -1,0 +1,109 @@
+{
+ "id": "deck-rivian-ai-day",
+ "name": "Rivian Autonomy and AI Day 2026 stage deck",
+ "url": "https://downloads.rivian.com/2md5qhoeajym/6Rah6n1DFOyPQV8mcHTVmR/a1ad15fd14cbd5cb2c2747bf7d126613/Rivian_Autonomy_AI-Day_2026.pdf",
+ "made_by": "Rivian, published on its investor page",
+ "kinds": [
+  "pitch",
+  "deck",
+  "demo"
+ ],
+ "audiences": [
+  "investor",
+  "partner",
+  "public"
+ ],
+ "gives": [
+  "structure",
+  "type",
+  "data",
+  "imagery",
+  "motion"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Seventy-eight wide slides and most carry fewer than eight words. The claim is a number big enough to read from the back row, and the proof sits beside it as photographs of the thing being counted, so you believe 100 service centres because you are looking at eighteen pictures of them.",
+ "steal": [
+  {
+   "move": "Prove a count with photographs of what was counted",
+   "how": "Left third: '100+' in near black #272928 bold, caption directly under it at about a quarter of the digit height. Right 60%: 6 by 3 photographs, small rounded corners, even gaps. Next slide keeps the layout, changes the figure to 170+, adds a 3px gradient outline round it and swaps every photo."
+  },
+  {
+   "move": "Figures arrive one at a time and the space for the rest is already there",
+   "how": "Four figures (3x, 9x, 4x, 17x) over four clicks on #F2F2F2. Digits stand about 150px high on a 1920 by 576 slide (26% of its height), caption in blue below. With two shown, the right half is empty, so the room waits for the next one."
+  },
+  {
+   "move": "The timeline is a vehicle driving in from off the slide",
+   "how": "A blue #2F8DD5 bar about 10% of slide height enters from the left edge with no start point. Its head is a yellow #FFBF10 disc with a white arrow. Each click drives it to the next label; labels sit above it. On the last step the bar grows about five times and the name is set beside it at the same scale."
+  },
+  {
+   "move": "Before and after in two words",
+   "how": "'5 days' in mid grey with a strike through it, '75 min' in yellow at the same size, a gap of roughly one word between, nothing else on a #F6F6F6 slide."
+  },
+  {
+   "move": "In a live demo, draw who is speaking",
+   "how": "A black floor fills the bottom 22% of the slide; its top edge is a 4px line running teal to yellow that swells into a wave while the assistant talks. The person's words are yellow in quotes, the answer is near black."
+  }
+ ],
+ "better": "Same move for a marketplace: the number of sellers on board, beside a grid of their real packs shot on one ground. '5 days' struck out and your real turnaround time is a whole slide, once you have measured it.",
+ "avoid": "The in-house toolbox slides with pill diagrams are ordinary. The 10:3 shape is for a stage wall; on a laptop use 16:9 and keep the emptiness.",
+ "basis": "Seen: all 78 pages. Measured: digit height and colours off a 1920px render. That the company files the same deck with investors shows it is meant to be read without the speaker too.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 86,
+  "score_why": "A big number proved by photos is clear in a second, but it only works once you have the photos.",
+  "for": [
+   {
+    "who": "investor",
+    "fit": 5,
+    "because": "Believes the count because eighteen pictures of the counted thing sit beside it, all inside five seconds."
+   },
+   {
+    "who": "partner",
+    "fit": 4,
+    "because": "Gets one number, one proof and one before and after, with no jargon to work through."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "Press can lift '5 days, 75 min' straight off the slide as the story."
+   }
+  ],
+  "use_when": "You have one true number and need a room to believe it at a glance.",
+  "not_for": "An early deck with a tiny count: '3 customers' beside a six by three grid shows up everything that is missing.",
+  "recreate": [
+   {
+    "asset": "Count with a grid of the things counted",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Left third: figure in #272928 bold, about a quarter of slide height, caption a quarter of the digit height tight below. Right 60%: 6 by 3 tiles, 8px corners, even gaps, on #F6F6F6. Next click keeps the grid and changes both the figure and the pictures.",
+    "needs": "Real photographs of customers' packs, all on one ground, with their yes",
+    "value": 5
+   },
+   {
+    "asset": "Struck-out before, bright after",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Two short times at the same size with one word's gap between them. The old one mid grey with a strike as thick as the letter strokes, the new one in the brand's bright colour. Nothing else on the slide.",
+    "needs": "A time you have measured and can stand behind",
+    "value": 5
+   },
+   {
+    "asset": "Road timeline that drives in from the edge",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "A blue bar 10% of slide height enters from the left with no start point. The yellow disc on its head carries a white arrow. Each click runs it 600ms ease-out to the next label, which sits above. On the last click it grows five times over.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Voice line that swells while the assistant speaks",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Black floor on the bottom 22%. Its top edge is a 4px teal to yellow stroke, built from three sines whose height follows the audio level and dies away towards both sides. Flat when nobody is talking.",
+    "needs": "Speech audio to drive it, or a recorded level track",
+    "value": 3
+   }
+  ]
+ }
+}

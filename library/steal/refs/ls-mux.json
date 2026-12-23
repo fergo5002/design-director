@@ -1,0 +1,99 @@
+{
+ "id": "ls-mux",
+ "name": "Mux: one real video runs down the page and ends in its own bill",
+ "url": "https://www.mux.com",
+ "made_by": "Mux; identity by For The People (2023), display face Rotonto by Supernulla",
+ "kinds": [
+  "landing",
+  "product-page",
+  "pricing"
+ ],
+ "audiences": [
+  "brand-founder",
+  "business-buyer",
+  "developer"
+ ],
+ "gives": [
+  "structure",
+  "data",
+  "copy",
+  "idea",
+  "interaction"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A visitor picks one 1m 40s video near the top. The next cells show that video's transcript, thumbnails and clips, then a card asks 'How much will this video cost?' and prices that same video line by line to a total of $0. The reader never has to imagine their own case, because one case is carried all the way to the money.",
+ "steal": [
+  {
+   "move": "The price is a bill for one concrete thing",
+   "how": "White card about 505px wide on the grid. Heading 24px bold, centred, phrased as the buyer's question. Six rows, 16px/28px, label regular at left, amount bold at right: Uploading this 1m 40s video, Free; Storing 1 month, $0.004; Streaming 72,319 times, $16; ten jobs, $0.08294; analytics, Included; credit, -$20. Each amount that needs explaining has a dotted underline and opens its working on click. Total sits in a 28px-high full-radius pill, 1px border #d0d2c8, fill #f4f6f4"
+  },
+  {
+   "move": "One sample travels through every feature cell",
+   "how": "The first cell holds the sample and a 'Try another video' button; every later cell shows an output of that same sample (transcript with times, thumbnails, clips, cost, views). Cells join by a 1px vertical line ending in two grey half-discs about 28px across, so the page reads as one machine",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "The calculator follows the worked example, never replaces it",
+   "how": "A strip in #e2e4dd under the bill, 'Estimate your video costs' 18px bold at left, one green pill button at right in 14px mono capitals. Hover lifts the button face 5.25px off a pale plate, press drops it to 0; eased cubic-bezier(0.7,0,0.3,1), about 120ms"
+  },
+  {
+   "move": "A drafting-grid ground that everything snaps to",
+   "how": "28px squares in putty lines on #f4f6f4, page ground #e2e4dd, dark cells #242628, radius 28px on outer corners only, gaps in 14 and 28px steps",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "Carry one named order down the page: 500 printed tote bags, designed, quoted, printed, shipped and delivered, ending in the bill in dollars with the same quantity and dates beside a flat-rate quote, labelled a worked example. Let the visitor change the quantity at the top and have every cell below follow.",
+ "avoid": "The page holds 2,348 words and about eight accents; take the thread and the bill, not the number of cells. No robots or graffiti for a clinic.",
+ "basis": "Seen: looked at the bill and the cells around it at full size. Measured: anatomy file plus the page's own markup for the dotted amounts and button lift. Read: It's Nice That on For The People's identity, whose stated idea is that developers are creative people and the brand should move between build and play. No outside source praises the bill itself; that is my judgement.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 88,
+  "score_why": "The bill is a superb idea, but the page around it is a grid of lines and mono type, which leans techy.",
+  "use_when": "Someone is about to ask what it costs and the honest answer has several parts.",
+  "not_for": "An operator's screen: the 28px grid, half-discs and eight accents would get in the way of someone reading forty of these a day.",
+  "recreate": [
+   {
+    "asset": "A bill for one real order, with dotted amounts that open their own working",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "White card 505px wide, 24px bold question centred, rows 16px on 28px with the label left and a bold amount right in tabular figures. 1px dotted underline on amounts that open the sum below the row in 160ms. Total in a 28px full-radius pill, 1px #d0d2c8 on #f4f6f4. Rows for a print shop: items, printing, set-up, delivery, delivery date, total.",
+    "needs": "The figures must come from your current prices and be labelled a worked example.",
+    "value": 5
+   },
+   {
+    "asset": "One sample that runs through every section of a page",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "Pick one order at the top, keep it in one state object, and let every later cell read from it: the quote, the proof, the delivery date, the payments, the bill. A Try another order button swaps the lot at once. Mux joins its cells with a 1px line between two 28px half-discs.",
+    "needs": "One real customer order you may show, or a plainly labelled example.",
+    "value": 4
+   },
+   {
+    "asset": "Button whose face lifts off a pale plate",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "The face rises 5.25px on hover to show the plate under it and drops to 0 on press, about 120ms, cubic-bezier(.7,0,.3,1). Keep the plate the same outline as the face.",
+    "needs": null,
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Reads a bill they already know how to read, a question on top, six lines, one total, and never has to work out a rate."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 4,
+    "because": "Can forward the priced example to a boss as it stands, with the working behind each dotted amount."
+   },
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "Sees one 1m 40s video turn into a transcript, clips and a cost, so they know what each call returns."
+   }
+  ]
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "id": "making-software-hollick",
+ "name": "Making Software, a reference manual drawn in one ink",
+ "url": "https://www.makingsoftware.com/",
+ "made_by": "Dan Hollick",
+ "kinds": [
+  "explainer",
+  "guide",
+  "article"
+ ],
+ "audiences": [
+  "learner",
+  "developer",
+  "team"
+ ],
+ "gives": [
+  "imagery",
+  "structure",
+  "type",
+  "colour"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A floppy disk is pulled apart down the right of the page, each layer named, before a word of argument. The reader learns what is inside the thing from the drawing, and the prose beside it only has to say why it matters.",
+ "steal": [
+  {
+   "move": "Explode the real object and let the labels teach",
+   "how": "Figure 925px wide beside a 420px text column with an 87px gap. Layers of one object share a vertical axis and overlap a little; 1.5px dashed verticals at the outer edges tie them. Labels are 12 to 13px capitals in a pixel mono (Departure Mono), 20 to 60px clear of the part, joined by a straight horizontal arrow, never a diagonal",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One ink, and tints of it, for every figure in the book",
+   "how": "Outline #1d45eb at about 1.5px on ground #fbfbfb; fills are the same blue at three strengths: #99adfd for the part being discussed, #e4ecfe for structure, white for the rest. No second hue apart from olive green outlines in FIG_002. A 6px dot grid at very low contrast marks where a figure starts and ends, so no border is needed",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Figures numbered like a manual, so text can point at them",
+   "how": "FIG_001 set 10px mono in black at 50%, rotated 90 degrees in the top left corner; the object's name in square brackets rotated down the right edge, its year at the bottom right. Body is 14px serif, justified, in a 420px column with paragraphs about 32px apart"
+  },
+  {
+   "move": "The contents list shows how much there is",
+   "how": "Three columns, chapter names with a dotted leader to a grey 12px mono word count (3.6K WORDS); unwritten chapters keep the leader and leave the count blank. A solid bar beneath gives progress with 24 / 31 chapters"
+  }
+ ],
+ "better": "Draw the product's real things this way: a purchase order, a pallet, a case of granola with the cost of each layer named, in one brand colour. Let hovering a label lift that layer 12px, which the still drawing cannot do.",
+ "avoid": "Pixel type for the title and the labels: it says software to somebody who sells food. Use the brand's face. Skip the justified 14px text too, it is small for a page people read on a sofa.",
+ "basis": "Seen: every figure on the page holds the same ink and label rule. Read: Hacker News put the page at 752 points in April 2025 and two chapters at 588 and 411. Measured: type, ground and widths from the page; blues sampled from the picture.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 65,
+  "score_why": "The exploded floppy disk teaches before the text begins, and one blue ink holds it together; pixel type and tiny justified text are techy show-off that would not suit a consumer brand.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "The reader learns what is inside a disk drive from a labelled drawing, then reads on only for the why."
+   },
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "It treats familiar hardware with the care of a proper manual, which they respect and pass on."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "The dotted contents with word counts tells colleagues how much is written and how much is still to come."
+   }
+  ],
+  "use_when": "You can pull a real object apart, and its layers are the explanation.",
+  "not_for": "Someone who sells granola, because the pixel lettering says this is for people who build software.",
+  "recreate": [
+   {
+    "asset": "Exploded object on a shared vertical axis with dashed guides and straight arrows to each name",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Model the parts simply in Blender, parallel camera at 30 degrees, export lines through Freestyle to SVG. Outline #1d45eb at 1.5px, fills #99adfd for the part in question, #e4ecfe for structure, white for the rest. Labels sit 20 to 60px clear.",
+    "needs": "Your own object; a pack needs brand permission.",
+    "value": 4
+   },
+   {
+    "asset": "Hover a name and that layer lifts out of the stack",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Each layer is its own SVG group; on hover or focus move it up 12px over 180ms and drop the others to 50%. Tap to hold on a phone.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Dot-grid plate that frames a figure with no border",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Radial gradient dots every 6px at about 6% ink behind the drawing only. The edge of the dots is the edge of the figure.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Contents list with dotted leaders to a word count and a solid progress bar",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Flex row with a dotted bottom border filling the gap, count at the right in 12px, blanks left blank for unwritten chapters.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

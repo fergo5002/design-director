@@ -1,0 +1,95 @@
+{
+ "id": "pd-tfl-status",
+ "name": "TfL line status: say what is wrong, sum up the rest",
+ "url": "https://tfl.gov.uk/tube-dlr-overground/status/",
+ "made_by": "Transport for London",
+ "kinds": [
+  "status",
+  "list-row"
+ ],
+ "audiences": [
+  "operator",
+  "team",
+  "consumer"
+ ],
+ "gives": [
+  "structure",
+  "colour",
+  "copy",
+  "data"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Twenty lines collapse to one blue field that says Good service on all lines. When one breaks, it alone gets a row with its colour, two plain words and the exact stretch affected, and the field changes to Good service on all other lines, so nobody scans a column of green.",
+ "steal": [
+  {
+   "move": "Only exceptions get a row, and one field accounts for everything else",
+   "how": "White rows for the broken lines first, then one full-width solid block in #0019a8 with white medium-weight text: Good service on all other lines (or on all lines when nothing is wrong). No ticks, no green"
+  },
+  {
+   "move": "Colour says which one, words say how it is",
+   "how": "A .66rem solid strip in the line's own colour runs the full height of the row's left edge (Central #dc241f, District #007d32, Victoria #039be5). The state is black bold text, Minor delays, then the affected stretches as A <-> B, one a line. Colour never means good or bad"
+  },
+  {
+   "move": "A week as rows of small nameplates",
+   "how": "One row a day, 1px-ish #e1e4e8 rules: date in medium weight, an underlined count (20 lines), then right-aligned three-letter plates in each line's colour, 4 to a row with about 2px gaps. A bad day is visibly taller than a quiet one, though the plates stop at 12, so a 20-line day and a 12-line day look the same height. A clear day just says Good service"
+  },
+  {
+   "move": "Sub-brands told apart by the stripe",
+   "how": "Overground lines use a striped edge: linear-gradient(90deg, colour 33%, #fff 33% 66%, colour 66%), so a second family needs no new hues"
+  }
+ ],
+ "better": "Monitoring in a clinic group's tool: rows only for sites that need someone, each with the figure that broke the rule and since when, then one solid block: 41 other sites are on track. Give each rule or data source its own fixed plate so a bad week is seen by height.",
+ "avoid": "Twelve plate colours only work because Londoners learnt them over decades; a new product gets 4 or 5 at most. The page also carries large advertising bands: leave those.",
+ "basis": "Seen in both states on the same morning, 23 Dec 2026 (DLR delays at 11:14, all clear at 11:27); colours read from the page's stylesheet. The line colours are a public standard in use across the network. TfL's marks, Johnston type and line colours are protected: take the logic only.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 88,
+  "score_why": "The solid all clear block is excellent, but the page below it is a plain list.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "DLR, minor delays, four stretches of track: the one broken thing is a row and the healthy lines are a single sentence."
+   },
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "The week ahead shows which days are bad by how many coloured plates pile up at the right."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "A person on a phone reads 'Good service on all lines' and leaves."
+   }
+  ],
+  "use_when": "A list where most items are fine and the reader only needs the few that are not.",
+  "not_for": "Ranking or comparing every brand: the block hides the healthy ones, so there is nothing to compare.",
+  "recreate": [
+   {
+    "asset": "Exceptions list with one block for the rest",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "White rows first: 10px solid strip on the left edge, name, bold two-word state, then the exact detail under it. Then one full-width block about 170px tall in a deep blue with one white line at 24px. The count comes from data. With no exceptions the block says 'all'.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Week of coloured nameplates",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "One row a day with a 1px #e1e4e8 rule. Date, underlined count, then right-aligned plates 40 by 24px, 4px corners, three white capitals, four to a row with 4px gaps. Cap at 12 and print '+8', because TfL drops the extra ones silently.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Striped edge for a second family",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "linear-gradient(90deg, colour 33%, white 33% 66%, colour 66%) on the same 10px strip, so a related source shares a hue and is still told apart.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

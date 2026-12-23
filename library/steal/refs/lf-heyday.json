@@ -1,0 +1,110 @@
+{
+ "id": "lf-heyday",
+ "name": "Heyday Canning: the headline is stuck on like labels",
+ "url": "https://heydaycanning.com",
+ "made_by": "Brand and packaging: Outline, Charleston (per Moss and Fog); website credit not found",
+ "kinds": [
+  "shop",
+  "landing",
+  "product-page"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer"
+ ],
+ "gives": [
+  "type",
+  "colour",
+  "imagery",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Somebody is already eating the beans, and four yellow strips across the photo say dinner is almost ready. The words stay readable on a busy picture because each line brings its own piece of paper.",
+ "steal": [
+  {
+   "move": "Each line of the headline gets its own strip",
+   "how": "HeydaySans 128.5px/128.5px capitals, #47510b on #fff24d. 4 separate strips 118px high, 8px apart, square corners, each as wide as its own line plus about 20px left and 40px right, starting 30px from the screen edge. On the phone 63px, same strips",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The button is a printed block out of register, and pointing at it lines it up",
+   "how": "243 x 54px flat #ff5b03, text in extended heavy capitals about 14px, #fdf9da; behind it a #fdf9da outline of the same size, moved 6px up and left. No shadow, no radius. On hover the orange face slides up and left until it covers the outline, .3s; press adds nothing further, which is the gap to fill"
+  },
+  {
+   "move": "Cans in a row at shelf height, cut by both edges",
+   "how": "3 whole cans about 280px wide with half a can at each side, arrows between them, one sentence under the middle one. The shop is the shelf",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "The basket is a tin",
+   "how": "A 28px line drawing of a tin with the count where the label goes, in place of a cart icon",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Where to buy it, as a fruit sticker",
+   "how": "Oval about 320px wide in #a1aed1 with a thick #47510b line inside the edge, tilted, half off the bottom of the first screen",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Recipes as a fanned hand of prints",
+   "how": "5 photo prints with cream borders, each turned between about minus 15 and plus 8 degrees, overlapping, a caption in the border that is an order: 'Whip up Enchilada Black Bean tostadas!'"
+  }
+ ],
+ "better": "Take the strips for a campaign line over a customer's photo ('The café said yes. / Now bake / 400 of them.') and the tin for your own small icons: an order counter could be a stack of boxes. One set of strips per page.",
+ "avoid": "The page ground is #fdf9da cream, a very worn choice: consider a cool one. The big headline is the brand's voice; prices and terms should be set plainly.",
+ "basis": "Seen on desktop (7 frames) and phone, measured 2026-12-23. The branding was written up by Moss and Fog as making canned beans cool (read as a search result).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 84,
+  "score_why": "Yellow label strips over real food feel like the product's own world and stay clear at any size.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "It's a peer: canned beans at Target and Whole Foods, made to look like dinner somebody wants."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Someone is already eating, the cans are lined up like a shelf, and the sticker says where to buy them."
+   }
+  ],
+  "use_when": "The photograph is good but busy, and white text over it can't be read without darkening the food.",
+  "not_for": "Rates, limits or legal lines: yellow label strips make a figure look like a sale ticket.",
+  "recreate": [
+   {
+    "asset": "Headline cut into label strips over a photograph",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Each line in its own inline block: 118px high for 128px capitals, 8px apart, square corners, 20px padding left and 40px right, starting 30px from the edge. Two colours sampled from the pack. 63px on a phone.",
+    "needs": "A photograph of the product being used; the drawn typeface is theirs, any heavy condensed face will do",
+    "value": 5
+   },
+   {
+    "asset": "Print-block button that slides into register",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Flat 243 by 54px face, pale outline of the same size offset 6px up and left. Hover slides the face onto the outline over .3s. Add a press: 2px down in 80ms.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Fan of photo prints with captions in the border",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Five prints with a 16px pale border, turned from -15 to 8 degrees and overlapping by a fifth. Hover lifts one to 0 degrees and to the front.",
+    "needs": "Five real photographs from the customer",
+    "value": 3
+   },
+   {
+    "asset": "Tin as a counter icon",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "28px line drawing with the number where the label goes. For instance, a carton whose stack grows by one for each order.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

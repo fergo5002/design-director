@@ -1,0 +1,91 @@
+{
+ "id": "lv-remote",
+ "name": "Remote: the name is the picture, then folds into the menu bar",
+ "url": "https://www.remote.com",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "business-buyer",
+  "partner"
+ ],
+ "gives": [
+  "type",
+  "colour",
+  "motion",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The wordmark is drawn from solid quarter circles and blocks so heavy that it works as the hero image, in ice blue on a violet field that fades down to the same ice blue. Scroll, and it shrinks into the logo in the bar.",
+ "steal": [
+  {
+   "move": "Draw the name so solid it needs no illustration",
+   "how": "Wordmark about 1380px wide and 250px tall, letters touching, in #befbfc, 66px side margins, 110px from the top",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One vertical fade joins the type to the page",
+   "how": "Background from #520289 at the top through #960fd5 (200px) and #b31ff9 (300px) to #b1a0fe (520px) and #aefcff by 760px; the letters are the same colour as the bottom of the page",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The hero name becomes the logo",
+   "how": "After one screen the bar carries the wordmark at 153 x 28px; bar gets rgba(255,255,255,.4) and blur(25px), .26s",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Figures climb a staircase of rules",
+   "how": "Four columns with 1px black rules, each starting about 60px higher than the last, 56px bold figure and 16px label hanging from the rule, on a lime field that fades to white"
+  }
+ ],
+ "better": "With a short name, set it edge to edge in your accent colour on a pale neutral, and let the mark fold into the bar with one 300ms move. Use the stair for real things only, such as members after each month.",
+ "avoid": "Small 3D cubes floating by the headings and phone-style cards with faces are the parts to leave. The palette reads as software, not grocery.",
+ "basis": "COLLINS made the identity in October 2026: Creative Boom reports a palette taken from international banknotes and a custom wordmark whose interlocking letters echo a building block (read). Colours sampled from the capture.",
+ "made_by": "COLLINS",
+ "added": "2026-12-23",
+ "place": {
+  "score": 55,
+  "score_why": "The name drawn so heavy it needs no picture is a good trick, but violet into ice blue reads as software and the letters say nothing about payroll.",
+  "for": [
+   {
+    "who": "business-buyer",
+    "fit": 4,
+    "because": "An HR lead gets the company's name, one plain sentence and a demo button in a single screen."
+   },
+   {
+    "who": "partner",
+    "fit": 2,
+    "because": "150+ countries on the staircase tells a payroll partner how wide the coverage is."
+   }
+  ],
+  "use_when": "There is no photograph worth using and the name itself has to be the hero.",
+  "not_for": "A grocery founder. The neon fades belong to software, and four figures on a rising stair suggest a trend that isn't there.",
+  "recreate": [
+   {
+    "asset": "Your short name drawn from solid blocks and quarter circles, edge to edge",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Five or so letters on one grid, touching, about 1380px wide and 250px tall with 66px side margins. Draw the curves as true quarter circles and close the counters down until the word is a mass",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A hero wordmark that folds into the logo in the bar",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Measure both boxes, animate transform only from 1380px to 153px wide in one 300ms move at the first scroll. The bar gains white at 40% and a 25px blur",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Figures climbing a staircase of rules",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Four columns, 1px rules, each starting about 60px higher, 56px bold figure and a 16px label below. Use it only for a true rise, such as a limit after each month of sales",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

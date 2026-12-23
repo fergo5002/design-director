@@ -1,0 +1,100 @@
+{
+ "id": "samwho-load-balancing",
+ "name": "Load Balancing, the picture's shapes sit inside the sentences",
+ "url": "https://samwho.dev/load-balancing/",
+ "made_by": "Sam Rose",
+ "kinds": [
+  "explainer",
+  "article"
+ ],
+ "audiences": [
+  "learner",
+  "developer",
+  "team"
+ ],
+ "gives": [
+  "interaction",
+  "structure",
+  "idea",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Each noun in the text carries a small copy of the shape it has in the figure, so you never look up what the grey square is. The same small scene comes back again and again with one thing added, and you see the problem arrive before it is named.",
+ "steal": [
+  {
+   "move": "Put the mark in the word",
+   "how": "Before the noun, a glyph about 9px across in the figure's shape and colour: green dot for request, rust dot for dropped, slate square for server, black square for load balancer. The noun is bold in the same colour, 18.7px/28px. The controls get it too: the word slider has a tiny slider in front",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "State is drawn on the thing itself while it runs",
+   "how": "Requests are dots about 20px across. One being served sits in the middle of its 50px square as a pie that drains to nothing; ones waiting stack in a tube of 3 slots above it and run from green through olive as they queue; one that finds the tube full falls out of the bottom of the square in orange. No counter, no label. Play turns to pause in the same 48 by 40px button"
+  },
+  {
+   "move": "One scene, one addition each time",
+   "how": "Frame 480px wide, 1px warm grey border, about 16px radius, ground just off white. Things are 50px squares with 8px corners. Step 1 has one server; then two; five; five with a queue tube; five in different greys; then weights printed under each. Nothing already learnt moves"
+  },
+  {
+   "move": "The control bar never changes",
+   "how": "57px strip under a dotted line: reset 48 by 40px, turtle icon, amber #e69f00 track with a 32px handle, hare icon, play 48 by 40px. Icons at the ends of the slider say slow and fast with no label. Everything starts paused"
+  },
+  {
+   "move": "Quantity as darkness",
+   "how": "Server power runs over five greys from #d0d5dd to #6b7280, and the text says so in one sentence instead of a key"
+  }
+ ],
+ "better": "Use real things in place of squares: a jar, a till, a bank. Have the first scene already playing at slow speed when it comes into view and hold a still for people who ask for less motion, so nobody meets a dead frame.",
+ "avoid": "Near-identical paused frames look empty until pressed, and the grey header band and pixel logo add nothing.",
+ "basis": "Seen: seven screens, and one scene running after pressing play. Measured: type and the amber from the page, greys and sizes from the picture. Read: 1,143 points on Hacker News; Simon Willison covers two of his 2026 explainers on his blog.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 74,
+  "score_why": "The running scene shows a queue filling, draining and dropping with no counter, and tiny shapes in the text do away with a legend; paused frames look empty and the subject is only for engineers.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "The reader presses play and sees the overflow fall out in orange before the word drop is explained."
+   },
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "They can watch round robin fail as servers differ in power, which code alone would not show."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "One scene with one thing added each time is a pattern any team can follow to explain its own queues."
+   }
+  ],
+  "use_when": "You are explaining something that builds up over time: a queue, a backlog, stock running down, cash coming in and going out.",
+  "not_for": "Someone who wants one fact now, since each point waits for a simulation to be played and watched.",
+  "recreate": [
+   {
+    "asset": "Small shape set in front of each noun, matching its thing in the figure",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "A 9px inline mark before the word: dot, square or tube, in the thing's colour, with the noun bold in the same colour at 18.7px. Put marks in button names and slider names as well.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Queue simulation where state is drawn on the item itself",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "20px dots leave a source, stack in a three-slot tube above a 50px square, and drain as a pie while being served. Colour runs green to olive as they wait and orange when dropped. Fixed time step, seeded random, 60 frames a second.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Control strip with reset, a tortoise-to-hare speed slider and play",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "57px strip below a dotted line, 48 x 40px buttons, amber track with a 32px handle. Same place on every figure. Start at slow speed when the figure scrolls into view.",
+    "needs": "Two speed icons of your own.",
+    "value": 3
+   }
+  ]
+ }
+}

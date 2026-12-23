@@ -1,0 +1,112 @@
+{
+ "id": "lf-savor",
+ "name": "Savor: a sentence that travels across film of butter",
+ "url": "https://www.savor.it",
+ "made_by": "Resn",
+ "kinds": [
+  "landing",
+  "product-page",
+  "scroll-story"
+ ],
+ "audiences": [
+  "brand-founder",
+  "investor",
+  "consumer"
+ ],
+ "gives": [
+  "imagery",
+  "motion",
+  "structure",
+  "type",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "You scroll through close film of fat, oil and wood grain while one sentence is drawn across them, a thin line leading your eye from each phrase to the next. A technical idea (fat made without farms) is told in about twenty words you follow by hand.",
+ "steal": [
+  {
+   "move": "A drawn line joins the words of one sentence",
+   "how": "Phrases in Suisse 22px, #fff9eb, placed apart on the screen; a 1px line of the same colour draws from the end of one to the start of the next as you scroll: straight for 190px, then a quarter circle of about 300px radius, later a dashed curve"
+  },
+  {
+   "move": "The ground is the material, seen from a hand's width away",
+   "how": "Full-bleed stills and film: whipped butter, oil with bubbles, a cut trunk, blurred leaves. No product, no person, no box. A black layer up to 70% sits over the busy ones so 22px text reads",
+   "shot": "scroll-2.jpg"
+  },
+  {
+   "move": "Sections pour into each other",
+   "how": "The pale section ends in one wide shallow curve, about 60px deep across the full 1512px, over the next film; it flattens as it moves",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Headline on the floor, button level with it",
+   "how": "Roslindale Condensed light 120px in 2 lines at the bottom left over the film; an 18px line and a 240 x 63px button, 5px radius, #f0e7d7, start at 67% of the width. 22 words on the first screen",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "A button with a pause in it",
+   "how": "The label is two words with a short rule between them (Watch, line, Episode), 16px in #370808; on hover the fill goes to #e3d5be over .5s after a .2s wait"
+  }
+ ],
+ "better": "A process story in the same form over a customer's real materials: 'You order the beans', line, 'the roaster packs them', long curve, 'they reach your door'. Make the curve's length the real number of days so the picture is also the figure.",
+ "avoid": "19 screens, and two frames in a row can show the same picture with a few words. The cream and serif parts are a very familiar look: take the film and the line, not the palette.",
+ "basis": "Seen on desktop (8 frames) and phone, measured 2026-12-23. Webby winner 2026, Food & Drink, credited to Resn (read on the Webby page).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 80,
+  "score_why": "A beautiful line of thought, but the text is tiny on black and takes a while to say what is sold.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Follows butter, oil and cocoa by hand and gets a hard idea without a paragraph, the way they would want theirs told."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "Understands what a fats company makes from three close pictures and one line."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "The whipped butter at a hand's width makes them hungry before the science turns up."
+   }
+  ],
+  "use_when": "You must explain a chain of events that has a wait in it, and a numbered list of steps feels like homework.",
+  "not_for": "Someone in a hurry for terms: it takes nineteen screens, and two scrolls in a row can show the same film with four new words.",
+  "recreate": [
+   {
+    "asset": "Thin line that draws itself between the phrases of one sentence",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "22px phrases placed apart, one 1px path between them: 190px straight, then a quarter circle of about 300px radius. Tie stroke-dashoffset to scroll and reveal each phrase as the line reaches it.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Section edge that pours over the next in one shallow curve",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Full-width ellipse on the bottom edge, about 60px deep at 1512px, border radius flattening to 0 as it scrolls. Try a cool white in place of their cream.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Close film of a raw material as the whole ground",
+    "made_with": "film",
+    "effort": "days",
+    "how": "Macro of the ingredient filling the frame, 6 to 10 second loop, black layer up to 70% where text sits. In Blender, honey and oil with bubbles are believable; butter is not.",
+    "needs": "Real macro footage of a customer's ingredient for anything creamy or baked",
+    "value": 4
+   },
+   {
+    "asset": "Button with a rule between its two words",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "240 by 63px, 5px radius, two 16px words with a 24px hairline between. Let the hairline grow 8px on hover so the pause means something.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

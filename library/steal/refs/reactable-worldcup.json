@@ -1,0 +1,106 @@
+{
+ "id": "reactable-worldcup",
+ "name": "Women's World Cup forecast table",
+ "url": "https://glin.github.io/reactable/articles/womens-world-cup/womens-world-cup.html",
+ "made_by": "Greg Lin (reactable), after FiveThirtyEight",
+ "kinds": [
+  "table",
+  "data-table",
+  "comparison",
+  "report"
+ ],
+ "audiences": [
+  "investor",
+  "operator",
+  "learner"
+ ],
+ "gives": [
+  "data",
+  "colour",
+  "structure",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The colour runs from solid teal to almost nothing as the rounds go on, so you see each team's chances fade from left to right. The eleven columns read as three blocks because two dark lines cut them.",
+ "steal": [
+  {
+   "move": "Heat only on the block that is the answer",
+   "how": "Five knockout columns share one scale: #ffffff, #f2fbd2, #c9ecb4, #93d3ab, #35b0ab, pushed so low values stay pale (colour ramp bias 2). Cells are filled edge to edge with no gaps, 44px rows, 1px rule. The other columns stay white.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Two dark lines make three tables",
+   "how": "A 2px #555 rule on the left of the first column in each block, full table height, plus a bold group title over a thin line spanning its columns. No other vertical rules.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "A rating as a filled circle",
+   "how": "About 30px circle with the figure in mono about 13px inside, fill from red #ff2700 through near white #f8fcf8 to green #44ab43. It says these two columns are a different kind of number from the percentages.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Certainty has its own marks",
+   "how": "100% becomes a tick, zero becomes a dash, and the edges are written >99% and <1% so rounding never tells a lie. Figures are in Fira Mono 16px, right-aligned; names are Karla 18px bold with a real flag and \"6 pts.\" in 13px grey beside them.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Small capital headers over large content",
+   "how": "Column headers 13px uppercase, wrapped to two or three lines, bottom-aligned on one dark rule, so they take the width of their figures and not of their words.",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "A cohort or retention table: groups down the side with their logos, months across, one teal scale on the share retained, a tick where a target is cleared. Keep the figure in every cell and add the total line at the foot.",
+ "avoid": "A second scale (red to green circles) beside the first asks for two legends; use one per table. Do not heat a column whose values are not comparable with its neighbours.",
+ "basis": "Seen and measured, and the scale values, borders and fonts read from the source printed on the page. The page is a published rebuild of FiveThirtyEight's 2019 forecast table, and the reactable author chose it as a lead demo.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 60,
+  "score_why": "Colour fading left to right with every figure still printed is a strong way to show chances or retention by month; the second red and green scale and a phone view that loses the coloured block keep it mid-shelf.",
+  "for": [
+   {
+    "who": "investor",
+    "fit": 4,
+    "because": "Months across and sign-up groups down in this form is close to the cohort table they already ask for."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "Ticks, dashes and '>99%' tell apart done, impossible and nearly, which rounding would hide."
+   },
+   {
+    "who": "learner",
+    "fit": 3,
+    "because": "You can see the USA's row thin out from a tick to 24% without knowing what SPI means."
+   }
+  ],
+  "use_when": "The same measure repeats over several stages or months for many rows and the pattern matters as much as the figures.",
+  "not_for": "A phone reader: at 390px the table stops at the ratings and the coloured answer is never seen.",
+  "recreate": [
+   {
+    "asset": "Heat on the answer block only",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Scale #ffffff, #f2fbd2, #c9ecb4, #93d3ab, #35b0ab with a bias of 2 so low values stay pale. 44px cells filled edge to edge, figure in every cell, other columns white. One scale per table.",
+    "needs": "Real monthly figures; never sample ones in a deck.",
+    "value": 4
+   },
+   {
+    "asset": "Marks for certain, never and nearly",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Tick for 100%, dash for zero, '>99%' and '<1%' at the edges, right-aligned in tabular figures.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Two dark rules that make three tables",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "2px #555 line down the left of each block, a bold title over a thin line spanning its columns, 13px capital headers wrapped and set on the bottom line.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three findings</title>
+<style>
+  @font-face { font-family: Outfit; src: url(Outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { --ink: #0d1e35; --ink-2: #4b5a70; --act: #2f4fd6; --panel: #f0f6fd; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 500 15px/1.3 Outfit, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--act); outline-offset: 3px; border-radius: 8px; }
+  main { display: grid; grid-template: minmax(0, 1fr) minmax(0, 1fr) auto / minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px 28px; height: 100dvh; min-height: 700px; max-width: 1800px; margin: auto; padding: 32px 40px 18px; }
+  figure { display: flex; flex-direction: column; min-width: 0; min-height: 0; margin: 0; } figure:first-child { grid-row: span 2; }
+  .plot { flex: 1; min-height: 0; position: relative; cursor: crosshair; border-radius: 8px; touch-action: pan-y; } .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  figcaption { display: flex; justify-content: space-between; gap: 16px; padding-top: 8px; color: var(--ink-2); font-size: 14px; } figcaption button { color: var(--act); font-weight: 600; white-space: nowrap; } figcaption button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #bar { grid-column: 1 / -1; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; } .set { display: flex; gap: 2px; } .set button { height: 36px; padding: 0 14px; border-radius: 8px; color: var(--ink-2); } .set button:hover { background: var(--panel); } .set [aria-pressed=true] { background: var(--panel); color: var(--ink); font-weight: 650; }
+
+  .slide main { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; } .slide figure { display: none; } .slide figure.now { display: block; flex: none; width: min(100%, calc((100dvh - 124px) * 16 / 9)); } .slide .plot { aspect-ratio: 16 / 9; cursor: default; box-shadow: 0 0 0 1px #0d1e3512, 0 18px 50px #0d1e351c; } .slide figcaption { display: none; } body:not(.slide) #turn { display: none; }
+
+  .rise { transform: scaleY(0); animation: rise .5s cubic-bezier(.2, .8, .2, 1) forwards; } @keyframes rise { to { transform: none; } }
+  .sweep { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sweep .9s cubic-bezier(.4, 0, .2, 1) forwards; } @keyframes sweep { to { stroke-dashoffset: 0; } } .after { opacity: 0; animation: after .25s .75s forwards; } @keyframes after { to { opacity: 1; } }
+  .seen .rise, .seen .sweep, .seen .after { animation: none; transform: none; stroke-dasharray: none; opacity: 1; }
+  @media (max-width: 899px) { body:not(.slide) main { display: block; height: auto; min-height: 0; padding: 0 0 20px; } body:not(.slide) figure { margin-bottom: 26px; } body:not(.slide) .plot { flex: none; height: 370px; border-radius: 0; } body:not(.slide) figure:first-child .plot { height: 470px; } figcaption { padding: 4px 20px 0; font-size: 16px; align-items: center; } figcaption button, .set button { height: 44px; } .slide main { padding: 16px; } #bar { gap: 6px 20px; } }
+  @media (prefers-reduced-motion: reduce) { .rise, .sweep, .after { animation: none; transform: none; stroke-dasharray: none; opacity: 1; } }
+</style>
+
+<main><div id="bar">
+  <div class="set" id="size" role="group" aria-label="Size"><button aria-pressed="true">Page</button><button aria-pressed="false">Slide</button></div>
+  <div class="set" id="turn"><button>Back</button><button>Next</button></div>
+  <div class="set" id="data" role="group" aria-label="Data"><button aria-pressed="true">All data</button><button aria-pressed="false">One point</button><button aria-pressed="false">No data</button></div>
+</div></main>
+
+<script>
+const month = (i, y = 2025) => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][i % 12] + ' ' + (y + Math.floor(i / 12));
+const S = {
+  // Add picture: 'a-file.webp' to a panel for a small cut-out in its corner. The title is the finding, so it needs a verb. The unit goes under it. The source goes outside the panel.
+  panels: [
+    { title: 'Quillfin now sells more in stores than online', unit: 'Sales a month', source: 'Sample data', from: 'Quillfin’s sales', big: true, kind: 'lines', say: (n) => `$${n}K`, x: (i) => month(i),
+      lines: [{ name: 'In stores', color: '#2f4fd6', data: [38, 44, 53, 58, 69, 81, 92, 97, 112, 126, 139, 151, 163, 172, 181, 186, 199, 212, 219, 233, 247, 262, 286, 312] }, { name: 'Online', color: '#0d1e35', data: [121, 114, 126, 131, 128, 139, 136, 147, 144, 158, 176, 171, 159, 154, 163, 171, 166, 174, 181, 176, 187, 192, 206, 201] }] },
+    { title: 'Pellock just had its best week yet', unit: 'Sales a week, 40 weeks', source: 'Sample data', from: 'Pellock’s Shopify store', kind: 'bars', say: (n) => `$${n.toFixed(1)}K`, x: (i) => i === 39 ? 'Last week' : `${39 - i} weeks ago`,
+      lines: [{ name: 'Sales', color: '#2f4fd6', data: [11.2, 12.8, 10.9, 13.4, 14.1, 12.6, 15.2, 16.8, 15.1, 14.3, 17.2, 18.8, 16.4, 19.1, 21.7, 18.2, 17.5, 20.3, 22.9, 21.1, 24.6, 22.2, 20.8, 25.3, 27.9, 24.4, 23.1, 26.7, 29.8, 31.2, 27.4, 28.6, 33.1, 30.2, 35.4, 32.8, 36.9, 39.7, 38.1, 48.2] }] },
+    { title: 'Grocery shelves doubled Sunday Skarrow', unit: 'Bottles sold a week', source: 'Sample data', from: 'Sunday Skarrow’s sales', kind: 'lines', say: (n) => n.toLocaleString('en-US'), x: (i) => `Week ${i + 1}`, event: { at: 13, name: 'First grocery order' },
+      lines: [{ name: 'Bottles', color: '#2f4fd6', data: [1910, 2040, 1980, 2110, 2060, 2190, 2130, 2240, 2180, 2290, 2210, 2330, 2280, 2350, 2790, 3260, 3510, 3890, 4020, 4310, 4260, 4480, 4570, 4740] }] },
+  ],
+  pale: '#b4d0f0', grid: '#d9e5f2', ink: '#0d1e35', ink2: '#4b5a70', panel: '#f0f6fd', gold: '#ffb627', slideText: 1.8,
+};
+
+const $ = (q, el = document) => el.querySelector(q), all = (q, el = document) => [...el.querySelectorAll(q)];
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), pen = document.createElement('canvas').getContext('2d');
+const wide = (t, size, weight = 500) => (pen.font = `${weight} ${size}px Outfit`, pen.measureText(t).width);
+const VERB = /\b(is|are|was|were|has|have|had|can|will|sells?|sold|grew|grows?|fell|falls?|rose|rises?|beats?|takes?|took|pays?|paid|costs?|makes?|made|gets?|got|runs?|ran|leads?|led|needs?|keeps?|kept|comes?|came|\w+ed)\b/i;
+S.panels.forEach((p) => VERB.test(p.title) || console.warn(`No verb in "${p.title}". Say what happened, not what is measured.`));
+
+function wrap(text, room, size, weight) {
+  const lines = ['']; for (const word of text.split(' ')) { const next = (lines.at(-1) + ' ' + word).trim(); if (lines.at(-1) && wide(next, size, weight) > room) lines.push(word); else lines[lines.length - 1] = next; } return lines;
+}
+const even = (text, room, size, weight) => { const n = wrap(text, room, size, weight).length; while (n > 1 && room > 60 && wrap(text, room - 6, size, weight).length === n) room -= 6; return wrap(text, room, size, weight); };   // no lonely last word
+// A filled tag with a small pointer at (x, y). It stays inside the panel while its pointer stays on the point.
+function tag(x, y, text, color, k, { w, up = true, ink = '#fff', gap = 9 }) {
+  const size = 14 * k, tw = wide(text, size, 650) + 18 * k, h = 27 * k, tip = 6 * k, left = Math.min(Math.max(x - tw / 2, 8 * k), w - tw - 8 * k), top = up ? y - gap * k - tip - h : y + gap * k + tip, foot = up ? top + h : top, end = up ? foot + tip : foot - tip, px = Math.min(Math.max(x, left + 10 * k), left + tw - 10 * k);
+  return `<rect x="${left}" y="${top}" width="${tw}" height="${h}" rx="${4 * k}" fill="${color}"/><path d="M${px - tip} ${foot}L${px} ${end}L${px + tip} ${foot}Z" fill="${color}"/><text x="${left + tw / 2}" y="${top + h * .5 + size * .35}" text-anchor="middle" font-size="${size}" font-weight="650" fill="${ink}">${esc(text)}</text>`;
+}
+
+// One panel as an SVG string. w and h are its size, k makes the text bigger (a slide), full puts the source inside (a slide or a saved file).
+function panel(p, { w, h, k = 1, state = 'All data', full = false, picture = p.picture }) {
+  const pad = (w < 500 ? 20 : 26) * k, ts = (p.big || full ? 30 : 23) * k * (w < 500 ? .86 : 1), pic = picture ? (p.big || full ? 112 : 64) * k : 0, room = w - pad * 2 - (pic ? pic * .72 + 14 * k : 0), title = even(state === 'No data' ? `${p.from} not connected` : p.title, room, ts, 600);
+  const head = pad + ts * .8 + (title.length - 1) * ts * 1.16, unit = head + 25 * k;
+  const lines = state === 'No data' ? [] : p.lines.map((l) => ({ ...l, data: state === 'One point' ? l.data.slice(-1) : l.data })), n = p.lines[0].data.length, count = lines[0]?.data.length || n, first = n - count;
+  const top = Math.max(0, ...lines.flatMap((l) => l.data)), size = 10 ** Math.floor(Math.log10((top || 1) / 2)), step = [1, 2, 2.5, 5, 10].map((s) => s * size).find((s) => top / s <= 3.6) || size * 10;
+  const say = (v) => v ? p.say(+v.toFixed(4)).replace(/\.0(?=K)/, '') : p.say(0).replace(/0.*/, '0'), ticks = top ? Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => i * step) : [0, 1, 2, 3];
+  const gutter = top ? Math.max(...ticks.map((t) => wide(say(t), 14 * k))) + 12 * k : 0, box = { l: pad + gutter, r: w - pad, t: Math.max(unit, pic ? pad + pic : 0) + (p.event && w < 500 ? 80 : p.kind === 'lines' ? 52 : 44) * k, b: h - (full ? 82 : 46) * k };
+  const bars = p.kind === 'bars', slot = (box.r - box.l) / count, bar = Math.min(slot * .68, 90 * k), inset = bars ? 0 : 8 * k, X = (i) => count === 1 ? (box.l + box.r) / 2 : bars ? box.l + slot * (i + .5) : box.l + inset + i / (count - 1) * (box.r - box.l - inset * 2), Y = (v) => box.b - v / (top || 3) * (box.b - box.t);
+  const text = (x, y, t, more = '') => `<text x="${x}" y="${y}" font-size="${14 * k}" fill="${S.ink2}" ${more}>${esc(t)}</text>`;
+  let s = `<rect width="${w}" height="${h}" rx="${full ? 0 : w < 500 ? 0 : 8}" fill="${S.panel}"/>` + title.map((t, i) => `<text x="${pad}" y="${pad + ts * .8 + i * ts * 1.16}" font-size="${ts}" font-weight="600" letter-spacing="${-ts * .015}" fill="${S.ink}">${esc(t)}</text>`).join('') + text(pad, unit, p.unit) + (pic ? `<image href="${picture}" x="${w - pad - pic}" y="${pad - 4 * k}" width="${pic}" height="${pic}" preserveAspectRatio="xMaxYMin meet"/>` : '');
+  if (full) s += text(pad, h - 26 * k, `Source: ${p.source}`);
+  s += ticks.map((t) => `<line x1="${box.l}" x2="${box.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t ? S.grid : '#a9bfd8'}" stroke-width="${k}"/>${top ? text(box.l - 12 * k, Y(t) + 5 * k, say(t), 'text-anchor="end"') : ''}`).join('');
+  if (!lines.length) return { svg: s, box, count: 0 };                            // no data, no finding: the title says what is missing
+  const spots = count === 1 ? [0] : w < 500 ? [0, count >> 1, count - 1] : bars ? [0, count >> 1, count - 1] : [0, .25, .5, .75, 1].map((f) => Math.round(f * (count - 1)));
+  const under = (x) => [...new Set(spots)].map((i) => { const t = wide(p.x(i + first), 14 * k), a = count === 1 ? X(i) - t / 2 : i === 0 ? box.l : i === count - 1 ? box.r - t : X(i) - t / 2; return x + 48 * k > a && x - 48 * k < a + t ? `<rect x="${a - 3}" y="${box.b + 8 * k}" width="${t + 6}" height="${28 * k}" fill="${S.panel}"/>` : ''; }).join('');   // the marker's date hides a whole neighbour, never half of one
+  s += [...new Set(spots)].map((i) => text(count === 1 ? X(i) : i === 0 ? box.l : i === count - 1 ? box.r : X(i), box.b + 26 * k, p.x(i + first), `text-anchor="${count === 1 ? 'middle' : i === 0 ? 'start' : i === count - 1 ? 'end' : 'middle'}"`)).join('');
+  if (p.event && count > 1) { const x = X(p.event.at); s += `<g class="after"><line x1="${x}" x2="${x}" y1="${box.t - (w < 500 ? 42 : 6) * k}" y2="${box.b}" stroke="${S.ink}" stroke-width="${1.5 * k}" stroke-dasharray="${4 * k} ${4 * k}"/>${tag(x, box.t - (w < 500 ? 40 : 4) * k, p.event.name, S.gold, k, { w, ink: S.ink, gap: 0 })}</g>`; }
+  if (bars) s += lines[0].data.map((v, i) => `<rect class="rise" data-i="${i}" x="${X(i) - bar / 2}" y="${Y(v)}" width="${bar}" height="${Math.max(box.b - Y(v), 2)}" rx="${Math.min(3 * k, bar / 4)}" fill="${S.pale}" style="transform-origin:0 ${box.b}px;animation-delay:${i * 8}ms"/>`).join('');
+  else if (count > 1) s += [...lines].reverse().map((l) => { const at = (from, to) => l.data.slice(from, to).map((v, i) => `${i ? 'L' : 'M'}${X(i + from).toFixed(1)} ${Y(v).toFixed(1)}`).join(''), cut = p.event?.at, path = (d, c) => `<path class="sweep" pathLength="1" d="${d}" fill="none" stroke="${c}" stroke-width="${3.2 * k}" stroke-linejoin="round" stroke-linecap="round"/>`; return cut ? path(at(0, cut + 1), '#7fb0e6') + path(at(cut), l.color) : path(at(0), l.color); }).join('');
+
+  // What moves: the marker, and each line's tag. At rest they sit on the last point.
+  const over = (i, live) => {
+    let o = '', x = X(i);
+    if (bars) { const v = lines[0].data[i], y = Y(v); return `<rect x="${x - bar / 2}" y="${y}" width="${bar}" height="${Math.max(box.b - y, 2)}" rx="${Math.min(3 * k, bar / 4)}" fill="${lines[0].color}"/>` + tag(x, y, (live ? p.x(i + first) + ', ' : '') + p.say(v), lines[0].color, k, { w, gap: 3 }); }
+    if (live) o += `<line x1="${x}" x2="${x}" y1="${box.t - 14 * k}" y2="${box.b}" stroke="${S.ink}" stroke-width="${k}"/>` + under(Math.min(Math.max(x, box.l + 30 * k), box.r - 30 * k)) + text(Math.min(Math.max(x, box.l + 30 * k), box.r - 30 * k), box.b + 26 * k, p.x(i + first), `text-anchor="middle" font-weight="650" style="fill:${S.ink}"`);
+    const order = lines.map((l) => ({ l, y: Y(l.data[i]) })).sort((a, b) => a.y - b.y); let floor = -Infinity;
+    o += order.map(({ l, y }) => `<circle cx="${x}" cy="${y}" r="${5.5 * k}" fill="${l.color}" stroke="${S.panel}" stroke-width="${2 * k}"/>`).join('');
+    return o + order.map(({ l, y }, j) => { const up = j === 0; let at = y; if (!up) { at = Math.max(y, floor + 4 * k - 15 * k); floor = at + 42 * k; } return tag(x, at, `${l.name} ${p.say(l.data[i])}`, l.color, k, { w, up }); }).join('');
+  };
+  return { svg: s + `<g class="after over">${over(count - 1, false)}</g>`, box, count, X, over };
+}
+
+let mode = 'Page', state = 'All data', now = 0; const drawn = [];
+S.panels.forEach((p, i) => {
+  const f = document.createElement('figure'); f.innerHTML = `<div class="plot" tabindex="0" role="img"></div><figcaption><span>Source: ${esc(p.source)}</span><button aria-label="Save ${esc(p.title)} as SVG">Save SVG</button></figcaption>`;
+  $('#bar').before(f); const plot = $('.plot', f); let at = -1;
+  const move = (to) => { const d = drawn[i]; if (mode === 'Slide' || !d.count || to === at) return; at = to; plot.classList.add('seen'); $('.over', plot).innerHTML = d.over(at < 0 ? d.count - 1 : at, at >= 0); if (at >= 0) label(p, plot, at); };
+  const point = (e) => { const d = drawn[i], r = plot.getBoundingClientRect(); if (!d.count || mode === 'Slide') return; const x = e.clientX - r.x; let near = 0; for (let j = 1; j < d.count; j++) if (Math.abs(d.X(j) - x) < Math.abs(d.X(near) - x)) near = j; move(near); };
+  plot.addEventListener('pointermove', point); plot.addEventListener('pointerdown', point); plot.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && move(-1)); plot.addEventListener('blur', () => move(-1));
+  plot.addEventListener('keydown', (e) => { const c = drawn[i].count, to = { ArrowLeft: at < 0 ? c - 2 : at - 1, ArrowRight: at + 1, Home: 0, End: c - 1, Escape: -1 }[e.key]; if (to === undefined || mode === 'Slide') return; e.preventDefault(); move(e.key === 'Escape' ? -1 : Math.min(Math.max(to, 0), c - 1)); });
+  $('button', f).onclick = () => save(p);
+  plot.redraw = (again) => { const r = plot.getBoundingClientRect(); if (!r.width) return; at = -1; if (again) plot.classList.remove('seen'); const slide = mode === 'Slide', o = slide ? { w: 1920, h: 1080, k: S.slideText, full: true } : { w: r.width, h: r.height }; drawn[i] = panel(p, { ...o, state }); plot.innerHTML = `<svg viewBox="0 0 ${o.w} ${o.h}" font-family="Outfit, sans-serif" font-weight="500" aria-hidden="true">${drawn[i].svg}</svg>`; label(p, plot); };
+  let size = ''; new ResizeObserver(() => { const r = plot.getBoundingClientRect(), s = `${r.width}x${r.height}`; if (s !== size && r.width) { plot.redraw(!size); if (size) plot.classList.add('seen'); size = s; } }).observe(plot);
+});
+function label(p, plot, i) { const d = p.lines.map((l) => `${l.name} ${p.say(l.data.at(i ?? -1))}`).join(', '); plot.setAttribute('aria-label', state === 'No data' ? `${p.title}. ${p.from} not connected` : i === undefined ? `${p.title}. ${p.unit}. Latest: ${d}` : `${p.x(i)}: ${d}`); }
+function show() {
+  document.body.classList.toggle('slide', mode === 'Slide'); all('figure').forEach((f, i) => f.classList.toggle('now', i === now));
+  all('#size button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === mode)); all('#data button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === state)); all('.plot').forEach((p) => p.redraw(true));
+}
+$('#size').onclick = (e) => { if (e.target.matches('button')) { mode = e.target.textContent; show(); } };
+$('#data').onclick = (e) => { if (e.target.matches('button')) { state = e.target.textContent; show(); } };
+const turn = (n) => { now = (now + n + S.panels.length) % S.panels.length; show(); };
+$('#turn').onclick = (e) => { if (e.target.matches('button')) turn(e.target.textContent === 'Next' ? 1 : -1); };
+addEventListener('keydown', (e) => { if (mode !== 'Slide') return; if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); if (e.key === 'Escape') { mode = 'Page'; show(); } });
+
+// The saved file carries its own font and picture. A page opened straight from disk may not read them, so then the file goes without the picture.
+const inline = (url) => fetch(url).then((r) => r.blob()).then((b) => new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); })).catch(() => '');
+async function save(p) {
+  const [font, picture] = await Promise.all([inline('Outfit.woff2'), p.picture ? inline(p.picture) : '']), w = 1280, h = 800;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Outfit, Arial, sans-serif" font-weight="500">${font && `<style>@font-face{font-family:Outfit;src:url(${font})}</style>`}${panel(p, { w, h, k: 1.25, state, full: true, picture }).svg}</svg>`;
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })), download: p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.svg' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+document.fonts.load('600 20px Outfit').then(() => all('.plot').forEach((p) => p.redraw(true)));
+</script>
+</html>

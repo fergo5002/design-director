@@ -1,0 +1,106 @@
+{
+ "id": "liveline",
+ "name": "Liveline",
+ "url": "https://benji.org/liveline",
+ "made_by": "Benji Taylor",
+ "kinds": [
+  "chart",
+  "stat",
+  "micro",
+  "loading"
+ ],
+ "audiences": [
+  "developer",
+  "consumer",
+  "operator"
+ ],
+ "gives": [
+  "motion",
+  "interaction",
+  "idea",
+  "data"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "When a new number lands nothing jumps: the line, the axis, the price tag and the grid all ease to the new state together, so the chart reads as one thing moving and not five parts updating.",
+ "steal": [
+  {
+   "move": "One ease for everything",
+   "how": "One canvas and one requestAnimationFrame loop. Each frame every value (line end, axis range, tag, grid labels) moves 8% of the way to its target (lerp 0.08). The axis snaps outwards at once if data goes past it, so the line is never clipped, and eases back in.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The end of the line carries the number",
+   "how": "2px line in the accent (#f97316 family), fill under it falling to nothing, 7px dot at the end, dashed 1px line at that height across the chart, and a 21px pill with a pointed left side on the axis holding the value in 11px mono.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Old data fades out at the left",
+   "how": "The first 25px or so of line and time labels fade to the ground, so the window looks open and not cropped. Axis labels fade in and out as the range moves.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Loading is the chart at rest",
+   "how": "A flat 2px line in the same 200px-high box breathes while waiting, then morphs into the real line when data arrives. If none comes it settles to \"No data to display\". No spinner, no jump.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One colour in, whole palette out",
+   "how": "Take 1 accent (default #3b82f6), convert it to HSL and derive the line, fill, tag and grid label from it, for light and dark. In the demo picture the tag is red because momentum colouring is on; leave that off and the tag matches the line.",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Use the 8% ease on live money figures: when a sale or a donation lands, the number, the bar and the goal line move together. Feed it the brand's own colour. Respect prefers-reduced-motion by setting the ease to 1.",
+ "avoid": "The ring pulsing round the live dot (distracting: use a still dot, pulse prop off), shake and particles, and any live motion on data that changes once a day.",
+ "basis": "Seen: the demo chart at rest. Read: the maker's own write-up gives the 8%, the single loop, the snap-out rule and the loading morph. I have not measured the motion frame by frame.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 57,
+  "score_why": "The single 8% ease that moves line, axis and tag together is a real gem; it only shows where data changes often.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "One canvas and one loop explains smooth charts better than any library's docs."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "The value rides at the end of the line, so the current figure is never hunted for."
+   },
+   {
+    "who": "operator",
+    "fit": 2,
+    "because": "Useful only where a feed really is live, such as sales on a busy day."
+   }
+  ],
+  "use_when": "A figure and its chart change while someone watches, or the reader switches the time range.",
+  "not_for": "Data that updates once a day: a chart drifting in real time would pretend to news it does not have.",
+  "recreate": [
+   {
+    "asset": "Chart that eases as one object",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "One loop. Each frame every value (line end, axis range, tag, grid labels) moves 8% of the way to its target. Axis snaps out at once and eases back in. Set the ease to 1 for reduced motion.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Value tag at the end of the line",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "21px pill with a pointed left side on the axis, in the line's colour, with a dashed 1px line at that height and a still 7px dot. No pulse.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Resting line that becomes the chart",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "While loading, a flat 2px line sits in the chart's own box and slowly lifts and falls 4px, then bends into the real line over 400ms.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "id": "posthog-people",
+ "name": "PostHog, the People page",
+ "url": "https://posthog.com/people",
+ "made_by": "PostHog (drawings in the house style)",
+ "kinds": [
+  "about",
+  "card"
+ ],
+ "audiences": [
+  "public",
+  "team",
+  "developer"
+ ],
+ "gives": [
+  "idea",
+  "imagery",
+  "interaction",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A team page people want to look through. Each person is a collector's card with a drawn portrait breaking out of the top, and you can sort 245 people by whether they like pineapple on pizza.",
+ "steal": [
+  {
+   "move": "The portrait breaks its frame",
+   "how": "Card about 265 by 350px with 4px corners. Flat colour field behind the head, and the head rises about 45px above the card edge. Every portrait is redrawn in one style, so holiday snaps and studio shots match"
+  },
+  {
+   "move": "Name on a slanted band",
+   "how": "White band with black edges tilted about 3 degrees across the middle, name in 24.6px heavy condensed capitals, right aligned, role in grey under it. Below, a lighter tint of the card colour with flag, city and a team badge, team name in capitals at the foot"
+  },
+  {
+   "move": "A filter that says who they are",
+   "how": "Search, a select labelled \"Pineapple on pizza\" and a List or Map switch on one 34px row. The first line gives the count, 245, and calls them misfits"
+  }
+ ],
+ "better": "For a small team's about page make three cards, not 245, each shown with the product that person would defend, photographed for real. Let one filter be a true question about the team that a customer would enjoy.",
+ "avoid": "The desktop full of icons, the grass and the cookie joke fight the cards for attention, and the look is theirs. The tiny badges need a hover to make sense, which I did not test.",
+ "basis": "1. Seen: the grid holds 245 people and still reads as one set. 2. Measured: card colour, tilt and type repeat on each card; only colour, face and badge change.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 58,
+  "score_why": "The card format makes 245 mismatched portraits feel like one team, but a small team can't fill it and the grassy desktop round it is tech show-off.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "A candidate browses faces, cities and who likes pineapple on pizza, and learns the culture without a values page."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "New joiners can place a colleague by team badge, role and city in one card."
+   },
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "Enjoys a company page that treats staff like a trading card set."
+   }
+  ],
+  "use_when": "A team page has mismatched photographs and needs one treatment that makes them a set.",
+  "not_for": "A patient deciding whether to trust a clinic: cartoon portraits and crowns make the people look less real.",
+  "recreate": [
+   {
+    "asset": "Collector's card with the head breaking the frame",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "265 by 350px, 4px corners, flat field with the cut-out rising 45px over the top. White band turned 3 degrees with black edges, 24.6px condensed name right-aligned, role beneath, badge and team at the foot.",
+    "needs": "Cut-out portraits in one treatment; dither your own, since theirs are hand-drawn",
+    "value": 3
+   },
+   {
+    "asset": "Filter that asks a human question",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "34px row with search, one select on a true and slightly silly question, and a list or map switch. Cards reflow in 250ms.",
+    "needs": "A real answer from each person",
+    "value": 2
+   }
+  ]
+ }
+}

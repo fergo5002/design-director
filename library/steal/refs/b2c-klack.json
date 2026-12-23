@@ -1,0 +1,93 @@
+{
+ "id": "b2c-klack",
+ "name": "Klack: a menu bar app you can hear on its own page",
+ "url": "https://tryklack.com",
+ "made_by": "Henrik Ruscon (also Alcove, same system)",
+ "kinds": [
+  "landing",
+  "menu",
+  "product-page",
+  "micro"
+ ],
+ "audiences": [
+  "consumer",
+  "learner"
+ ],
+ "gives": [
+  "interaction",
+  "structure",
+  "copy"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "The app makes your keyboard sound better, so the page has play buttons, one per switch, in a dark sound list inside a small working copy of a Mac desktop, beside the app's menu bar panel. You have heard the product before you see the price.",
+ "steal": [
+  {
+   "move": "The screenshot is live",
+   "how": "A desktop 1224px wide with 48px corners, a menu bar pill (K icon, wifi, clock), the panel hanging from the K, and a dock. The K, the main switch and the play buttons are real buttons; a quiet line under it says Psst... press play above",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "A menu bar panel worth copying",
+   "how": "288px wide, about 24px radius, frosted pale glass, 24px side padding. Rows: name with a 44 by 20 switch (teal when on), a 4px slider with a 20px knob, then Switches, version, Settings, Quit. 1px rules between groups; group labels 14 or 15px in grey, rows 15px medium",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Price in the button",
+   "how": "60px high buttons with 16px corners and 18px bold labels: black Purchase for Mac with a long soft shadow, and a tan App Store button carrying $4.99 in its own small black chip. No pricing page needed",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Icons that react to the pointer",
+   "how": "The logo turns into a back arrow in its own tile on hover; nav icons tilt about 10 degrees and the link gains a tan tile. 300 ms, cubic-bezier(0.4, 0, 0.2, 1). Focus is a 2px ring in the page's accent, pink-violet"
+  }
+ ],
+ "better": "For a dictation app: the page's copy of the pill should take a real sentence from the visitor's mic and type it into a fake note, with a recorded sample for those who say no. One price in the button, one line about the trial.",
+ "avoid": "Cream ground, highlighter swipe and a grid of 8 outline icons are the template parts; Alcove has the same page. The CDs are only wallpaper.",
+ "basis": "Seen and measured on 23 December 2026: sizes from the page, control states photographed. Play was not pressed, so the sound is not checked. Second reason: the page itself shows Top Paid number 1 on the App Store. Seller name checked in the App Store listing; that Alcove is by the same maker is inferred from the identical page system.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 54,
+  "score_why": "Letting you hear the product on its own page is a good honest demo and the menu panel is well made, but the page round it is a familiar app template.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Presses play beside Japanese Black, hears a keyboard and sees $4.99 already in the button."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "A working model for an indie developer selling a small Mac tool from one page."
+   }
+  ],
+  "use_when": "The thing you sell can be tried in two seconds inside the page, and you're about to use a screenshot.",
+  "not_for": "An invoicing page: a fake Mac desktop full of CDs has nothing to say to someone paying a bill.",
+  "recreate": [
+   {
+    "asset": "Working copy of a menu bar app",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "288px frosted panel with 24px radius and padding, 44 by 20 switch, 4px slider with a 20px knob, 1px rules between groups, hanging from its icon in a menu bar pill. Real buttons, real state.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Sound list with a play button per row",
+    "made_with": "sound",
+    "effort": "hours",
+    "how": "Rows of maker, small colour chip, name and a round play button. Play 6 to 8 varied key hits with Web Audio at slightly random pitch; stop the last sound when the next starts.",
+    "needs": "Recorded switch sounds that you have the right to use",
+    "value": 2
+   },
+   {
+    "asset": "Price chip inside the button",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "60px button with 16px corners; the price sits in its own small dark chip at the right, 13px bold. One tap, no pricing page.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

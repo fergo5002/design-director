@@ -1,0 +1,81 @@
+{
+ "id": "public-theater",
+ "name": "The Public, a word that goes from fat to thin",
+ "url": "https://www.pentagram.com/work/the-public-theater",
+ "made_by": "Paula Scher, Pentagram, 1994 onwards",
+ "kinds": [
+  "identity",
+  "logo",
+  "type"
+ ],
+ "audiences": [
+  "public",
+  "consumer"
+ ],
+ "gives": [
+  "type",
+  "structure",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The first letter hits hardest and each one after it is thinner, so six letters have a direction and a noise level. Posters for thirty years changed colour, picture and layout, and that one stepped word is still how you know who is speaking.",
+ "steal": [
+  {
+   "move": "Step the weight across the word",
+   "how": "Same cap height for all 6 letters. Stem width as a share of it, measured: P 34%, U 31%, B 24%, L 19%, I 17%, C 13%. Letters get narrower with the stem, gaps stay about 4 to 5% of the height"
+  },
+  {
+   "move": "Use the heaviest letter as a shelf",
+   "how": "THE is turned 90 degrees and knocked out white inside the P stem, about 27% of the cap height long, so the small word costs no space"
+  },
+  {
+   "move": "Stand it on its side and make it the spine",
+   "how": "In the first scheme the word runs down the whole left edge, about 40% of the frame, in 2 colours: black, with THE and THEATER in red, and the listings stack to its right in full-width lines of mixed weights"
+  },
+  {
+   "move": "Two inks and cut-out people",
+   "how": "Season poster in 2 inks: red frame, black type, white field, black-and-white figures with no background, each show name set at 90 degrees or level only"
+  }
+ ],
+ "better": "With a variable font this takes one line per letter: set wght and wdth per span from 900 to 300. Make the direction mean something: heavy to light as money is paid down, or let the heaviest letter be the one the reader has reached.",
+ "avoid": "Mixed wood-type weights everywhere is noise. It works because the listings obey a strict column. Do not use it for figures or tables.",
+ "basis": "measured: stem widths on the published wordmark. seen: 30 posters on the case page, 1994 to the 2010s, and Scher's crayon sketch. The 1994 date and her credit are from general knowledge, not checked on the page.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 50,
+  "score_why": "The fat to thin word is a real idea, and the season poster shows how noisy the system gets. That poster is busy and wordy, and hard to take in.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Hears a loud word across the street and knows which theatre it is."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "Finds Park, Radar and Joe's Pub by size before reading any detail."
+   }
+  ],
+  "use_when": "A single word has to carry a direction or a volume and there is no picture.",
+  "not_for": "A founder comparing costs. Mixed weights and lines turned on their side make them hunt for the one figure they came for.",
+  "recreate": [
+   {
+    "asset": "A word that steps from fat to thin letter by letter",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Variable grotesque with weight and width axes. One span a letter, same cap height, stems falling 34, 31, 24, 19, 17, 13% of the height. Gap 4 to 5%. Animate the axes from even to stepped in 600ms.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A tiny word turned and cut out of the first letter's stem",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "White capitals rotated 90 degrees inside the widest stem, 27% of the cap height long. Only above a 120px cap height, or it fills in.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

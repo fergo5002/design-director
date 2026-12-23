@@ -1,0 +1,97 @@
+{
+ "id": "lv-portorocha",
+ "name": "Porto Rocha: the studio site as a phone lock screen",
+ "url": "https://www.portorocha.com",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "public",
+  "partner",
+  "brand-founder"
+ ],
+ "gives": [
+  "idea",
+  "structure",
+  "imagery",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The left column is a lock screen: name, date, a ticking New York clock, and projects as notifications, with the older ones tucked behind the last. The right side is the news in pictures. You already know how to use it, so nothing needs explaining.",
+ "steal": [
+  {
+   "move": "Borrow an interface everyone can already read",
+   "how": "Column 389px: name, then date and clock at 23px; cards #f5f5f5, radius 10px, padding 16px, 98px high, 8px apart; 65px rounded app icon, 14px title in black and 14px line at 50% black"
+  },
+  {
+   "move": "Spare cards stack behind the last one",
+   "how": "After three or four full cards the next two show only their lower edges, each narrower and paler, under a card with a soft radial grey (#d9d6d5 to #efefef)",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The rail stays, the wall moves",
+   "how": "Left column is fixed for the whole page; right side is three columns of items with radius 8px pictures and 23px titles, 8 to 12px gaps, no rules or shadows",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Only two sizes of type",
+   "how": "14px/17.5px and 23px, one weight, black and 50% black; all the noise is left to the pictures",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "Make the notification the product's real moment. A fixed column of the messages a customer would get this month (\"Order #482 delivered\", \"Booking confirmed for Friday\") beside the story each one belongs to.",
+ "avoid": "63 screens of news with no end. Half-black 14px text on #f5f5f5 is weak. Do not copy the phone look for a page that must quote a price.",
+ "basis": "Card values read from their CSS and measured 2026-12-23. The clock moved between captures, so it is live.",
+ "made_by": "Porto Rocha",
+ "added": "2026-12-23",
+ "place": {
+  "score": 66,
+  "score_why": "A studio site read as a phone lock screen is instantly clear, but the right side is 63 screens of news and the type is pale.",
+  "use_when": "The product mostly lives in alerts and you want to show it without a dashboard screenshot.",
+  "not_for": "A page that must quote a price: a notification has room for one line and a price needs its working.",
+  "recreate": [
+   {
+    "asset": "A stack of phone notifications that tells a month",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "389px column, cards #f5f5f5, 10px radius, 16px padding, 98px high, 8px apart, 65px rounded icon, 14px title and a 14px line at 65% black. New ones slide in from the top over 350ms and push the rest down. For a clinic: results ready, visit booked, bill due Friday.",
+    "needs": "Sample messages labelled as an example, or a real brand's with permission.",
+    "value": 5
+   },
+   {
+    "asset": "Older cards tucked behind the last one",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Two more cards behind at 92% and 84% width, 8px lower each, paler, only the bottom edge showing. Tap and they fan out into the full list in 300ms.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Fixed rail with a live local clock",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Name, date and city time at 23px, centred at the head of a sticky column, ticking each second in tabular figures while the wall beside it scrolls.",
+    "needs": null,
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "Knows how to read notifications already, so the studio's projects need no menu."
+   },
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "Sees who the clients are, Tinder among them, in the first column."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Would understand their account through the messages it sends them, since that is where they will meet it."
+   }
+  ]
+ }
+}

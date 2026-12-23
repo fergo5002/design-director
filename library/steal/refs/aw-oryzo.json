@@ -1,0 +1,97 @@
+{
+ "id": "aw-oryzo",
+ "name": "Oryzo: a whole launch for a cork coaster",
+ "url": "https://oryzo.ai",
+ "made_by": "Lusion",
+ "kinds": [
+  "launch",
+  "product-page",
+  "scroll-story"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer",
+  "public"
+ ],
+ "gives": [
+  "imagery",
+  "structure",
+  "copy",
+  "idea",
+  "motion"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A cork coaster lies on a maker's cutting mat, lit like a real desk, and the same coaster stays on screen through every scene: turned in the dark, filmed by a heat camera, bitten, worn on a cap. By the end you want a coaster.",
+ "steal": [
+  {
+   "move": "One object never leaves the screen",
+   "how": "The coaster sits at centre at about 24% of the page width on the desk, about 38% when turned alone, and each scene swaps the world round it while its place and scale carry over. No scene introduces a second hero"
+  },
+  {
+   "move": "The object lies among the tools that made it",
+   "how": "Shot from straight above: green cutting mat rotated about 8 degrees, pencil, craft knife, paper clips, warm side light with soft leaf shadow. Name in heavy cream capitals about 42% of the page wide, overlapping the mat; 3 lines of plain text to the right of the object"
+  },
+  {
+   "move": "The reel of proof: one big picture, small ones waiting",
+   "how": "The live picture is about 35% of the page wide and 80% of its height with a thin outline; its neighbours are about 12% wide, dimmed to about half, level with its middle. 8 pictures, each the same coaster as cap badge, eyepatch, biscuit, magazine cover. The line stays put: So portable, it's wearable"
+  },
+  {
+   "move": "Ordinary sales order under an odd idea",
+   "how": "Hero, benefit, use, specs, reviews, comparison, choose one of 3, buy. Four colours only: cream, near black (#191512), olive, orange, and one type family for about 99% of the words"
+  }
+ ],
+ "better": "For a food brand: one real product carried down the page (the bag of granola on the bench, on the pallet, on the shelf, in the basket), the price or a fact appearing beside it at each stage. Four real photographs from the same angle do this without WebGL, cross-faded at the same position and scale.",
+ "avoid": "Not the dark brown ground through the middle, the red sketch glow, or the joke claims with asterisks: a bank, clinic or invoice cannot be ironic about its figures.",
+ "basis": "Read: Lusion's own seven-part account says they threw out an abstract version as polished but lifeless and put the product on a lived-in desk, and lists the four colours and one family. Awwwards Site of the Month, April 2026. Seen in the recordings. Pictures here are frames from the maker's recordings on Awwwards (the live page is WebGL and did not render in our capture), so sizes are read off a 1600 by 1200 frame, not the CSS.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 80,
+  "score_why": "Keeping one object on screen through every scene is a superb idea for a product story, but the finish took a WebGL studio and half the charm is irony most products can't use.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Sees a plain cork coaster given the launch their own product deserves, on a maker's desk and not in a void."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Keeps scrolling to see what happens to the coaster next: the cap, the eyepatch, the biscuit."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "It is a joke worth sending to a friend, which is how a launch travels."
+   }
+  ],
+  "use_when": "One physical thing has to hold a whole launch page and you're tempted to bring in a new picture for each section.",
+  "not_for": "Anyone checking a cost: 'unprecedented AI* breakthroughs' with a comic footnote teaches readers the wrong habit.",
+  "recreate": [
+   {
+    "asset": "One object held in place while the world changes behind it",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Pin a full-height stage. Product cut-out stays centred at 24% of the width, growing to 38% for the turn; cross-fade four backgrounds over 100vh each. One line of text per stage, always in the same spot.",
+    "needs": "Four real photographs shot from one angle, or one good cut-out",
+    "value": 5
+   },
+   {
+    "asset": "Maker's desk seen from straight above",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Blender: green cutting mat with printed grid turned 8 degrees on oak, pencil, craft knife, clips, product in the middle. One warm low sun with a leaf shadow cut-out, soft fill.",
+    "needs": "The product itself as a model or photograph; the desk can be made",
+    "value": 4
+   },
+   {
+    "asset": "Proof reel with one big picture and small dim neighbours",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Live picture 35% wide and 80% high with a thin outline, neighbours 12% wide at half brightness on its midline. The line of text at the left never moves.",
+    "needs": "Real pictures of the product in use",
+    "value": 3
+   }
+  ]
+ }
+}

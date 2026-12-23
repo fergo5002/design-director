@@ -1,0 +1,98 @@
+{
+ "id": "fathom-demo",
+ "name": "Fathom Analytics demo",
+ "url": "https://app.usefathom.com/demo",
+ "made_by": "Fathom Analytics (Jack Ellis; design begun by Paul Jarvis)",
+ "kinds": [
+  "analytics",
+  "stat",
+  "chart"
+ ],
+ "audiences": [
+  "operator",
+  "brand-founder"
+ ],
+ "gives": [
+  "type",
+  "data",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The figures sit in one black band in large thin numerals, so the state of the week is read before anything else on a white page, and the unfinished day is drawn as dots so nobody mistakes it for a fall.",
+ "steal": [
+  {
+   "move": "Dot the part that is not finished",
+   "how": "Solid 2px line up to the last full period, then the same line as a dotted stroke to today, with the fill under it lighter in the second series. No note needed.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "One dark band for the figures",
+   "how": "A 1,280 x 117px band in #181b19, 8px radius, directly under the date control. Six figures at 48px weight 220 in white, 12.8px label beneath in white. No boxes, no arrows, equal columns.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The figure carries its line colour",
+   "how": "A 6px dot after Site visitors (#846bff) and after Pageviews (lilac) ties the two charted figures to their two lines, so there is no key.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Axis inside the chart, on the right",
+   "how": "Grid lines are 1px dots; the scale sits at the right over a white gap in each line, at 13px #8d918e. The newest data is next to its scale.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "In-between weights",
+   "how": "A variable face at 380 for text and 460 for emphasis, at 14 to 14.8px: softer than 400 and 600 and still two clear levels.",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Use the dotted tail on every chart where today, or a data feed, is incomplete, and dot a forecast the same way with its range as a pale band. Put the one key figure in the band at 64px with its action beside it.",
+ "avoid": "Six figures given equal weight; tabs set as tiny underlined words; lilac on white for text. The \"500\" axis label covers the end of the dotted tail.",
+ "basis": "Seen and measured on the live demo. The dotted tail checked against the date: the capture was made on 23 December and only the segment ending that day is dotted. Makers from memory, not looked up.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 74,
+  "score_why": "The dotted tail for an unfinished day is a small honest thing every time chart needs, and the black band is bold; below it the page is lilac bars and tiny tabs seen on many analytics tools.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "The dots stop a half-finished 23 December being read as a crash."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Six big thin figures in a black band can be read from arm's length, and four would be better."
+   }
+  ],
+  "use_when": "The latest day or week is incomplete and the line on your chart is about to dive for no reason.",
+  "not_for": "An investor slide: six figures of equal size leave nobody sure which one is the point.",
+  "recreate": [
+   {
+    "asset": "Dotted tail for the unfinished part",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Split the path at the last full period. Solid 2px before it, then stroke-dasharray '0.1 6' with round caps to today. Lighten the fill under the dotted part as well, and say 'today so far' on hover.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Black band of figures",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Full-width #181b19 band 117px high with 8px corners, white figures at 48px in a very light weight, 13px labels beneath, equal columns. Keep it to four. A 6px dot after a figure matches the colour of its line.",
+    "needs": "A variable typeface that goes down to about weight 220.",
+    "value": 3
+   },
+   {
+    "asset": "Axis inside the plot on the right",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "1px dotted grid, 13px scale labels at the right in a white gap. Shift a label when the line runs under it: here the '500' box covers the last dots.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

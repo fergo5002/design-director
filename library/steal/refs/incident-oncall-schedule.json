@@ -1,0 +1,88 @@
+{
+ "id": "incident-oncall-schedule",
+ "name": "incident.io on-call schedule",
+ "url": "https://incident.io/on-call",
+ "made_by": "incident.io",
+ "kinds": [
+  "timeline",
+  "rules"
+ ],
+ "audiences": [
+  "operator",
+  "team"
+ ],
+ "gives": [
+  "data",
+  "interaction",
+  "colour"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Who holds the pager is a bar in a region's row, and the red line says it is Mike now and Jenny next. A cover request is drawn on top of the shift it would replace, so the change and what it changes are in one place.",
+ "steal": [
+  {
+   "move": "Now is a labelled line",
+   "how": "1 to 2px line in the brand red #f25533 through every row, with the exact time ('10:29') in white on a small red block at its head. It is the only saturated thing on the grid."
+  },
+  {
+   "move": "A proposed change is hatched over the real thing",
+   "how": "The cover is diagonal stripes in two tans (#d7cea9, #e4dab3) with a dashed outline, over the yellow #fef3c8 shift. The uncovered remainder stays plain yellow, so the gap shows."
+  },
+  {
+   "move": "Dragging an edge prints the time at the top",
+   "how": "While the edge is held, a grey line runs up from both ends to grey time blocks in the header (21:00 and 22:30), the same shape as the red one."
+  },
+  {
+   "move": "Pale bar, dark ink of its own hue",
+   "how": "Pink #fddfda with rust #a43b0e, blue #dbe9fe with blue #2d6aec, about 4px corners, bar about 60% of the row height, name inside at semibold."
+  }
+ ],
+ "better": "Bookings and due dates: planned dates as solid bars, a requested change hatched over the original date, and dragging it prints the new date and the cost of moving it.",
+ "avoid": "The cream ground, tilted labels and hand-drawn arrows are marketing. The name on hatching is hard to read: put it on a clear strip.",
+ "basis": "Seen: incident.io's product picture, colours sampled from the file. Second reason, seen: LifeLines used the same now line and tinted future in the 1990s for patient records.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 64,
+  "score_why": "A proposed change hatched over the thing it replaces is a reusable picture for moving dates; the entry is one small advert still with a tilted label, so there is little else to learn from it.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "The red 10:29 line says Mike is on now and Jenny is next with no reading."
+   },
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "The hatched cover leaves the last ninety minutes plain, so the gap nobody has taken is visible."
+   }
+  ],
+  "use_when": "Someone asks to move or cover a planned block of time and another person must approve it.",
+  "not_for": "A list of more than about fifteen people, where one row each runs off the page and the bars become slivers.",
+  "recreate": [
+   {
+    "asset": "Hatched proposal over the real bar",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "repeating-linear-gradient at 135deg, two tans #d7cea9 and #e4dab3, 8px stripes, 1px dashed outline, laid over the solid bar. Put the name on a clear strip, since text on stripes is hard to read. On approval the stripes fill in.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Now line with its time on top",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "1.5px #f25533 line through every row, the time in white on a small block of the same red at its head. Nothing else on the grid is that strong.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Drag that prints the new value in the header",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "While an edge is held, a grey line runs up to a grey block in the header with the time. For money add the change in dollars beside the date.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

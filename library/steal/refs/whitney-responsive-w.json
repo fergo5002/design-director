@@ -1,0 +1,98 @@
+{
+ "id": "whitney-responsive-w",
+ "name": "Whitney, the Responsive W",
+ "url": "https://experimentaljetset.nl/archive/whitney-museum-identity",
+ "made_by": "Experimental Jetset, 2011 to 2013",
+ "kinds": [
+  "identity",
+  "logo"
+ ],
+ "audiences": [
+  "public",
+  "partner",
+  "brand-founder"
+ ],
+ "gives": [
+  "idea",
+  "structure",
+  "type"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A single thin line folds itself into whatever space the artwork leaves. You always read a W, and you always see how much room the picture was given, so the logo is a drawing of the layout.",
+ "steal": [
+  {
+   "move": "The mark is what is left over",
+   "how": "Place the picture first at its own proportions, uncropped, in the lower 60% or so of the page. The line then takes the rectangle left above it: 4 strokes, corner to corner, touching its top and bottom edges. Beside one Hopper it is an even W, beside the other the same 4 strokes lean into two right-angled halves"
+  },
+  {
+   "move": "Two ratios keep it one logo in every shape",
+   "how": "Line weight = one third of the I stem in the word (b/3 on the chart). The gap from the first letter to the line equals the gap from the last letter to the line (a = a). Everything else may move"
+  },
+  {
+   "move": "Name the varieties so other people can draw it",
+   "how": "The chart holds 6: micro, slanted forward, symmetrical, slanted backward, asymmetrical, macro, laid out by width and height. An in-house team picks the cell that fits"
+  },
+  {
+   "move": "Break one half to make a family",
+   "how": "The first V holds WHITNEY and never changes; the second V stretches to hold 1 word, 2 lines or 5, so an artist, a department or KIDS each gets a lock-up"
+  },
+  {
+   "move": "Turn it 90 degrees and it is a sign",
+   "how": "2 strokes of the same line make an arrow; its length grows with the word: EXIT short, TICKET OFFICE long"
+  }
+ ],
+ "better": "Do it live in CSS: an SVG path with 4 segments and vector-effect non-scaling-stroke, drawn into the free grid area beside a product photo. On a phone the space changes and so does the mark. It could sit on every client page and proposal cover.",
+ "avoid": "It dies when the line is given a fixed box or an effect. It also needs strong pictures: with a weak image the empty zigzag looks like a chart. Neue Haas Grotesk here is their reason, not yours.",
+ "basis": "seen: the 2012 chart, sketches and manual. read: the studio's own essay calls it a system rather than a logo and says it could be written as five sentences, like a Sol LeWitt instruction. The b/3 and a = a rules are printed on the chart itself.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 81,
+  "score_why": "A logo that measures the space it is given is a strong idea that code does better than print. It loses a little because the thin zigzag needs excellent pictures beside it.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "Meets the same four strokes on a poster, a sign and a ticket, and never sees them twice in the same shape."
+   },
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "Their name sits inside the second fold, so a joint page looks shared without a row of logos."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Their picture is placed first and uncropped, and the logo makes do with what is left."
+   }
+  ],
+  "use_when": "A mark has to live beside pictures of every shape and you are tired of parking it in a corner.",
+  "not_for": "A dashboard or an app header. In a fixed 32px box the line cannot respond, so all that remains is a thin W.",
+  "recreate": [
+   {
+    "asset": "A line mark that folds itself into whatever space is left",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Absolutely placed SVG path of 4 segments in the empty grid cell, redrawn by ResizeObserver, vector-effect non-scaling-stroke. Stroke is one third of the wordmark's I stem. Use the shape of your own initial, not a W.",
+    "needs": "A strong uncropped photograph next to it",
+    "value": 3
+   },
+   {
+    "asset": "A two-stroke arrow that grows with the word on it",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Two 1.5px lines meeting at a point, start fixed, tip set 24px past the measured text width. EXIT is short, TICKET OFFICE is long. Good for next links and signs.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "A chart of allowed shapes for a mark",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "Sheet of 6 named varieties laid out by width and height, with the two fixed ratios drawn on the largest one. Render every cell from the same function so the chart can't drift from the code.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

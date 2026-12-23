@@ -1,0 +1,81 @@
+{
+ "id": "deck-corum-talk",
+ "name": "How to Give a Talk, Jonathan Corum's farewell at The New York Times",
+ "url": "https://style.org/talk/",
+ "made_by": "Jonathan Corum, formerly science graphics editor at The New York Times",
+ "kinds": [
+  "deck",
+  "article"
+ ],
+ "audiences": [
+  "team",
+  "investor"
+ ],
+ "gives": [
+  "structure",
+  "type",
+  "copy",
+  "motion"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "169 slides and one template: a short line in white serif on black, or a picture. The chapter headings are the same sentence with one word swapped and coloured, so you always know where you are without an agenda slide.",
+ "steal": [
+  {
+   "move": "Chapters are one sentence with one word changed",
+   "how": "'How to Give a Talk' returns as Write, Assemble, Design, Rehearse, Present. Centred white old-style serif on #000000, roughly 100px on a 1920 slide (estimated from the picture), the line filling about half the width, only the changed word in salmon. The last chapter returns to the title: the payoff."
+  },
+  {
+   "move": "Give each part a colour and let its headings borrow it",
+   "how": "4 words, See, Think, Design, Produce, on one line in blue, green, yellow and salmon. Inside a part, the key word of each heading takes that colour. Later the same line gains two braces grouping it into Understand and Explain."
+  },
+  {
+   "move": "Never let the audience read ahead",
+   "how": "If a list is unavoidable, add 1 line per click in white and drop the earlier lines to mid grey. All lines keep their positions."
+  },
+  {
+   "move": "One template, two transitions",
+   "how": "Heading plus optional subheading; delete what the slide does not need. Only Dissolve at 0.5 to 1.25 seconds for tone, and Magic Move to pan or zoom across one large graphic, up to 12 to 16 seconds for a tall one. Everything else is a hard cut. He averages 10 seconds a slide."
+  }
+ ],
+ "better": "For a pitch or a team talk, make the refrain the thesis: 'Clinics lose hours to' with the last word changing each chapter to the cause. Use your own ground and face, and give every text slide a picture slide after it.",
+ "avoid": "Black with a serif is his house look; find your own. Slides this bare need a speaker, so send a different file afterwards.",
+ "basis": "Seen: all 169 slides. Read: his own transcript gives the timings and the one-template rule. FlowingData has written up his graphics and his published talk slides.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 52,
+  "score_why": "The one-word swap is a neat way to do without an agenda slide and the method is sound; as pictures these are white serif lines on black, so there is little to look at.",
+  "for": [
+   {
+    "who": "team",
+    "fit": 5,
+    "because": "Gets a full method for a talk: one template, two transitions, about ten seconds a slide."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "Always knows which part they are in because only one coloured word has changed."
+   }
+  ],
+  "use_when": "You are structuring a talk of twenty minutes or more and are about to add an agenda slide.",
+  "not_for": "A deck sent ahead: a slide saying 'How to Write a Talk' tells a lone reader nothing.",
+  "recreate": [
+   {
+    "asset": "Chapter line with one word swapped",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "One sentence, centred, about half the slide width. Each chapter changes one word and gives it that chapter's colour. Key words in later headings borrow the colour. The last chapter returns to the first sentence.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "List that never lets them read ahead",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "One line a click in full ink, earlier lines drop to mid grey, every line in its final position from the start. Four lines at most.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

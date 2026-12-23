@@ -1,0 +1,104 @@
+{
+ "id": "aw-santioni",
+ "name": "Santioni Spirits: hold to pour",
+ "url": "https://santionispirits.com",
+ "made_by": "Active Theory",
+ "kinds": [
+  "product-page",
+  "scroll-story",
+  "launch"
+ ],
+ "audiences": [
+  "consumer",
+  "player",
+  "brand-founder"
+ ],
+ "gives": [
+  "interaction",
+  "colour",
+  "imagery",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The whole site is an inked comic in black, white and one red, and the other colours are mostly the drinks, with a tan on the figure in the story panels. You hold the pointer down and a hand pours the blue one into a glass for as long as you hold.",
+ "steal": [
+  {
+   "move": "Colour is kept for the product",
+   "how": "The shop is black ink, white paper and a flat red #9f121a (the story panels add a tan). The 3 bottles are the only blue #6abbe6, green #8ef7a3 and yellow, so the eye goes to them with no label or box"
+  },
+  {
+   "move": "Hold and it pours, let go and it stops",
+   "how": "A white round pointer about 6% of the frame wide with 2 words in it (Hold & pour). Held, the words go, it shrinks to a dot, the bottle tips and the glass fills; let go and the bottle tips back. The hint is on the pointer, not in a caption"
+  },
+  {
+   "move": "Point at a bottle and it rises",
+   "how": "The bottle under the pointer lifts about 15% of its height off the shelf and the pointer reads Choose flavor; the others stay down"
+  },
+  {
+   "move": "Panels that show the detail while the scene plays",
+   "how": "One large scene with a wobbling ink border and slightly crooked edges, and 1 or 2 small panels over its corners with a close-up (a hand, an eye). Captions are 12 to 13px capitals in white boxes with a 2px black rule"
+  }
+ ],
+ "better": "Take the hold-to-fill for an amount: press and a jar fills with how much a shopper wants to buy by weight, let go and it rests on the figure. It must also take a typed number and arrow keys. Keep every colour off that screen but the one in the jar.",
+ "avoid": "The story of a hooded saint takes minutes before the drink appears, and the sound and tiny captions suit a night out, not a task.",
+ "basis": "Read: Awwwards Site of the Month, October 2026, made by Active Theory. Seen in the recordings. Pictures here are frames from the maker's recordings on Awwwards (the live page is WebGL and did not render in our capture), so sizes are read off a 1600 by 1200 frame, not the CSS.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 80,
+  "score_why": "A drink pouring in three flat colours is a bold, simple idea.",
+  "use_when": "One amount or one choice on the page deserves to be felt in the hand, and a plain slider is too little.",
+  "not_for": "Someone repeating a weekly task: holding a button to fill a glass is lovely once and a nuisance by the fifth time.",
+  "recreate": [
+   {
+    "asset": "Hold to fill a jar, let go and it rests on an amount",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Pointer down raises a value with a slow start then a steady rate; an SVG clip-path with a two-sine wave top draws the liquid, and the wave settles over 600ms on release. The round 6% wide pointer reads Hold, then shrinks to a dot. Keep a typed field and arrow keys beside it.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Ink-drawn world where only the product has colour",
+    "made_with": "svg",
+    "effort": "days",
+    "how": "Black hatching on white with one flat red #9f121a, displaced edges from an feTurbulence filter so lines wobble, and a single saturated fill for the product. Blender Freestyle or Grease Pencil gives the hatching from a simple model.",
+    "needs": "A confident hand for drawing figures, or stick to modelled objects.",
+    "value": 3
+   },
+   {
+    "asset": "Bottles that rise off the shelf under the pointer",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "translateY -15% over 260ms with a small overshoot, contact shadow shrinks and fades as it lifts, neighbours stay still. Pointer label changes to the action.",
+    "needs": "Cut-out photographs of real products.",
+    "value": 3
+   },
+   {
+    "asset": "Comic panels laid over the corners of a scene",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "One large frame with a wobbling 3px ink border, one or two small close-up frames breaking its edge, captions 13px capitals in white boxes with a 2px rule. Raise captions to 16px for an explainer.",
+    "needs": null,
+    "value": 2
+   }
+  ],
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Plays with the drink before buying it: hold, it pours, let go, it stops."
+   },
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Gets one verb with instant feedback, and the hint is written on the pointer itself."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "Sees a drink given a whole world of its own, with colour saved for the bottles, though they would not sit through it to book a table."
+   }
+  ]
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "id": "tonys-chocolonely",
+ "name": "Tony's Chocolonely, headlines cut from the wrapper",
+ "url": "https://tonyschocolonely.com",
+ "made_by": "Wrapper by Arjen Klinkenberg, 2005; site studio not found",
+ "kinds": [
+  "shop",
+  "landing",
+  "packaging",
+  "type"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "type",
+  "colour",
+  "motion",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Each section starts with a line of wobbling letters as wide as the window, white on red or red on white, so scrolling feels like turning a bar over in your hand. Nothing on the page is quite square, which is the point: the bar is divided unequally because the trade is.",
+ "steal": [
+  {
+   "move": "Every section heading fills the width",
+   "how": "one line of drawn 'Chocolate letter' capitals fitted to about 94% of the window, about 100px tall, edge to edge, alternating white on #eb0000 and #eb0000 on white; no other display size on the page",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "One pack, one field, the same red shouting beside it",
+   "how": "tiles about 335px square, field colour matched to the wrapper (#eb0000, #ff7400, #006be1, a violet), pack straight on at 70% of the width, 18px bold name and '180g, 1 bar' beneath, no price and no card border",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Nothing is square",
+   "how": "panels and yellow buttons are 4-sided shapes with each corner off by 3 to 8px; the button is 147 by 52px, 22px bold American Typewriter, black on yellow. Hover underlines the words and squares the shape up"
+  },
+  {
+   "move": "Movement in three jerks",
+   "how": "transforms run 0.3s with steps(3), so things flip like cut paper instead of gliding"
+  },
+  {
+   "move": "The field says what it is for",
+   "how": "the email box is white, about 820px wide, and its placeholder reads 'and your email address will go here'"
+  }
+ ],
+ "better": "steps(3) is the cheapest way to make a consumer page feel made by hand: use it for stickers and tags, never for money figures. Fit-to-width headings work for a brand's own page in its own lettering; on a general product page, one per page.",
+ "avoid": "The country picker taking the whole first screen, and red, blue and yellow at full strength for a calm service.",
+ "basis": "Seen and measured 2026-12-23 (its country pop-up was hidden for the pictures). Fonts In Use records the 2005 wrapper and its author (read); Pantone has a case study on its red, and Creative Boom covered the Chuck Studios rules that keep every bar at 66 degrees (read).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 73,
+  "score_why": "Wrappers on their own colours are instantly shoppable, so it moves level with the other pack led shops.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Turns the page like a wrapper: red shout, row of bars, blue shout, all in the bar's own letters."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Studies how a pack's lettering, colours and crooked cut run through a whole site without breaking."
+   }
+  ],
+  "use_when": "A campaign or customer page should look like it came off the pack, in that brand's own lettering.",
+  "not_for": "Money figures or a signing page: crooked panels and jerky steps suggest nobody measured anything.",
+  "recreate": [
+   {
+    "asset": "Movement that jumps in three steps",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "transition: transform .3s steps(3) on stickers, tags and small cards, turning 2 to 4 degrees. Never on numbers or forms.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Off-square panels and buttons that straighten on hover",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "clip-path polygon with each corner 3 to 8px off, 147 by 52px, bold slab label. On hover animate to a true rectangle and underline the words; dashed 3px outline for focus.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Section heading fitted to the full width",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "One line scaled to 94% of the window, about 100px tall at laptop size, white on colour then colour on white. Measure the text and set the size in script.",
+    "needs": "The customer's own drawn lettering; a stock wonky font looks fake",
+    "value": 3
+   }
+  ]
+ }
+}

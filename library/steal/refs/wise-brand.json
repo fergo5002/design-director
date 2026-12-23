@@ -1,0 +1,100 @@
+{
+ "id": "wise-brand",
+ "name": "Wise, the flag redrawn to carry weight, and money as texture",
+ "url": "https://raggededge.com/partnerships/wise",
+ "made_by": "Ragged Edge with the Wise design team, 2023",
+ "kinds": [
+  "identity",
+  "logo",
+  "type"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer",
+  "business-buyer"
+ ],
+ "gives": [
+  "type",
+  "colour",
+  "imagery",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A money company with no blue, no coins and no smiling couple. Two greens, one heavy typeface shouting the names of money, and objects that look carved from banknotes. It is as loud as a street poster and you still trust it with your salary.",
+ "steal": [
+  {
+   "move": "Keep the shape people know, fix its colour on the page",
+   "how": "Before and after: the flag's leg goes from about 15% of cap height to about 21%, its top bar from about 12% to 17%, so the symbol matches the letters' weight. The odd long s becomes a normal s with closed curves. Silhouette and slant untouched"
+  },
+  {
+   "move": "Two greens, light on dark or dark on light",
+   "how": "#9EE86F and #1A3803 only for the core. Text is always the other green, never black or white. Louder pairs come after: pink with maroon, peach with purple, yellow with olive"
+  },
+  {
+   "move": "A list is the headline",
+   "how": "6 slang words for money, one per line, left-aligned, heavy capitals with leading about 0.95 of the size, filling the sheet to its edges. No sentence, no picture"
+  },
+  {
+   "move": "Cut one odd detail into a plain heavy sans",
+   "how": "1 heavy weight, Wise Sans: N, M and R joins curve in like brush strokes, and E, G and Y have a second form, taken from hand-painted scripts. Used only at display size in capitals"
+  },
+  {
+   "move": "One made texture skins every picture",
+   "how": "Painted, scraped, banknote-like \"tapestries\" wrap a paper plane, lock, flag, calendar and globe. 1 object per layout, no scene, on a flat ground picked from the object"
+  }
+ ],
+ "better": "Make the texture from the customer's world (for a food brand, scans of kraft, foil, oat, cocoa) and wrap one object in it per screen. Pair one dark and one bright of the same hue so contrast and character come together.",
+ "avoid": "The lime and forest pair is now Wise's and has been widely copied: pick another hue. All capitals at this weight cannot carry terms or a sentence longer than about 8 words.",
+ "basis": "measured: proportions from the published before and after film (read off frames, so to within a point or two) and colours off the logo board. read: Ragged Edge say the flag was redrawn to keep its equity and scale, and that the type covers 960 languages. Their business results are their own claims.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 81,
+  "score_why": "A confident green and a heavy word, but mostly a logo on a flat colour is what carries over.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Money spoken in street words and hot colour, with no blue and no handshake, so it doesn't feel like a bank."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "PESO, PLATA, DINERO on a laundrette wall says this is for sending money, with no sentence to read."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "One texture skins the lock, plane and flag, so the whole range looks owned and looked after."
+   }
+  ],
+  "use_when": "A money brand looks timid and you need volume from type and colour before you spend a cent on pictures.",
+  "not_for": "Terms, rates or anything over eight words. The heavy capitals are built for a poster and turn a sentence into a wall.",
+  "recreate": [
+   {
+    "asset": "A poster where a list of single words is the headline",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "6 words of 4 to 8 letters, one per line, left aligned, heavy capitals with line height 0.95. Size it so the longest line fills 90% of the width. Bright ground and a very dark tone of the same hue for the ink. Never black.",
+    "needs": "A heavy display face with a quirk. Wise Sans is theirs, so license one or use an open heavy grotesque.",
+    "value": 5
+   },
+   {
+    "asset": "One simple object wrapped in a scraped, painted texture",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Build the texture in canvas from layered brush strokes, scratches and fine wavy lines in 4 neighbouring hues. Map it on to one plain Blender model, such as a pallet, a jar lid or a till roll. Flat ground picked from the texture, one object a card.",
+    "needs": "Scans of real kraft, foil or cocoa would beat a generated texture",
+    "value": 4
+   },
+   {
+    "asset": "Dark and bright pairs of one hue for every surface",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Core pair of the #9EE86F and #1A3803 kind: same hue, about 60 points of lightness apart. Text is always the other half of the pair. Add 3 louder pairs for campaign cards. Pick a hue that is not lime.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

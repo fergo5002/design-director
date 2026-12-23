@@ -1,0 +1,103 @@
+{
+ "id": "celeste-forgiveness",
+ "name": "Celeste, the ten small kindnesses",
+ "url": "https://www.maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+ "made_by": "Maddy Thorson and Noel Berry",
+ "kinds": [
+  "game-feel",
+  "micro",
+  "field"
+ ],
+ "audiences": [
+  "player",
+  "consumer",
+  "operator"
+ ],
+ "gives": [
+  "interaction",
+  "motion",
+  "idea"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "She runs off a ledge, her feet are plainly past the edge, you press jump late and she jumps. The game took what you meant, not what you did. Nobody notices the help; they only notice that a very hard game feels fair.",
+ "steal": [
+  {
+   "move": "Honour a late press",
+   "how": "Jump still works for 0.1 s (6 frames at 60 fps) after leaving the ground. The picture proves how generous it is: a full body width past the edge"
+  },
+  {
+   "move": "Honour an early or clumsy one",
+   "how": "Head clips a corner on the way up: she is moved up to 4 px sideways round it. Dash clips a ledge: popped up to 4 px onto it. The screen is 320 x 180, so 4 px is half a tile. Wall jumps count from 3 px away, and 5 px by the author's account for the harder one"
+  },
+  {
+   "move": "Hang at the top",
+   "how": "While jump is held and vertical speed is under 40 px/s, gravity (900 px/s2) is halved. Jump speed is 105 px/s and holding keeps it for up to 0.2 s, so a tap and a hold are 2 heights from 1 button"
+  },
+  {
+   "move": "The body says how hard it landed",
+   "how": "Jump stretches her to 0.6 wide by 1.4 tall; landing squashes up to 1.6 by 0.4 in proportion to fall speed; both return at 1.75 a second, about 0.23 s from the jump. A dash freezes the whole game 0.05 s (3 frames) first, then shakes the camera along the dash for 0.2 s"
+  }
+ ],
+ "better": "Take the principle to forms and touch. A tap that lands within 8 px of a control counts. A key pressed while the next field is still sliding in is kept and typed. A pasted figure with a currency sign, spaces or a trailing full stop is accepted silently. A menu stays open 100 ms after the pointer leaves it. Write the list of forgiveness windows down with their numbers, as she did.",
+ "avoid": "Do not announce it. And never forgive on money: the amount somebody sends is exactly what they typed.",
+ "basis": "Read: Maddy Thorson's own article, ending 'everything is fudged a tiny bit in the player's favor'. Measured: constants in the Player.cs the studio published on GitHub (NoelFB/Celeste). Seen: frames from her GIFs.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 88,
+  "score_why": "The numbers are exact, but it teaches feel more than looks, so it helps fewer jobs than the leaders.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Presses jump after their feet have left the ledge and still gets the jump, so a brutal climb feels fair and the blame stays with them."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Taps a little late or a little wide and it works, the way she is nudged 4 pixels round a corner without being told."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "A menu that waits 100 ms before closing, or a key kept while the next field slides in, is this same jump grace applied to someone going fast."
+   }
+  ],
+  "use_when": "Something works but feels stiff or picky: a jump, a drag, a menu that shuts as you cross to it, a field that rejects a pasted figure.",
+  "not_for": "Anyone confirming a sum of money. Guessing what they meant is kind on a ledge and dangerous on a payment, so the typed amount stays exact.",
+  "recreate": [
+   {
+    "asset": "A small jumping figure with a panel of kindness sliders, each on and off",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "320 x 180 stage scaled up with no smoothing. Gravity 900 px/s2, halved while jump is held under 40 px/s, jump speed 105 px/s, held up to 0.2 s. Toggles for 0.1 s of late jump, 4 px corner nudge and 4 px ledge pop, so you can feel each one leave.",
+    "needs": "An original character, never her.",
+    "value": 3
+   },
+   {
+    "asset": "Squash and stretch on landing, scaled to how hard it fell",
+    "made_with": "canvas",
+    "effort": "minutes",
+    "how": "Stretch to 0.6 wide by 1.4 tall on take-off, squash up to 1.6 by 0.4 on landing in proportion to fall speed, both easing back at 1.75 a second. Keep the feet as the fixed point.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A forgiveness kit for forms and menus",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "8 px of invisible padding round small targets, a 100 ms delay before a hover menu closes, keys buffered while a field animates in, and a paste cleaner that strips currency signs, commas and spaces. Keep every number in one file.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A white puff left where the foot pushed off",
+    "made_with": "canvas",
+    "effort": "minutes",
+    "how": "One flat white cloud of 3 or 4 blobs about half the body's width, left at the take-off point, drifting less than its own height and gone in roughly 0.3 s. It marks the late jump as a real one.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

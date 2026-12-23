@@ -1,0 +1,99 @@
+{
+ "id": "lf-center",
+ "name": "Center: the logo is a lens over the clients' packaging",
+ "url": "https://center.design",
+ "made_by": "Center (Alex Center), Brooklyn",
+ "kinds": [
+  "portfolio",
+  "landing",
+  "identity"
+ ],
+ "audiences": [
+  "brand-founder",
+  "public",
+  "investor"
+ ],
+ "gives": [
+  "idea",
+  "imagery",
+  "structure",
+  "motion"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "The first screen is one client's product filling the glass, with the studio's mark laid over it so the colours flip inside the letter. The mark looks different on every client and is always the same mark: you see whose work it is and who did it in one picture.",
+ "steal": [
+  {
+   "move": "Your mark made out of their product",
+   "how": "A single solid mark 85vw wide at most (90svh cap, 65vw at the larger breakpoint; about 880 x 735px on a 1512 x 820 screen), white, centred, blended by difference over a full-screen photograph, so every colour under it turns to its opposite. No plate, no outline, no shadow",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Navigation is four words in four corners",
+   "how": "Work, Info, News, Podcast in Suisse 40px/48px, 20px from each edge, white with mix-blend-mode: difference so they read on any picture without a bar",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The picture under it keeps changing to another client",
+   "how": "Full-bleed product stills and films, one at a time: cans on lilac plinths, pouches of pet food, a wall stencil, soda boxes. 14 images and 12 films on the page, 48 words on the first screen at most"
+  },
+  {
+   "move": "It lifts like a curtain",
+   "how": "The opening layer slides away with transform: translateY(-100%) over .5s and the work grid is already behind it",
+   "shot": "phone.jpg"
+  }
+ ],
+ "better": "Your logo's letter over a wall of your customers' packs, difference-blended, as the opening of the site or the back of a card. Better than a logo strip: the customers are the picture and you are the lens. Follow it at once with what you do and for whom.",
+ "avoid": "Difference blending makes the corner words vanish on mid-greys (News, scroll-1.jpg is weak; on the concrete it is nearly gone). It tells a newcomer nothing about what the studio does.",
+ "basis": "Seen on desktop (10 frames over 2 captures, the client's picture changing between frames) and phone; blend modes and sizes read from the site's stylesheet 2026-12-23. Center made Magic Spoon's and KatKin's brand work (It's Nice That feature, read only as a search result).",
+ "added": "2026-12-23",
+ "place": {
+  "score": 92,
+  "score_why": "Six real packs fill the screen and the mark sits on top of them, which puts real product on the front page and signs it in one go.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "They see cans and pouches they'd recognise filling the glass, with the studio's mark serving the product and not covering it."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "The letter flips colour on every client, so a stranger remembers both the C and the packs."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "Borrowed for a deck, a wall of real customer products behind the mark shows the market in one slide."
+   }
+  ],
+  "use_when": "You're about to put customer logos in a grey strip and you have, or could get, good pictures of what they sell.",
+  "not_for": "Someone landing cold with a question. It never says what the studio does, and News nearly disappears on the lilac picture.",
+  "recreate": [
+   {
+    "asset": "Your mark as a colour-flipping lens over full-screen customer packs",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "Solid white SVG mark, max 85vw and 90svh, mix-blend-mode: difference over a full-bleed picture. No plate, outline or shadow. Check each photo, because mid-greys kill the blend",
+    "needs": "Customers' product photographs and their permission",
+    "value": 5
+   },
+   {
+    "asset": "A slow change of customer behind a mark that never moves",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Preload 6 to 8 stills, cut or crossfade every 4s, hold the mark still, name the brand in one corner. Pause on hover and for reduced motion",
+    "needs": "At least six strong pack photographs",
+    "value": 4
+   },
+   {
+    "asset": "An opening layer that lifts like a curtain with the page already behind it",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Fixed first screen moves to translateY(-100%) over .5s on the first scroll or key press. Render the content underneath from the start so nothing waits",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "id": "motion-otto-iris",
+ "name": "OTTO: the mark opens and you go in through it",
+ "url": "https://ottoobjects.com",
+ "made_by": "OTTO Objects; film from the GSAP showcase",
+ "kinds": [
+  "hero-motion",
+  "transition",
+  "loading",
+  "launch"
+ ],
+ "audiences": [
+  "consumer",
+  "public"
+ ],
+ "gives": [
+  "motion",
+  "idea",
+  "imagery",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The loader is the logo: a small white square with a dark hole. When the page is ready the hole gets bigger until you are inside it, looking at four steel vases. There is no cut, so the brand and the first picture are one thing.",
+ "steal": [
+  {
+   "move": "The logo's own hole becomes the window",
+   "how": "A square of about 120px at 1920 wide, #f2f2f2 on #1e1b1a, circle at about 80% of its width. Square and circle grow together from the centre, slow then fast: about 1.2x at 200 ms, 2.5x at 500 ms, 5.4x at 700 ms, past the edges at 1200 ms. The picture is fixed at its final size behind and only the hole moves, so nothing scales or blurs. While it waits, the hole turns through a flower, a hexagon and a circle."
+  },
+  {
+   "move": "Letters rise from behind an edge",
+   "how": "About 100 ms after the circle clears, the 52.5px title comes up letter by letter from under a clip, about 40 ms apart; the menu text follows. The site's house curve is cubic-bezier(0.43, 0.195, 0.02, 1), at 400, 500 and 900 ms.",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "The object parts the sentence",
+   "how": "Further down, the vase seen from above is a column of 4 black discs down the centre line, and the centred paragraph opens around it, half of each line on either side, as you scroll."
+  }
+ ],
+ "better": "A shop's mark can open on to its own shelf or factory floor. Run the opening in 700 ms and only when there is really something to wait for. Reduced motion: show the first picture with the mark small in its corner.",
+ "avoid": "The dim steel-on-black mood, and body type at 12.6px in pale grey.",
+ "basis": "Seen: live page and frames from the GSAP showcase film. Measured: growth at 100 ms steps, curve and times from the page's CSS. Read: GSAP picked it as a site of the week, December 2026. A reduced-motion rule is present in its files; its effect was not checked.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 50,
+  "score_why": "Going in through the logo's own hole is a tidy idea tied to a mark that has a hole; the dim steel vases and tiny pale text give a cold, arty mood.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Enters a shop for one beautiful object as if through its doorway."
+   },
+   {
+    "who": "public",
+    "fit": 3,
+    "because": "Learns the mark because it is the first thing that moves."
+   }
+  ],
+  "use_when": "Your mark has an opening in it and there is a real load to cover before a strong first picture.",
+  "not_for": "Anyone returning daily: an entrance that played yesterday is only a delay today.",
+  "recreate": [
+   {
+    "asset": "Logo hole that opens into the picture",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Picture fixed behind at its final size. An SVG mask grows from about 120px at the centre: 1.2 times at 200ms, 2.5 at 500, 5.4 at 700, then past the edges. In a product, finish in 700ms and only when something is loading.",
+    "needs": "A strong first photograph to arrive at",
+    "value": 3
+   },
+   {
+    "asset": "Letters that rise from behind an edge",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Clip each line and lift the letters from 100% below, 40ms apart, 500ms on cubic-bezier(0.43, 0.195, 0.02, 1). Keep the whole line as one label for screen readers.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Sentence that parts round an object",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "Split a centred paragraph into left and right halves by line. Widen the gap with scroll as the object comes down the middle, and stop at the object's width plus 24px.",
+    "needs": null,
+    "value": 1
+   }
+  ]
+ }
+}

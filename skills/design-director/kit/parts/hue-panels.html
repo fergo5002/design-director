@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw, repay, draw again</title>
+<style>
+@font-face { font-family: Outfit; src: url(Outfit.woff2) format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #fff; font: 600 20px/1.3 Outfit, system-ui, sans-serif; }
+
+/* One number, --hue, makes the whole panel. Lightness is fixed, so the words stay readable at every hue. */
+.panel {
+  --ground: oklch(.925 .05 var(--hue)); --pill: oklch(.83 .11 var(--hue)); --bright: oklch(.455 .18 var(--hue)); --ink: oklch(.29 .09 var(--hue));
+  --toy1: oklch(.985 .012 var(--hue)); --toy2: oklch(.87 .085 var(--hue)); --toy3: oklch(.76 .14 var(--hue)); --toy4: oklch(.65 .185 var(--hue)); --toy5: oklch(.5 .17 var(--hue));
+  position: sticky; top: calc(32px + var(--n) * 16px); overflow: hidden; background: var(--ground); color: var(--ink);
+  width: min(1280px, 100vw - 200px); height: var(--tall); margin: 0 auto 60px; border-radius: 40px;
+  display: grid; grid-template-columns: 44% 56%; align-items: center;
+}
+main { padding: 32px 0 1px; --tall: clamp(480px, 100dvh - 130px, 640px); }
+.panel:last-child { margin-bottom: 0; }
+main::after { content: ""; display: block; height: max(24px, 100dvh - var(--tall) - 65px); }      /* room for the last one to settle on the pile */
+.words { padding-left: clamp(32px, 4.6vw, 64px); position: relative; z-index: 1; }
+.pill { display: inline-block; padding: 7px 18px 8px; border-radius: 99px; background: var(--pill); font-size: 20px; }
+h2 { font-size: clamp(34px, 3.8vw, 56px); line-height: 1.04; font-weight: 700; letter-spacing: -.03em; margin: 26px 0 34px; white-space: nowrap; }
+h2 b { display: block; font-weight: inherit; color: var(--bright); }
+.words a { color: inherit; text-decoration: underline 2px; text-underline-offset: 6px; display: inline-block; padding: 10px 0; }
+.words a:hover { color: var(--bright); }
+.toy { height: 100%; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 40px; -webkit-tap-highlight-color: transparent; }
+.toy svg { display: block; width: 100%; height: 100%; overflow: visible; user-select: none; -webkit-user-select: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: -8px; }
+.words a:focus-visible { outline-offset: 4px; border-radius: 4px; }
+.toy text { font: 800 17px Outfit, system-ui, sans-serif; letter-spacing: -.01em; text-anchor: middle; }
+
+.hue { position: fixed; right: max(24px, (100vw - 1280px) / 4 - 24px); top: 50%; translate: 0 -50%; width: 48px; height: 280px; }
+.hue input { appearance: none; -webkit-appearance: none; position: absolute; left: 50%; top: 50%; width: 280px; height: 48px; margin: 0; translate: -50% -50%; rotate: 90deg; background: none; cursor: grab; }
+.hue input::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg in oklch longer hue, oklch(.72 .17 0), oklch(.72 .17 360)); }
+.hue input::-moz-range-track { height: 14px; border-radius: 7px; background: linear-gradient(90deg in oklch longer hue, oklch(.72 .17 0), oklch(.72 .17 360)); }
+.hue input::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 36px; margin-top: -11px; border-radius: 50%; border: 5px solid #fff; background: oklch(.62 .19 var(--hue)); box-shadow: 0 2px 10px #0d1e3555; }
+.hue input::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; border: 5px solid #fff; background: oklch(.62 .19 var(--hue)); box-shadow: 0 2px 10px #0d1e3555; }
+.hue input:focus-visible { outline: 3px solid #0d1e35; outline-offset: 2px; border-radius: 24px; }
+
+@media (max-width: 860px) {
+  main { padding: 12px 0 1px; }
+  main::after { height: 84px; }
+  .panel { position: relative; top: 0; width: calc(100vw - 24px); height: auto; margin-bottom: 12px; border-radius: 36px; grid-template-columns: 100%; }
+  .toy { order: -1; height: auto; aspect-ratio: 640 / 540; }
+  .words { padding: 8px 26px 32px; }
+  h2 { font-size: min(9.6vw, 56px); margin: 18px 0; }
+  .hue { inset: auto 0 0; translate: none; width: auto; height: 72px; background: #fff; z-index: 2; }
+  .hue input { rotate: 0deg; width: calc(100% - 48px); }
+}
+</style>
+
+<main id="panels"></main>
+<div class="hue"><input type="range" id="hue" min="0" max="360" aria-label="Color of this panel"></div>
+
+<script>
+const story = {
+  panels: [       // hues on the OKLCH wheel: 257 is the old 215 blue, 47 is 22 orange, 155 is 150 green
+    { toy: 'shelf', hue: 257, pill: 'Draw', first: 'Take what you need', second: 'when stock is due', link: ['See what a draw costs', '#cost'], press: 'Send the cartons down the chute' },
+    { toy: 'scale', hue: 47, pill: 'Repay', first: 'Pay it back weekly', second: 'a little at a time', link: ['See every payment', '#payments'], press: 'Swap a carton for a coin' },
+    { toy: 'track', hue: 155, pill: 'Draw again', first: 'Pay some back,', second: 'draw it again', link: ['See how a line works', '#line'], press: 'Send the can round' },
+  ],
+  loop: 6,        // seconds
+  hurry: 5,       // a press runs what is left of the loop this much faster, then plays the move
+};
+
+// ---- small drawing kit. Everything takes its color from the panel; only the coins are always gold.
+const shade = (x, y, w, h = w * .13) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="url(#shade)"/>`;
+const labels = [
+  '<rect x="-37" y="-38" width="74" height="24" fill="var(--toy4)"/><text y="-20" fill="var(--toy1)">OATS</text>',
+  '<circle cy="-29" r="17" fill="var(--toy4)"/><path d="M0-46c2-9 10-11 16-10-1 8-8 12-16 10z" fill="var(--toy5)"/><path d="M-9-33a10 10 0 0 1 6-7" stroke="var(--toy2)" stroke-width="3.500" stroke-linecap="round" fill="none"/>',
+  '<path d="M-37-18q9-9 18.500 0t18.500 0 18.500 0 18.500 0V-6q0 6-6 6h-62q-6 0-6-6z" fill="var(--toy4)"/><text y="-29" fill="var(--toy5)">SALSA</text>',
+];
+// A carton stands on its own 0,0: front, one darker side, one lighter top
+const carton = n => `<path d="M-33-60l15-13h54l-4 13z" fill="var(--toy1)"/><path d="M36-55l15-14q2-1 2 2v50q0 3-2 5L37-1z" fill="var(--toy3)"/><path d="M-37-55L-20-73H50L37-58z" fill="var(--toy1)" stroke="var(--toy1)" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="-37" y="-60" width="74" height="60" rx="6" fill="var(--toy2)"/>${labels[n]}`;
+const jar = (x, y, fruit) => `<g transform="translate(${x} ${y})"><rect x="-23" y="-62" width="46" height="62" rx="11" fill="var(--toy4)"/><path d="M9-62h3a11 11 0 0 1 11 11v40a11 11 0 0 1-11 11H9z" fill="var(--toy5)" opacity=".55"/><rect x="-25" y="-76" width="50" height="17" rx="5" fill="var(--toy1)"/><path d="M12-76h8a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5h-8z" fill="var(--toy2)"/><rect x="-23" y="-46" width="46" height="30" fill="var(--toy1)"/>${fruit ? '<circle cy="-31" r="9" fill="var(--toy4)"/>' : '<path d="M-23-36h46v9h-46z" fill="var(--toy3)"/>'}</g>`;
+const coin = `<path d="M-42-9v-9h84v9a42 11 0 0 1-84 0z" fill="#d99a06"/><ellipse cy="-18" rx="42" ry="11" fill="#ffb627"/><ellipse cy="-18" rx="30" ry="7" fill="none" stroke="#eab020" stroke-width="3"/><path d="M-36-12a42 11 0 0 0 20 6" stroke="#ffe08a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
+const part = (t, from, to) => clamp((t - from) / (to - from));                       // how far through a stretch of the loop
+const soft = x => x * x * (3 - 2 * x), quick = x => x * x, over = x => 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2;
+const squash = (t, at, much = .16) => t < at ? 0 : much * Math.exp(-(t - at) * 9) * Math.cos((t - at) * 26);       // a landing
+const put = (el, x, y, turn = 0, s = 0) => el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${turn.toFixed(2)}) scale(${(1 + s).toFixed(3)} ${(1 - s).toFixed(3)})`);
+
+const toys = {
+  // ---- a shop shelf tips three cartons down a chute on to a pallet, and the pallet goes
+  shelf: {
+    rest: 3.4, start: .5,
+    art: `${shade(176, 486, 190)}
+      <rect x="44" y="96" width="18" height="388" rx="9" fill="var(--toy5)"/><rect x="288" y="150" width="18" height="334" rx="9" fill="var(--toy5)"/>
+      <rect x="36" y="336" width="278" height="18" rx="9" fill="var(--toy3)"/><rect x="36" y="346" width="278" height="8" rx="4" fill="var(--toy4)"/>
+      <rect x="36" y="452" width="278" height="18" rx="9" fill="var(--toy3)"/><rect x="36" y="462" width="278" height="8" rx="4" fill="var(--toy4)"/>
+      ${jar(96, 336, 1)}${jar(149, 336)}${jar(202, 336, 1)}${jar(96, 452)}${jar(149, 452, 1)}${jar(202, 452)}${jar(255, 452, 1)}
+      <path d="M306 214C396 222 372 404 470 408" fill="none" stroke="var(--toy4)" stroke-width="22" stroke-linecap="round" transform="translate(0 9)"/>
+      <path id="chute" d="M300 210C396 214 372 398 474 402" fill="none" stroke="var(--toy1)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M392 352V484" stroke="var(--toy5)" stroke-width="16" stroke-linecap="round"/>
+      <g data-part="pallet">${shade(560, 488, 104, 12)}<path d="M478 448h164v14H478z" fill="var(--toy2)"/><path d="M478 460h164v6H478z" fill="var(--toy3)"/><path d="M484 466h26v18h-26zM547 466h26v18h-26zM610 466h26v18h-26z" fill="var(--toy4)"/></g>
+      <g data-part="carton2">${carton(2)}</g><g data-part="carton1">${carton(1)}</g><g data-part="carton0">${carton(0)}</g>
+      <g data-part="board"><rect x="36" y="206" width="278" height="20" rx="10" fill="var(--toy3)"/><rect x="36" y="217" width="278" height="9" rx="4.500" fill="var(--toy4)"/></g>`,
+    draw(p, t) {
+      const chute = p.svg.querySelector('#chute'), long = this.long ??= chute.getTotalLength(), tip = 13 * (over(part(t, .5, .85)) - soft(part(t, 2.5, 2.9))), rad = tip * Math.PI / 180;
+      const away = 300 * quick(part(t, 4.3, 5)), back = 300 * (1 - over(part(t, 5.1, 5.7)));
+      p.board.setAttribute('transform', `rotate(${tip.toFixed(2)} 296 214)`);
+      const roll = t < 5.05 ? away : back; p.pallet.setAttribute('transform', `translate(${roll.toFixed(1)} 0)`);
+      for (let i = 0; i < 3; i++) {
+        const seat = 258 - i * 79, go = .8 + i * .42, home = [[604, 448], [521, 448], [562, 388]][i], el = p['carton' + i];
+        if (t >= 5.05) { const k = part(t, 5.1 + i * .12, 5.4 + i * .12); put(el, seat, 206 - 330 * (1 - quick(k)), 0, squash(t, 5.4 + i * .12)); continue; }      // new stock drops on to the shelf
+        if (t < go + .3) { const along = mix(seat, 296, quick(part(t, go, go + .3))) - 296, x = 296 + along * Math.cos(rad), y = 206 + along * Math.sin(rad); put(el, x, y, tip); continue; }
+        if (t < go + .85) {
+          const at = long * mix(quick(part(t, go + .3, go + .85)), part(t, go + .3, go + .85), .45), a = chute.getPointAtLength(at), b = chute.getPointAtLength(Math.min(long, at + 4)), a0 = chute.getPointAtLength(Math.max(0, at - 4));
+          const lean = Math.atan2(b.y - a0.y, b.x - a0.x); put(el, a.x + 6 * Math.sin(lean), a.y - 6 * Math.cos(lean), Math.min(58, lean * 180 / Math.PI)); continue;
+        }
+        const k = part(t, go + .85, go + 1.13); put(el, mix(474, home[0], k) + away, mix(396, home[1], quick(k)) - Math.sin(k * Math.PI) * (i === 2 ? 64 : 34), 8 * Math.sin(k * Math.PI), squash(t, go + 1.13));
+      }
+    },
+  },
+  // ---- a carton leaves one side as a coin lands on the other, and the beam comes level
+  scale: {
+    rest: 3, start: .5,
+    art: `${shade(320, 486, 170)}
+      <path d="M226 484q0-34 34-34h120q34 0 34 34z" fill="var(--toy4)"/><path d="M352 450h28q34 0 34 34h-40q0-24-22-34z" fill="var(--toy5)"/>
+      <path d="M306 456l6-330h16l6 330z" fill="var(--toy3)"/><path d="M322 126h6l6 330h-12z" fill="var(--toy4)"/>
+      <g data-part="left"><path d="M0 0L-78 176M0 0L78 176" stroke="var(--toy5)" stroke-width="4" stroke-linecap="round"/><g data-part="cartons"><g data-part="load0" transform="translate(-41 176)">${carton(1)}</g><g transform="translate(37 176)">${carton(0)}</g><g data-part="leaver">${carton(2)}</g></g><path d="M-96 174H96q-8 34-52 34h-88q-44 0-52-34z" fill="var(--toy3)"/><path d="M52 174h44q-8 34-52 34H20q30-6 32-34z" fill="var(--toy4)"/><rect x="-100" y="168" width="200" height="12" rx="6" fill="var(--toy1)"/></g>
+      <g data-part="right"><path d="M0 0L-78 176M0 0L78 176" stroke="var(--toy5)" stroke-width="4" stroke-linecap="round"/><g transform="translate(0 172)">${coin}</g><g transform="translate(5 154)">${coin}</g><g data-part="payer">${coin}</g><path d="M-96 174H96q-8 34-52 34h-88q-44 0-52-34z" fill="var(--toy3)"/><path d="M52 174h44q-8 34-52 34H20q30-6 32-34z" fill="var(--toy4)"/><rect x="-100" y="168" width="200" height="12" rx="6" fill="var(--toy1)"/></g>
+      <g data-part="beam"><rect x="118" y="133" width="404" height="22" rx="11" fill="var(--toy4)"/><rect x="118" y="145" width="404" height="10" rx="5" fill="var(--toy5)"/><circle cx="130" cy="144" r="9" fill="var(--toy1)"/><circle cx="510" cy="144" r="9" fill="var(--toy1)"/></g>
+      <circle cx="320" cy="144" r="24" fill="var(--toy3)"/><circle cx="320" cy="144" r="11" fill="var(--toy1)"/>`,
+    draw(p, t, dt) {
+      const paid = part(t, .5, .9), gone = part(t, .86, 1.5), undo = part(t, 4.7, 5.2), again = part(t, 4.85, 5.3);
+      const heavy = t < .9 || t > 5.3 ? 1 : 0, s = this.spring ??= { at: 10, speed: 0 };
+      if (dt) for (let i = 0; i < 4; i++) { s.speed += ((heavy ? 10 : 0) - s.at) * 60 * dt / 4 - s.speed * 4.6 * dt / 4; s.at += s.speed * dt / 4; } else { s.at = heavy ? 10 : 0; s.speed = 0; }
+      const a = s.at * Math.PI / 180, dx = 190 * Math.cos(a), dy = 190 * Math.sin(a);
+      p.beam.setAttribute('transform', `rotate(${-s.at.toFixed(2)} 320 144)`);
+      put(p.left, 320 - dx, 144 + dy, s.speed * .05); put(p.right, 320 + dx, 144 - dy, s.speed * .05);
+      const up = t < 4 ? quick(gone) : 1 - quick(again);
+      put(p.leaver, -2 - 30 * up, 116 - 620 * up, -14 * up, t > 5.3 ? squash(t, 5.3) : -.12 * Math.sin(part(t, .8, 1) * Math.PI));
+      const high = t < 4 ? 1 - quick(paid) : quick(undo); put(p.payer, -4, 136 - 600 * high, 10 * high, t < 4 ? squash(t, .9, .2) : 0);
+    },
+  },
+  // ---- a can goes round, emptying as it goes, and is filled again as it passes the start
+  track: {
+    rest: 5.7, start: .15,
+    art: `${shade(320, 482, 290, 26)}
+      <path d="M262 484V96h116v388z" fill="var(--toy4)" opacity="0"/>
+      <rect x="292" y="120" width="56" height="150" fill="var(--toy4)"/><rect x="326" y="120" width="22" height="150" fill="var(--toy5)"/>
+      <rect x="246" y="30" width="148" height="104" rx="30" fill="var(--toy2)"/><path d="M356 30h8a30 30 0 0 1 30 30v44a30 30 0 0 1-30 30h-8z" fill="var(--toy3)"/>
+      <path d="M262 84q15-9 29 0t29 0 29 0 29 0v18q0 18-18 18h-80q-18 0-18-18z" fill="var(--toy5)"/><rect x="264" y="48" width="12" height="28" rx="6" fill="var(--toy1)"/>
+      <path d="M94 356v112M546 356v112M320 430v48" stroke="var(--toy5)" stroke-width="22" stroke-linecap="round"/>
+      <ellipse cx="320" cy="352" rx="226" ry="92" fill="none" stroke="var(--toy4)" stroke-width="66"/><ellipse cx="320" cy="330" rx="226" ry="92" fill="none" stroke="var(--toy2)" stroke-width="66"/>
+      <ellipse cx="320" cy="330" rx="226" ry="92" fill="none" stroke="var(--toy1)" stroke-width="8" stroke-dasharray="2 26" stroke-linecap="round"/>
+      <rect data-part="stream" x="314" width="12" rx="6" fill="var(--toy5)"/><path d="M302 132h36v14q0 8-8 8h-20q-8 0-8-8z" fill="var(--toy1)"/>
+      <g data-part="can"><ellipse cy="1" rx="52" ry="13" fill="url(#shade)"/><path d="M-37-104q0-9 8-13h58q8 4 8 13v92q0 9-8 12h-58q-8-3-8-12z" fill="var(--toy1)"/>
+        <g clip-path="url(#inside)"><path data-part="drink" d="M-60 0q15-8 30 0t30 0 30 0 30 0V140H-60z" fill="var(--toy4)"/><rect x="18" y="-120" width="22" height="122" fill="var(--toy5)" opacity=".28"/></g>
+        <circle cy="-56" r="21" fill="var(--toy1)"/><circle cy="-56" r="16" fill="#ffb627"/><path d="M0-71v30M-13-63.500l26 15M13-63.500l-26 15" stroke="var(--toy1)" stroke-width="3"/>
+        <path d="M-31-117q0-7 7-7h48q7 0 7 7z" fill="var(--toy3)"/><rect x="-27" y="-92" width="7" height="72" rx="3.500" fill="#fff" opacity=".7"/></g>`,
+    draw(p, t) {
+      const lap = soft(part(t, .15, 4.35)), a = -Math.PI / 2 + lap * Math.PI * 2, y = 330 + 92 * Math.sin(a), near = .9 + .22 * (Math.sin(a) + 1) / 2;
+      const pour = part(t, 4.5, 5.5), level = t < 4.45 ? mix(1, .1, lap) : mix(.1, 1, soft(pour)), hop = squash(t, 5.5, .1) + squash(t, 4.35, .05);
+      p.can.setAttribute('transform', `translate(${(320 + 226 * Math.cos(a)).toFixed(2)} ${(y + 8).toFixed(2)}) scale(${(near * (1 + hop)).toFixed(3)} ${(near * (1 - hop)).toFixed(3)})`);
+      p.drink.setAttribute('transform', `translate(${(12 * Math.sin(t * 5) * (lap % 1 ? 1 : .3)).toFixed(2)} ${(-108 * level).toFixed(2)})`);
+      const falls = part(t, 4.45, 4.6), stops = part(t, 5.4, 5.55), top = 150 + 70 * stops; p.stream.setAttribute('y', top); p.stream.setAttribute('height', Math.max(0, 150 + 76 * falls - top));
+    },
+  },
+};
+
+// ---- the panels
+const main = document.getElementById('panels'), slider = document.getElementById('hue'), still = matchMedia('(prefers-reduced-motion: reduce)');
+main.innerHTML = story.panels.map((p, n) => `<section class="panel" style="--hue:${p.hue};--n:${n}"><div class="words"><span class="pill">${p.pill}</span><h2>${p.first}<b>${p.second}</b></h2><a href="${p.link[1]}">${p.link[0]}</a></div>
+  <button class="toy" aria-label="${p.press}"><svg viewBox="6 -6 690 552" aria-hidden="true"><defs><radialGradient id="shade"><stop stop-color="var(--ink)" stop-opacity=".34"/><stop offset=".55" stop-color="var(--ink)" stop-opacity=".16"/><stop offset="1" stop-color="var(--ink)" stop-opacity="0"/></radialGradient><clipPath id="inside"><path d="M-32-102q0-7 7-10h50q7 3 7 10v88q0 7-7 10h-50q-7-3-7-10z"/></clipPath></defs><g data-part="all">${toys[p.toy].art}</g></svg></button></section>`).join('');
+const scenes = story.panels.map((p, n) => {
+  const panel = main.children[n], svg = panel.querySelector('svg'), toy = toys[p.toy], parts = { svg };
+  svg.querySelectorAll('[data-part]').forEach(el => parts[el.dataset.part] = el);
+  const scene = { panel, toy, parts, t: 0, rate: 1, bump: 9 };
+  panel.querySelector('.toy').onclick = () => {
+    if (still.matches) return;
+    scene.bump = 0; if (scene.t > toy.start) scene.rate = story.hurry; else scene.t = toy.start; wake();
+  };
+  toy.draw(parts, still.matches ? toy.rest : 0, 0);
+  return scene;
+});
+
+let current = -1, frame = 0, last = 0;
+function find() {                                // the panel on top at the middle of the screen; only its toy runs
+  const middle = innerHeight * .55; let on = -1; scenes.forEach((s, n) => { const r = s.panel.getBoundingClientRect(); if (r.top < middle && r.bottom > 0) on = n; });
+  if (on !== current) { current = on; if (on >= 0) showHue(); wake(); }
+}
+function showHue() { const hue = scenes[current].panel.style.getPropertyValue('--hue'); slider.value = hue; slider.style.setProperty('--hue', hue); }
+slider.oninput = () => { scenes[current].panel.style.setProperty('--hue', slider.value); slider.style.setProperty('--hue', slider.value); };
+function wake() { if (!frame && !still.matches) { last = performance.now(); frame = requestAnimationFrame(step); } }
+function step(now) {
+  frame = 0; const s = scenes[current], dt = Math.min(.034, (now - last) / 1000); last = now; if (!s) return;
+  s.t += dt * s.rate; s.bump += dt; if (s.t >= story.loop) { s.t -= story.loop; if (s.rate > 1) { s.rate = 1; s.t = s.toy.start; } }
+  s.toy.draw(s.parts, s.t, dt * Math.min(2, s.rate));
+  const b = squash(s.bump, 0, .035); s.parts.all.setAttribute('transform', `translate(330 484) scale(${(1 + b).toFixed(4)} ${(1 - b).toFixed(4)}) translate(-330 -484)`);
+  frame = requestAnimationFrame(step);
+}
+addEventListener('scroll', find, { passive: true }); addEventListener('resize', find); find();
+</script>
+</html>

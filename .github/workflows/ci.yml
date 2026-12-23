@@ -19,6 +19,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Catalogue is valid
         run: python tools/ddr.py sources validate
+      - name: Every entry in the steal library is whole
+        run: python tools/ddr.py library check --no-pictures
       - name: Every route in the skills resolves
         run: python tools/check_routes.py
       - name: SOURCES.md is up to date

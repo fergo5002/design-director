@@ -1,0 +1,98 @@
+{
+ "id": "ls-clay",
+ "name": "Clay: every product idea is a sculpted toy, one per colour",
+ "url": "https://www.clay.com",
+ "made_by": "Clay brand team",
+ "kinds": [
+  "landing",
+  "product-page"
+ ],
+ "audiences": [
+  "business-buyer",
+  "operator"
+ ],
+ "gives": [
+  "imagery",
+  "colour",
+  "idea",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A sales-data tool opens on a small landscape of moulded objects: a funnel full of shapes, a horn, a magnifier on a log, blocks rising as a chart. The ideas are abstract and the objects are not, so a reader remembers the magnifier and not the feature name. Further down each product gets one toy and one colour.",
+ "steal": [
+  {
+   "move": "One machine made of the product's ideas",
+   "how": "About nine moulded objects joined as a contraption, centred in the upper half over hills and sky, soft side light and contact shadows; the heading (88px/88px weight 575, -3.52px tracking, #fefdfb) sits on plain dark green #035d44 below it"
+  },
+  {
+   "move": "One colour family a product, used four ways",
+   "how": "Panel tint, label pill, dark ink and bright ink all from one hue: data on #f0f8ff with blue, agents on #fff3ed with rust and #381005 ink, orchestration on pale lime. Panels have large round corners and stack over each other as you scroll"
+  },
+  {
+   "move": "Heading in two inks of the same hue",
+   "how": "48px weight 500, tight tracking, first line in the darkest shade, second line in the bright one"
+  },
+  {
+   "move": "Real product shown at half strength behind the one control that matters",
+   "how": "A table of about 10 leads runs behind, faded to roughly half contrast; 1 filter card about 430px wide sits over it at full contrast, on a sky-blue field. The filter is a sentence whose values are bold and underlined, so each can be changed in place",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "If your customers already sell objects, do not invent toys: build the contraption from their goods, with jars, cans and boxes on ramps and scales, photographed as a real set. One brand, one hue, used in the same four ways.",
+ "avoid": "Do not copy the clay look: it is their name made visible, and without that link it is just 3D decoration. The cover is cropped above the cookie panel, so the second line of the heading is missing from it; phone.jpg shows it whole.",
+ "basis": "Seen: looked at desktop, phone and the panels. Measured: colours and type from the anatomy file. Read: Clay's own account of its Sculpt event says the team hand-sculpted clay forms, then worked out rules for them in Figma and Blender, with 'tactility over polish' as a principle. That is about the event, not proof of how the home page was made.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 92,
+  "score_why": "The hills and toys make an unusually clear and complete brand world, readable at a glance.",
+  "for": [
+   {
+    "who": "business-buyer",
+    "fit": 5,
+    "because": "Someone buying sales data remembers the magnifier and the funnel after ten rival tabs of dashboards."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "The filter written as a sentence, with each value underlined and editable, is a control they could work in all day."
+   }
+  ],
+  "use_when": "Several abstract products have to feel like one brand, and each needs its own picture and colour that people will remember.",
+  "not_for": "A shop selling physical goods, if the toys are copied. The clay is Clay's name made visible, and on an accounting tool it is decoration with nothing behind it.",
+  "recreate": [
+   {
+    "asset": "A filter written as a sentence whose underlined values open small pickers",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "16px text on about 29px lines in a 430px card. Values are weight 700 and underlined; clicking one opens a chip list with remove crosses beside it. Keep the results table live behind at half strength",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A contraption of real goods: jars, cartons and cans on ramps, scales and a conveyor",
+    "made_with": "3d",
+    "effort": "days",
+    "how": "Model 6 to 9 pieces in Blender with one soft side light and contact shadows, centred in the upper half, headline below on a plain deep ground. One slow ball or case travels through it as a loop",
+    "needs": "Real label artwork, so the jars and cans aren't blank",
+    "value": 4
+   },
+   {
+    "asset": "A four-part colour set per product taken from one hue",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "For each product fix a panel tint, a pill, a dark ink and a bright ink in the same hue. Heading at 48px weight 500, first line dark and second line bright. Test the bright ink for 4.5:1 on the tint",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Product panels that slide up and stack over each other",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "1280px panels with about 48px top corners, position: sticky, each stopping just under the nav so the last one's heading stays readable for a moment",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

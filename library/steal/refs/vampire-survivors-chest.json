@@ -1,0 +1,74 @@
+{
+ "id": "vampire-survivors-chest",
+ "name": "Vampire Survivors, the treasure chest",
+ "url": "https://store.steampowered.com/app/1794680/Vampire_Survivors/",
+ "made_by": "Luca Galante, poncle",
+ "kinds": [
+  "reward",
+  "game-feel"
+ ],
+ "audiences": [
+  "player"
+ ],
+ "gives": [
+  "motion",
+  "colour",
+  "idea"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "In the middle of a crowd the whole game stops and a chest sits alone in a plain blue panel. It opens, beams climb out with every possible prize riding up them, and the field behind goes from dark to bright yellow while a coin count runs. You are watching a wheel spin, but nothing was staked and something always comes out.",
+ "steal": [
+  {
+   "move": "Stop the world first",
+   "how": "Play freezes and stays visible, clock and all, behind one panel about a third of the screen wide (640 of 1920) with a thin gold frame, title at the top, chest in the lower third, one button. Only the chest moves"
+  },
+  {
+   "move": "Beams carry what might be won",
+   "how": "Beams grow from the open chest to the panel's top in about 0.5 s, fanned at about 20 degrees either side, solid colour: 1 beam blue for a small prize, 3 in orange and red or magenta for a bigger one. Item icons ride up each beam at an even spacing, so the size of the prize is legible before the prize is"
+  },
+  {
+   "move": "The ground heats up while you wait",
+   "how": "Over about 1.5 s the field behind goes from its own dark green to pale yellow-green, coins and 2 to 4 thick white ribbons (about 20 px at 1080p) spill out past the frame, and the coin count under the chest rises about 1.4 every 0.1 s and never pauses"
+  },
+  {
+   "move": "Land one at a time",
+   "how": "On landing the beam flashes white and a thin ring opens round the item for about 0.1 s, then the item sits still on an orange disc with 8 thin rays. In a 3 beam chest the 2 outer ones land first and the centre last; the ground then falls back to dark so the prizes are the only bright thing"
+  }
+ ],
+ "better": "Keep the structure and take out the slot machine: when a real good thing happens (funding lands, an order is paid) hold the page still, let one object open for under 1.5 s, land the figures one by one, then return the light to normal. Make the length follow the size of the news and let any tap finish it.",
+ "avoid": "Never use it to dress up chance, borrowing or spending. It is slot machine craft, and on a money screen it would be a dark pattern. ",
+ "basis": "Measured from poncle's 2 Steam trailers (30 fps, one of them cut with zooms, so whole-sequence length is not known). Read: Port University and Kotaku both report Galante's years in slot machine software behind this sequence; it won the 2023 BAFTA for best game.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 38,
+  "score_why": "The pacing is expert, freezing the world and landing prizes one at a time, but it is slot machine craft in a crowded pixel field and anything that handles money must keep well clear of it.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Gets a pause from the swarm and a prize that always pays, with the best one landing last."
+   }
+  ],
+  "use_when": "A game of yours hands out loot and the moment passes with a line of text.",
+  "not_for": "Anyone spending or borrowing, above all. Beams, coins and a running money count around it would be a dark pattern.",
+  "recreate": [
+   {
+    "asset": "The world stops and one object opens",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Freeze play but keep it visible, bring up one panel a third of the screen wide, move only the chest. Let any press skip to the end, and scale the length to the size of the prize.",
+    "needs": null,
+    "value": 2
+   },
+   {
+    "asset": "Prizes that ride up beams and land one by one",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Beams grow in 0.5 s at 20 degrees either side with icons at even spacing. On landing, a white flash and a ring for 0.1 s, then the item rests on a disc with 8 rays. Centre lands last.",
+    "needs": "Your own item drawings and an opening sound.",
+    "value": 2
+   }
+  ]
+ }
+}

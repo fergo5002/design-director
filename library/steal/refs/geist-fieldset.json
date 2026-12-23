@@ -1,0 +1,81 @@
+{
+ "id": "geist-fieldset",
+ "name": "Vercel Geist, the settings card with a footer",
+ "url": "https://vercel.com/geist/fieldset",
+ "made_by": "Vercel",
+ "kinds": [
+  "settings",
+  "card"
+ ],
+ "audiences": [
+  "developer",
+  "operator"
+ ],
+ "gives": [
+  "structure",
+  "copy",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Each setting is its own card with its own Save, and the strip at the foot says the one thing to know before pressing it. You never hunt for a Save at the bottom of a long page or wonder what it covers.",
+ "steal": [
+  {
+   "move": "Two zones, one job",
+   "how": "white body with a 20px/600 title and 14px #4d4d4d line; footer strip in #fafafa split by a 1px rule, about 57px high, note on the left at 14px, a single 32px button on the right (#171717, 6px radius, 14px/500)"
+  },
+  {
+   "move": "The footer carries a fact, not help",
+   "how": "'Last password change: 30 days ago', 'This information will be publicly visible'. A date, a limit or a consequence, under 8 words"
+  },
+  {
+   "move": "Not allowed means no button",
+   "how": "when you lack the right, the button is gone and the same #fafafa strip says why in the same 14px #4d4d4d: 'You need additional permissions to transfer projects.' No greyed-out control to puzzle over",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Cards stack at one rhythm",
+   "how": "24px between cards, 6px radius, 1px ring at 8% black, no shadow; hover takes the button to #383838 in 150ms"
+  }
+ ],
+ "better": "The strip is the place for the fact that matters ('Used for your next invoice on 3 January'). When a save lands, let the strip itself say 'Saved just now' for a few seconds in place of a toast, and tell a blocked person who can do it, by name.",
+ "avoid": "Do not card every single toggle: group simple switches in one ruled list as Mercury does. The black and grey look is Vercel's and has been copied to death.",
+ "basis": "seen and measured: Vercel's own design system page, 2026-12-23. Second reason: its rule that a blocked action explains itself in the button's place, shown in 2 of the examples. The live Vercel settings behind sign-in were not opened.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 40,
+  "score_why": "A useful rule, one card, one Save and one fact beside it, though the plain black and grey page is unexciting and widely copied.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "Takes a settings card whose button and scope can't be confused."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "Reads 'You need additional permissions' where the button would be, so no dead control to poke."
+   }
+  ],
+  "use_when": "A settings page has one Save at the bottom and people don't know what it covers.",
+  "not_for": "Brand founders on a phone, who'd meet a stack of white boxes with grey sentences in each.",
+  "recreate": [
+   {
+    "asset": "Settings card with a fact strip beside its Save",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "White body, #fafafa foot 57px high behind a 1px rule, one fact under eight words on the left, one 32px button on the right; after saving, the fact becomes 'Saved just now' for four seconds.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Reason in place of a blocked button",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Remove the button and print who can do it in the same strip and type, so nothing greyed out is left on screen.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "id": "pc-stripe-checkout",
+ "name": "Stripe Checkout: fields that belong together share an edge",
+ "url": "https://checkout.stripe.dev/",
+ "made_by": "Stripe",
+ "kinds": [
+  "field",
+  "select"
+ ],
+ "audiences": [
+  "brand-founder",
+  "consumer",
+  "business-buyer"
+ ],
+ "gives": [
+  "structure",
+  "density",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Name, country and address are three fields in one outlined block with hairlines between, so a shipping address looks like one thing to fill in and not three. The sum you owe sits beside it the whole time.",
+ "steal": [
+  {
+   "move": "One outline, hairlines inside",
+   "how": "Fields about 38px high stacked with no gap: only the first has top corners and only the last has bottom corners (about 6px), sharing a 1px pale grey line. One 13px label for the group; each field names itself in its grey placeholder"
+  },
+  {
+   "move": "Ask for less until asked",
+   "how": "3 rows, not 7: address is one search line with 'Enter address manually' in small underlined text below for anyone it fails"
+  },
+  {
+   "move": "Choice as two buttons that show the result",
+   "how": "Currency is not a list: 2 boxes, each with a flag and the actual total (€34.24 or US$35.42), the chosen one with a 1px dark outline, and the exchange rate in small grey under them"
+  },
+  {
+   "move": "A code becomes a tag",
+   "how": "The discount code turns into a grey tag inside the sum at its own line, with what it took off (-€3.09) level on the right"
+  },
+  {
+   "move": "Quickest way first",
+   "how": "Apple Pay is the first thing in the column, 48px high in black, then a hairline with OR, then the form"
+  }
+ ],
+ "better": "For a business sign-up: company name, region and registration number as one block that fills itself after the first field, with where it came from in small grey below. Show choices of payment plan as two boxes with the real weekly figure in each, as they do with currency. Keep a real label once text is typed, which a placeholder loses.",
+ "avoid": "Placeholders as the only names inside the block: once filled, people cannot check what a field was. Add small labels. The controls panel on the left is a demo tool and not part of the design.",
+ "basis": "Seen in Stripe's own public demo 2026-12-23, nothing typed or sent; sizes read off a slightly scaled preview, so close and not exact. Focus and error states were not seen. Second reason: this is the form Stripe serves to its merchants' customers and keeps as its default.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 74,
+  "score_why": "Fields that share an outline and choices that show the resulting total are quietly excellent for an application form; as a picture it is plain.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Name, country and address read as one thing to finish, and the amount never leaves the left side."
+   },
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Apple Pay comes first, and the two currency boxes already show €34.24 and US$35.42."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "The discount shows as a tag with what it took off, so the total can be checked line by line."
+   }
+  ],
+  "use_when": "A form asks for several facts about one thing, beside a sum the person is agreeing to.",
+  "not_for": "Long applications with labels people must re-check: names that live in placeholders vanish once filled.",
+  "recreate": [
+   {
+    "asset": "Grouped fields with one outline",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "44px fields stacked with no gap, 1px shared line, 6px corners only on the first and last. Raise the focused field above its neighbours with a 2px ring. Keep a 12px label inside each once it is filled.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Choice boxes that show the result",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Two equal boxes, each holding the real figure it leads to, chosen one in a 1px dark outline, the rate in small grey under the pair. For a payment plan, each carries the weekly payment for that length.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Sum that stays beside the form",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "Left column holds the lines, any discount as a grey tag with its amount level at the right, and the total in medium weight. On a phone it folds to one line at the top that opens.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "id": "b2c-grug",
+ "name": "grug",
+ "url": "https://apps.apple.com/us/app/grug/id6751649802",
+ "made_by": "Ocho, Netherlands",
+ "kinds": [
+  "consumer-app",
+  "mobile",
+  "identity"
+ ],
+ "audiences": [
+  "consumer",
+  "learner"
+ ],
+ "gives": [
+  "idea",
+  "copy",
+  "colour",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "One thought a day in a caveman's voice, scratched in one line weight on one flat colour. Even the clock and battery at the top are redrawn by the same hand, so the phone seems to have been taken over.",
+ "steal": [
+  {
+   "move": "One line does every job",
+   "how": "Drawing, text, wordmark, day icons, main button, clock and battery all share one wobbly monoline of about 1pt with open ends. No fills except a single scribbled dot at the top right that sets the colour"
+  },
+  {
+   "move": "Two colours a day",
+   "how": "Ground and ink change together each day: green #00483c with pale cream, blue #7dcafe with near-black, mint #c7f6e4 with dark red, white with black"
+  },
+  {
+   "move": "Voice carries the brand",
+   "how": "4 short lines at about 18pt, lower case, no articles: words like seed. plant truth, watch world grow. Signed grug. 5.9 (the date). Nothing else on the screen explains the app"
+  },
+  {
+   "move": "Leave the drawing to the reader",
+   "how": "On a new day the picture area, about the top 50% of the screen, is empty with 1 arrow and the words you draw for grug. The finished drawing joins the entry"
+  },
+  {
+   "move": "Dates as small pictures",
+   "how": "Bottom strip of 5: a tiny icon for the kind of thought (fire, rock, hut, sprout) over its date, with a tall hand-drawn pill in the centre, about 38 by 84pt, that swipes up"
+  }
+ ],
+ "better": "The lesson is total commitment to one hand. For a consumer brand's page, take its own pack material (a stamp, a label pen, a stencil) and draw every control with it, down to the ticks and the loading state.",
+ "avoid": "A redrawn status bar is fun in a toy and wrong in a money app. Do not borrow the wobbly line itself; it is theirs.",
+ "basis": "Seen: the maker's App Store pictures; colours sampled from pixels. Read: winner, Delight and Fun, Apple Design Awards 2026. Not used live.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 46,
+  "score_why": "Total commitment to one hand, down to the battery icon, and very funny; almost nothing transfers to money without stealing the joke.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "Gets one odd, kind thought a day and draws the picture themselves."
+   },
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "Shows how far one line weight, two colours and a voice can carry a whole product."
+   }
+  ],
+  "use_when": "A tiny personal product needs a character and you're tempted to add features instead.",
+  "not_for": "Anyone handling a medical booking or a contract: caveman grammar and a scribbled clock read as a prank.",
+  "recreate": [
+   {
+    "asset": "One drawn line for every mark on the screen",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Draw icons, button and picture as open 1pt round-capped paths with a little noise on the points, no fills but one dot; use your own hand, such as a stencil or label pen.",
+    "needs": "Someone's real handwriting, scanned, for the text.",
+    "value": 2
+   },
+   {
+    "asset": "Two colours that change every day",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Two custom properties, ground and ink, picked by date from a tested list of pairs that all pass 7 to 1; every mark uses currentColor.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

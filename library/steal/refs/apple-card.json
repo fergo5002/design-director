@@ -1,0 +1,86 @@
+{
+ "id": "apple-card",
+ "name": "Apple Card in Wallet, the account home",
+ "url": "https://www.apple.com/apple-card/",
+ "made_by": "Apple",
+ "kinds": [
+  "home",
+  "money",
+  "mobile",
+  "stat"
+ ],
+ "audiences": [
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "structure",
+  "colour",
+  "data"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The card fills the top of the screen and its colours come from what you bought, so the object changes as you use it. Under it three tiles answer what do I owe, when, and how was my week, and the tile that needs something from you has the only button.",
+ "steal": [
+  {
+   "move": "Three uneven tiles, one with the action",
+   "how": "2 columns with about 8px between, on #f2f1f7. Left: two short tiles stacked (Card Balance; Weekly Activity). Right: one tall tile as high as both, Payment Due, date at the top and a grey pill Pay Early pinned to its foot. White, radius about 16px. Inside each: 1 label, 1 bold figure, 1 grey line"
+  },
+  {
+   "move": "Availability lives under the balance",
+   "how": "$1,682.55 bold in black, then \"$8,317.45 Available\" at about 70% of that size in grey directly below: the 2 numbers that add up to the limit, in one tile with no bar and no percentage"
+  },
+  {
+   "move": "The week as 7 small capsules in the card's own colours",
+   "how": "7 bars about 6px wide, full-height grey track, fully rounded; each fills from the bottom with a gradient by kind of spending (purple, green, orange). The same colours mix into the card face as a soft mesh, so chart and object belong together"
+  }
+ ],
+ "better": "A shop owner's account home can make the object their own product: their pack shot on the card, and each capsule in the colour of the channel that sold it. Put Order stock in the tall tile when nothing is due and Pay when something is.",
+ "avoid": "The titanium and rainbow look itself: everyone will recognise it. Do not add a fourth and fifth tile; the uneven three work because there are only three.",
+ "basis": "Seen in Apple's current product page. Read: Apple's financial health page says the balance, payments and interest are laid out this way so people understand them. Sizes estimated from the picture, not from code.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 67,
+  "score_why": "Three uneven tiles that answer owed, due and spent is a tidy phone home; the object it all hangs from is Apple's rainbow card, which everyone would spot.",
+  "for": [
+   {
+    "who": "consumer",
+    "fit": 5,
+    "because": "Reads $1,682.55 owed, 31 March due and the week's spending without scrolling."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 4,
+    "because": "Drawn and still available in one tile, with the only button on the tile that needs them."
+   }
+  ],
+  "use_when": "A phone account home has more than three things on it and you need to decide what stays.",
+  "not_for": "Desktop staff screens: three tiles stretched across 1500px leave a page of white and hide the detail.",
+  "recreate": [
+   {
+    "asset": "Three uneven tiles with one action",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Two columns, 8px gaps on #f2f1f7: two short white tiles left, one tall tile right with the date at the top and a grey pill pinned to its foot, 16px radius, each with one label, one bold figure, one grey line.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Week of small capsules in the object's own colours",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Seven 6px tracks fully rounded, filled from the bottom with a two-stop gradient per channel, no axis. Reuse the same colours in the artwork above.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Card face tinted by what was sold",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Four blurred blobs, one per category, sized by share and moved slowly, clipped to a card with a hairline edge. Use the product's own category colours, not a rainbow.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

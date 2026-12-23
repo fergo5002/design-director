@@ -1,0 +1,82 @@
+{
+ "id": "linear-agent-delegate",
+ "name": "Linear, an agent works under a named person",
+ "url": "https://linear.app/agents",
+ "made_by": "Linear",
+ "kinds": [
+  "assistant",
+  "timeline",
+  "status"
+ ],
+ "audiences": [
+  "team",
+  "operator"
+ ],
+ "gives": [
+  "structure",
+  "idea",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The person's face stays on the task and the agent hangs from it on a small elbow line, so you can see who answers for the work. The agent's moves then appear in the same history as everyone else's.",
+ "steal": [
+  {
+   "move": "Person above, agent hanging from them",
+   "how": "assignee row with a 16px round face and name; the agent below, indented about 22px, joined by a 1px rounded elbow line. Handing over never replaces the person"
+  },
+  {
+   "move": "One history for people and agents",
+   "how": "each event is 1 line of 13 to 15px: icon, actor in #f7f8f8, verb in #62666d, the object in #d0d6e0, then age. 'Cursor moved from Triage to In Progress, 4min ago'. A 1px line about 14px long links the icons on a 40px pitch"
+  },
+  {
+   "move": "The icon is the new state",
+   "how": "about 15px each: half-filled amber ring for in progress, three-quarter green for in review, filled blue tick for done, so the left edge alone tells the story"
+  },
+  {
+   "move": "A small word marks the agent",
+   "how": "a 1px outlined tag 'Agent' beside its name in the @ menu, listed with the people, no robot or sparkle",
+   "shot": "scroll-2.jpg"
+  }
+ ],
+ "better": "A clinic tool: every referral shows Dr Patel with 'Triage agent' under her, and the log reads 'Triage agent moved the visit to 3 May from 10 May'. Add what Linear leaves out: a click on the line opens the evidence it used, and an Undo where the change can be reversed.",
+ "avoid": "The near-black page with fading panels is a generic dark developer look. Rebuild on a light ground unless your product is dark.",
+ "basis": "seen: product drawings on Linear's agents page, 2026-12-23. measured: inks from the page, spacing from the 1x capture. read: their stated rule on that page, the human stays primary assignee and the agent is a contributor. The signed-in app was not opened.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 53,
+  "score_why": "The agent hanging off the person's name settles who is responsible in one glance; it's a small detail inside a nearly black, generic page.",
+  "for": [
+   {
+    "who": "team",
+    "fit": 5,
+    "because": "Knows Yann still owns the task even though Codex is doing it."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Reads one history where people's and agents' moves look the same."
+   }
+  ],
+  "use_when": "Agents and people work the same case and it must be clear who answers for it.",
+  "not_for": "Anyone outside the company: 'Cursor moved from Triage to In Progress' means nothing to a founder or funder.",
+  "recreate": [
+   {
+    "asset": "Agent hung from its owner by an elbow line",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "16px round face and name, agent row indented 22px, joined by a 1px left and bottom border with a 6px bottom-left radius. On white with 12% ink.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "History where the icon is the new state",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "15px ring icons at half, three quarters and full with a tick, joined by a 14px line on a 40px pitch, one sentence each: actor dark, verb grey, object mid, then age. Click opens the evidence.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

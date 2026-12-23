@@ -1,0 +1,78 @@
+{
+ "id": "b2c-deck-man",
+ "name": "Deck-Man",
+ "url": "https://apps.apple.com/us/app/deck-man-cassette-player/id6817070335",
+ "made_by": "Squircle Apps",
+ "kinds": [
+  "consumer-app",
+  "button",
+  "game-feel",
+  "mobile"
+ ],
+ "audiences": [
+  "player",
+  "consumer"
+ ],
+ "gives": [
+  "idea",
+  "interaction",
+  "colour"
+ ],
+ "grade": "B",
+ "cover": "desktop.jpg",
+ "why": "The whole phone becomes the front of a cassette player, a tape turning in a window and four fat keys at the foot. Now and then the tape tangles and you have to wind it back.",
+ "steal": [
+  {
+   "move": "Keys with sides",
+   "how": "4 pills in one row, equal width, about 110 by 60 at 600 wide. Each has a lit top face and a darker side about 8px deep showing beneath it: play is yellow #eddc72 to #ffc50c, the other three near-black #28292b with white glyphs. Pressed, the side should disappear as the face drops onto it"
+  },
+  {
+   "move": "Skins change the shape, not just the paint",
+   "how": "Same 4 keys and tape, but the window is an upright pill on blue brushed metal, a round-cornered square on yellow, a slanted cut on speckled pink. 4 or more products from one layout"
+  },
+  {
+   "move": "One flaw on purpose",
+   "how": "Tapping the cassette sometimes spills the tape out of it. A strip of masking tape across the foot (about 40% of the width) reads Tape Tangled, with 1 round control beside it that winds the tape back in"
+  }
+ ],
+ "better": "For a Mac app's menu bar panel: one row of keys with real sides and recorded clicks, and one rare, harmless surprise after long use (the hundredth dictation, not the first). Keep the surprise out of the way of the work.",
+ "avoid": "It is a costume of a known product; without the tape and sound it is only nostalgia. The poster lettering is weak.",
+ "basis": "Seen: the maker's App Store pictures; colours sampled from pixels, press behaviour is a suggestion. Read: runner-up for Best Design, MacStories Selects 2026, whose review praises the recorded button sounds and having to rewind the tape.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 32,
+  "score_why": "Fat keys with real sides are nicely lit, but it's a costume of an old tape player with weak poster lettering, and the camera on this shelf does objects far better.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Presses chunky keys, watches the reels turn and has to wind a tangled tape back in."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "Buys a joke about the cassette they once owned, in a skin they like."
+   }
+  ],
+  "use_when": "A toy or game needs a row of physical keys, or one rare harmless surprise.",
+  "not_for": "Banking or health: a tangled tape on purpose is the last thing to show someone trusting you with money.",
+  "recreate": [
+   {
+    "asset": "Row of keys with visible sides",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Four equal 110 by 60 pills, lit top face over an 8px darker side drawn with a solid box-shadow, one yellow #eddc72 to #ffc50c and three #28292b; press drops the face the full 8px.",
+    "needs": "Recorded key clicks.",
+    "value": 3
+   },
+   {
+    "asset": "Cassette with reels that turn at the right speed",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Two toothed hubs and two tape packs whose radii trade as time passes, each hub's turn rate set by speed over radius, behind a tinted window.",
+    "needs": null,
+    "value": 1
+   }
+  ]
+ }
+}

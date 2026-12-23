@@ -1,0 +1,97 @@
+{
+ "id": "lv-wellapp",
+ "name": "Well: five moments of one founder's day, one open at a time",
+ "url": "https://wellapp.ai/",
+ "kinds": [
+  "landing"
+ ],
+ "audiences": [
+  "brand-founder",
+  "business-buyer",
+  "consumer"
+ ],
+ "gives": [
+  "structure",
+  "motion",
+  "imagery",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "On desktop a finance assistant shows the same man at five points in his day as one open photograph and four slivers. When a sliver opens, the headline changes with it and a real exchange plays on the picture: he asks, and it answers with company names and dollar amounts. You learn five uses without reading a feature list. The phone capture has a different man and other headlines.",
+ "steal": [
+  {
+   "move": "One open panel and four slivers instead of a feature grid",
+   "how": "1200px row, about 512px tall: open panel about 560px wide, four slivers about 152px, 8px gaps, radius about 12px. Each has a small dark pill label top left (12px, blur 12px); slivers are dimmed so the open one reads first",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The product is a message with real figures, not a screenshot",
+   "how": "Question in a cobalt bubble with its time (08:29), then an answer card in near-black with three rows of logo, name, date and amount, then two sentences with four figures. 14px/20px Inter",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The headline belongs to the open panel and arrives word by word",
+   "how": "Inter 72px/75.6px weight 500, tracking -3.24px. Each word fades in from blur(6px) and .28em below: .5s cubic-bezier(.23,1,.32,1), starting at .12s, 45ms apart. Slivers follow at .25s, 80ms apart; labels at .65s, 80ms apart",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Dark without glow",
+   "how": "Ground about #101010, panels #161616, text #ededed, one white 28px button and one blue bubble; all the light comes from the photograph",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "Show five moments of the user's month (for a cafe owner: a big booking lands, a supplier wants a deposit, stock arrives, the client pays, the bills are settled), shot with real customers on a light ground, with the amount and any cost in dollars on each picture.",
+ "avoid": "The page is one dark screen at desktop, so there is nothing to check before signing up. The same model in every panel looks staged. Do not auto-advance faster than a person can read the reply.",
+ "basis": "Timings read from the page's stylesheet and sizes measured on 2026-12-23. A dark page that works because a photograph leads it, not glow.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 80,
+  "score_why": "Five dark photos of a man on his phone look like stock beside product led pages, though the cash brief card is good.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Recognises the 08:29 question about cash and sees the answer with names and dollar amounts, not a feature list."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 4,
+    "because": "Learns five uses from one row and can repeat them to a partner without a demo."
+   },
+   {
+    "who": "consumer",
+    "fit": 2,
+    "because": "The open and closed photographs invite a tap, even for someone who never reads finance pages."
+   }
+  ],
+  "use_when": "The product does five things at five moments and somebody has just suggested a grid of icons.",
+  "not_for": "A buyer who wants evidence before sign-up: on a laptop there is one screen and no price, terms or customer to check.",
+  "recreate": [
+   {
+    "asset": "One open photograph with four slivers that trade places",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "1200px row, 512px tall. Open panel 560px, slivers 152px, 8px gaps, 12px radius, slivers dimmed about 50%. Animate flex-grow over 500ms and swap the headline with it. Arrow keys move between panels.",
+    "needs": "Five photographs of one real founder across a day; stock faces kill it",
+    "value": 5
+   },
+   {
+    "asset": "Money answer as a chat card on a picture",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Cobalt question bubble with its time, then a #161616 card with three rows of logo, name, date and right-aligned amount, then two plain sentences. 14px on 20px.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Headline whose words arrive one by one from a blur",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Each word starts at blur(6px) and .28em low, .5s cubic-bezier(.23,1,.32,1), 45ms apart from .12s. 72px at weight 500, tracking -3.24px.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

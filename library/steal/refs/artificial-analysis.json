@@ -1,0 +1,93 @@
+{
+ "id": "artificial-analysis",
+ "name": "Artificial Analysis",
+ "url": "https://artificialanalysis.ai/",
+ "made_by": "Artificial Analysis",
+ "kinds": [
+  "chart",
+  "comparison",
+  "analytics",
+  "explorer"
+ ],
+ "audiences": [
+  "business-buyer",
+  "investor",
+  "operator"
+ ],
+ "gives": [
+  "data",
+  "colour",
+  "structure",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The same makers appear in three charts side by side, each re-sorted for its own question, and each keeps its own colour, so you follow one company from first to last without a key.",
+ "steal": [
+  {
+   "move": "Colour by who, sort by what",
+   "how": "Three cards 456px wide, 16px gaps, 8px radius, 1px outline. Each has 12 bars about 26px wide, 8px apart, 2px top corners. Every bar takes its maker's own colour (terracotta #cb785c, black, green #34a853, blue) and that colour holds in all three charts while the order changes.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The value is inside the bar",
+   "how": "White 11 to 12px figure at the middle of the bar; when bars are too short, as in cost, it moves above in black. The y axis has no numbers, only 4 dotted lines. Logo at 14px under each bar, then the name.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "A pattern means a different kind of thing",
+   "how": "Models with no public API keep their colour with a checkerboard of squares about 5px wide over it, and the same tiny checker is the key in the subtitle. Status is shown without spending a colour.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Say which way is good",
+   "how": "The subtitle ends \"Higher is better\" or \"Lower is better\", 12px grey, on every chart.",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "For any product or supplier comparison: three questions, same names, each in its brand colour with a product shot under the bar. Hover one and it stays full in all three while the rest drop to 20%. Hatch the figures that are estimates.",
+ "avoid": "Names at a steep angle under 30 bars, the big serif headline taking the first 350px of a data page, 12px grey text everywhere, and a floating nav that covers the chart on scroll.",
+ "basis": "Seen and measured on the live page. No outside write-up found on the design; its charts are what model makers and press repost, which I know from memory and have not counted. Graded on the picture.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 63,
+  "score_why": "Three charts re-sorted while each maker keeps its colour is a sharp way to compare; slanted names, tiny grey text and a menu over the chart hurt it.",
+  "for": [
+   {
+    "who": "business-buyer",
+    "fit": 5,
+    "because": "Follows one maker across intelligence, time and cost, so the trade-off is plain."
+   },
+   {
+    "who": "investor",
+    "fit": 3,
+    "because": "The same names in three orders shows where one player really wins."
+   },
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "'Lower is better' on the chart itself stops a misread."
+   }
+  ],
+  "use_when": "The same handful of names must be compared on two or three questions with different winners.",
+  "not_for": "More than about eight names on a laptop: here twelve bars push the labels to a steep angle.",
+  "recreate": [
+   {
+    "asset": "Three sorted charts that share colours",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Cards 456px wide, 16px gaps, up to 8 bars with 2px top corners, colour fixed by name. Value in white inside the bar, or above in ink when short. No axis figures. Hover one name and the rest drop to 20% in all three.",
+    "needs": "Other firms' names and logos need care, and every figure needs a source and date.",
+    "value": 4
+   },
+   {
+    "asset": "Chequered fill for a different kind of figure",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "SVG pattern of 5px squares, white at 30% over the bar's own colour, with the same tiny square in the subtitle as its key. Use it for estimates.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

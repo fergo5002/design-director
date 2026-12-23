@@ -1,0 +1,82 @@
+{
+ "id": "sonner-toast",
+ "name": "Sonner, the toast",
+ "url": "https://sonner.emilkowal.ski",
+ "made_by": "Emil Kowalski",
+ "kinds": [
+  "toast",
+  "micro"
+ ],
+ "audiences": [
+  "operator",
+  "consumer",
+  "brand-founder"
+ ],
+ "gives": [
+  "motion",
+  "interaction",
+  "structure"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A new message slides up and the older ones tuck behind it like cards, so three events take the room of one. Point at the pile and it fans out to read; flick it and it goes.",
+ "steal": [
+  {
+   "move": "The pile",
+   "how": "356px wide, all position absolute; each older toast moves 14px further up and scales down by .05 (1, .95, .9), 3 visible. Older ones are forced to the height of the front one while stacked, or they poke out unevenly"
+  },
+  {
+   "move": "Point to open",
+   "how": "on hover each toast moves to the sum of the heights before it plus a 14px gap; timers pause meanwhile. transform, opacity and height all 400ms ease"
+  },
+  {
+   "move": "Transitions, not keyframes",
+   "how": "enter from translateY(100%) to 0 with a CSS transition, because a keyframe cannot be redirected: add 3 quickly and the older ones glide to the new place instead of jumping"
+  },
+  {
+   "move": "A flick counts",
+   "how": "dismiss if dragged past 45px or if distance over time is above .11px per ms, so a short fast swipe works"
+  },
+  {
+   "move": "The card itself",
+   "how": "16px padding, 8px radius, 1px border, shadow 0 4px 12px rgba(0,0,0,.1), 13px text at weight 500, second line weight 400 in #3f3f3f, icon 16px and black, not green. Undo is a 24px high #171717 button, 4px radius, 12px text, on the right"
+  }
+ ],
+ "better": "Say the fact and the figure ('Booking set for Friday, £40 to card 4021') and give Undo wherever the action can be held for a few seconds, which removes a confirm dialog. Raise the text to 14 or 15px and set it in the brand face. Anything that failed with money goes on the page itself, never only in a toast.",
+ "avoid": "The bare default is now everywhere, so an unstyled Sonner reads as a template. Do not use a toast for news the person did not cause, or for errors they must fix.",
+ "basis": "measured: sonner 2.0.3's own stylesheet, and the real component rendered on a local page with sample text (stack-closed and stack-open are that render, not the maker's site). read: Kowalski's 'Building a toast component' for the stacking, velocity and keyframe reasoning; he states 40 million weekly downloads and use by Cursor, X and OpenAI (his claim, not checked). The motion was not watched.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 61,
+  "score_why": "The pile that fans open is a neat answer to several messages at once and it is free; it is so common that it looks like a template until restyled.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Three things finish at once, and the pile holds them without covering the table."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "A flick clears it, and Undo sits right on the message."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "'Booking set for Friday, £40 to card 4021' confirms the facts in two lines."
+   }
+  ],
+  "use_when": "Something the person just did has worked, and undo is possible for a few seconds.",
+  "not_for": "Failed payments: a message that slides away after four seconds must never be the only notice.",
+  "recreate": [
+   {
+    "asset": "Pile of messages that fans on hover",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Use the MIT package restyled: 356px wide, older ones 14px higher and scaled .95 and .9, three shown. Hover fans them with 14px gaps and pauses the clocks. 400ms ease. Flick speed over .11px a millisecond dismisses. 14px text in your own face.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

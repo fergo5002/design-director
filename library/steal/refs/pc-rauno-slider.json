@@ -1,0 +1,99 @@
+{
+ "id": "pc-rauno-slider",
+ "name": "Rauno's ruler: the scale moves, the needle stays",
+ "url": "https://rauno.me/craft/fractional-slider",
+ "made_by": "Rauno Freiberg",
+ "kinds": [
+  "field",
+  "micro"
+ ],
+ "audiences": [
+  "brand-founder",
+  "player",
+  "consumer"
+ ],
+ "gives": [
+  "interaction",
+  "motion",
+  "idea",
+  "data"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "Instead of a knob on a line there is a tape measure under a fixed point. Drag or scroll anywhere on it and the tape slides, ticks as each mark passes, and the marks between zero and you turn blue. It is a camera dial, and you can land on exactly the number you want.",
+ "steal": [
+  {
+   "move": "Move the scale under a fixed point",
+   "how": "1.5px wide marks with 6px between, so 7.5px of drag is 1 unit. Every fifth mark is 16px tall and near white with a 14px number 24px above it; the rest are 8px in grey. A 4px blue dot marks the reading. The whole panel is the handle, cursor ew-resize, spring stiffness 1000, damping 100: no lag"
+  },
+  {
+   "move": "Travelled distance is coloured in",
+   "how": "A second copy of the ruler with every mark in blue sits on top, clipped to the span between 0 and the needle, so the amount is a length and not only a number"
+  },
+  {
+   "move": "It clicks",
+   "how": "One short tick sound per whole unit, played at speed 0.1 times the distance from zero, held between 1x and 2x, so the pitch climbs as you go up"
+  },
+  {
+   "move": "The ends give, then hold",
+   "how": "Past the last mark it moves by 2 times the square root of the extra distance: 100px of pull gives 20px. You feel the limit without reading it. Double click returns to 0 in 300ms"
+  },
+  {
+   "move": "Teach once",
+   "how": "'Scroll or drag' in 12px grey, gone after the first use. 100px fades at both ends say there is more"
+  }
+ ],
+ "better": "A strong control for 'How much do you want?' in a top-up, donation or budget. Marks at $1,000, tall ones at $5,000, the end that gives is the real limit, a soft mark at the recommended amount. Above it one large figure that rolls, below it what that amount buys. Tap the figure to type it. Light ground, dark ink, haptic tick on phones.",
+ "avoid": "The dark panel. Never the only way in: people who know the amount want to type. Give it real slider roles, arrow keys and Page Up for big steps (his has the role but no key handling that was found). Sound off until the person has touched it.",
+ "basis": "Seen live at rest 2026-12-23; the drag, ticks and give were read from the page's own script, not watched or heard. No licence stated, so rebuild from the numbers. Second reason: it is the straightening dial from phone photo editors, which people already use for fine amounts.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 87,
+  "score_why": "A lovely thing to drag, but it is a single control on black with no meaning until it is tied to a real quantity.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Choosing an amount feels exact and a bit fun, and the end that gives shows the limit without a warning box."
+   },
+   {
+    "who": "player",
+    "fit": 4,
+    "because": "Rising ticks, a blue trail and a rubbery end give an answer to every pixel of drag."
+   },
+   {
+    "who": "consumer",
+    "fit": 4,
+    "because": "They already know it from straightening a photo on their phone, so 'Scroll or drag' is the only teaching."
+   }
+  ],
+  "use_when": "A person must choose one number they will care about, on a phone, inside a known limit.",
+  "not_for": "Staff entering exact figures from a document: dragging a tape to $48,750 is slower than typing it.",
+  "recreate": [
+   {
+    "asset": "Draggable ruler with a fixed needle",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Marks 1.5px wide every 7.5px, 8px tall, every fifth one 16px with a 14px number 24px above. Drag moves the tape with a very stiff spring (1000, damping 100). 100px fade at both ends. Light ground and dark ink. Add slider role, arrow keys, Page Up, and tap the figure to type.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Rubber end that shows the limit",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Past the last mark move by 2 times the square root of the extra pull, so 100px gives 20px, then spring back on release. Print the limit at that mark.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Tick that climbs in pitch",
+    "made_with": "sound",
+    "effort": "hours",
+    "how": "A 12ms filtered noise click made in Web Audio, one for each whole step, playback rate 1 rising to 2 with distance from zero. Cap it near 40 a second and stay silent until the first touch.",
+    "needs": "Nothing bought in, but it needs a human ear to tune it; iPhones give no web vibration.",
+    "value": 3
+   }
+  ]
+ }
+}

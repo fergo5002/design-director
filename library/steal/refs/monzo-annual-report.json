@@ -1,0 +1,104 @@
+{
+ "id": "monzo-annual-report",
+ "name": "Monzo annual report 2026: one figure per field, photograph or flat colour",
+ "url": "https://monzo.com/annual-report/2026",
+ "made_by": "Monzo",
+ "kinds": [
+  "report",
+  "statement"
+ ],
+ "audiences": [
+  "public",
+  "investor",
+  "brand-founder"
+ ],
+ "gives": [
+  "data",
+  "colour",
+  "imagery",
+  "type"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A bank's results without a table. Revenue is a boy with a garden hose, deposits a man hidden behind a lampshade, and each picture carries one figure and its bars. You remember the number because you remember the picture.",
+ "steal": [
+  {
+   "move": "Figure on a real photograph with its own small bars",
+   "how": "Panel 1410px wide by about 439px, radius 33px, photo darkened; label about 32px w700 and figure about 76px w800 in #f2f8f4 top left; growth in a pill lower left; 5 bars at the lower right, one a year, about 88px wide with a 10px gap, past years #f2f8f4 and this year coral #ff4f40, year and value printed on the bars"
+  },
+  {
+   "move": "Mix 3 kinds of tile so none looks like a stat card",
+   "how": "Rows of 3 at about 396 x 260px with a 10px gap: flat coral #ff4f40, photo, flat teal #016b83 or olive. Figure 60px w800 at the top, 2 or 3 lines of 25px w700 at the foot, nothing between"
+  },
+  {
+   "move": "One field, then the statement",
+   "how": "First screen is only the wordmark about 1370px wide on a coral field with 33px corners. The claim comes next at 90.7px w800 with line height equal to size, coral on #f2f8f3",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Verdict in a pill under the figure",
+   "how": "Arrow in a circle plus 32% in a translucent pill about 66px high at the lower left, the two years as bars on the right: result, change, proof in one tile"
+  }
+ ],
+ "better": "A shop owner's year in review: 5 figures, each on a photo of their own product or shelf, and tapping a tile turns it over to the monthly bars. Show the figures at rest and animate only the bars.",
+ "avoid": "Tiles fade in on scroll and half are blank when you arrive; never hide a figure behind an entrance. 20 figures is too many to remember. The nav and a country bar take 116px off every screen. In the deposits tile the values are wider than their bars and run off them: size the bar to the longest label.",
+ "basis": "Seen over 12 scroll positions and measured. Shown by: a bank reporting £1.7bn revenue chose this as its public results page, with the full PDF beside it; and it moved this way from the 2025 edition (also captured), which set its figures as headings beside plain boxes.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 77,
+  "score_why": "A bank making its results memorable with a boy and a hose for revenue and a man behind a lampshade for deposits is clear and bold; entrances that leave tiles half blank cost it.",
+  "for": [
+   {
+    "who": "public",
+    "fit": 5,
+    "because": "A reader remembers £25.7bn because of the lampshade, and never meets a table."
+   },
+   {
+    "who": "investor",
+    "fit": 4,
+    "because": "Each big tile gives the figure, the growth in a pill and five years of bars, so size and direction come together."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "It shows a money company with a sense of humour, though every figure is about Monzo and none about them."
+   }
+  ],
+  "use_when": "You have five or so headline figures and a dull row of figure cards is about to happen.",
+  "not_for": "Daily staff screens, since a 439px photograph for one number would push the work off the page.",
+  "recreate": [
+   {
+    "asset": "Figure on a photograph with its own five bars",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Panel with 33px corners, photo darkened about 40%, label 32px and figure 76px at 800 weight top left, growth pill lower left, five 88px bars lower right with 10px gaps, this year in the accent. Make each bar at least as wide as its value, which theirs are not.",
+    "needs": "A strong photograph of a real brand's product, with permission.",
+    "value": 4
+   },
+   {
+    "asset": "Mixed tile row: flat colour, photo, flat colour, no two alike side by side",
+    "made_with": "layout",
+    "effort": "minutes",
+    "how": "Three at 396 x 260px with a 10px gap, figure 60px at the top, two lines of 25px bold at the foot, nothing between. Use one strong brand colour, a photo and a deep green.",
+    "needs": "Photographs for about a third of the tiles.",
+    "value": 4
+   },
+   {
+    "asset": "Bars that grow from the floor while the number stays readable from the first frame",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Figure is static text. Bars scale from the bottom over 500ms, 60ms apart, once, and appear full height when motion is reduced.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "One word across a full field as the opening screen",
+    "made_with": "type",
+    "effort": "minutes",
+    "how": "Wordmark scaled to about 90% of a rounded panel in one saturated colour, 33px corners, nothing else on the screen.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "id": "vercel-analytics-panels",
+ "name": "Vercel Web Analytics panels",
+ "url": "https://vercel.com/docs/analytics",
+ "made_by": "Vercel",
+ "kinds": [
+  "analytics",
+  "data-table",
+  "list-row",
+  "card"
+ ],
+ "audiences": [
+  "operator",
+  "developer"
+ ],
+ "gives": [
+  "density",
+  "structure",
+  "interaction",
+  "data"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Ranked lists with no colour at all: the bar is a grey one step off the page and the number is the only bold thing, so five panels sit on one screen without shouting. Each list fades out at the bottom with its View All button floating in the fade.",
+ "steal": [
+  {
+   "move": "Fade the list into its button",
+   "how": "Show 7 rows in the tall panels, 5 in the short. Over the last row and a half put a gradient from clear to #fafafa, and centre a 30px white pill on it (View All with an expand icon, then a round more button), 1px #e6e6e6 outline and a soft shadow. It says there is more and where to click in one place.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Grey bars, bold numbers",
+   "how": "Row 32px, 8px gap, bar #f5f5f5 with 4px radius scaled to the top row, name 14px regular inset 12px, value 14px semibold right-aligned inside the full row width.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Marks where there is a mark",
+   "how": "16px favicon, flag or logo before the name, 8px gap. Rows without one do not get a placeholder.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Tab as a filled chip in the panel header",
+   "how": "Header 72px with a 1px line under it. Current tab is a 33px chip in #f0f0f0 with 6px radius; others are plain grey words. The unit (VISITORS) is at the far right of the same line, so columns need no header row. Two panels, then three, on one grid with 15px gaps.",
+   "shot": "desktop.jpg"
+  }
+ ],
+ "better": "In an analytics view, use this list for shops, products, suppliers and channels with real marks. Make View All grow the panel in place to a full table in 220ms and not open a page, and let a row filter the screen as in Rill.",
+ "avoid": "All-grey when one row matters: give the row that needs a person the single accent. Do not fade a list of three.",
+ "basis": "Seen and measured from Vercel's own 2x documentation picture. Plausible, Fathom and Rill reached the same bar-behind-the-name list on their own terms, which I compared side by side.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 62,
+  "score_why": "Fading a list into its own View All button is a neat finish and five panels stay quiet together; grey bars on grey are very faint, and it teaches less than Rill's version of the same list.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 3,
+    "because": "Seven rows and a fade say there is more, and the button to see it is in the same spot in all five panels."
+   },
+   {
+    "who": "developer",
+    "fit": 4,
+    "because": "Pages, routes and referrers are laid out the way people who ship sites already think."
+   }
+  ],
+  "use_when": "Several top-ten lists must share one screen and none of them is the main event.",
+  "not_for": "A page with one row that needs action: in this grey nothing can stand out unless you add a colour they do not have.",
+  "recreate": [
+   {
+    "asset": "List that fades into its button",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Over the last row and a half a gradient from clear to #fafafa, a 30px white pill centred on it with a 1px #e6e6e6 outline and soft shadow. Clicking grows the panel in place in 220ms. Skip the fade when there are three rows or fewer.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Soft bar row with a bold value",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "32px row, 8px gap, 4px corners, bar one step off the page, 14px name inset 12px, 14px semibold value at the right. Scale percentages to 100, not to the top row: here 16% fills the whole width.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

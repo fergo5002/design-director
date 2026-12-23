@@ -1,0 +1,108 @@
+{
+ "id": "ls-turbopuffer",
+ "name": "turbopuffer: the price calculator is the second thing on the home page",
+ "url": "https://turbopuffer.com",
+ "made_by": "turbopuffer (in-house face, Puffer Text)",
+ "kinds": [
+  "landing",
+  "pricing",
+  "product-page"
+ ],
+ "audiences": [
+  "developer",
+  "business-buyer"
+ ],
+ "gives": [
+  "interaction",
+  "data",
+  "structure",
+  "type",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Directly under a 138-word first screen sit four sliders with unit prices beside them and a monthly total, then measured latency, then a table of limits that says what has been seen in production as well as what is allowed. A sceptical engineer can check cost, speed and ceiling before being asked for anything.",
+ "steal": [
+  {
+   "move": "Slider rows that state rate, amount and meaning together",
+   "how": "A real table, 4 rows at 70px. Column one the noun at 14px, column two the ceiling price with a dotted underline ('<= $0.33' over 'per GB' in #64748b), column three the slider. A black tag 20px high above the thumb says the value in people's units and the system's: '1M docs (~3GB)'"
+  },
+  {
+   "move": "A slider drawn as an instrument",
+   "how": "Track about 20px high, 2px #0f172a border with a 2px white inset, solid ink fill. Thumb a white upright block about 17 by 30px, radius 3 to 4px, ringed 2px white then 2px ink. Tick marks hang below at even steps. The thumb moves on a 180ms spring that overshoots about 1%"
+  },
+  {
+   "move": "The total is the floor of the same box",
+   "how": "Full-width band 70px high in #f1f5f9, 'Estimated cost' and the $16 minimum in small grey at left, US$7/month bold at right, chevron opens the breakdown. The minimum is printed even though it beats the estimate"
+  },
+  {
+   "move": "Limits written as allowed, then seen",
+   "how": "Two-column table, 2px ink frame, 16px cell padding, alternate rows #f1f5f9. Values read 'Unlimited (seen: 1T+ @ 3PB+)'",
+   "shot": "scroll-1.jpg"
+  },
+  {
+   "move": "Boxes with a dotted shadow and the title set into the border",
+   "how": "2px solid ink border, title 16px semibold with the page colour behind it breaking the top line, a dot-pattern layer offset 8px right and down"
+  },
+  {
+   "move": "A bevelled button",
+   "how": "40px high, radius 3px, #fdba74 with #431407 text and border; light inset top-left, dark inset bottom-right, 2px hard shadow. Hover #fb923c with a 3px shadow, press swaps to an inner shadow so it sinks"
+  }
+ ],
+ "better": "For a shop or supplier: two sliders, how much and how many weeks, with the tag in the buyer's units ('2 pallets, $40,000') and the total in dollars under them. Then your own version of 'seen': the slowest and the usual delivery time, both stated, once there are real ones.",
+ "avoid": "The terminal look belongs to engineers; founders would read it as a tool that is not for them. Do not show an estimate below a minimum charge without saying which one is paid.",
+ "basis": "Seen: looked at the calculator, table and button states at full size. Measured: anatomy file and the site's CSS. Read: pricing teardowns note the calculator and $16 minimum; Zilliz, a rival, argues the calculator is optimistic, which is a warning about the number and not the control.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 54,
+  "score_why": "Mono type and boxed tables make a good calculator look like a manual, which narrows it to technical readers.",
+  "for": [
+   {
+    "who": "developer",
+    "fit": 5,
+    "because": "They can set storage, writes and queries, read US$7 a month and see the tested ceilings before giving an email."
+   },
+   {
+    "who": "business-buyer",
+    "fit": 3,
+    "because": "The estimate and the printed $16 minimum give them a figure to carry into a budget meeting."
+   }
+  ],
+  "use_when": "A price depends on two or more choices and you need people to work it out themselves on the page.",
+  "not_for": "A brand founder, in this dress. Monospaced text, dotted shadows and acronyms such as QPM read as a tool for somebody else.",
+  "recreate": [
+   {
+    "asset": "A price calculator with the total as the floor of the box",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Two 70px rows, how many seats and how many days (1 to 60). Foot band 70px high with cost in dollars, each payment and the final date. Read the prices from one file so they can't drift",
+    "needs": "A legal read before a price goes on a public page",
+    "value": 5
+   },
+   {
+    "asset": "A slider drawn like an instrument, with a tag that speaks in the reader's units",
+    "made_with": "css",
+    "effort": "hours",
+    "how": "20px track, 2px ink border and 2px white inset, solid fill. Thumb 17 by 30px with a double ring, even tick marks below. Tag above the thumb: 2 pallets, $40,000. 180ms spring, 1% overshoot, full keyboard steps",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A limits table that says what is allowed and what has been seen",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Two columns, 2px ink frame, 16px padding, alternate tinted rows. Write each value as the rule, then the real record in brackets",
+    "needs": "Real records of your own, such as slowest and usual delivery time",
+    "value": 3
+   },
+   {
+    "asset": "A bevelled button that sinks when pressed",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "40px high, 3px radius, light inset top left, dark inset bottom right, 2px hard shadow. Hover lifts the shadow to 3px, press swaps to an inner shadow",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "id": "a-dark-room",
+ "name": "A Dark Room, one button",
+ "url": "https://adarkroom.doublespeakgames.com/",
+ "made_by": "Michael Townsend, Doublespeak Games",
+ "kinds": [
+  "game-onboarding",
+  "hud",
+  "empty-error"
+ ],
+ "audiences": [
+  "player",
+  "consumer",
+  "developer"
+ ],
+ "gives": [
+  "structure",
+  "copy",
+  "idea",
+  "interaction"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "A white page says the fire is dead and the room is freezing, and there is one button: light fire. Press it and the title changes from A Dark Room to A Firelit Room. Everything else, a stranger, wood, a village, arrives only because of something you did, so the interface itself is what you discover.",
+ "steal": [
+  {
+   "move": "Start with one line of trouble and one verb",
+   "how": "2 sentences of 16px Times, 1 button 100px wide with a 1px black edge and 5px 10px padding. 27 words on the whole page, 14 of them the footer. No title screen, no tips, no greeting"
+  },
+  {
+   "move": "New controls arrive as a consequence",
+   "how": "Light the fire, and 30 s later a stranger comes in; 15 s after that the wood is running out and a second place appears. Each new block fades in over 300 ms linear, each line of the log over 500 ms, newest on top, older ones fading to white down a 700px column"
+  },
+  {
+   "move": "The button is its own clock",
+   "how": "After a press the label greys to #b2b2b2 and a #ddd fill the size of the button shrinks from 100% to 0 width, linear, over the wait (10 s for stoking). No spinner, no number: you see when you may press again"
+  },
+  {
+   "move": "The heading is the state",
+   "how": "5 fire levels and 5 temperatures are only ever words, dead to roaring and freezing to hot; the page title and tab title change when the fire passes level 2"
+  }
+ ],
+ "better": "For a new account, show the one thing that is true and the one thing to do, and let each panel come in when its data exists: connect a shop and the sales panel is built in front of you. The draining button is right for any action with a wait (resend code, refresh balance).",
+ "avoid": "Withholding is a pleasure in a game and a nuisance in a tool: people who came for a known feature must find it on the first screen. The bare Times is a choice for this story only.",
+ "basis": "Seen in a screen capture and measured from the game's open source (room.js, Button.js, main.css). Read, in a search summary only as the article would not open: InformIT's Interface Lessons from A Dark Room makes the case that elements are added slowly so the player trains with them; the phone version went to number 1 in the App Store's paid chart in 2014.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 61,
+  "score_why": "One line of trouble and one button is a perfect opening, and the button that drains is worth having; but it is bare Times on white, so it gives an idea and almost nothing to look at.",
+  "for": [
+   {
+    "who": "player",
+    "fit": 5,
+    "because": "Lights the fire, reads that the room is now firelit, and is curious within ten words."
+   },
+   {
+    "who": "consumer",
+    "fit": 3,
+    "because": "Opens a new app to one true sentence and one thing to do, not eight empty panels."
+   },
+   {
+    "who": "developer",
+    "fit": 3,
+    "because": "Gets a whole game's worth of pace from a list, a border and a shrinking grey fill, all open in its source."
+   }
+  ],
+  "use_when": "A new account is empty and the dashboard shows six blank cards, or an action must rest for a few seconds before it can be used again.",
+  "not_for": "Staff in an internal admin tool. Panels that appear only when earned would leave them hunting for something they used yesterday.",
+  "recreate": [
+   {
+    "asset": "A button that drains to show when it is ready again",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "On press, grey the label to #b2b2b2 and shrink a #ddd fill from full width to 0, linear, over the true wait: 10 s here, 30 s for a code. Announce the remaining time to screen readers.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "An empty page that builds itself as things become true",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Start with one sentence and one verb. Each panel fades in over 300 ms when its data exists and pushes nothing already there. Keep the full menu reachable from the start.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "A log where old lines fade as new ones arrive",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Newest on top, 500 ms fade in, and a mask that takes the 700px column down to white. Good for a live run of checks, with a way to open the full history.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

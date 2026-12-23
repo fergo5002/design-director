@@ -1,0 +1,96 @@
+{
+ "id": "minard-russia-1869",
+ "name": "Minard's Russian campaign, a loss drawn as a thinning band",
+ "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Minard.png",
+ "made_by": "Charles Joseph Minard, 1869",
+ "kinds": [
+  "system-map",
+  "explainer",
+  "chart"
+ ],
+ "audiences": [
+  "learner",
+  "investor",
+  "partner"
+ ],
+ "gives": [
+  "data",
+  "idea",
+  "structure",
+  "density"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A wide tan band walks out to Moscow and a black one walks back, thinner at every river. You see 422,000 become 10,000 at the left edge, where the two ends sit side by side, and need no sentence for it.",
+ "steal": [
+  {
+   "move": "Width is the quantity, at one stated scale",
+   "how": "One millimetre for each ten thousand men, printed in the legend. On the 2003px scan 422,000 is about 155px tall and 10,000 is about 4px. The band steps down at the place the loss happened; it does not taper smoothly"
+  },
+  {
+   "move": "Out and back in two inks on one field",
+   "how": "Going out #e5cbaa, coming back #242021. The return starts from the tip of the outward band and runs beneath it, so start and end finish next to each other and the difference is the message"
+  },
+  {
+   "move": "Hang the cause under the effect",
+   "how": "A temperature line runs below on its own scale, 0 to -30, tied to the band by thin vertical rules at 9 points. Eye goes from a thin stretch straight down to -21"
+  },
+  {
+   "move": "Numbers ride on the shape",
+   "how": "About 20 counts, roughly 16px high on the 2003px scan, are turned at right angles to the band at each change, place names lie on it or beside it, and only the rivers that mattered are drawn, as single hairlines"
+  }
+ ],
+ "better": "A pound of sales travelling through a year: width is cash, stepping down at each fee, stock buy and payment, with the season's sales line hung beneath on the same verticals. Let the reader drag along it and read the figure at that point.",
+ "avoid": "The five lines of script at the top and numbers turned on their side. Set the scale in one line and keep figures upright.",
+ "basis": "Edward Tufte: it 'may well be the best statistical graphic ever drawn'. Howard Wainer nominated it as the World's Champion Graph. Seen in full; colours sampled and widths measured on the scan. A paper from UCL notes the praise is repeated without scrutiny, so judge the moves.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 68,
+  "score_why": "Few pieces show a loss so completely in one shape, and it carries over to any shrinking quantity, such as a pound of sales thinning to cash; the script, sideways numbers and grim subject make it an idea to borrow and not a look.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "The viewer sees 422,000 become 10,000 at the left edge and the point is made without a chart to decode."
+   },
+   {
+    "who": "investor",
+    "fit": 4,
+    "because": "Where a shop's takings go between sale and payout, drawn as a thinning band, explains a cash gap in one slide."
+   },
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "The temperature line tied to the thin stretches shows how to put cause and effect on one sheet."
+   }
+  ],
+  "use_when": "Something shrinks along a route or over a year and you want people to see where it was lost.",
+  "not_for": "A phone screen, since the band needs width and the counts turned along it are already tiny on a 2003px scan.",
+  "recreate": [
+   {
+    "asset": "Thinning band whose thickness is money, stepping down at each place it is lost",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Pick one scale, say 1px for each $1,000. Build the band as straight-sided segments with the drop at the event and no smooth taper. Upright 14px figures ride on the shape, with the scale in one line below.",
+    "needs": "A real brand's month of costs, or a worked example labelled as one.",
+    "value": 4
+   },
+   {
+    "asset": "Out and back bands that finish side by side",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "Pale band goes right, dark band starts at its tip and returns beneath. Line the two ends up at the left so the start and end widths can be compared directly. Works for 100 parcels going out and fewer coming back.",
+    "needs": null,
+    "value": 3
+   },
+   {
+    "asset": "Cause line hung below the shape with thin drop rules to the exact spots",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Second small chart on the same horizontal scale, 1px verticals only at the six to nine moments that matter, value printed at each foot.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}

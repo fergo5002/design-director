@@ -1,0 +1,89 @@
+{
+ "id": "intercom-copilot-inbox",
+ "name": "Intercom inbox with the case already worked",
+ "url": "https://www.intercom.com/helpdesk",
+ "made_by": "Intercom",
+ "kinds": [
+  "queue",
+  "record",
+  "assistant"
+ ],
+ "audiences": [
+  "operator",
+  "team"
+ ],
+ "gives": [
+  "structure",
+  "interaction",
+  "copy"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "Three columns: who is waiting, what they said, and on the right what happened and a reply ready to send. The operator's job changes from finding out to checking.",
+ "steal": [
+  {
+   "move": "Right column is an answer, not a profile",
+   "how": "Two headings only, 'What happened' (three short sentences, the cause and what has already been tried) and 'Draft reply' in a white box. The link to the evidence is a pill in the text ('Linear LIN-2214', 'Fix ships tomorrow in 4.12.1'). '2 sources' sits by the button. Contact details are behind a separate 'Details' button."
+  },
+  {
+   "move": "The send button names the person",
+   "how": "'Send to Ravi' in blue #1b6eff, the only saturated fill on the screen, with a pencil beside it for editing first. 'Close' is black in the thread header."
+  },
+  {
+   "move": "Queue rows carry three things",
+   "how": "Name in semibold, one line of their words cut with an ellipsis, age at the right ('5m', '1h'). About 230px of a 1300px frame. The open row is a white card on the off-white #fbfbf9 column, with no coloured bar."
+  },
+  {
+   "move": "Columns told apart by warmth, not lines",
+   "how": "Rail #eff0eb, list #fbfbf9, thread #ffffff, the team's replies in a pale blue bubble #f0f6fa, assistant column with a faint blue wash at the bottom."
+  }
+ ],
+ "better": "A clinic or support inbox: the right column says why the person is in the queue, what was already checked and the reply or decision ready to go, with each claim linked to the record it came from. Show what the suggestion is unsure about in the same place.",
+ "avoid": "Everything trusts the summary. Without the source links this is dangerous on a refund or clinical decision. Chat bubbles waste width for long email.",
+ "basis": "Seen: product screen on Intercom's helpdesk page. Second reason, seen: Linear's triage uses the same order (reasoning, then a suggested action the person accepts), arrived at by a different team.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 76,
+  "score_why": "The right column gives what happened and a reply ready to send, which turns the job into checking; it reads as calm but text-heavy, and it is a staged picture whose summary nobody has tested.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 5,
+    "because": "By the time Ravi's thread opens, the known bug is named, linked and answered, and one blue button sends it."
+   },
+   {
+    "who": "team",
+    "fit": 3,
+    "because": "'What happened' in three sentences lets a second person take over the chat without reading it."
+   }
+  ],
+  "use_when": "An agent has already done the digging and a person has to approve what goes out.",
+  "not_for": "A high-stakes decision with no sources shown: two small icons marked '2 sources' is not enough to act on.",
+  "recreate": [
+   {
+    "asset": "Worked-case column",
+    "made_with": "layout",
+    "effort": "hours",
+    "how": "380px column with two headings, What happened and Draft reply. Three short sentences, each claim followed by a pill linking to its record or email. Reply in a white box with a pencil and one button. Add a line for what it is unsure of.",
+    "needs": "An agent's real output with its sources.",
+    "value": 5
+   },
+   {
+    "asset": "Send button that names the person",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "'Send to Ravi' in the only saturated colour on the page. Fill in the first name, and the amount too when money moves.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Columns told apart by warmth",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Rail #eff0eb, list #fbfbf9, thread #ffffff, assistant with a faint blue wash. No lines between list and thread; the open row is a white card.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

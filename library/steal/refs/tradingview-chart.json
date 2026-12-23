@@ -1,0 +1,93 @@
+{
+ "id": "tradingview-chart",
+ "name": "TradingView chart workspace",
+ "url": "https://www.tradingview.com/chart/?symbol=NASDAQ%3AAAPL",
+ "made_by": "TradingView",
+ "kinds": [
+  "explorer",
+  "chart",
+  "record",
+  "ops-home"
+ ],
+ "audiences": [
+  "operator"
+ ],
+ "gives": [
+  "structure",
+  "density",
+  "interaction",
+  "data"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "The chart is the page and every tool is pushed to a thin rail at the edge, so about 70% of the screen is the thing being studied. The current price is a coloured tag sitting on the axis itself, so your eye goes from the line to the number without crossing the chart.",
+ "steal": [
+  {
+   "move": "Chart in the middle, tools on the rails",
+   "how": "At 1512 wide: 38px top bar, 52px left rail of drawing tools, about 1,110px of chart, 300px list and detail panel, 44px right rail that swaps what the panel shows. Rails are white, split by 4px gaps of #ebebeb and no borders or shadows. Icons sit in 34px squares; the active one gets a #ebebeb fill, 4px radius.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "The live value is a tag on the axis",
+   "how": "Right-hand axis at 12 to 13px, with round numbers in bold and steps between in regular. The last price is a solid red box the width of the axis, white text, 17px high, joined to the chart by a 1px dotted line; the pre-market price is a second tag in orange #f1931c with its name on it.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Only the digit that moved changes colour",
+   "how": "In the watchlist the number stays black and on a tick just the last changed digits turn red #cc2f3c or green #06806b (17.25 with a red 5). The row does not flash.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Events pinned to the time axis",
+   "how": "20px outlined markers on the baseline: green E for earnings, blue D for dividend. The chart explains its own jumps without a second panel.",
+   "shot": "desktop.jpg"
+  },
+  {
+   "move": "Quiet, fast controls",
+   "how": "28px buttons, 13 to 14px text, background moves in 0.06s: none, then #f2f2f2 on hover, #ebebeb pressed, 2px #2962ff focus ring. The sell button goes white, #ffebec, #fccbcd with its border darkening #cc2f3c to #b22833."
+  }
+ ],
+ "better": "For any account record, say a shop's: daily sales as the chart, with events on the axis (order, refund, review, new stockist, ad burst), the target as a tag on the axis, and the right panel listing the other shops so a manager goes down the list with the arrow keys and the chart stays put.",
+ "avoid": "Twenty unlabelled icons for a team that does not trade all day; the promo chips in the chart header; candlesticks for data that has no open and close.",
+ "basis": "Seen and measured: layout, colours and button states are from the capture. Read: Benji Taylor's Liveline and most crypto and prediction-market charts repeat the same axis tag, and TradingView gives the chart engine away as Lightweight Charts, which is how it spread.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 68,
+  "score_why": "The value tag on the axis and events pinned to the time line explain a chart without a second panel; twenty unlabelled drawing tools and red and green candles give it a busy trading look.",
+  "for": [
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "The chart keeps most of the screen and the watchlist sits beside it, so you go down the list without losing your place."
+   }
+  ],
+  "use_when": "One line over time is the main thing on the page and people keep asking what caused the jump.",
+  "not_for": "A brand founder: candlesticks, Sell and Buy make their business look like a bet.",
+  "recreate": [
+   {
+    "asset": "Live value as a tag on the axis",
+    "made_with": "svg",
+    "effort": "minutes",
+    "how": "Solid 17px high box exactly the width of the axis, white 12px text, joined to the last point by a 1px dotted line. A second tag for a limit or forecast in another colour with its name outside the axis.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Events pinned to the time axis",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "20px outlined round markers on the baseline, one icon per kind: order, refund, review, new stockist. Hover opens what happened and draws a hairline up to the curve. Group markers closer than 20px into a count.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Only the digits that changed take colour",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "Compare old and new strings from the left and wrap the changed tail in red #cc2f3c or green #06806b for 600ms, then fade to ink. The row never flashes.",
+    "needs": null,
+    "value": 2
+   }
+  ]
+ }
+}

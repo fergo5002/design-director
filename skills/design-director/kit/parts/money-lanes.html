@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who has the money</title>
+<style>
+  @font-face { font-family: Outfit; src: url(Outfit.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+  :root { --ink: #0d1e35; --act: #2f4fd6; --back: #1c8fe3; --back-text: #0b6cb8; --gold: #ffb627; --out: cubic-bezier(.2, .8, .2, 1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 500 17px/1.3 Outfit, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--act); outline-offset: 3px; }
+
+  #lanes { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 26px; height: 100svh; min-height: 620px; padding: 38px clamp(20px, 4vw, 80px) 34px; }
+  #who { margin: 0; font-size: clamp(32px, 4.3vw, 84px); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; overflow-wrap: anywhere; } #who span { color: var(--act); } .back #who.after span { color: var(--back-text); }
+  #figure { position: relative; min-height: 0; } #figure svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; font-family: inherit; }
+
+  .band { transition: fill .35s; } .band.a { fill: #e6effa; } .band.b { fill: #f3f7fd; } .band.has { fill: #ffeeb8; }
+  .name { font-size: 20px; font-weight: 600; letter-spacing: -.01em; } .you-edge { fill: none; stroke: var(--act); stroke-width: 3; } .you rect { fill: var(--act); } .you text { fill: #fff; font-size: 15px; font-weight: 600; }
+  .wire { fill: none; stroke: #a9b9cd; stroke-width: 1.75; transition: stroke .25s, stroke-width .25s; } .wire.done { stroke: var(--ink); stroke-width: 2.5; } .tip { fill: none; stroke: #a9b9cd; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke .25s; } .tip.done { stroke: var(--ink); stroke-width: 2.5; }
+  .return .wire, .return .tip { stroke: var(--back); stroke-width: 2.5; }
+  .step { cursor: pointer; outline: none; } .step rect { fill: #fff; stroke: #c5d1df; stroke-width: 1.25; transition: stroke .2s, stroke-width .2s; } .step text { font-size: 17px; font-weight: 600; fill: var(--ink); } .step path { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .step:hover rect { stroke: var(--ink); } .step.now rect { stroke: var(--act); stroke-width: 3; } .step:focus-visible rect { stroke: var(--act); stroke-width: 4; }
+  .step.end rect { fill: var(--ink); stroke: var(--ink); } .step.end text { fill: #fff; } .step.end path { stroke: #fff; } .step.end.now rect { stroke: var(--act); }
+  .step.blue rect { fill: var(--back); stroke: var(--back); } .step.blue text { fill: #fff; } .step.blue path { stroke: #fff; } .step.blue.now rect { stroke: var(--ink); } .step.blue text { fill: #061a30; } .step.blue path { stroke: #061a30; }
+  .return { transition: opacity .3s; } .lanes:not(.back) .return { opacity: 0; visibility: hidden; } .back .missed { opacity: .32; } .missed { transition: opacity .3s; }
+  .coin rect { fill: var(--gold); stroke: #b98500; stroke-width: 1.5; } .coin text { font-size: 17px; font-weight: 700; text-anchor: middle; fill: var(--ink); } .coin { filter: drop-shadow(0 3px 5px rgb(13 30 53 / .22)); pointer-events: none; }
+  .day text { font-size: 17px; font-weight: 600; } .day line { stroke: #b9c7d8; stroke-width: 1.5; } .hop { display: none; } .hop circle { fill: var(--ink); } .return .hop circle { fill: var(--back-text); } .hop text { fill: #fff; font-size: 14px; font-weight: 700; text-anchor: middle; }
+
+  #foot { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  #play { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--gold); transition: transform .24s var(--out), background .15s; } #play:hover { transform: scale(1.06); } #play:active { transform: scale(.94); }
+  .switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 30px; background: #e6effa; } .switch::before { content: ""; position: absolute; inset: 5px 50% 5px 5px; border-radius: 25px; background: var(--ink); transition: transform .3s var(--out), background .3s; } .back .switch::before { transform: translateX(100%); background: var(--back); }
+  .switch button { position: relative; height: 50px; padding: 0 26px; border-radius: 25px; font-size: 18px; font-weight: 600; white-space: nowrap; transition: color .2s; } .switch button[aria-pressed=true] { color: #fff; } .back .switch button[aria-pressed=true] { color: #061a30; }
+
+  @media (max-width: 899px) { #lanes { gap: 16px; padding: 22px 16px 20px; } #who { font-size: 33px; min-height: 2.16em; } .name { font-size: 16px; } .day text { font-size: 16px; } .coin text { font-size: 15px; } .you text { font-size: 14px; } #foot { gap: 10px; } .switch button { padding: 0 16px; font-size: 17px; } }
+  #said { display: none; } @media (max-width: 899px) { #said { display: block; margin: 0; text-align: center; font-size: 20px; font-weight: 600; } #lanes { grid-template-rows: auto minmax(0, 1fr) auto auto; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
+  @media print { .lanes .wire, .lanes .tip { stroke: var(--ink); stroke-width: 2; } .lanes .return .wire, .lanes .return .tip { stroke: var(--back); } .step.now:not(.end) rect { stroke: #c5d1df; stroke-width: 1.25; } #foot, #who, #said, .coin { display: none !important; } #lanes { height: 520px; min-height: 0; grid-template-rows: minmax(0, 1fr); } .return, .missed { opacity: 1 !important; visibility: visible !important; } .hop { display: block; } .band.has.a { fill: #e6effa; } .band.has.b { fill: #f3f7fd; } body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+
+<main id="lanes" class="lanes">
+  <h1 id="who" aria-live="polite"></h1>
+  <div id="figure"></div>
+  <p id="said" aria-hidden="true"></p>
+  <div id="foot">
+    <button id="play" aria-label="Play"></button>
+    <div class="switch" role="group" aria-label="What happens"><button data-way="through">Goes through</button><button data-way="back">Comes back</button></div>
+  </div>
+</main>
+
+<script>
+const S = {
+  amount: '$40,000',
+  you: "Harbour's bank",                 // the reader's own band, marked You. null marks none
+  bands: ['Brand', 'Harbour', "Harbour's bank", "Brand's bank"],
+  phone: ['Brand', 'Harbour', 'Harbour bank', 'Brand bank'],   // shorter names go here if a column is tight
+  // slot is the place in time, band is whose job it is, has is who holds the money, day is an example timing
+  steps: [
+    { name: 'Asks to draw', icon: 'tap', slot: 0, band: 0, has: 2, day: 0 },
+    { name: 'Checks', icon: 'shield', slot: 1, band: 1, has: 2, day: 0 },
+    { name: 'Sends', icon: 'send', slot: 2, band: 2, has: 2, day: 0 },
+    { name: 'Clears', icon: 'bank', slot: 3, band: 3, has: 3, day: 1 },
+    { name: 'Money lands', icon: 'tick', slot: 4, band: 0, has: 0, day: 2, end: true },
+  ],
+  // the way back leaves from the step at `from`, in place of the last one
+  back: { from: 3, steps: [
+    { name: 'Returned', icon: 'turn', slot: 5, band: 2, has: 2, day: 3 },
+    { name: 'Calls the brand', icon: 'phone', slot: 5, band: 1, has: 2, day: 3 },
+  ] },
+  hop: 500, rest: 700,                 // ms on the wire, and ms to read before the next
+  icons: {
+    tap: 'M9 11V4.5a1.5 1.5 0 0 1 3 0V10l5 1.2c1.3.3 2 1.3 1.8 2.6L18 18.5c-.2 1.5-1.3 2.5-2.8 2.5h-3c-1 0-1.9-.5-2.5-1.3L5.5 14c-.8-1.3.9-2.7 2-1.6z', shield: 'M12 3l7.5 2.7v5.8c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V5.7zM8.7 11.8l2.4 2.4 4.3-4.6',
+    send: 'M21 3L10 14M21 3l-7 18-4-7-7-4z', bank: 'M3 9.5L12 4l9 5.5zM5.5 10v7M10 10v7M14 10v7M18.5 10v7M3 20.5h18', tick: 'M4.5 12.5l5 5 10-11', turn: 'M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3', phone: 'M5 3.5h4l1.8 5-2.3 1.6a12 12 0 0 0 5.4 5.4l1.6-2.3 5 1.8v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7 2 2 0 0 1 5 3.5z',
+  },
+};
+
+const $ = (q, el = document) => el.querySelector(q), all = (q, el = document) => [...el.querySelectorAll(q)];
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), still = matchMedia('(prefers-reduced-motion: reduce)');
+const forward = S.steps, returned = S.back.steps, steps = [...forward, ...returned], path = () => (back ? [...forward.slice(0, S.back.from + 1), ...returned] : forward);
+let back = false, at = 0, spread = forward.length, coin = null, playing = 0, moving = 0, W = 0, H = 0;   // spread is how many places the time line is cut into: it grows to make room for the way back
+
+// Everything is placed by (time, band). On a phone the figure lies on its side, so the two swap and nothing else changes.
+let G = {};
+function measure() {
+  const r = $('#figure').getBoundingClientRect(); if (r.height < 150) return false; W = r.width; H = r.height; const side = W < 860, scale = side ? 1 : Math.min(1.9, Math.max(.8, W / 1180));
+  const label = side ? 72 : 178 * scale, foot = side ? 0 : 44 * scale, rule = side ? 58 : 0, across = side ? W - rule : H - foot;
+  G = { side, scale, label, foot, rule, lane: across / S.bands.length, long: (side ? H : W) - label - (side ? 6 : 18), h: side ? 48 : Math.min(58 * scale, (H - foot) / S.bands.length - 34) };
+  return true;
+}
+const textWide = (() => { const c = document.createElement('canvas').getContext('2d'); return (t, px, w = 600) => { c.font = `${w} ${px}px Outfit`; return c.measureText(t).width; }; })();
+const fold = (t, px, room) => {                          // two lines at most, then an ellipsis
+  const out = ['']; for (const w of t.split(' ')) { const more = (out.at(-1) + ' ' + w).trim(); if (!out.at(-1) || textWide(more, px) <= room) out[out.length - 1] = more; else out.push(w); }
+  return out.length > 2 ? [out[0], out[1].slice(0, 12) + '…'] : out;
+};
+const spot = (slot, band) => { const t = G.label + G.long / spread * (slot + .5), b = G.lane * (band + .5); return G.side ? [G.rule + b, t] : [t, b]; };
+const wide = (s) => (G.side ? 48 : textWide(s.name, 17 * G.scale) + 60 * G.scale);
+const flip = ([x, y]) => (G.side ? [y, x] : [x, y]);
+
+function line(pts, r = 12) {                             // right angles with soft corners
+  return pts.map(([x, y], i) => { if (!i) return `M${x} ${y}`; if (i === pts.length - 1) return `L${x} ${y}`; const [a, b] = pts[i - 1], [c, d] = pts[i + 1], p = Math.min(r, Math.hypot(x - a, y - b) / 2), q = Math.min(r, Math.hypot(c - x, d - y) / 2); return `L${x - Math.sign(x - a) * p} ${y - Math.sign(y - b) * p}Q${x} ${y} ${x + Math.sign(c - x) * q} ${y + Math.sign(d - y) * q}`; }).join('');
+}
+function wire(a, b, low = 0) {                           // out along time, then across to the other band
+  const [t1, b1] = flip(spot(a.slot, a.band)), [t2, b2] = flip(spot(b.slot, b.band)), half = (s) => (G.side ? 24 : wide(s) / 2), thick = (G.side ? 48 : G.h) / 2, s = Math.sign(b2 - b1), gap = 5;
+  const pts = Math.abs(t2 - t1) < 1 ? [[t1, b1 + s * thick], [t2, b2 - s * (thick + gap)]] : [[t1 + half(a), b1 + low], [t2, b1 + low], [t2, b2 - s * (thick + gap)]];
+  return pts.map(flip);
+}
+const tip = (pts) => { const [x, y] = pts.at(-1), [a, b] = pts.at(-2), dx = Math.sign(Math.round(x - a)), dy = Math.sign(Math.round(y - b)); return `M${x - dx * 7 - dy * 6} ${y - dy * 7 - dx * 6}L${x} ${y}L${x - dx * 7 + dy * 6} ${y - dy * 7 + dx * 6}`; };
+
+// The money waits in its holder's band. Where there is a box at that time it rides on the corner of it.
+function rest(s) { const [x, y] = spot(s.slot, s.has), under = path().find((b) => b.slot === s.slot && b.band === s.has); return !under ? [x, y] : G.side ? [x, y - 36] : [x + wide(under) / 2 - 34 * G.scale, y - G.h / 2 - 3]; }
+
+function draw() {
+  const { side, scale, lane, h, foot, rule } = G, list = path(), hue = (i) => `band ${i % 2 ? 'b' : 'a'} ${list[at].has === i ? 'has' : ''}`, names = side ? S.phone : S.bands, big = 20 * scale;
+  const bands = S.bands.map((n, i) => `<rect class="${hue(i)}" data-band="${i}" ${side ? `x="${rule + lane * i}" y="0" width="${lane + .5}" height="${H}"` : `x="0" y="${lane * i}" width="${W}" height="${lane + .5}"`}/>`).join('');
+  const label = (n, i) => { const words = fold(n, side ? 16 : big, side ? lane - 14 : G.label - 30 * scale), x = side ? rule + lane * (i + .5) : 26 * scale, y = side ? 26 : lane * (i + .5) + 7 - (words.length - 1) * 12 * scale;
+    return `<text class="name" ${side ? 'text-anchor="middle"' : `style="font-size:${big}px"`} x="${x}">${words.map((w, k) => `<tspan x="${x}" y="${y + k * (side ? 19 : 25 * scale)}">${esc(w)}</tspan>`).join('')}</text>`; };
+  const mine = S.bands.indexOf(S.you), edge = mine < 0 ? '' : (side ? `<rect class="you-edge" x="${rule + lane * mine + 1.5}" y="1.5" width="${lane - 3}" height="${H - 3}" rx="${mine % 3 ? 5 : 18}"/><g class="you" transform="translate(${rule + lane * (mine + .5)} 0)"><rect x="-22" y="-13" width="44" height="25" rx="12.5"/><text y="5" text-anchor="middle">You</text></g>`
+    : `<rect class="you-edge" x="1.5" y="${lane * mine + 1.5}" width="${W - 3}" height="${lane - 3}" rx="${mine % 3 ? 5 : 18}"/><g class="you" transform="translate(${26 * scale} ${lane * mine}) scale(${scale})"><rect y="-13" width="50" height="27" rx="13.5"/><text x="25" y="6" text-anchor="middle">You</text></g>`);
+  const box = (s) => { const [x, y] = spot(s.slot, s.band), w = wide(s), k = list.indexOf(s), here = k === at, ic = 24 * (side ? 1.1 : scale);
+    return `<g class="step ${s.end ? 'end' : ''} ${returned.includes(s) ? 'blue' : ''} ${here ? 'now' : ''}" data-step="${k}" ${k < 0 ? 'aria-hidden="true"' : 'tabindex="0"'} role="button" aria-label="${esc(s.name)}, ${esc(S.bands[s.band])}, day ${s.day}"><rect x="${x - w / 2}" y="${y - (side ? 24 : h / 2)}" width="${w}" height="${side ? 48 : h}" rx="${side ? 13 : 12}"/>
+      <path transform="translate(${side ? x - ic / 2 : x - w / 2 + 16 * scale} ${y - ic / 2}) scale(${ic / 24})" d="${S.icons[s.icon]}"/>${side ? '' : `<text x="${x - w / 2 + 48 * scale}" y="${y + 6 * scale}" style="font-size:${17 * scale}px">${esc(s.name)}</text>`}</g>`; };
+  const link = (a, b, n, low) => { const pts = wire(a, b, low), done = list.includes(b) && list.indexOf(b) <= at ? 'done' : '', mid = [0, 1].map((k) => (pts.at(-1)[k] + pts.at(-2)[k]) / 2); return `<path class="wire ${done}" d="${line(pts)}"/><path class="tip ${done}" d="${tip(pts)}"/><g class="hop" transform="translate(${mid})"><circle r="12"/><text y="5">${n}</text></g>`; };
+  const days = [...new Set(steps.map((s) => s.day))].map((d) => steps.find((s) => s.day === d)).filter((s) => s.slot < spread - .4).map((s) => { const t = G.label + G.long / spread * s.slot, last = Math.max(...steps.filter((x) => x.day === s.day).map((x) => x.slot)), mid = G.label + G.long / spread * ((s.slot + last) / 2 + .5), end = G.label + G.long / spread * (last + 1);
+    return side ? `<g class="day"><line x1="${rule - 8}" x2="${rule - 8}" y1="${t + 5}" y2="${end - 5}"/><text x="0" y="${mid + 5}">Day ${s.day}</text></g>` : `<g class="day"><line x1="${t + 5}" x2="${end - 5}" y1="${H - foot + 14}" y2="${H - foot + 14}"/><text style="font-size:${17 * scale}px" x="${mid}" y="${H - 6 * scale}" text-anchor="middle">Day ${s.day}</text></g>`; }).join('');
+  const n = forward.length, from = forward[S.back.from], [cx, cy] = coin || rest(list[at]), cw = textWide(S.amount, side ? 15 : 17 * scale, 700) + 24, ch = side ? 26 : 31 * scale;
+  const held = document.activeElement?.closest?.('.step')?.dataset.step;
+  $('#figure').innerHTML = `<svg><defs><clipPath id="round"><rect x="${rule}" width="${W - rule}" height="${H - foot}" rx="18"/></clipPath></defs><g clip-path="url(#round)">${bands}</g>${S.bands.map((x, i) => label(names[i], i)).join('')}${edge}
+    ${forward.slice(1).map((s, i) => `<g class="${s.end ? 'missed' : ''}">${link(forward[i], s, i + 1, s.end ? -6 : 0)}</g>`).join('')}
+    <g class="return">${link(from, returned[0], n, 6)}${returned.slice(1).map((s, i) => link(returned[i], s, n + 1 + i)).join('')}${returned.map(box).join('')}</g>
+    ${forward.map((s) => `<g class="${s.end ? 'missed' : ''}">${box(s)}</g>`).join('')}${days}
+    <g class="coin" transform="translate(${cx} ${cy})"><rect x="${-cw / 2}" y="${-ch / 2}" width="${cw}" height="${ch}" rx="${ch / 2}"/><text y="${side ? 5 : 6 * scale}" ${side ? '' : `style="font-size:${17 * scale}px"`}>${esc(S.amount)}</text></g></svg>`;
+  if (held !== undefined) $(`.step[data-step="${held}"]`)?.focus();
+}
+
+function say() {
+  const s = path()[at], holder = S.bands[s.has], who = $('#who');
+  who.innerHTML = `<span>${holder === 'Brand' ? 'The brand' : esc(holder.replace(/^Brand's/, "The brand's"))}</span> has the ${esc(S.amount)}${returned.includes(s) ? ' back' : ''}`; who.classList.toggle('after', returned.includes(s));
+  $('#said').textContent = `${s.name}, day ${s.day}`;
+  $('#lanes').classList.toggle('back', back); all('[data-way]').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.way === 'back') === back));
+}
+const ease = (t) => 1 - (1 - t) ** 3;
+function run(ms, each, then) {                           // one short animation at a time; nothing is drawn between them
+  cancelAnimationFrame(moving); if (still.matches || !ms) { each(1); return then?.(); }
+  const t0 = performance.now(); moving = requestAnimationFrame(function tick(now) { const t = Math.min(1, Math.max(0, (now - t0) / ms)); each(t); if (t < 1) moving = requestAnimationFrame(tick); else then?.(); });
+}
+function along(pts, t) { const legs = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1])), total = legs.reduce((a, b) => a + b, 0); let d = t * total, i = 0; while (i < legs.length - 1 && d > legs[i]) d -= legs[i++]; const f = legs[i] ? d / legs[i] : 1; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; }
+function go(n, then) {
+  const list = path(); n = Math.max(0, Math.min(list.length - 1, n)); if (n === at) return then?.();
+  const a = list[at], b = list[n], here = coin || rest(a), one = Math.abs(n - at) === 1 && a.has !== b.has, [p, q] = n > at ? [a, b] : [b, a], road = one ? wire(p, q, q.end ? -6 : returned.includes(q) ? 6 : 0) : [];
+  if (n < at) road.reverse();
+  at = n; say(); const pts = [here, ...road.slice(road.length > 2 ? 1 : 0, -1), rest(b)];
+  draw(); const g = $('.coin'); run(S.hop, (t) => { coin = along(pts, ease(t)); $('.coin').setAttribute('transform', `translate(${coin})`); }, () => { coin = null; draw(); then?.(); });
+}
+function turn(way, then) {                               // the time line opens up for the way back, or closes again
+  if (way === back) return then?.(); const list = path(), keep = Math.min(at, S.back.from), was = coin || rest(list[at]); stop(); back = way; at = keep; coin = null; say();
+  const s0 = spread, s1 = back ? forward.length + 1 : forward.length;
+  run(S.hop, (t) => { const e = ease(t); spread = s0 + (s1 - s0) * e; const to = rest(path()[at]); coin = [was[0] + (to[0] - was[0]) * e, was[1] + (to[1] - was[1]) * e]; draw(); }, () => { coin = null; draw(); then?.(); });
+}
+function stop() { clearTimeout(playing); playing = 0; sign(); }
+function play() { if (at === path().length - 1) { at = 0; coin = null; say(); draw(); } const next = () => { if (at === path().length - 1) return stop(); playing = setTimeout(() => go(at + 1, next), S.rest); }; playing = 1; sign(); next(); }
+function sign() { $('#play').innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${playing ? '<path d="M8 6v12M16 6v12" stroke-width="4.5"/>' : '<path d="M8 5v14l11-7z"/>'}</svg>`; $('#play').setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
+
+$('#play').addEventListener('click', () => (playing ? stop() : play()));
+$('.switch').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) turn(b.dataset.way === 'back', () => play()); });
+$('#figure').addEventListener('click', (e) => { const g = e.target.closest('.step'); if (g && +g.dataset.step >= 0) { stop(); go(+g.dataset.step); } });
+addEventListener('keydown', (e) => {
+  const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], g = e.target.closest?.('.step');
+  if (by) { e.preventDefault(); stop(); go(at + by); } else if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); stop(); go(+g.dataset.step); }
+});
+for (const [ev, on] of [['beforeprint', true], ['afterprint', false]]) addEventListener(ev, () => { cancelAnimationFrame(moving); stop(); coin = null; spread = on || back ? forward.length + 1 : forward.length; measure(); draw(); });
+
+document.fonts.load('600 17px Outfit').then(() => {
+  say(); sign(); measure(); draw(); new ResizeObserver(() => { if (!measure()) return; if (!playing) coin = null; draw(); }).observe($('#figure'));
+  if (still.matches) { at = forward.length - 1; say(); draw(); } else play();
+});
+</script>
+</html>

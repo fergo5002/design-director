@@ -1,0 +1,107 @@
+{
+ "id": "ciechanowski-mechanical-watch",
+ "name": "Mechanical Watch, a working model every few paragraphs",
+ "url": "https://ciechanow.ski/mechanical-watch/",
+ "made_by": "Bartosz Ciechanowski",
+ "kinds": [
+  "explainer",
+  "article"
+ ],
+ "audiences": [
+  "learner",
+  "team",
+  "public"
+ ],
+ "gives": [
+  "interaction",
+  "colour",
+  "structure",
+  "idea"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "A watch you can turn sits under the second paragraph. Then it is laid out as seven coloured parts in a line, and each part is met alone, working, before it goes back in. By the end you read the closed watch as parts you know.",
+ "steal": [
+  {
+   "move": "The word is the colour of the part",
+   "how": "Seven parts, seven hues at one lightness: red #e75b55, orange #e48850, yellow #e9c14f, green #88c049, cyan #5acbc1, blue #4fa2e6, violet #d494e0. The noun in the text is set weight 500 in that hue, every time, so no legend or arrow is needed (body 19.2px on 30.7px in #444; the mass is #e75b55 and its spring #d3a832). Parts not under discussion go to greys #f0f0f0 to #828282 with darker outlines"
+  },
+  {
+   "move": "Lay the mechanism out in a straight line before showing it folded up",
+   "how": "Real order of cause, left to right, in one 450 by 180px strip on the same #f8f8f8 as the page: no card, no border. The packed arrangement comes much later, once each piece has a name"
+  },
+  {
+   "move": "One figure, one slider, one idea",
+   "how": "Figure 450px square centred in a 704px text column; under it a 380px track, 4px thick, with a 40px round handle in the colour of the thing it moves, the filled side solid and the rest a pale tint (grey when it moves the camera), and no label because the sentence above says what it does. A 44px pause or reset button sits at the figure's lower left. 93 canvases over 8,116 words: about one every 87 words"
+  },
+  {
+   "move": "Grey out what is already known",
+   "how": "In the late figures, 450px square, the whole movement returns in greys #f0f0f0 to #828282 and only the four or five parts that act are coloured, with a red arrow round the crown to show which way the hand turns it"
+  },
+  {
+   "move": "Start with the whole thing, then one spring",
+   "how": "The finished watch comes first and can be turned. Then its 7 main parts in a line, then a weight on a coil spring by itself. Each figure adds exactly one idea to the last"
+  }
+ ],
+ "better": "A subscription as a machine: sign-ups, cancellations, price, revenue laid out in a row, each noun coloured in the text and the figure alike, one slider for a slow month. Say it in 600 words, not 8,000, with the working figure above the fold. Put the figures on the drawing itself as they move, which he leaves out, and stop after 5 figures.",
+ "avoid": "The page furniture: blue banner, grey headings and a narrow column are plain, and the first figure is half below the fold. Take the figures, not the blog.",
+ "basis": "Seen: figures captured one by one. Measured: colours read from the page's own watch.js, sizes from the page. Read: 4,298 points on Hacker News in May 2022 and it is reposted most years. FlowingData has followed his interactive essays piece by piece, and Eric Holscher has written a post about them.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 89,
+  "score_why": "The clearest teaching device here: the word wears the colour of the part, and the watch is met as seven parts in a line before it is folded up; the plain blog dressing holds it back.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 5,
+    "because": "A reader learns by turning a part, and a coloured noun means never hunting for a label."
+   },
+   {
+    "who": "team",
+    "fit": 4,
+    "because": "The laid-out row of seven gears shows how to explain a chain of cause and effect to colleagues without a flow chart."
+   },
+   {
+    "who": "public",
+    "fit": 4,
+    "because": "Anyone curious can drag a slider under the spring and understand it before reading why."
+   }
+  ],
+  "use_when": "You have a mechanism with four to seven parts that push on each other, and words keep failing to explain it.",
+  "not_for": "An analyst in the middle of a job, who would have to play with 93 figures over 8,000 words to get one fact.",
+  "recreate": [
+   {
+    "asset": "Coloured-noun system: every named part has one hue, used in the figure, in the sentence and on its slider",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "Hues at one lightness, #e75b55, #e48850, #e9c14f, #88c049, #5acbc1, #4fa2e6 and #d494e0. Wrap each noun at weight 500 in its hue, darken the yellow and green for text contrast, and make hovering the word light the part.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "A mechanism laid out in a straight line, flat-shaded with thin dark outlines, turning slowly on the page",
+    "made_with": "3d",
+    "effort": "hours",
+    "how": "Model simple parts in Blender or three.js, flat material with a two-step light and a 1.5px darker outline of the same hue, parallel camera. Put them left to right in order of cause on #f8f8f8 with no frame. Drive all of them from one time value so they stay in step.",
+    "needs": "Original objects, such as jars, a till and a tank, never his watch parts.",
+    "value": 4
+   },
+   {
+    "asset": "Slider that belongs to one part: thin track, big round knob in the part's colour, pale tint for the empty side",
+    "made_with": "interaction",
+    "effort": "minutes",
+    "how": "380px track 4px thick, 40px knob, filled side solid and the rest at 25% of the hue, set straight under a 450px figure. A 44px square button at the lower left pauses or resets. Update the figure on every input event.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Everything grey but the parts that act: the whole returns quiet, with four or five pieces in colour",
+    "made_with": "canvas",
+    "effort": "hours",
+    "how": "Render the full object in #f0f0f0 to #828282 with outlines, keep the active parts in their hues, and fade between the states over 300ms as each sentence comes into view.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "id": "raycast-ai-tool-row",
+ "name": "Raycast AI, one row for all the tools",
+ "url": "https://www.raycast.com/core-features/ai",
+ "made_by": "Raycast",
+ "kinds": [
+  "assistant",
+  "loading"
+ ],
+ "audiences": [
+  "learner",
+  "operator",
+  "brand-founder"
+ ],
+ "gives": [
+  "interaction",
+  "copy",
+  "density"
+ ],
+ "grade": "A",
+ "cover": "desktop.jpg",
+ "why": "However many tools ran, the thread shows one quiet line with the icons of the apps it touched and a count. When it finishes the line rewrites itself as what was achieved, so the thread reads as question, deed, answer.",
+ "steal": [
+  {
+   "move": "One line that changes tense",
+   "how": "'Searching issues... 2' becomes 'Checked new bugs in Linear 3'; 'Committing and pushing the fix... 2' becomes 'Edited 2 files and verified the fix 4'. 14px in rgba(255,255,255,.4), with the count in an 18px round chip"
+  },
+  {
+   "move": "The icons say where it looked",
+   "how": "1 to 2 real app icons at about 16px, the second overlapping the first by half, before the text. No generic spanner"
+  },
+  {
+   "move": "Working is a light passing over the words",
+   "how": "a brighter band about 2 words wide moves through the grey sentence while it runs; no spinner. Finished text goes flat grey. In the picture the top row is finished and the bottom one is still running"
+  },
+  {
+   "move": "Name a tool inside your sentence",
+   "how": "the mention is a chip in the message: 14px app icon plus name, slightly lighter fill, about 5px radius, sitting on the text baseline"
+  },
+  {
+   "move": "Examples as jobs with an icon",
+   "how": "under the demo, 10 small chips each a job and its app ('Find a receipt' with Mail), one lit at a time, press to replay that conversation"
+  }
+ ],
+ "better": "'Read Calendar, Gmail and Drive 3' with those three logos tells a person what an assistant looked at in one line. Open it to see dates and amounts. On a light ground use 60% ink, since 40% is too faint.",
+ "avoid": "Black with a red glow is a stock developer look; take the row, not the room.",
+ "basis": "seen: the animated product replica in two captures at different moments, 2026-12-23, showing the wording before and after. measured: type and ink from the page; icon and chip sizes from the 1x capture. Second reason: ChatGPT and Cursor also fold tool work to one line, and this is the only one of the three that keeps the source visible.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 69,
+  "score_why": "One line that says which apps it opened and rewrites itself when done is very clear; the black room with a red glow would not suit most pages.",
+  "for": [
+   {
+    "who": "learner",
+    "fit": 4,
+    "because": "Sees what an assistant did in five words and two icons, with the steps folded away."
+   },
+   {
+    "who": "operator",
+    "fit": 4,
+    "because": "Knows the assistant looked in the calendar and the inbox without reading its working."
+   },
+   {
+    "who": "brand-founder",
+    "fit": 3,
+    "because": "'Read Calendar, Gmail and Drive' with their logos says exactly what was looked at."
+   }
+  ],
+  "use_when": "An assistant runs several tools and the thread is filling up with grey process lines.",
+  "not_for": "An auditor or reviewer: a count of 3 hides which records were read unless the line opens.",
+  "recreate": [
+   {
+    "asset": "Activity line that changes from doing to done",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "14px grey sentence with two 16px app icons overlapped by half and an 18px count chip. While running, sweep a lighter band two words wide with a background-clip gradient; on finish, cross-fade to the past-tense result and go flat. Use 60% ink on white.",
+    "needs": "The real logos of the apps it touched.",
+    "value": 5
+   },
+   {
+    "asset": "App name as a chip inside a typed sentence",
+    "made_with": "css",
+    "effort": "minutes",
+    "how": "14px icon plus name, 5px radius, slightly lighter fill, vertical-align set to the baseline, 4px side padding.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "Example jobs that replay a conversation",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Ten small chips each with an app icon and a verb, one lit at a time; pressing one swaps the scripted thread above.",
+    "needs": null,
+    "value": 3
+   }
+  ]
+ }
+}

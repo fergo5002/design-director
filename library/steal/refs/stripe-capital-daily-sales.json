@@ -1,0 +1,93 @@
+{
+ "id": "stripe-capital-daily-sales",
+ "name": "Stripe Capital, repayment drawn as a slice of each day's sales",
+ "url": "https://stripe.com/en-ie/capital",
+ "made_by": "Stripe web and brand design",
+ "kinds": [
+  "money",
+  "chart",
+  "explainer",
+  "product-page"
+ ],
+ "audiences": [
+  "brand-founder",
+  "investor",
+  "partner"
+ ],
+ "gives": [
+  "data",
+  "interaction",
+  "idea",
+  "structure"
+ ],
+ "grade": "S",
+ "cover": "desktop.jpg",
+ "why": "You pick one of three loan sizes and see a week of your own trading with the part that goes to the lender hatched off the top of each day. Day 5 has no bar and the words 'No payment', which answers the question every founder asks about a slow week.",
+ "steal": [
+  {
+   "move": "The repayment is cut from the sale it came from",
+   "how": "7 bars, each 16px wide in a column of 1/7 (min 93px on phone, where the row scrolls and snaps to centre); plot area 366px high including labels; height = that day's sales over the maximum. Top radius 4px, 1px border in the accent #15be53. Lower part solid accent; the top 9, 12 or 15% is hatched: linear-gradient(135deg) white and accent at 25% stops, 5px tile"
+  },
+  {
+   "move": "Show the day with no sales",
+   "how": "keep the empty column. Its label sits 8px above the 1px #c2ccd9 baseline and reads \"No payment\" at 15px/24px; under the line \"Day 5\" semibold and \"No sales\". Other days carry the payment beside the hatch (EUR 108 on EUR 900 of sales), right-aligned 4px off the bar gap"
+  },
+  {
+   "move": "Choosing the loan moves the hatch, not the chart",
+   "how": "3 radio cards in a 256px column, 24px apart, 88px from the graph. Each has 3 lines at 15px/24px: amount semibold, fee in money, share of sales. Selected = 2px accent border and a deeper shadow, both fading over 350ms. The hatch and its label slide by transform for 400ms cubic-bezier(0.65,0.05,0.36,1); old label fades as the new one rises"
+  }
+ ],
+ "better": "Use the brand's real last 7 or 30 days instead of sample numbers, let the reader drag the amount rather than choose one of 3, and stack the bars by channel (Shopify, Amazon, wholesale). Add one line under the baseline: the date repayment ends.",
+ "avoid": "The small 13px disclaimer that says the numbers are examples: show real ones. Do not use the hatch for anything else on the page, or it stops meaning 'goes to the lender'.",
+ "basis": "Seen: captured the graphic on 2026-12-23. Measured: sizes, hatch and easings read from Stripe's own CSS (CapitalHowItWorksGraph). It states a sales-linked repayment without a paragraph, and the arithmetic on every bar checks (12% of 900 is 108). I read the switching behaviour from the CSS and did not click it.",
+ "added": "2026-12-23",
+ "place": {
+  "score": 90,
+  "score_why": "Still one of the best money pictures here, a touch lower because the chart is one figure and not a finished screen.",
+  "for": [
+   {
+    "who": "brand-founder",
+    "fit": 5,
+    "because": "Sees €2,000 of cost and what a €550 day feels like with the lender's part taken off, which is the 'can I carry it' question."
+   },
+   {
+    "who": "investor",
+    "fit": 4,
+    "because": "Understands how the money comes back from seven bars and a hatch, with no paragraph."
+   },
+   {
+    "who": "partner",
+    "fit": 3,
+    "because": "A funder can see the repayment method and check it: 12% of €900 is the €108 printed on the bar."
+   }
+  ],
+  "use_when": "You have to show what repaying does to an ordinary week, and words about percentages aren't landing.",
+  "not_for": "Anyone reading exact terms, if copied as it stands: 'No payment' on a day with no sales can be a false promise if money is still owed.",
+  "recreate": [
+   {
+    "asset": "Bars with the lender's part hatched off the top",
+    "made_with": "svg",
+    "effort": "hours",
+    "how": "16px bars, 4px top corners, solid body in one accent, the deducted part (a payment or fee) as a 5px diagonal hatch tile with a 1px outline of the same accent, amount printed at the bar's side. Over weeks, keep the hatch the same height in money each week and let the bar shrink round it.",
+    "needs": null,
+    "value": 5
+   },
+   {
+    "asset": "Loan choices that slide the hatch while the chart stays put",
+    "made_with": "interaction",
+    "effort": "hours",
+    "how": "Three 256px radio cards with amount, fee in money and share on three 15px lines; selected gets a 2px border and deeper shadow over 350ms. Move the hatch with transform over 400ms on cubic-bezier(.65,.05,.36,1) and cross-fade the labels.",
+    "needs": null,
+    "value": 4
+   },
+   {
+    "asset": "An honest empty column",
+    "made_with": "writing",
+    "effort": "minutes",
+    "how": "Keep the gap for the week with no sales and print what happens at the baseline in 2 or 3 words. If money is still due, say so and how much.",
+    "needs": null,
+    "value": 4
+   }
+  ]
+ }
+}
