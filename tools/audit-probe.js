@@ -115,7 +115,8 @@
     for (const e of document.elementsFromPoint(x, y)) {
       if (e === el || el.contains(e)) return null;    // el is the first thing there: it shows
       if (e.contains(el)) continue;                    // an ancestor's background sits behind it
-      if (passes.has(e)) continue;                     // a film of grain or a glow laid over everything covers nothing
+      // a film of grain or a glow laid over everything covers nothing; a solid tooltip does
+      if (passes.has(e) && !(rgba(cs(e).backgroundColor)[3] > 0.9 && parseFloat(cs(e).opacity) > 0.9)) continue;
       if (opaque(e)) return e;
     }
     return null;
@@ -125,7 +126,7 @@
   // it moves clear with the scroll, so its pixels are not that line's ground. A patch behind the words is their ground.
   const painted = (s) => rgba(s.backgroundColor)[3] > 0.05 || s.backgroundImage !== 'none' || parseFloat(s.borderTopWidth) > 0 || s.boxShadow !== 'none';
   const floats = [...document.querySelectorAll('body *')].filter((e) => cs(e).position === 'fixed' && shown(e)).flatMap((e) =>
-    [...(painted(cs(e)) ? [e] : []), ...(/^(img|canvas|svg|video)$/i.test(e.tagName) ? [e] : e.querySelectorAll('img, canvas, svg, video'))].map((p) => ({ e, r: p.getBoundingClientRect() })))
+    [e, ...e.querySelectorAll('*')].filter((x) => /^(img|canvas|svg|video)$/i.test(x.tagName) || (!x.closest('svg') && painted(cs(x)))).map((p) => ({ e, r: p.getBoundingClientRect() })))
     .filter(({ r }) => r.width > 2 && r.height > 2 && r.width * r.height < vw * vh * 0.25);
   const underFloat = (el, r) => floats.some(({ e, r: f }) => {
     if (e.contains(el)) return false;
@@ -215,6 +216,7 @@
       const q = n.getBoundingClientRect(), s = cs(n);
       const crosses = sides.some((k) => (k === 'left' ? q.left < box.left - 1 : k === 'right' ? q.right > box.right + 1 : k === 'top' ? q.top < box.top - 1 : q.bottom > box.bottom + 1));
       if (!crosses) continue;
+      if (across && n.closest('td, th, tr, [role="row"]')) return false;      // a figure cut off in a table is a wrong figure
       if (across ? moved(s) || s.position === 'absolute' || railOf(n) : n !== own && painted(s)) return true;
     }
     return false;
@@ -245,13 +247,16 @@
         // a flex or grid box or for a block inside it, and a line clamp's covers nothing below its last line.
         const k = c.ellipsis && blockOf(el) === c.el ? cs(c.el) : null;
         const dots = k && !/flex|grid/.test(k.display) ? (k.direction === 'rtl' ? 'left' : 'right') : '';
+        // Shortened with dots by its own box already: a wider box outside cuts nothing more, unless it cuts the dots off.
+        const own = cl.find((x) => x !== c && x.ellipsis && blockOf(el) === x.el && !/flex|grid/.test(cs(x.el).display));
+        const rtl = own && cs(own.el).direction === 'rtl', kept = own && (rtl ? own.box.left >= c.box.left - 1 : own.box.right <= c.box.right + 1) ? (rtl ? 'left' : 'right') : '';
         const hit = { words: [], cut: { top: 0, bottom: 0, left: 0, right: 0 }, rect: null };
         for (const { word, r } of ws) {
           const g = ink(r, word, s);
           const meets = g.right > c.box.left && g.left < c.box.right && g.bottom > c.box.top && g.top < c.box.bottom;
           if (!meets) continue;   // wholly outside: hidden on purpose (a slide, a collapsed panel), not cut
           const cut = { top: c.y ? c.box.top - g.top : 0, bottom: c.y ? g.bottom - c.box.bottom : 0,
-            left: c.x && dots !== 'left' ? c.box.left - g.left : 0, right: c.x && dots !== 'right' ? g.right - c.box.right : 0 };
+            left: c.x && dots !== 'left' && kept !== 'left' ? c.box.left - g.left : 0, right: c.x && dots !== 'right' && kept !== 'right' ? g.right - c.box.right : 0 };
           if (Math.max(cut.top, cut.bottom, cut.left, cut.right) <= 1) continue;
           hit.words.push(word);
           for (const k of Object.keys(cut)) hit.cut[k] = Math.max(hit.cut[k], Math.round(cut[k]));
@@ -319,7 +324,8 @@
     if (seen.length && !clear.length) under.push({ selector: sel(el), text: snip(el.innerText || '', 60), rect: page(seen[0]) });
     const shows = clear.slice(0, 6).map((r) => showing(el, r)).filter(Boolean);
     if (shows.length) {   // wholly under a header or a bar: hidden, so there is no contrast to read
-      runs.push({ selector: sel(el), text: snip(el.innerText || nodes.map((n) => n.nodeValue).join(' '), 60), fg: rgba(fill || s.color),
+      (window.__ddrAt = window.__ddrAt || []).push([el, el.getBoundingClientRect()]);
+      runs.push({ at: window.__ddrAt.length - 1, selector: sel(el), text: snip(el.innerText || nodes.map((n) => n.nodeValue).join(' '), 60), fg: rgba(fill || s.color),
         clipText: s.backgroundClip === 'text' || s.webkitBackgroundClip === 'text', opacity, px: fontPx, weight: parseInt(s.fontWeight, 10) || 400,
         rects: shows, rect: page(visibleLines[0]) });
     }

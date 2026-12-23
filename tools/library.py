@@ -332,8 +332,8 @@ def deal(entries: list, kind: str, audience: str | None, n: int, seed: int) -> l
     good = [e for e in entries if (e.get("yours") or {}).get("verdict") != "rejected"]
 
     def weight(e):
-        w = (score(e) / 60) ** 4 * {"loved": 2, "liked": 1.4}.get((e.get("yours") or {}).get("verdict"), 1)
-        return w * (fit(e, audience) / 3) ** 2 * (.15 if e["id"] in held else 1) * (1 if picture(e) else .05)      # nobody can steal from what they can't see
+        w = (score(e) / 60) ** 3 * {"loved": 1.5, "liked": 1.2}.get((e.get("yours") or {}).get("verdict"), 1)
+        return w * fit(e, audience) / 3 * (.15 if e["id"] in held else 1) * (1 if picture(e) else .05)      # nobody can steal from what they can't see
 
     def draw(pool, k, got):
         pool = [e for e in pool if e not in got]
@@ -352,11 +352,13 @@ def deal(entries: list, kind: str, audience: str | None, n: int, seed: int) -> l
     exact = [e for e in good if kind in e["kinds"]]
     near = [e for e in good if e not in exact and any(fam[k] == fam.get(kind, kind) for k in e["kinds"])]
     inside = max(1, round(n * .75))
-    short = draw(exact, inside, got)
-    if short:
-        draw(near, short, got)
+    few = min(inside, max(2, (sum(fit(e, audience) >= 3 for e in exact) + 1) // 2))      # half a thin shelf at most, or every hand is the same hand
+    draw(near, inside - few + draw(exact, few, got), got)
+    draw(exact, inside - len(got), got)
     away = [e for e in good if e not in exact and e not in near]
     draw(away, n - len(got), got)
+    draw(near, n - len(got), got)
+    draw(exact, n - len(got), got)
     return got
 
 

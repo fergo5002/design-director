@@ -33,7 +33,9 @@ ddr library pictures --for brand-founder --kind landing
 
 Then open two or three at full size with your image tool. This is the step that makes the difference: design from pictures you've opened, with their real numbers, not from a description. If the hand is weak, deal again, search the library, or find better work and add it.
 
-**3. Steal.** Best from two or more places, one of them outside the category, each giving a different thing.
+**3. The idea.** One line, yours, from the subject itself: what could only this company, this number or this story say, show or let you do? Donors give you the how, never the what, so if the line is only a list of their moves you don't have it yet. Test: swap in another company's name, and if the page still works, think again. The kit's ready-made pieces are for an idea that needs them. They aren't one.
+
+**4. Steal.** Only what serves the idea: one or two moves taken properly beat four that each add a gadget. Look outside the category as well as in it.
 
 ```bash
 ddr direct steal "airbnb-host-estimate:copy:the answer is the 60px headline before any input, mine at 64px" \
@@ -43,13 +45,13 @@ ddr direct steal "airbnb-host-estimate:copy:the answer is the 60px headline befo
 
 Copy closely, then change it for your reader until it's better at the job than the original. Take the move, never the logo, the words or the pictures.
 
-**4. Build.** Real material first: list the photographs, logos, figures and copy you really have, and get what's missing. Then finish the first screen and the hardest part before the rest. New look: up to three versions that differ in idea, made by agents who can't see each other. Settled look: one really good one.
+**5. Build.** Real material first: list the photographs, logos, figures and copy you really have, and get what's missing. Then finish the first screen and the hardest part before the rest. New look: up to three versions that differ in idea, made by agents who can't see each other. Settled look: one really good one.
 
-**5. Look again.** `ddr direct look --file page.html`, or `--url <page> --src <the folder that ships>`. It photographs laptop and phone beside the donors and lists what is broken. Add `--open "<css> >> <css>"` for each menu, dialog, opened row or toast. Use it as the reader would, with the worst real data in it. Fix the weakest thing, up to three rounds, and keep the best round, not the last.
+**6. Look again.** `ddr direct look --file page.html`, or `--url <page> --src <the folder that ships>`. It photographs laptop and phone beside the donors and lists what is broken. Add `--open "<css> >> <css>"` for each menu, dialog, opened row or toast. Use it as the reader would, with the worst real data in it. Take away before you add: any bar, tally, tile, filter, tag or second colour nobody would miss goes first. Then fix the weakest thing, up to three rounds, and keep the best round, not the last.
 
-**6. Judge,** when it's a first sight or you can't choose between rounds. `ddr direct judge` prints a blind pair for a fresh agent, asked both ways round. It clears out broken and generic work. It can't tell you whether they'll like it.
+**7. Judge,** when it's a first sight or you can't choose between rounds. `ddr direct judge` prints a blind pair for a fresh agent, asked both ways round. It clears out broken and generic work. It can't tell you whether they'll like it.
 
-**7. Show it early.** Two finished screens before anything is multiplied. Then `ddr direct said loved|liked|rejected "<their exact words>"`, praise as carefully as complaint. If they say busy, dated, boilerplate or slop, change the idea, not the polish.
+**8. Show it early.** Two finished screens before anything is multiplied. Then `ddr direct said loved|liked|rejected "<their exact words>"`, praise as carefully as complaint. If they say busy, dated, boilerplate or slop, change the idea, not the polish.
 
 **Only broken things stop a ship:** cut-off words, overlaps, text you can't read, sideways scroll, missing pictures, script errors. The rest is advice, and what the person you're working for wants now beats it. Never mislead a reader or invent a fact.
 

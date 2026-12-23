@@ -251,7 +251,8 @@ try {
 for (const k of ['errors', 'missing']) if (rec[k]) rec[k] = [...new Set(rec[k])];
 rec.loaded = [...loaded]; if ([...unopened.values()].some(Boolean)) rec.unopened = [...unopened].filter(([, why]) => why).map(([o, why]) => `${o}: ${why}`);
 if (id !== 'ours') { delete rec.loaded; delete rec.landed; }
-const old = path.join(LIB, 'anatomy', `${id}.json`), had = id !== 'ours' && (rec.blocked || rec.error) && fs.existsSync(old) ? JSON.parse(fs.readFileSync(old, 'utf8')) : {};      // half an answer adds to what we had
+const old = path.join(LIB, 'anatomy', `${id}.json`), had = id !== 'ours' && (rec.blocked || rec.error || rec.parts_lost) && fs.existsSync(old) ? JSON.parse(fs.readFileSync(old, 'utf8')) : {};      // half an answer adds to what we had
+if (rec.parts_lost && had.parts && (rec.parts || []).length < had.parts.length) delete rec.parts;
 if (rec.shots.length) { fs.mkdirSync(keep, { recursive: true }); for (const f of fs.readdirSync(dir)) if (!f.startsWith('.p')) fs.copyFileSync(path.join(dir, f), path.join(keep, f)); fs.writeFileSync(path.join(LIB, 'anatomy', `${id}.json`), JSON.stringify({ ...had, ...rec, shots: [...new Set([...(had.shots || []), ...rec.shots])] }, null, 1) + '\n'); }
 fs.rmSync(dir, { recursive: true, force: true });
 const p = rec.page || rec.wide;

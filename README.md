@@ -157,7 +157,7 @@ avoid, and how it was verified.
 
 | Command | What it does |
 |---|---|
-| `ddr direct start/steal/look/judge/said` | The seven steps in the skill: the reader, the hand, the moves, the check, the verdict. |
+| `ddr direct start/steal/look/judge/said` | The steps in the skill: the reader, the hand, the moves, the check, the verdict. |
 | `ddr library best/find/show/pictures/open/parts` | The ranked library and the working pieces, by reader and by kind. Your votes and additions live in `~/.design-director/steal`, on top of what ships. |
 | `ddr domain match "<brief>"` | Which domains a brief falls in and how much the agent knows about each. |
 | `ddr domain brief/status/plan` | The dossier and best references; the score and its gaps; what the stakes need. |

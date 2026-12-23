@@ -124,7 +124,7 @@ function contrastItems(runs, img) {
     if (p10 < needs) {
       const mid = bgs.map((c) => [lum(c), c]).sort((a, b) => a[0] - b[0])[Math.floor(bgs.length / 2)][1];
       const ink = hex([fr, fg, fb].map((v, i) => v * alpha + mid[i] * (1 - alpha)));     // what is on screen, once it is faded
-      items.push({ rects: r.rects, selector: r.selector, text: r.text, rect: r.rect, ratio: +p10.toFixed(2), median: +med.toFixed(2), needs,
+      items.push({ at: r.at, rects: r.rects, selector: r.selector, text: r.text, rect: r.rect, ratio: +p10.toFixed(2), median: +med.toFixed(2), needs,
         fg: ink, bg: hex(mid), opacity: +r.opacity.toFixed(2), score: needs - p10,
         detail: `${p10.toFixed(2)}:1 on the pixels behind it (needs ${needs}:1), ${ink} over about ${hex(mid)}${r.opacity < 0.95 ? `, faded to ${Math.round(r.opacity * 100)}%` : ''}` });
     }
@@ -272,6 +272,11 @@ async function look(name, first) {
         const png = await page.screenshot({ scale: 'css', animations: 'allow', timeout: 10000 }).catch(() => null);
         const shown = png && decodePng(png), after = shown && await bareOf();
         if (after) c.items = c.items.map((it) => (it.median < 3 ? { ...it, seen: +inkContrast(it.rects, shown, bare, after).toFixed(2) } : it)).filter((it) => !(it.seen >= it.needs));
+      }
+      // Read against wherever it used to be: a label on the move is said, never called unreadable.
+      if (c.items.length) {
+        const off = await page.evaluate((ks) => ks.map((k) => { const [e, was] = (window.__ddrAt || [])[k] || []; if (!e) return false; const r = e.getBoundingClientRect(); return Math.abs(r.left - was.left) > 2 || Math.abs(r.top - was.top) > 2; }), c.items.map((it) => it.at)).catch(() => []);
+        c.items = c.items.map(({ at, ...it }, i) => (off[i] ? { ...it, moving: true } : it));
       }
       await still.evaluate((n) => n.remove()).catch(() => {});
       for (const x of m.runs) clear.add(`${x.selector}|${x.text}`);

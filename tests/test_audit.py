@@ -254,6 +254,29 @@ class AuditReview(unittest.TestCase):
         p, rep = report("moving-ground.html")
         self.assertTrue(any("Pale words" in i["text"] for i in items(rep, "mac-1512x820", "contrast")))
 
+    def test_a_name_shortened_with_dots_inside_a_box_is_a_choice(self):
+        p, rep = report("dots-inside.html")
+        hits = items(rep, "mac-1512x820", "clip.text")
+        self.assertTrue(hits)
+        self.assertEqual({i["selector"] for i in hits if "bad" not in i["selector"]}, set(), hits)      # the outer box cuts the dots off that one
+
+    def test_a_label_on_the_move_is_never_called_unreadable(self):
+        p, rep = report("moving-label.html")
+        for vp in VPS.split(","):
+            self.assertEqual([i for i in items(rep, vp, "contrast") if not i.get("moving")], [], vp)
+
+    def test_a_solid_tip_and_a_pill_in_a_bare_wrapper_stop_nothing(self):
+        p, rep = report("floats-2.html")
+        self.assertEqual(items(rep, "mac-1512x820", "overlap"), [])
+        self.assertEqual([i for i in items(rep, "mac-1512x820", "contrast") if i["median"] < 3], [])      # part of a line under a tip is a note
+        self.assertTrue(any("under a pill" in u["text"] for u in vp_of(rep, "mac-1512x820")["under"]))
+
+    def test_a_cut_cell_is_never_a_crop_however_the_table_is_built(self):
+        p, rep = report("cut-cells.html")
+        hits = [i for i in items(rep, "mac-1512x820", "clip.text") if "214" in i["text"]]
+        self.assertEqual(len(hits), 2, hits)
+        self.assertFalse(any(i.get("cropped") for i in hits), hits)
+
     def test_words_only_ever_seen_under_a_floating_thing_are_named(self):
         p, rep = report("floating.html")
         self.assertTrue(any("1 Dec 2026" in u["text"] for u in vp_of(rep, "mac-1512x820")["under"]))

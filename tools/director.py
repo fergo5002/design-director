@@ -160,15 +160,13 @@ def cmd_start(a) -> int:
         print("NO PICTURES of these on this machine, and no picture means no design. Capture two or three first (no picture is in git):\n"
               + "\n".join(f"  node {HERE}/capture.mjs {e['id']} {e['url']}" for e in hand) + "\n")
     library.show_hand(hand)
-    made = sorted((p for p in library.parts() if p["for"] == a.audience or p["family"] == fam[a.kind]), key=lambda p: (p["for"] != a.audience) + (p["family"] != fam[a.kind]))
-    if made:
-        print("\n# Already built, ready to lift (ddr library parts for the rest)\n" + "\n".join(f"{p['name']}: {library.PARTS / (p['slug'] + '.html')}" for p in made[:4]))
     ns = argparse.Namespace(kind=a.kind, audience=a.audience, gives=None, q=None, n=3, near=True, rejected=True)
     bad = library.rank(library.load(), ns)
     if bad:
         print("\n# You turned these down\n" + "\n".join("- " + " ".join(e["why"].split()[:28]) for e in bad))
-    print("\nNext: open the sheet and two or three full pictures, `ddr library show <id>` for the values of the ones you'll take, then ddr direct steal. "
-          "Weak hand? Search (ddr library find --q), or find better work, capture it and add it.")
+    print("\nNext: open the sheet and two or three full pictures. Write your own idea in one line, then take only the moves it needs (`ddr library show <id>` has their values) with ddr direct steal. "
+          "Weak hand? Search (ddr library find --q), or find better work, capture it and add it. "
+          "`ddr library parts` lists working pieces, for when the idea needs one.")
     return 0
 
 
@@ -191,8 +189,8 @@ def cmd_steal(a) -> int:
     if not donors:
         print("\n".join(notes), file=sys.stderr)
         return 1
-    if len({x["id"] for x in donors}) < 2:
-        notes.append("one donor is a copy: what does another one give it?")
+    if len(donors) > 3:
+        notes.append(f"{len(donors)} moves is a lot for one page: which of them does the idea need?")
     write(d / "steal.json", {"at": now(), "donors": donors, "better": a.better, "says": a.says})
     library.note_used(sorted({x["id"] for x in donors}), brief["kind"])
     for x in donors:
@@ -236,6 +234,13 @@ def tells(sources: list, brand: str | None = None) -> list:
 def ratio(item: dict) -> float:
     m = re.search(r"(\d+(?:\.\d+)?)\s*(?::1|to 1)", f"{item.get('detail', '')}")
     return float(item.get("ratio") or (m.group(1) if m else 0) or 0)
+
+
+def sort_known(stop: list, before: list) -> tuple:
+    """What was there before, what is new, and the sizes nobody saw: those are never old news, however often they time out."""
+    gap = [x for x in stop if GAP in x]
+    old, new = split_known([x for x in stop if GAP not in x], before)
+    return old, new, gap
 
 
 def split_known(lines: list, before: list) -> tuple:
@@ -299,7 +304,7 @@ def broken(report: dict, rec: dict) -> tuple:
         for check, c in (v.get("checks") or {}).items():
             for it in c.get("items", []):
                 line = f"{v['viewport']}: {'cropped' if it.get('cropped') else check} {it.get('selector', '')} \"{it.get('text', '')}\" {it.get('detail', '')}".strip()
-                hard = unreadable(it) if check == "contrast" else check in BROKEN and not it.get("cropped") and not hairline(check, it)
+                hard = unreadable(it) and not it.get("moving") if check == "contrast" else check in BROKEN and not it.get("cropped") and not hairline(check, it)
                 (stop if hard else advice).append(line)
         advice += [f"{v['viewport']}: under {u.get('selector', '')} \"{u.get('text', '')}\" is only ever seen beneath something that floats" for u in v.get("under") or []]
     stop += [f"script error, {e}" for e in rec.get("errors") or []]
@@ -424,8 +429,7 @@ def cmd_look(a) -> int:
     prior = baseline(was, target, a.was)
     if was and not prior:
         print("No picture of this page from before. If it replaces one you took with --before, name it: --was " + " or ".join(list(was)[-3:]))
-    old, stop = split_known(stop, prior.get("faults", []))
-    gap, stop = [x for x in stop if GAP in x], [x for x in stop if GAP not in x]
+    old, stop, gap = sort_known(stop, prior.get("faults", []))
     found = tells(files, brief.get("brand")) if files else []
     shots = out / "shots" / "ours"
     by = {e["id"]: e for e in library.load()}
@@ -479,7 +483,7 @@ def cmd_look(a) -> int:
         print(f"\n# Generated-looking habits ({w} points; at 6 look hard at the structure, though good sites reach that too)" + "".join(f"\n- {x['tell']} (x{x['count']}). Instead: {x['instead']}" for x in found[:10]))
     if advice:
         print("\n# Worth a glance, never a reason to stop" + "".join(f"\n- {x}" for x in grouped(advice)))
-    return 1 if stop else 0
+    return 1 if stop else 3 if gap else 0
 
 
 # ------------------------------------------------------------------ blind pair
