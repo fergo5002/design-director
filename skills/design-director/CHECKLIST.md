@@ -127,20 +127,17 @@ Measure the rendered page, not the source. At phone width:
 
 ## 4. Did you actually look, and was the instrument sound
 
-**Run the probe first, before any browser finding is worth anything:**
+**Five plain checks first, before any browser finding is worth anything:**
 
-```js
-// into javascript_tool / browser_evaluate
-// paste the contents of tools/instrument-check.js from this repo
-```
+- [ ] The address is the one you asked for.
+- [ ] You are signed in as the right person.
+- [ ] It is the release you expect.
+- [ ] The stylesheet isn't a cached one.
+- [ ] The click landed.
 
-It returns `CLEAR`, `USABLE WITH CAVEATS` or `INSTRUMENT DEGRADED`, and it cannot
-hang. **A hidden tab is the default state for MCP browser work**, and in a hidden
-tab `requestAnimationFrame` never fires, so every frame-based probe hangs and every
-screenshot times out. That looks exactly like a frozen page and is not one.
+A script that timed out was probably too long. Keep it under 45 seconds and write
+top-level `await`. The rest is in CLAIMS.md, rule 1.
 
-- [ ] Probe run, verdict read. Anything below `CLEAR` means fix the instrument
-      before drawing any conclusion about the design.
 - [ ] Rendered and viewed at desktop **and** narrow. Not reasoned about.
 - [ ] For a phone-led booking page, check the opening screen at both 390x844 and
       320x568. A full-screen hero must reach the viewport bottom, with its main

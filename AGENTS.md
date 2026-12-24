@@ -48,8 +48,9 @@ Run `ddr <command>` (or `python tools/ddr.py <command>` from this repo):
 - Never record a reference as seen that you did not see. The confidence score is only worth anything if the evidence behind it is true.
 
 - Never claim more than you checked. Say what you verified and what you did not.
-- Prove the instrument before blaming the page: run `tools/instrument-check.js` before
-  diagnosing any rendering, freeze or timeout problem in a browser.
+- Prove the instrument before blaming the page. Five plain checks come first: the right
+  address, signed in as the right person, the release you expect, a stylesheet that isn't
+  cached, and a click that landed (`skills/design-director/CLAIMS.md`, rule 1).
 - Never scrape a site whose terms forbid it, never copy paywalled screens into a
   public repo, never pirate a typeface.
 - `library/steal`, `skills/design-director/{SKILL.md,AUDIENCES.md,playbooks,craft,kit}` and `tools/{director,library}.py`, `tools/capture.mjs`, `tools/gallery.html` are written by an exporter from the maintainer's own copy. Suggest changes there by issue or pull request and they are carried back.

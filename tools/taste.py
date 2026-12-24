@@ -9,8 +9,8 @@ Add --domain <slug> to an event and it also counts towards that domain's experie
     ddr taste miss   "Dashboard of identical KPI cards" --tags layout:card-grid \
                     --why "nothing leads, reads as generated" --rule "DASHBOARDS.md Part 2"
     ddr taste shipped --what "Pricing page v2" --tags type:grotesk,colour:mono,layout:asymmetric
-    ddr taste error  "Screenshot hung, blamed the page" --why "hidden tab, rAF never fires" \
-                    --rung isolated --prevention "run instrument-check.js first"
+    ddr taste error  "Screenshot hung, blamed the page" --why "script ran past the limit" \
+                    --rung isolated --prevention "five plain checks first (CLAIMS.md, rule 1)"
     ddr taste brief  [--surface landing]     # read this before designing
     ddr taste export > lesson.md             # anonymised, for a pull request to lessons/
 

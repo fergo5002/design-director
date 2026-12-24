@@ -88,7 +88,7 @@ Correction, 9 October 2026: `--ease-rise` (symmetric) suits a tracked move from 
 
 Reach for the browser before a library for small UI motion. Safe in Chromium, Safari and Firefox: same-document View Transitions (`document.startViewTransition`, Baseline since 14 October 2025), `@starting-style` for entry animations, `linear()` easing, the Web Animations API, `@property`, anchor positioning. Cross-document View Transitions are missing from Firefox, so use them as a free upgrade on multi-page sites, never for meaning. CSS scroll-driven animations scored 9.1% in stable Firefox on 6 October 2026: decoration only; a scroll explainer's meaning stays on GSAP ScrollTrigger (`scroll-film`). React 19.3 has a stable `<ViewTransition>`. For React product UI the library is Motion 14 (`motion/react`); NumberFlow (MIT, 4.6 KB) for animated figures.
 
-Check UI motion with `motion-library/gauge/web_probe.py` (timing against the token, frame pacing at 1x and 4x CPU on a visible page) rather than by eye in a hidden tab.
+Check UI motion with `motion-library/gauge/web_probe.py` (timing against the token, frame pacing at 1x and 4x CPU on a visible page) rather than by eye.
 
 ### The two-frame boil
 
@@ -283,21 +283,14 @@ than inside it, or they scale with the drawing.
 
 ## Auditing in a browser without fooling yourself
 
-**Run `tools/instrument-check.js` first.** Paste it into
-`javascript_tool` or `browser_evaluate` before diagnosing any rendering, layout,
-freeze or timeout problem. It checks the measurement path rather than the page,
-returns `CLEAR` / `USABLE WITH CAVEATS` / `INSTRUMENT DEGRADED`, and cannot hang
-because it races rAF against `setTimeout`. Everything below is what it tests, and
-the reason each test is in it.
+**Before you blame the page, run five plain checks:** the right address, signed in as the
+right person, the release you expect, a stylesheet that isn't cached, and a click that
+landed. Then see that a page you know is good reads normally. Write a page script with
+top-level `await` and keep it under 45 seconds: one that timed out was probably too long.
+The rest is in CLAIMS.md, rule 1.
 
-Three ways this wastes an hour, all encountered in one session:
+Two ways this wastes an hour, both met in one session:
 
-- **A backgrounded tab does not fire `requestAnimationFrame`.** Any probe that
-  `await`s a rAF will hang, and screenshots of a hidden tab time out. This looks
-  exactly like a frozen renderer. Measured 2026-08-21: **hidden is the default
-  state** for MCP browser work, so this is the normal condition rather than the
-  unlucky one. Check `document.visibilityState` **before** diagnosing anything,
-  and foreground the tab you are auditing.
 - **`getComputedStyle` can report a stale colour** for elements created in script
   while the rendering is correct. Confirm any computed-style finding against actual
   pixels before you "fix" it.
