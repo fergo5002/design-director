@@ -27,8 +27,8 @@ python tools/ddr.py taste miss "Identical KPI cards across the top" \
 python tools/ddr.py taste shipped --what "Pricing page v2" --tags type:grotesk,colour:mono,layout:asymmetric
 
 # a process error, with the cause at the rung you actually reached
-python tools/ddr.py taste error "Screenshot timed out, page blamed" --why "hidden tab, rAF never fires" \
-  --rung isolated --prevention "run tools/instrument-check.js before any browser diagnosis"
+python tools/ddr.py taste error "Screenshot timed out, page blamed" --why "my own script ran past the tool's limit" \
+  --rung isolated --prevention "five plain checks before blaming a page (CLAIMS.md, rule 1)"
 ```
 
 Ledger location: `.design/taste.jsonl` in the project by default, `--global` for a

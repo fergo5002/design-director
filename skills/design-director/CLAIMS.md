@@ -29,9 +29,20 @@ taste ledger records it (`ddr taste error --rung guessed`).
 
 1. **Prove the instrument before you accuse the object.** A tool that times out,
    returns null or reports something odd is evidence about the measuring path until
-   that path is shown healthy. Run `tools/instrument-check.js` in the page first. An
-   agent's browser tab is usually hidden, and a hidden tab never fires
-   `requestAnimationFrame`, so it looks exactly like a frozen page.
+   that path is shown healthy. On a web page, five plain checks come first:
+   - the address is the one you asked for
+   - you are signed in as the right person
+   - it is the release you expect
+   - the stylesheet isn't a cached one
+   - the click landed
+
+   Then see that a page you know is good reads normally. Write a page script with
+   top-level `await`, never wrapped in an async function: through the Claude in Chrome
+   extension a wrapped one comes back as `{}`. Keep it under 45 seconds, because a script
+   that timed out was probably too long. If the extension's connection drops, run `/mcp`
+   in Claude Code and reconnect claude-in-chrome. The extension keeps the tab it drives
+   visible, but a raw debugging connection can still have a hidden tab, where
+   `requestAnimationFrame` never fires.
 2. **Predict, then look.** Before accepting a cause, write down what else must be true
    if it is right. Check that.
 3. **Revert to confirm.** A fix that coincides with the symptom going away is not

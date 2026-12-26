@@ -38,9 +38,10 @@ So the critic writes notes and a cold read, and code computes the verdict.
    first, against the contract (`.design/brief/contract.json`), before judging anything else.
 
 **Prove the instrument before accusing the object.** If a browser tool hangs or returns
-something strange, paste `tools/instrument-check.js` into the page first. A hidden tab never
-fires `requestAnimationFrame`, so every frame-based probe hangs and looks exactly like a
-frozen page.
+something strange, check five plain things before the page: the right address, signed in as
+the right person, the release you expect, a stylesheet that isn't cached, and a click that
+landed. A script that timed out was probably too long, so shorten it and try once more
+(`../design-director/CLAIMS.md`, rule 1).
 
 ## 2. Regenerate the evidence
 
